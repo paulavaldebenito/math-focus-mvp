@@ -43,7 +43,7 @@ test("captura de pantallas con el reskin Lego", async ({ page }) => {
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
-  await page.getByRole("heading", { name: "Vamos a conocernos" }).waitFor();
+  await page.getByRole("heading", { name: "¡Vamos de expedición!" }).waitFor();
   await page.screenshot({ path: "screenshots/04-assessment-intro.png" });
   await page.getByRole("button", { name: "Empezar" }).click();
 

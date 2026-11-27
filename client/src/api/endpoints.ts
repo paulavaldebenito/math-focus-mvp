@@ -71,8 +71,10 @@ export function getSkillPath(childId: string) {
   return api.get<SkillPathResult>(`/api/children/${childId}/skill-path`);
 }
 
-export function getNextExercise(childId: string, sessionId: string) {
-  return api.get<NextExercisePublic>(`/api/children/${childId}/next-exercise?sessionId=${sessionId}`);
+/** `theme`: historia pedida por la ruleta (un interés del niño o "neutro"), specs/027. */
+export function getNextExercise(childId: string, sessionId: string, theme?: string) {
+  const themeParam = theme ? `&theme=${encodeURIComponent(theme)}` : "";
+  return api.get<NextExercisePublic>(`/api/children/${childId}/next-exercise?sessionId=${sessionId}${themeParam}`);
 }
 
 export interface SubmitAttemptInput {
@@ -80,6 +82,13 @@ export interface SubmitAttemptInput {
   selectedOptionId: string;
   responseTimeMs?: number;
   hintsUsed?: number;
+  /** Cómo respondió (specs/027): solo para medir, el motor no lo usa. */
+  answerMode?: "botones" | "globos" | "laberinto" | "escalera" | "ruleta";
+}
+
+/** Comodín «Mitad» de la escalera (specs/027): ids de las alternativas incorrectas que se ocultan. */
+export function fiftyFifty(sessionId: string, exerciseId: string) {
+  return api.post<{ hideOptionIds: string[] }>(`/api/sessions/${sessionId}/fifty-fifty`, { exerciseId });
 }
 
 export function submitAttempt(sessionId: string, input: SubmitAttemptInput) {

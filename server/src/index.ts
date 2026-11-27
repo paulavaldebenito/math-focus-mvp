@@ -13,6 +13,7 @@ import { initialAssessmentRouter } from "./routes/initialAssessment.js";
 import {
   childSessionsRouter,
   sessionAttemptsRouter,
+  fiftyFiftyRouter,
   spotErrorAttemptsRouter,
   findStepAttemptsRouter,
   nextExerciseRouter,
@@ -76,6 +77,7 @@ app.use("/api/children/:childId/initial-assessment", initialAssessmentRouter);
 app.use("/api/children/:childId/sessions", childSessionsRouter);
 app.use("/api/children/:childId/next-exercise", nextExerciseRouter);
 app.use("/api/sessions/:sessionId/attempts", sessionAttemptsRouter);
+app.use("/api/sessions/:sessionId/fifty-fifty", fiftyFiftyRouter);
 app.use("/api/sessions/:sessionId/spot-error-attempts", spotErrorAttemptsRouter);
 app.use("/api/sessions/:sessionId/find-step-attempts", findStepAttemptsRouter);
 app.use("/api/sessions/:sessionId/pause-events", pauseEventsRouter);

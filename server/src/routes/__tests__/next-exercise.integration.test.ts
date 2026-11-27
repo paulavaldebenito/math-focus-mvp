@@ -72,6 +72,9 @@ describe("GET /api/children/:childId/next-exercise (T4.3)", () => {
     expect(body.difficultyLevel).toBe(2);
     for (const opt of body.options) {
       expect(opt).not.toHaveProperty("isCorrect");
+      // Versión corta para los juegos (specs/027): siempre presente, null si no hace falta.
+      expect(opt).toHaveProperty("gameLabel");
+      expect(opt).toHaveProperty("gameLabelEn");
     }
   });
 
@@ -223,9 +226,11 @@ describe("GET /api/children/:childId/next-exercise (T4.3)", () => {
         headers: { Cookie: cookie },
       });
       expect(exRes.status).toBe(200);
-      const { id } = (await exRes.json()) as { id: string };
+      const { id, theme } = (await exRes.json()) as { id: string; theme: string | null };
       const exercise = await prisma.exercise.findUnique({ where: { id } });
       themes.push(exercise?.theme ?? null);
+      // El interés de la historia viaja en la respuesta (viste el juego de respuesta, specs/027).
+      expect(theme).toBe(exercise?.theme ?? null);
     }
 
     // Solo neutro o de SUS intereses (musica u otros existen en el banco).
@@ -234,6 +239,79 @@ describe("GET /api/children/:childId/next-exercise (T4.3)", () => {
     expect(themes.some((t) => t !== null)).toBe(true);
 
     await prisma.childProfile.update({ where: { id: childId }, data: { interests: [] } });
+  });
+
+  it("ruleta de historias: sirve la historia pedida entre sus intereses e ignora una ajena (specs/027)", async () => {
+    await prisma.childProfile.update({ where: { id: childId }, data: { interests: ["futbol", "animales"] } });
+    const get = async (theme: string) => {
+      const r = await fetch(`${baseUrl}/api/children/${childId}/next-exercise?theme=${theme}`, { headers: { Cookie: cookie } });
+      expect(r.status).toBe(200);
+      return (await r.json()) as { id: string; theme: string | null };
+    };
+    for (let i = 0; i < 5; i++) expect((await get("futbol")).theme).toBe("futbol");
+    for (let i = 0; i < 5; i++) expect((await get("neutro")).theme).toBeNull();
+    // «musica» existe en el banco, pero no es interés de este niño: se ignora y nunca se sirve.
+    for (let i = 0; i < 8; i++) expect([null, "futbol", "animales"]).toContain((await get("musica")).theme);
+    await prisma.childProfile.update({ where: { id: childId }, data: { interests: [] } });
+  });
+
+  it("guarda cómo respondió (answerMode) y rechaza una forma desconocida (specs/027)", async () => {
+    const sRes = await fetch(`${baseUrl}/api/children/${childId}/sessions`, { method: "POST", headers: { "Content-Type": "application/json", Cookie: cookie }, body: "{}" });
+    const { sessionId } = (await sRes.json()) as { sessionId: string };
+    const ex = (await (await fetch(`${baseUrl}/api/children/${childId}/next-exercise?sessionId=${sessionId}`, { headers: { Cookie: cookie } })).json()) as {
+      id: string; mode: string; options: Array<{ id: string }>;
+    };
+    const post = (answerMode: unknown) =>
+      fetch(`${baseUrl}/api/sessions/${sessionId}/attempts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({ exerciseId: ex.id, selectedOptionId: ex.options[0]!.id, answerMode }),
+      });
+    expect((await post("tobogan")).status).toBe(400);
+    expect((await post("ruleta")).status).toBe(201);
+    const saved = await prisma.attempt.findFirst({ where: { sessionId }, orderBy: { createdAt: "desc" } });
+    expect(saved?.answerMode).toBe("ruleta");
+  });
+
+  it("comodín «Quitar 2»: saca 2 incorrectas, deja la correcta y la de concepto, y siempre las mismas (specs/027)", async () => {
+    const sRes = await fetch(`${baseUrl}/api/children/${childId}/sessions`, { method: "POST", headers: { "Content-Type": "application/json", Cookie: cookie }, body: "{}" });
+    const { sessionId } = (await sRes.json()) as { sessionId: string };
+    const exercise = await prisma.exercise.findFirst({
+      where: { retired: false, options: { some: { errorType: { code: "E1_OP" } } } },
+      include: { options: { include: { errorType: true } } },
+    });
+    expect(exercise?.options).toHaveLength(4);
+    const ask = async () => {
+      const r = await fetch(`${baseUrl}/api/sessions/${sessionId}/fifty-fifty`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({ exerciseId: exercise!.id }),
+      });
+      expect(r.status).toBe(200);
+      return ((await r.json()) as { hideOptionIds: string[] }).hideOptionIds;
+    };
+    const hidden = await ask();
+    expect(hidden).toHaveLength(2);
+    const left = exercise!.options.filter((o) => !hidden.includes(o.id));
+    expect(left.filter((o) => o.isCorrect)).toHaveLength(1);
+    expect(left.some((o) => !o.isCorrect && o.errorType?.code === "E1_OP")).toBe(true);
+    expect(await ask()).toEqual(hidden);
+    // Uno por práctica: queda registrado y otro ejercicio en la misma sesión se rechaza.
+    expect((await prisma.session.findUnique({ where: { id: sessionId } }))?.lifelineExerciseId).toBe(exercise!.id);
+    const another = await prisma.exercise.findFirst({ where: { retired: false, id: { not: exercise!.id } } });
+    const second = await fetch(`${baseUrl}/api/sessions/${sessionId}/fifty-fifty`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ exerciseId: another!.id }),
+    });
+    expect(second.status).toBe(409);
+
+    const other = await fetch(`${baseUrl}/api/sessions/no-existe/fifty-fifty`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ exerciseId: exercise!.id }),
+    });
+    expect(other.status).toBe(404);
   });
 
   it("sin intereses solo recibe contenido neutro", async () => {

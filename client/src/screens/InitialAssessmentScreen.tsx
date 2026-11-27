@@ -9,6 +9,9 @@ import { companionByKey, type Companion } from "../lib/companions.js";
 import { interestByKey } from "../lib/interests.js";
 import { cancelSpeech, speak, speechSupported } from "../lib/speech.js";
 import { playClick, playConfirm, playReady, playSelect } from "../lib/sound.js";
+import { ExpeditionTrail } from "../components/ExpeditionTrail.js";
+import { Confetti } from "../components/Confetti.js";
+import { sceneFor, sceneText } from "../lib/gameScenes.js";
 import { localize, t, useLang } from "../lib/i18n.js";
 
 interface Props {
@@ -22,7 +25,11 @@ interface Props {
 // idea, distinto momento). No hay sesión creada todavía en este punto, así
 // que a diferencia de las pausas de la práctica, esta no se registra como
 // PauseEvent ni otorga estrella: es puramente un momento de calma.
-type Stage = "breathing-offer" | "breathing" | "intro" | "question" | "outro";
+// "camp"/"camp-breathing": a mitad del camino, una pausa opcional (specs/029).
+type Stage = "breathing-offer" | "breathing" | "intro" | "question" | "camp" | "camp-breathing" | "outro";
+
+/** Desde cuántas preguntas posibles se ofrece el campamento de mitad de camino. */
+const CAMP_MIN_QUESTIONS = 10;
 
 /**
  * Evaluación de ubicación adaptativa (specs/020-ubicacion-adaptativa): las preguntas llegan de a una
@@ -50,6 +57,10 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
   // Respuesta que no se pudo enviar (red): se reintenta la misma.
   const [failed, setFailed] = useState<{ selectedOptionId?: string; dontKnow?: true; responseTimeMs: number } | null>(null);
   const started = useRef(false);
+  // Expedición (specs/029): frase de ánimo tras cada paso (nunca dice si estuvo bien o mal) y si ya
+  // se ofreció el campamento.
+  const [cheer, setCheer] = useState<string | null>(null);
+  const campOffered = useRef(false);
 
   useEffect(() => {
     if (started.current) return;
@@ -78,8 +89,9 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
   }, [childId]);
 
   useEffect(() => {
-    questionShownAt.current = Date.now();
-  }, [current]);
+    // El tiempo de respuesta empieza cuando la pregunta está en pantalla (también al volver del campamento).
+    if (stage === "question") questionShownAt.current = Date.now();
+  }, [current, stage]);
 
   function applyStep(step: PlacementStep) {
     if (step.done) {
@@ -100,6 +112,10 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
     return () => cancelSpeech();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current, stage]);
+
+  // Meta de la expedición según el interés del niño (🌋 el volcán, 🏟️ el estadio…).
+  const scene = sceneFor(null, childInterests);
+  const goalText = `${scene.expedition.goal} ${sceneText(scene.expedition.name, lang)}`;
 
   if (error) {
     return (
@@ -164,7 +180,8 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
       <main className="screen">
         <BrickCompanionAvatar companion={companion} />
         <h1>{t(lang, "assessmentIntroTitle")}</h1>
-        <p>{t(lang, "assessmentIntroBody")}</p>
+        <ExpeditionTrail answered={0} max={Math.min(progress.max, 15)} walkerEmoji={companion.emoji} goal={scene.expedition.goal} />
+        <p>{t(lang, "assessmentIntroBody").replace("{goal}", goalText)}</p>
         <button
           className="btn-primary"
           type="button"
@@ -180,12 +197,66 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
     );
   }
 
+  if (stage === "camp-breathing") {
+    return (
+      <main className="screen">
+        <BreathingPause lang={lang} companion={companion} onDone={() => setStage("question")} />
+      </main>
+    );
+  }
+
+  if (stage === "camp") {
+    return (
+      <main className="screen">
+        <ExpeditionTrail answered={progress.answered} max={progress.max} walkerEmoji={companion.emoji} goal={scene.expedition.goal} />
+        <BrickCompanionAvatar companion={companion} mood="happy" />
+        <h1>
+          <span aria-hidden="true">⛺ </span>
+          {t(lang, "assessmentCampTitle")}
+        </h1>
+        <p>{t(lang, "assessmentCampBody")}</p>
+        <button
+          className="btn-primary"
+          type="button"
+          onClick={() => {
+            playConfirm();
+            setStage("camp-breathing");
+          }}
+        >
+          {t(lang, "assessmentCampBreathe")}
+        </button>
+        <button
+          className="btn-secondary"
+          type="button"
+          onClick={() => {
+            playClick();
+            setStage("question");
+          }}
+        >
+          {t(lang, "assessmentCampGo")}
+        </button>
+      </main>
+    );
+  }
+
   if (stage === "outro") {
     return (
       <main className="screen">
+        <Confetti />
         <BrickCompanionAvatar companion={companion} mood="happy" />
         <h1>{t(lang, "assessmentOutroTitle")}</h1>
-        <p>{t(lang, "assessmentOutroBody")}</p>
+        {pendingResult && (
+          <ExpeditionTrail answered={pendingResult.total} max={pendingResult.total} walkerEmoji={companion.emoji} goal={scene.expedition.goal} />
+        )}
+        <p className="expedition-badge">
+          <span aria-hidden="true">🧭 </span>
+          {t(lang, "assessmentBadge")}
+        </p>
+        <p>
+          {t(lang, "assessmentOutroBody")
+            .replace("{n}", String(pendingResult?.total ?? progress.answered))
+            .replace("{goal}", goalText)}
+        </p>
         {pendingResult && pendingResult.reviewCount > 0 && <p>{t(lang, "assessmentReviewReady")}</p>}
         <button
           className="btn-primary"
@@ -212,7 +283,16 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         playReady();
         setPendingResult(step);
         setStage("outro");
-      } else applyStep(step);
+      } else {
+        applyStep(step);
+        // Ánimo que no evalúa: cualquier respuesta es un paso. «Todavía no lo sé» se celebra aparte.
+        const cheers = t(lang, "assessmentCheers").split("|");
+        setCheer(answer.dontKnow ? t(lang, "assessmentCheerDontKnow") : cheers[step.answered % cheers.length]!);
+        if (!campOffered.current && step.maxQuestions >= CAMP_MIN_QUESTIONS && step.answered >= Math.ceil(step.maxQuestions / 2)) {
+          campOffered.current = true;
+          setStage("camp");
+        }
+      }
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         // La respuesta sí llegó antes (se perdió la confirmación): se retoma con una evaluación nueva.
@@ -255,10 +335,15 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
     <main className="screen">
       <BrickCompanionAvatar companion={companion} />
 
-      {/* Avance aproximado: el largo depende de las respuestas (nunca pasa del tope). */}
-      <div className="assessment-progress" aria-hidden="true">
-        <span style={{ width: `${Math.round((100 * progress.answered) / progress.max)}%` }} />
-      </div>
+      {/* Avance como expedición: un paso por respuesta (el largo depende de las respuestas, nunca pasa
+          del tope). La frase de ánimo nunca dice si la anterior estuvo bien o mal (specs/029). */}
+      <ExpeditionTrail
+        answered={progress.answered}
+        max={progress.max}
+        walkerEmoji={companion.emoji}
+        goal={scene.expedition.goal}
+        cheer={cheer}
+      />
 
       <div className="focus-frame" key={current.id} style={accentStyle}>
         <span className="fc-bl" aria-hidden="true" />

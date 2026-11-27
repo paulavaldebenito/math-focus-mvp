@@ -38,6 +38,9 @@
 }
 
 .screen {
+  /* El destello del acierto (option-burst, escala 1,6) y las animaciones de los juegos no deben
+     abrir un scroll lateral: en el celular la pantalla "baila". */
+  overflow-x: clip;
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -2059,3 +2062,197 @@
 .parts-figure-item { margin: 0; flex: 1 1 8rem; max-width: 12rem; text-align: center; }
 .parts-figure-item svg { width: 100%; height: auto; display: block; }
 .parts-figure-item figcaption { font-weight: 700; color: var(--ink-soft); }
+
+/* Ruleta de historias (specs/027) */
+.story-wheel { display: grid; justify-items: center; gap: 12px; margin: 8px auto 0; max-width: 360px; text-align: center; }
+.story-wheel h2 { font-size: 1.2rem; margin: 0; text-wrap: balance; }
+.story-wheel-box { position: relative; width: min(240px, 70vw); aspect-ratio: 1; }
+.story-wheel-disc { width: 100%; height: 100%; filter: drop-shadow(0 4px 0 rgba(19, 74, 99, 0.18)); }
+.story-wheel-pointer {
+  position: absolute; left: 50%; top: -8px; width: 26px; height: 26px; margin-left: -13px; z-index: 1;
+  background: #134a63; clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.story-wheel-hub {
+  position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  display: grid; place-items: center; border-radius: 50%; background: #fff; border: 3px solid #134a63; font-size: 1.4rem;
+}
+.story-wheel-result { min-height: 1.6em; margin: 0; font-weight: 700; font-size: 1.15rem; }
+.story-wheel-go { min-width: 160px; }
+.answer-mode-toggle { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px auto 8px; max-width: 420px; }
+.answer-mode-toggle button {
+  font: inherit; font-weight: 700; font-size: 0.9rem; border: 2px solid #e3d6bc; background: #fff; color: #134a63;
+  border-radius: 999px; padding: 6px 14px; min-height: 48px; cursor: pointer;
+}
+.answer-mode-toggle button[aria-pressed="true"] { background: #134a63; border-color: #134a63; color: #fff; }
+.answer-mode-toggle button:focus-visible { outline: 3px solid #f2b33d; outline-offset: 2px; }
+.focus-frame.game-scene { background: linear-gradient(var(--scene-sky-top), var(--scene-sky-bottom)); }
+
+/* 🎈 Globos (specs/027): suben despacio, quedan flotando, nunca se escapan. */
+.balloon-field.two-rows { height: 300px; }
+.balloon-field { position: relative; width: 100%; max-width: 420px; height: 200px; margin: 8px auto 4px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); }
+.balloon {
+  /* Dos columnas (centro en --x): cada globo tiene la mitad del ancho, así caben palabras normales en
+     un celular de 360 px, y nunca se salen ni se tapan. */
+  position: absolute; left: calc(var(--x) - var(--bw) / 2); bottom: var(--y); width: var(--bw); aspect-ratio: 5 / 5;
+  --bw: min(calc(50% - 20px), 130px);
+  border: 0; padding: 0; background: none; cursor: pointer; color: var(--t);
+  animation: balloon-rise 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) var(--d) both, balloon-bob 3.2s ease-in-out calc(var(--d) + 0.6s) infinite alternate;
+}
+.balloon-skin {
+  position: absolute; inset: 0 0 16% 0; display: grid; place-items: center; align-content: center; gap: 2px; padding: 6px;
+  border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.6) 0 9%, transparent 10%), var(--c);
+  box-shadow: inset -6px -8px 0 rgba(0, 0, 0, 0.08);
+}
+.balloon-icon { font-size: 0.95rem; line-height: 1; }
+.balloon-text { font-weight: 700; font-size: clamp(0.85rem, 3.8vw, 1.05rem); line-height: 1.1; text-align: center; overflow-wrap: normal; hyphens: none; }
+.balloon-string { position: absolute; left: 50%; bottom: -14%; width: 2px; height: 30%; background: #8aa3ae; transform: translateX(-50%); }
+.balloon:focus-visible { outline: 3px solid #f2b33d; outline-offset: 4px; border-radius: 50%; }
+.balloon:disabled { cursor: default; }
+.balloon.still { animation-play-state: paused; opacity: 0.45; }
+.balloon.popped { animation: balloon-pop 0.28s ease-out forwards; }
+.balloon-chosen { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); margin: 0; padding: 6px 14px;
+  border-radius: 999px; font-weight: 700; background: #fff; border: 2px solid; }
+.balloon-chosen.correct { border-color: #2e9e6a; color: #1f7a50; }
+.balloon-chosen.incorrect { border-color: #c9653f; color: #a44c2b; }
+@keyframes balloon-rise { from { transform: translateY(170%); } to { transform: translateY(0); } }
+@keyframes balloon-bob { from { translate: 0 0; rotate: -2deg; } to { translate: 0 -10px; rotate: 2deg; } }
+@keyframes balloon-pop { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1.6); opacity: 0; } }
+
+/* 🧭 Laberinto */
+.maze-field { position: relative; width: 100%; aspect-ratio: 320 / 290; margin: 8px 0 4px; border-radius: 18px; overflow: hidden; background: #eaf3dc; }
+.maze-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.maze-trail { fill: none; stroke: #e7d3a6; stroke-width: 22; stroke-linecap: round; }
+.maze-dots { fill: none; stroke: #d8bf88; stroke-width: 2; stroke-dasharray: 3 7; }
+.maze-start { fill: #e7d3a6; }
+.maze-sign {
+  position: absolute; transform: translate(-50%, -50%); min-width: 56px; min-height: 56px; padding: 6px 6px; z-index: 1;
+  /* Dos columnas: cada cartel puede usar la mitad del ancho. `width: max-content` evita que el
+     navegador lo achique al espacio que queda a la derecha de su posición (columna derecha). */
+  width: max-content; max-width: calc(50% - 12px); overflow-wrap: normal; hyphens: none;
+  font: inherit; font-weight: 700; font-size: 0.9rem; line-height: 1.1; color: #134a63; background: #fff;
+  border: 3px solid #8c6a43; border-radius: 10px; box-shadow: 0 3px 0 #8c6a43; cursor: pointer;
+}
+.maze-sign:disabled { cursor: default; }
+.maze-sign:focus-visible { outline: 3px solid #f2b33d; outline-offset: 2px; }
+.maze-sign.correct { border-color: #2e9e6a; box-shadow: 0 3px 0 #2e9e6a; background: #e6f5ec; }
+.maze-sign.incorrect { border-color: #c9653f; box-shadow: 0 3px 0 #c9653f; background: #fdede6; }
+.maze-walker { position: absolute; transform: translate(-50%, -80%); font-size: 2rem; line-height: 1; pointer-events: none; z-index: 2; }
+.maze-walker.sit { transform: translate(-50%, -60%) scaleY(0.88); }
+.maze-prize { position: absolute; top: 34%; transform: translate(-50%, -50%); font-size: 1.8rem; animation: prize-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes prize-pop { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
+
+/* 🏔️ Escalera */
+.climb { margin: 4px auto 6px; max-width: 360px; text-align: center; }
+.climb-goal { margin: 0 0 6px; font-weight: 700; font-size: 0.95rem; }
+.climb-steps { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 96px; }
+.climb-step { position: relative; width: 34px; border-radius: 8px 8px 0 0; background: #e9dfc9; }
+.climb-step.done { background: var(--scene-accent, #2ba6a4); }
+.climb-top { position: relative; align-self: flex-end; width: 34px; font-size: 1.5rem; line-height: 1.2; }
+.climb-walker { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font-size: 1.5rem; line-height: 1; transition: bottom 0.4s; }
+.climb-base { position: relative; align-self: flex-end; width: 30px; height: 0; }
+.climb-walker.start { bottom: 0; }
+.option-btn.climb-option { display: flex; align-items: center; justify-content: center; gap: 10px; }
+/* Suspenso propio de Eureka: la mascota "piensa" junto a la alternativa elegida. */
+.option-btn.thinking { border-style: dashed; border-color: var(--scene-accent, #2ba6a4); }
+.climb-think { font-size: 1.2rem; animation: climb-think 0.6s ease-in-out infinite alternate; }
+.climb-star { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); color: #fff; font-size: 0.85rem; }
+.option-btn.gone { visibility: hidden; }
+.climb-lifeline { border-style: dashed; }
+@keyframes climb-think { to { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .balloon, .balloon.still { animation: none; }
+  .balloon.popped { animation: none; opacity: 0; }
+  .maze-prize, .climb-think { animation: none; }
+  .climb-walker { transition: none; }
+}
+
+/* ---------- Celular · tablet · computador (specs/028) ----------
+   Objetivo: que el niño vea la pregunta y sus alternativas sin bajar, en cualquier pantalla.
+   Celular: una columna con encabezado compacto. Tablet vertical: columna más ancha y alternativas
+   cortas en 2 columnas. Tablet horizontal y computador: pregunta a la izquierda, respuestas a la derecha. */
+.practice-screen { justify-content: flex-start; gap: 0.75rem; padding-top: 0.75rem; --img-max-h: 22vh; }
+/* Celular: mascota a la izquierda; tema, nivel y avance a su derecha (una sola franja). */
+.practice-header {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start;
+  gap: 0.25rem 0.75rem; width: 100%;
+}
+.practice-header .capy-avatar-sm { width: 3.4rem; height: 3.4rem; grid-row: span 2; }
+.practice-header-info { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; }
+.practice-header .quest-path { grid-column: 2; align-self: start; gap: 0.35rem; }
+.practice-header .quest-step { width: 1.5rem; height: 1.5rem; font-size: var(--text-sm); }
+.practice-header .practice-level { margin: 0; }
+.practice-header .climb { margin: 0; grid-column: 1 / -1; justify-self: stretch; }
+.practice-header .climb-steps { height: 76px; }
+
+/* Selector de juego en una sola fila; en celular se desliza de lado en vez de ocupar 3 filas. */
+.answer-mode-toggle {
+  flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: 100%; width: 100%;
+  margin: 0; padding: 2px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.answer-mode-toggle::-webkit-scrollbar { display: none; }
+.answer-mode-toggle button { flex: none; white-space: nowrap; }
+@media (min-width: 560px) { .answer-mode-toggle { justify-content: center; } }
+
+.practice-frame { display: flex; flex-direction: column; gap: 0.75rem; }
+.practice-question, .practice-answer { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; min-width: 0; }
+.practice-answer > * { width: 100%; }
+.practice-answer > .btn-secondary, .practice-answer > .streak-badge, .practice-answer > .bonus-star-badge { width: auto; align-self: center; }
+.practice-continue { position: sticky; bottom: 0.75rem; z-index: 3; box-shadow: 0 6px 18px rgba(19, 74, 99, 0.18); }
+
+.practice-answer .form.short-options:not(:has(.balloon-field)):not(:has(.maze-field)) {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;
+}
+.practice-answer .form.short-options .option-btn { padding-inline: 0.5rem; }
+
+/* Tablet vertical en adelante: más ancho y alternativas cortas en 2 columnas. */
+@media (min-width: 640px) {
+  .screen { max-width: 40rem; }
+  .practice-answer .form:not(:has(.find-step-line)):not(:has(.balloon-field)):not(:has(.maze-field)) {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .practice-header .capy-avatar-sm { width: 4rem; height: 4rem; }
+}
+
+/* Tablet horizontal y computador: dos columnas, pregunta a la izquierda y respuestas a la derecha. */
+@media (min-width: 640px) {
+  .practice-screen { --img-max-h: 30vh; }
+}
+@media (min-width: 960px) {
+  .practice-screen { max-width: 70rem; --img-max-h: 46vh; }
+  .practice-header { display: flex; flex-wrap: wrap; justify-content: flex-start; }
+  .practice-header .capy-avatar-sm { grid-row: auto; }
+  .practice-header .quest-path { margin-left: auto; }
+  .practice-header .climb { flex-basis: auto; margin-left: auto; }
+  .answer-mode-toggle { justify-content: flex-end; }
+  .practice-frame { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 2.5rem; align-items: start; }
+  .practice-question { position: sticky; top: 1rem; }
+  .practice-answer .form:not(:has(.find-step-line)):not(:has(.balloon-field)):not(:has(.maze-field)) { grid-template-columns: 1fr; }
+  .practice-continue { position: static; box-shadow: none; }
+}
+
+/* Letra un poco más grande en pantallas grandes: toda la escala está en rem, así crece junta. */
+@media (min-width: 960px) { html { font-size: 1.3rem; } }
+@media (min-width: 1400px) { html { font-size: 1.4rem; } }
+
+/* Diagnóstico como expedición (specs/029) */
+.expedition { width: 100%; max-width: 30rem; display: grid; gap: 0.25rem; }
+.expedition-trail {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2px;
+  padding: 1.6rem 0.25rem 0.4rem; border-bottom: 3px dashed var(--border);
+}
+.expedition-step { flex: 1; text-align: center; font-size: 0.8rem; color: var(--ink-faint); line-height: 1; }
+.expedition-step.done { color: var(--ink-soft); }
+.expedition-goal { flex: none; font-size: 1.6rem; line-height: 1; margin-left: 0.25rem; }
+.expedition-walker {
+  position: absolute; top: 0; transform: translateX(-10%); font-size: 1.5rem; line-height: 1;
+  transition: left 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.expedition-cheer { margin: 0; min-height: 1.4em; font-weight: 700; color: var(--brand-dark); font-size: var(--text-md); }
+.expedition-badge {
+  display: inline-block; margin: 0; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 700;
+  background: var(--brand-bg); color: var(--brand-dark);
+}
+@media (prefers-reduced-motion: reduce) { .expedition-walker { transition: none; } }

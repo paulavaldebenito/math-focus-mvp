@@ -38,14 +38,20 @@ test("mapa de habilidades: solo el primer nodo está disponible, elegirlo muestr
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
-  await page.getByRole("heading", { name: "Vamos a conocernos" }).waitFor();
+  await page.getByRole("heading", { name: "¡Vamos de expedición!" }).waitFor();
   await page.getByRole("button", { name: "Empezar" }).click();
-  const doneAssessment = page.getByRole("heading", { name: "¡Listo!" });
+  const doneAssessment = page.getByRole("heading", { name: "¡Mapa descubierto!" });
   // Ubicación adaptativa (specs/020): hasta 15 preguntas.
   for (let i = 0; i < 20; i++) {
     if (await doneAssessment.isVisible()) break;
     const option = page.locator(".option-btn:not([disabled])").first();
-    await Promise.race([doneAssessment.waitFor({ state: "visible" }), option.waitFor({ state: "visible" })]);
+    // Campamento de mitad de camino (specs/029): se sigue caminando.
+    const camp = page.getByRole("button", { name: "Seguir caminando" });
+    await Promise.race([doneAssessment.waitFor({ state: "visible" }), option.waitFor({ state: "visible" }), camp.waitFor({ state: "visible" })]);
+    if (await camp.isVisible()) {
+      await camp.click();
+      continue;
+    }
     if (await doneAssessment.isVisible()) break;
     await option.click({ timeout: 3000 }).catch(() => {});
   }

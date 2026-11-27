@@ -75,14 +75,21 @@ async function serveAssessmentWithFirst(page: Page, first: Payload) {
 }
 
 async function finishAssessment(page: Page) {
-  const done = page.getByRole("heading", { name: "¡Listo!" });
+  const done = page.getByRole("heading", { name: "¡Mapa descubierto!" });
   for (let i = 0; i < 20; i++) {
     const option = page.locator(".option-btn:not([disabled])").first();
+    // Campamento de mitad de camino (specs/029): se sigue caminando.
+    const camp = page.getByRole("button", { name: "Seguir caminando" });
     const outcome = await Promise.race([
       done.waitFor({ state: "visible" }).then(() => "done" as const),
       option.waitFor({ state: "visible" }).then(() => "option" as const),
+      camp.waitFor({ state: "visible" }).then(() => "camp" as const),
     ]);
     if (outcome === "done") return;
+    if (outcome === "camp") {
+      await camp.click();
+      continue;
+    }
     await option.click({ timeout: 3000 }).catch(() => {});
   }
 }
@@ -167,12 +174,12 @@ async function reachAssessment(page: Page, grade: number) {
   await page.getByRole("button", { name: "¡Listo!" }).click();
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
-  await page.getByRole("heading", { name: "Vamos a conocernos" }).waitFor();
+  await page.getByRole("heading", { name: "¡Vamos de expedición!" }).waitFor();
   await page.getByRole("button", { name: "Empezar" }).click();
 }
 
 async function reachPractice(page: Page) {
-  await page.getByRole("heading", { name: "¡Listo!" }).waitFor();
+  await page.getByRole("heading", { name: "¡Mapa descubierto!" }).waitFor();
   await page.getByRole("button", { name: "Vamos a practicar" }).click();
   await page.getByRole("heading", { name: "Mapa de aprendizaje" }).waitFor();
   await page.locator(".skill-node:not([disabled])").first().click();

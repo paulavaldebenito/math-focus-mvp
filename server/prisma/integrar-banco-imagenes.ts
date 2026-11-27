@@ -19,6 +19,7 @@ import { linkImages, type ExerciseImage } from "./seed/imagenes/linkImages.js";
 import { applyOptionTranslations, loadOptionTranslations } from "./seed/traducciones/applyOptionTranslations.js";
 import { applyClassroomEnglish } from "./seed/traducciones/applyClassroomEnglish.js";
 import { applyOptionFeedback } from "./seed/traducciones/applyOptionFeedback.js";
+import { applyGameLabels } from "./seed/traducciones/applyGameLabels.js";
 import { applyWorkedSteps } from "./seed/traducciones/applyWorkedSteps.js";
 import { linkBancoVisual, loadBancoVisual } from "./seed/imagenes/bancoVisual.js";
 import { applyPromptEdits } from "./seed/traducciones/applyPromptEdits.js";
@@ -89,6 +90,13 @@ export async function integrateImageBank(): Promise<string[]> {
   const fb = await applyOptionFeedback(prisma);
   console.log(`Feedback por alternativa: ${fb.written} escritos en esta corrida (${fb.already} ya estaban al día).`);
   problems.push(...fb.problems);
+
+  // Versión corta de alternativas para los juegos de respuesta (specs/027).
+  const gl = await applyGameLabels(prisma);
+  console.log(
+    `Versión de juego: ${gl.written} escritas en esta corrida (${gl.already} ya estaban al día; ${gl.variants} en variantes temáticas).`,
+  );
+  problems.push(...gl.problems);
 
   // Desarrollo paso a paso y paso equivocado de cada alternativa (specs/015).
   const ws = await applyWorkedSteps(prisma);

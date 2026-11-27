@@ -82,6 +82,12 @@ export interface ExerciseOptionPublic {
   label: string;
   /** Traducción al inglés — ausente/null si la alternativa no cambia entre idiomas. */
   labelEn?: string | null;
+  /**
+   * Versión corta (≤ 14 caracteres) solo para los juegos de respuesta
+   * (specs/027). Ausente/null = el juego usa label/labelEn.
+   */
+  gameLabel?: string | null;
+  gameLabelEn?: string | null;
 }
 
 /**
@@ -160,6 +166,11 @@ export interface ExercisePublic {
   visual?: ExerciseVisualDescriptor | Fractions3DVisual | null;
   /** Ausente/null si el ejercicio no tiene ilustración — se usa `visual`. */
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
+  /**
+   * Interés de la historia (futbol, dinosaurios…) o null si es neutra. Solo en /next-exercise. Viste
+   * el juego de respuesta con ese interés (specs/027); no cambia la pregunta.
+   */
+  theme?: string | null;
   /** Solo presente en /next-exercise. Se muestra únicamente si el niño pide una pista. */
   procedureNote?: string;
   procedureNoteEn?: string | null;
@@ -175,6 +186,8 @@ export interface ExercisePublic {
  */
 export interface SpotErrorExercisePublic {
   mode: "spot_error";
+  /** Interés de la historia o null (specs/027). */
+  theme?: string | null;
   id: string;
   prompt: string;
   promptEn?: string | null;
@@ -222,6 +235,8 @@ export interface WrongStep extends WorkedStep {
  */
 export interface FindStepExercisePublic {
   mode: "find_step";
+  /** Interés de la historia o null (specs/027). */
+  theme?: string | null;
   id: string;
   prompt: string;
   promptEn?: string | null;

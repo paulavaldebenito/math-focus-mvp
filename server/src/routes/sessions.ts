@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
+import { ANSWER_MODES } from "../domain/answerModes.js";
 import type { Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../db/prisma.js";
 import { requireAuth } from "../auth/session.js";
@@ -73,6 +74,8 @@ const attemptSchema = z.object({
   selectedOptionId: z.string().min(1),
   responseTimeMs: z.number().int().positive().optional(),
   hintsUsed: z.number().int().min(0).default(0),
+  // Cómo respondió (specs/027). Solo se guarda para medir si los juegos ayudan: el motor no lo usa.
+  answerMode: z.enum(ANSWER_MODES).default("botones"),
 });
 
 sessionAttemptsRouter.post("/", requireAuth, async (req, res) => {
@@ -89,7 +92,7 @@ sessionAttemptsRouter.post("/", requireAuth, async (req, res) => {
     return;
   }
 
-  const { exerciseId, selectedOptionId, responseTimeMs, hintsUsed } = parsed.data;
+  const { exerciseId, selectedOptionId, responseTimeMs, hintsUsed, answerMode } = parsed.data;
 
   const option = await prisma.exerciseOption.findUnique({
     where: { id: selectedOptionId },
@@ -120,6 +123,7 @@ sessionAttemptsRouter.post("/", requireAuth, async (req, res) => {
       errorTypeId: !isCorrect ? (option?.errorTypeId ?? null) : null,
       responseTimeMs,
       hintsUsed,
+      answerMode,
     },
   });
 
@@ -362,7 +366,17 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
   // de repetir uno ya visto en esta sesión. Solo entran ejercicios neutros o
   // de los intereses del niño (nunca de un tema ajeno); `pickExercise` decide
   // entre temático y neutro con la proporción objetivo.
-  const findPool = (extra: Prisma.ExerciseWhereInput) =>
+  // Ruleta de historias (specs/027): el niño puede pedir la historia de la siguiente pregunta entre
+  // SUS intereses ("neutro" = sin historia temática). Nunca cambia la habilidad ni el nivel: si no queda
+  // ejercicio de esa historia, se sirve como siempre. Un tema ajeno a sus intereses se ignora.
+  const requestedTheme = typeof req.query.theme === "string" ? req.query.theme : undefined;
+  const themeWhere: Prisma.ExerciseWhereInput | null =
+    requestedTheme === "neutro"
+      ? { theme: null }
+      : requestedTheme && child.interests.includes(requestedTheme)
+        ? { theme: requestedTheme }
+        : null;
+  const findPool = (extra: Prisma.ExerciseWhereInput, themed = true) =>
     prisma.exercise.findMany({
       where: {
         AND: [
@@ -371,7 +385,7 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
             // La habilidad de la sesión ya se validó al empezarla (de su curso o de su Repaso).
             mathSkill: practiceSession?.mathSkillId ? { id: practiceSession.mathSkillId } : { grade: child.grade },
           },
-          allowedThemeWhere(child.interests),
+          themed && themeWhere ? themeWhere : allowedThemeWhere(child.interests),
           notAttemptedWhere(alreadyAttempted, attemptedBaseKeys),
           extra,
         ],
@@ -386,6 +400,8 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
             id: true,
             label: true,
             labelEn: true,
+            gameLabel: true,
+            gameLabelEn: true,
             isCorrect: true,
             errorTypeId: true,
             errorType: { select: { code: true } },
@@ -395,8 +411,12 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
       },
     });
 
-  const atLevel = await findPool({ difficultyLevel: currentLevel });
-  const pool = atLevel.length > 0 ? atLevel : await findPool({});
+  // Primero el nivel del niño y después la historia pedida: el nivel nunca se sacrifica por la historia.
+  const levelWhere = { difficultyLevel: currentLevel };
+  let pool = await findPool(levelWhere);
+  if (pool.length === 0 && themeWhere) pool = await findPool(levelWhere, false);
+  if (pool.length === 0) pool = await findPool({});
+  if (pool.length === 0 && themeWhere) pool = await findPool({}, false);
 
   // Ronda "detecta el error": en vez de resolver desde cero, se le muestra
   // una respuesta ajena ya errada y clasificada, y elige qué le pasó —
@@ -418,6 +438,7 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
       difficultyLevel: ex.difficultyLevel,
       visual: ex.visual,
       image: ex.image,
+      theme: ex.theme,
       lines: round.lines,
       characterAnswerLabel: round.characterAnswerLabel,
       characterAnswerLabelEn: round.characterAnswerLabelEn,
@@ -443,6 +464,7 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
       difficultyLevel: chosen.difficultyLevel,
       visual: chosen.visual,
       image: chosen.image,
+      theme: chosen.theme,
       characterAnswerLabel: spotErrorRound.characterAnswerLabel,
       characterAnswerLabelEn: spotErrorRound.characterAnswerLabelEn,
       correctAnswerLabel: spotErrorRound.correctAnswerLabel,
@@ -465,11 +487,19 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
     // ejercicios — sin mezclar acá, la respuesta se delata por posición.
     // Se mapea a {id,label} explícitamente: isCorrect/errorType NUNCA se
     // envían en modo "solve" (se pidieron arriba solo para decidir el modo).
-    options: shuffle(chosen.options.map((o) => ({ id: o.id, label: o.label, labelEn: o.labelEn }))),
+    // gameLabel/gameLabelEn: versión corta solo para los juegos de respuesta
+    // (specs/027). NULL = el juego usa label; si igual no cabe, el cliente
+    // muestra botones.
+    options: shuffle(
+      chosen.options.map((o) => ({ id: o.id, label: o.label, labelEn: o.labelEn, gameLabel: o.gameLabel, gameLabelEn: o.gameLabelEn })),
+    ),
     visual: chosen.visual,
     // Ilustración SVG por idioma (banco de imágenes por curso) — si está,
     // el cliente la muestra en lugar de `visual`. NULL = representación actual.
     image: chosen.image,
+    // Interés de la historia (INTEREST_KEYS) o null si es neutra: el cliente lo usa para vestir el
+    // juego de respuesta con ese interés (specs/027). No cambia nada de la pregunta.
+    theme: chosen.theme,
     // Se envía para poder mostrarlo como pista SI el niño la pide — nunca
     // se muestra por defecto (eso lo decide el cliente).
     procedureNote: chosen.procedureNote,
@@ -547,4 +577,55 @@ sessionCompleteRouter.post("/", requireAuth, async (req, res) => {
   }
 
   res.status(200).json({ id: practiceSession.id, starAwarded: !alreadyCompleted });
+});
+
+// Comodín «Quitar 2» de la escalera (specs/027), uno por práctica: saca alternativas incorrectas y deja 2 (la correcta y
+// una incorrecta). La que queda es, si existe, la del error de concepto (E1_OP), para que la respuesta
+// siga diciendo algo útil sobre cómo piensa el niño. Es determinista: pedirlo dos veces devuelve lo
+// mismo, así que repetir el pedido no revela más. El cliente lo cuenta como una pista (hintsUsed).
+const fiftyFiftySchema = z.object({ exerciseId: z.string().min(1) });
+
+export const fiftyFiftyRouter = Router({ mergeParams: true });
+
+fiftyFiftyRouter.post("/", requireAuth, async (req, res) => {
+  const practiceSession = await getOwnedSession(String(req.params.sessionId), req.session.adultUserId!);
+  if (!practiceSession) {
+    res.status(404).json({ error: "session_not_found" });
+    return;
+  }
+  const parsed = fiftyFiftySchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "invalid_payload" });
+    return;
+  }
+  const exercise = await prisma.exercise.findFirst({
+    where: { id: parsed.data.exerciseId, retired: false },
+    include: { options: { include: { errorType: true }, orderBy: { id: "asc" } } },
+  });
+  if (!exercise) {
+    res.status(404).json({ error: "exercise_not_found" });
+    return;
+  }
+  // Uno por práctica: pedirlo de nuevo para el mismo ejercicio repite la respuesta; para otro, no.
+  if (practiceSession.lifelineExerciseId && practiceSession.lifelineExerciseId !== exercise.id) {
+    res.status(409).json({ error: "lifeline_already_used" });
+    return;
+  }
+  if (!practiceSession.lifelineExerciseId) {
+    // Atómico: si llegan dos pedidos a la vez para ejercicios distintos, solo uno gana.
+    const claimed = await prisma.session.updateMany({
+      where: { id: practiceSession.id, lifelineExerciseId: null },
+      data: { lifelineExerciseId: exercise.id },
+    });
+    if (claimed.count === 0) {
+      const now = await prisma.session.findUnique({ where: { id: practiceSession.id }, select: { lifelineExerciseId: true } });
+      if (now?.lifelineExerciseId !== exercise.id) {
+        res.status(409).json({ error: "lifeline_already_used" });
+        return;
+      }
+    }
+  }
+  const wrong = exercise.options.filter((o) => !o.isCorrect);
+  const keep = wrong.find((o) => o.errorType?.code === "E1_OP") ?? wrong[0];
+  res.status(200).json({ hideOptionIds: wrong.filter((o) => o !== keep).map((o) => o.id) });
 });

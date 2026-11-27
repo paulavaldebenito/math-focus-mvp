@@ -33,7 +33,13 @@ async function answerAssessmentUntil(page: Page, doneHeading: string, maxSteps: 
   for (let i = 0; i < maxSteps; i++) {
     if (await done.isVisible()) return;
     const option = enabledOption(page);
-    await Promise.race([done.waitFor({ state: "visible" }), option.waitFor({ state: "visible" })]);
+    // Campamento de mitad de camino (specs/029): se sigue caminando.
+    const camp = page.getByRole("button", { name: "Seguir caminando" });
+    await Promise.race([done.waitFor({ state: "visible" }), option.waitFor({ state: "visible" }), camp.waitFor({ state: "visible" })]);
+    if (await camp.isVisible()) {
+      await camp.click();
+      continue;
+    }
     if (await done.isVisible()) return;
     await option.click();
   }
@@ -112,9 +118,9 @@ test("registro, consentimiento, perfil, mascota, evaluación inicial, práctica 
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
   // Evaluación inicial breve.
-  await expect(page.getByRole("heading", { name: "Vamos a conocernos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¡Vamos de expedición!" })).toBeVisible();
   await page.getByRole("button", { name: "Empezar" }).click();
-  await answerAssessmentUntil(page, "¡Listo!", 20);
+  await answerAssessmentUntil(page, "¡Mapa descubierto!", 20);
   await page.getByRole("button", { name: "Vamos a practicar" }).click();
 
   // El mapa de habilidades reemplazó al botón directo de practicar: se elige

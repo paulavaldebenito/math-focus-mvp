@@ -36,6 +36,16 @@ Eres el autor del banco de ejercicios de **4° básico** de Matemática para mat
 - Los distractores nunca pueden ser también correctos (ojo con fracciones equivalentes, decimales equivalentes como `0,5` y `0,50`, y unidades distintas).
 - Sin ejercicios ambiguos ni con datos faltantes. Sin lenguaje clínico ni comparación entre niños.
 
+## Versión de juego (specs/027)
+
+Los niños también responden jugando (globos, laberinto), y ahí cada alternativa debe caber en **≤ 14 caracteres**.
+- Prefiere alternativas cortas cuando no cambie lo que se evalúa: «No se sabe», «12 en punto», «+25».
+- Si una alternativa pasa de 14 caracteres en español o en inglés, **avísalo en tu entrega** con una propuesta
+  de versión corta para todo el ejercicio. Debe tener el mismo significado, el mismo tipo de error y formato
+  paralelo entre las 4 alternativas. Si no se puede acortar sin perder lo evaluado (justificaciones, listas
+  ordenadas, situaciones completas), escribe el motivo. El orquestador lo carga en
+  `server/prisma/seed/traducciones/alternativas_juego.json` (`acortadas` o `sinJuego`).
+
 ## Antes de terminar
 1. Ejecuta `cd server && npx tsx prisma/seed/check.ts check 4` hasta obtener `OK: sin errores`, y revisa cada `AVISO` (corrige los que indiquen que una pista revela la respuesta).
 2. Ejecuta `cd server && npm run typecheck && npm run lint`.

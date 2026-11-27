@@ -55,6 +55,12 @@ Las **opciones, la respuesta correcta, los tipos de error y el nivel se copian d
 - `emoji` (solo 1°-2° cuando el base lo marca): un solo emoji que represente el objeto contado en tu historia (⚽, 🦕, 🧁…). Si el base no tiene `[visual con emoji]`, no pongas `emoji`.
 - Usa comillas de plantilla o texto normal; nada de saltos de línea dentro de los textos.
 
+## Versión de juego (specs/027)
+
+No cambies el texto de las alternativas: la versión corta para los juegos (`gameLabel`) se copia del ejercicio base
+a cada variante **solo si la alternativa tiene exactamente el mismo texto**. Si una variante necesitara otra
+alternativa, avísalo en tu entrega en vez de escribirla.
+
 ## Antes de terminar
 1. `cd server && npx tsx prisma/seed/check.ts check all <clave>` valida solo tu archivo (el orquestador ya lo registró en `themes/index.ts`). Debe terminar en `OK: sin errores` para los 6 cursos; corrige todo `ERROR` (números distintos, base inexistente, pista con la respuesta, prompt repetido).
 2. `cd server && npm run typecheck && npm run lint`.

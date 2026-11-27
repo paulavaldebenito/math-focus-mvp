@@ -54,18 +54,25 @@ export async function finishPracticeSession(page: Page, maxSteps = 30): Promise<
 }
 
 /**
- * Responde la evaluación de ubicación hasta «¡Listo!». Desde specs/020 puede tener hasta 15
+ * Responde la evaluación de ubicación hasta «¡Mapa descubierto!» (pasa el campamento de mitad de camino, specs/029). Desde specs/020 puede tener hasta 15
  * preguntas (antes eran 3): un tope de 10 vueltas la dejaba a medias según lo que se respondiera.
  */
 export async function finishPlacementAssessment(page: Page, maxSteps = 20): Promise<void> {
-  const done = page.getByRole("heading", { name: "¡Listo!" });
+  const done = page.getByRole("heading", { name: "¡Mapa descubierto!" });
   for (let i = 0; i < maxSteps; i++) {
     const option = enabledOption(page);
+    // Campamento de mitad de camino (specs/029): se sigue caminando.
+    const camp = page.getByRole("button", { name: "Seguir caminando" });
     const outcome = await Promise.race([
       done.waitFor({ state: "visible" }).then(() => "done" as const),
       option.waitFor({ state: "visible" }).then(() => "option" as const),
+      camp.waitFor({ state: "visible" }).then(() => "camp" as const),
     ]);
     if (outcome === "done") return;
+    if (outcome === "camp") {
+      await camp.click();
+      continue;
+    }
     await option.click();
   }
   await done.waitFor({ timeout: 5000 });

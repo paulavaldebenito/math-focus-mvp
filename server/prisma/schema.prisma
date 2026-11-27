@@ -222,6 +222,13 @@ model ExerciseOption {
   /// Lo escribe prisma/seed/traducciones/applyOptionFeedback.ts.
   feedback    String?
   feedbackEn  String?
+  /// Versión corta de `label` (≤ 14 caracteres) solo para los juegos de
+  /// respuesta — globos, laberinto (specs/027). Mismo significado y mismo
+  /// tipo de error que `label`. NULL = el juego usa `label`. La escribe
+  /// prisma/seed/traducciones/applyGameLabels.ts desde
+  /// alternativas_juego.json, nunca a mano.
+  gameLabel   String?
+  gameLabelEn String?
   /// Para una alternativa incorrecta: en qué paso de `Exercise.solution` se
   /// desvía y cómo queda ese paso hecho con el error, { step, es, en }
   /// (specs/015). Sirve para mostrarle al niño dónde se equivocó y para la
@@ -245,6 +252,9 @@ model Session {
   mathSkill         MathSkill?         @relation(fields: [mathSkillId], references: [id])
   /// "practica" (por defecto) o "ubicacion": la evaluación de ubicación adaptativa (specs/020).
   kind              String             @default("practica")
+  /// Escalera (specs/027): ejercicio en que se usó el comodín «Quitar 2» (uno por práctica). NULL = no
+  /// se usó. Sirve para limitarlo y para medir si se usa para adivinar.
+  lifelineExerciseId String?
   /// Ubicación: la pregunta servida que se espera responder. Se «reclama» de forma atómica al
   /// responder, así un doble envío no cuenta dos veces ni se puede responder otra pregunta.
   pendingExerciseId String?
@@ -288,6 +298,10 @@ model Attempt {
   /// Cantidad de pistas usadas en este intento — insumo directo del motor
   /// adaptativo (regla "uso repetido de pistas").
   hintsUsed        Int             @default(0)
+  /// Cómo respondió el niño (specs/027): botones | globos | laberinto |
+  /// escalera | ruleta. Solo para medir si los juegos ayudan; el motor
+  /// adaptativo no lo usa. Ver src/domain/answerModes.ts.
+  answerMode       String          @default("botones")
   createdAt        DateTime        @default(now())
   hints            Hint[]
 

@@ -37,7 +37,7 @@ for (const companion of COMPANIONS) {
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
-  await page.getByRole("heading", { name: "Vamos a conocernos" }).waitFor();
+  await page.getByRole("heading", { name: "¡Vamos de expedición!" }).waitFor();
     await page.getByRole("button", { name: "Empezar" }).click();
 
     await finishPlacementAssessment(page);
