@@ -1,5 +1,7 @@
-import type { EmojiPictographPublic, ExerciseImagePublic, ExerciseOptionPublic, ExerciseVisualDescriptor } from "../api/types.js";
-import { isEmojiPictograph } from "../api/types.js";
+import type { EmojiPictographPublic, ExerciseImagePublic, ExerciseOptionPublic, ExerciseVisualDescriptor, Fractions3DVisual } from "../api/types.js";
+import { isEmojiPictograph, isFractions3D } from "../api/types.js";
+import { useLang } from "../lib/i18n.js";
+import { Fractions3D } from "./Fractions3D.js";
 import type { Interest } from "../lib/interests.js";
 import { EmojiPictograph } from "./EmojiPictograph.js";
 import { ExerciseImage } from "./ExerciseImage.js";
@@ -7,7 +9,7 @@ import { ExerciseVisual } from "./ExerciseVisual.js";
 
 interface Props {
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
-  visual?: ExerciseVisualDescriptor | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | null;
   interest?: Interest;
   options?: ExerciseOptionPublic[];
 }
@@ -19,8 +21,10 @@ interface Props {
  * Ver specs/010-banco-visual-completo/estructura_visual_por_curso.md.
  */
 export function ExerciseIllustration({ image, visual, interest, options }: Props) {
+  const { lang } = useLang();
   if (image && isEmojiPictograph(image)) return <EmojiPictograph image={image} />;
   if (image) return <ExerciseImage image={image} options={options} />;
+  if (isFractions3D(visual)) return <Fractions3D whole={visual.whole} pieces={visual.pieces} lang={lang} />;
   if (visual) return <ExerciseVisual visual={visual} interest={interest} />;
   return null;
 }

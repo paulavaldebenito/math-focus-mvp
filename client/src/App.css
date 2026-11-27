@@ -544,6 +544,19 @@
 
 /* Estrella bonus por racha de 3 — distinta del streak-badge (que solo
    anuncia la racha) porque además otorgó una estrella real y trazable. */
+.level-move {
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.9rem;
+  font-weight: 700;
+  font-size: var(--text-md);
+  animation: level-move-in 0.4s ease-out;
+}
+.level-move-up { background: var(--success-bg); color: var(--success-dark); }
+.level-move-down,
+.level-move-review { background: var(--info-bg); color: var(--info); }
+@keyframes level-move-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .level-move { animation: none; } }
 .bonus-star-badge {
   display: inline-flex;
   align-items: center;
@@ -1911,6 +1924,14 @@
 .dash-topic-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; font-size: var(--text-sm); color: var(--ink-soft); }
 .dash-trend-up { color: var(--success-dark); font-weight: 700; }
 .dash-trend-down { color: var(--retry); font-weight: 700; }
+.dash-decisions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.dash-decision { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.7rem 0.9rem; border-radius: 0.8rem; background: var(--ground); border-left: 5px solid var(--border); }
+.dash-decision-down { border-left-color: var(--retry); }
+.dash-decision-up { border-left-color: var(--success-dark); }
+.dash-decision-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; font-size: var(--text-sm); color: var(--ink-soft); }
+.dash-decision-what { font-weight: 700; }
+.dash-decision-rule { font-size: var(--text-sm); color: var(--ink-soft); }
+.dash-decision-rule code { font-size: 0.85em; padding: 0.05rem 0.35rem; border-radius: 0.35rem; background: var(--surface); border: 1px solid var(--border); overflow-wrap: anywhere; }
 .dash-topic-game summary { cursor: pointer; color: var(--brand); font-weight: 700; min-height: 2.75rem; display: flex; align-items: center; }
 
 /* ---- Paneles escolares (specs/014) ---- */
@@ -2021,3 +2042,20 @@
 .focus-frame .spot-error-lead {
   color: var(--ink-soft);
 }
+
+/* Material concreto 3D de fracciones (specs/026). */
+.f3d { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; align-items: stretch; }
+.f3d-stage { position: relative; width: 100%; border-radius: 1rem; background: radial-gradient(circle at 50% 40%, var(--surface), var(--ground)); border: 2px solid var(--border); overflow: hidden; }
+.f3d-canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; }
+.f3d-canvas:active { cursor: grabbing; }
+.f3d-label { position: absolute; transform: translate(-50%, -100%); pointer-events: none; color: #fff; font-weight: 700; font-size: var(--text-md); padding: 0.1rem 0.55rem; border-radius: 0.6rem; box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); white-space: nowrap; }
+.f3d-flat { width: min(100%, 16rem); align-self: center; }
+.f3d-loading { text-align: center; padding: 3rem 0; }
+.f3d-status { margin: 0; text-align: center; }
+.f3d-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.f3d-btn { width: auto; min-height: 2.75rem; padding: 0.4rem 0.9rem; font-size: var(--text-sm); border-width: 3px; }
+.f3d-btn[aria-pressed="true"] { background: var(--ground); }
+.parts-figure { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.parts-figure-item { margin: 0; flex: 1 1 8rem; max-width: 12rem; text-align: center; }
+.parts-figure-item svg { width: 100%; height: auto; display: block; }
+.parts-figure-item figcaption { font-weight: 700; color: var(--ink-soft); }

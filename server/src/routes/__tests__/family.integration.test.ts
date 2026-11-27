@@ -53,8 +53,9 @@ describe("Espacio familia con PIN y pregunta social semanal (specs/018)", () => 
     await new Promise<void>((resolve) => server.close(() => resolve()));
   });
 
-  it("sin PIN, el panel familiar no se abre y pide crearlo", async () => {
-    const res = await call(`/api/children/${childId}/progress`);
+  it("sin PIN, el panel familiar se ve, pero cambiar un consentimiento pide crearlo", async () => {
+    expect((await call(`/api/children/${childId}/progress`)).status).toBe(200);
+    const res = await call(`/api/children/${childId}/social-consent`, "PUT", { enabled: true });
     expect(res.status).toBe(403);
     expect(await res.json()).toEqual({ error: "family_pin_required" });
   });
@@ -68,9 +69,10 @@ describe("Espacio familia con PIN y pregunta social semanal (specs/018)", () => 
     expect((await call(`/api/children/${childId}/progress`)).status).toBe(200);
   });
 
-  it("al cerrar el espacio vuelve a pedir el PIN; un PIN equivocado no abre y avisa cuántos intentos quedan", async () => {
+  it("al cerrar el espacio el panel se sigue viendo, pero los consentimientos vuelven a pedir el PIN; un PIN equivocado no abre", async () => {
     await call("/api/family/lock", "POST", {});
-    expect(await (await call(`/api/children/${childId}/progress`)).json()).toEqual({ error: "family_locked" });
+    expect((await call(`/api/children/${childId}/progress`)).status).toBe(200);
+    expect(await (await call(`/api/children/${childId}/social-consent`, "PUT", { enabled: true })).json()).toEqual({ error: "family_locked" });
     const wrong = await call("/api/family/unlock", "POST", { pin: "0000" });
     expect(wrong.status).toBe(401);
     expect(await wrong.json()).toEqual({ error: "wrong_pin", attemptsLeft: 4 });

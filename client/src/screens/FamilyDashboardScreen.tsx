@@ -9,6 +9,8 @@ import { playBack } from "../lib/sound.js";
 import { ERROR_LABELS } from "../lib/errorLabels.js";
 import { FeelingsPanel, HomeGamesPanel, TopicsPanel, WellbeingPanel } from "../components/FamilyInsights.js";
 import { ClassroomLink } from "../components/ClassroomLink.js";
+import { ConsentLock } from "../components/ConsentLock.js";
+import { EngineDecisionsPanel } from "../components/EngineDecisions.js";
 
 
 /**
@@ -56,9 +58,13 @@ interface Props {
   onLocked?: () => void;
   /** Lleva al niño a la evaluación de ubicación (specs/020). */
   onStartPlacement?: () => void;
+  /** El panel se ve sin PIN; los consentimientos solo con el espacio familia desbloqueado. */
+  familyUnlocked?: boolean;
+  /** Pide el PIN (para cambiar un consentimiento) y vuelve al panel. */
+  onRequestUnlock?: () => void;
 }
 
-export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacement }: Props) {
+export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacement, familyUnlocked = false, onRequestUnlock }: Props) {
   const { lang } = useLang();
   const [progress, setProgress] = useState<ProgressResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -129,7 +135,9 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
 
       {/* «Con los demás» está en todos los planes: una señal de posible acoso no puede quedar detrás de un pago. */}
       {progress.social && (
-        <SocialPanel childId={childId} social={progress.social} lang={lang} onChanged={() => setReload((n) => n + 1)} />
+        <ConsentLock unlocked={familyUnlocked} onRequestUnlock={onRequestUnlock} lang={lang}>
+          <SocialPanel childId={childId} social={progress.social} lang={lang} onChanged={() => setReload((n) => n + 1)} />
+        </ConsentLock>
       )}
 
       <div className="dash-stats">
@@ -153,6 +161,9 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         </div>
       </div>
 
+      {/* Transparencia del motor en todos los planes: la familia siempre puede saber por qué cambió su práctica. */}
+      {progress.decisions && <EngineDecisionsPanel decisions={progress.decisions} lang={lang} />}
+
       {paid && progress.feelings && <FeelingsPanel feelings={progress.feelings} lang={lang} />}
 
       {paid && progress.topics && <HomeGamesPanel childId={childId} topics={progress.topics} lang={lang} />}
@@ -161,7 +172,9 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
 
       {paid && progress.wellbeing && <WellbeingPanel wellbeing={progress.wellbeing} lang={lang} />}
 
-      <ClassroomLink childId={childId} lang={lang} />
+      <ConsentLock unlocked={familyUnlocked} onRequestUnlock={onRequestUnlock} lang={lang}>
+        <ClassroomLink childId={childId} lang={lang} />
+      </ConsentLock>
 
       {!paid && <PlanTeaser lang={lang} />}
 

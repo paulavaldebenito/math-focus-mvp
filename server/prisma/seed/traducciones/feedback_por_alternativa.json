@@ -10386,5 +10386,89 @@
   "label": "12",
   "feedback": "12 son solo los sextos de los enteros. Faltan los 5 sextos.",
   "feedbackEn": "12 is only the sixths from the wholes. The 5 sixths are missing."
+ },
+ {
+  "exerciseId": "cmwewspd00008m6rh26hc0fhg",
+  "optionId": "cmwewspd50009m6rhgrgl9vg3",
+  "label": "El otro equipo",
+  "feedback": "Correcto: 1/2 es más que 1/4: si el mismo entero se parte en más partes iguales, cada parte es más pequeña.",
+  "feedbackEn": "That's right: 1/2 is more than 1/4: when the same whole is split into more equal parts, each part is smaller."
+ },
+ {
+  "exerciseId": "cmwewspd00008m6rh26hc0fhg",
+  "optionId": "cmwewspd5000am6rh49q3xoh8",
+  "label": "Mi equipo",
+  "feedback": "Veo que comparas los números de abajo: 4 es más que 2. Pero el 4 dice en cuántas partes se parte el entero. Revisemos eso juntos.",
+  "feedbackEn": "I see you're comparing the bottom numbers: 4 is more than 2. But the 4 tells how many parts the whole is split into. Let's look at that together."
+ },
+ {
+  "exerciseId": "cmwewspd00008m6rh26hc0fhg",
+  "optionId": "cmwewspd5000bm6rhazg9f2l8",
+  "label": "Los dos igual",
+  "feedback": "Las dos tienen 1 parte, pero no del mismo tamaño: una es de un entero partido en 4 y la otra de uno partido en 2.",
+  "feedbackEn": "Both have 1 part, but not the same size: one comes from a whole split into 4 and the other from one split into 2."
+ },
+ {
+  "exerciseId": "cmwewspd00008m6rh26hc0fhg",
+  "optionId": "cmwewspd5000cm6rhn8qahs1o",
+  "label": "No se puede saber",
+  "feedback": "Sí se puede: las dos fracciones son del mismo entero, así que se pueden comparar.",
+  "feedbackEn": "You can tell: both fractions are of the same whole, so they can be compared."
+ },
+ {
+  "exerciseId": "cmwewspe4000dm6rhpsrrkqhy",
+  "optionId": "cmwewspe8000em6rhqwi3rebv",
+  "label": "1/2",
+  "feedback": "Correcto: 1/2 cubre la mitad del entero y 1/4 cubre solo una de 4 partes iguales.",
+  "feedbackEn": "That's right: 1/2 covers half of the whole and 1/4 covers just one of 4 equal parts."
+ },
+ {
+  "exerciseId": "cmwewspe4000dm6rhpsrrkqhy",
+  "optionId": "cmwewspe8000fm6rhel9jkhwa",
+  "label": "1/4",
+  "feedback": "Fíjate en el entero: partido en 4, cada parte es más chica que partido en 2. Pon las dos piezas encima y compáralas.",
+  "feedbackEn": "Look at the whole: split into 4, each part is smaller than split into 2. Put both pieces on top and compare them."
+ },
+ {
+  "exerciseId": "cmwewspe4000dm6rhpsrrkqhy",
+  "optionId": "cmwewspe8000gm6rhdp3dccny",
+  "label": "Ocupan lo mismo",
+  "feedback": "Las dos son 1 parte, pero de un entero partido distinto: ponlas sobre el entero y mira cuál cubre más.",
+  "feedbackEn": "Both are 1 part, but of a whole split differently: put them on the whole and see which covers more."
+ },
+ {
+  "exerciseId": "cmwewspe4000dm6rhpsrrkqhy",
+  "optionId": "cmwewspe8000hm6rhg3v3h6ys",
+  "label": "Depende de cómo se gire",
+  "feedback": "Girar no cambia el tamaño de una pieza: solo la miras desde otro lado.",
+  "feedbackEn": "Turning doesn't change a piece's size: you just see it from another side."
+ },
+ {
+  "exerciseId": "cmwewspfm000im6rhdeevkgk9",
+  "optionId": "cmwewspfr000jm6rhd4xochrz",
+  "label": "El otro equipo",
+  "feedback": "Correcto: 1/2 es más que 1/4: si el mismo entero se parte en más partes iguales, cada parte es más pequeña.",
+  "feedbackEn": "That's right: 1/2 is more than 1/4: when the same whole is split into more equal parts, each part is smaller."
+ },
+ {
+  "exerciseId": "cmwewspfm000im6rhdeevkgk9",
+  "optionId": "cmwewspfr000km6rhynxcx1qy",
+  "label": "Mi equipo",
+  "feedback": "Veo que comparas los números de abajo: 4 es más que 2. Pero el 4 dice en cuántas partes se parte el entero. Revisemos eso juntos.",
+  "feedbackEn": "I see you're comparing the bottom numbers: 4 is more than 2. But the 4 tells how many parts the whole is split into. Let's look at that together."
+ },
+ {
+  "exerciseId": "cmwewspfm000im6rhdeevkgk9",
+  "optionId": "cmwewspfr000lm6rhrn1xgoik",
+  "label": "Los dos igual",
+  "feedback": "Las dos tienen 1 parte, pero no del mismo tamaño: una es de un entero partido en 4 y la otra de uno partido en 2.",
+  "feedbackEn": "Both have 1 part, but not the same size: one comes from a whole split into 4 and the other from one split into 2."
+ },
+ {
+  "exerciseId": "cmwewspfm000im6rhdeevkgk9",
+  "optionId": "cmwewspfr000mm6rhcf2b1ulc",
+  "label": "No se puede saber",
+  "feedback": "Sí se puede: las dos fracciones son del mismo entero, así que se pueden comparar.",
+  "feedbackEn": "You can tell: both fractions are of the same whole, so they can be compared."
  }
 ]

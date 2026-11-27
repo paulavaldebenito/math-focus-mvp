@@ -136,6 +136,17 @@ export type ExerciseVisualDescriptor =
   | { kind: "takeaway"; total: number; removed: number; emoji?: string }
   | { kind: "compare"; a: number; b: number; emoji?: string };
 
+/** Material concreto 3D de fracciones (specs/026): un entero y piezas que son fracciones de él. */
+export interface Fractions3DVisual {
+  kind: "fracciones3d";
+  whole: "cilindro" | "cubo";
+  pieces: { num: number; den: number }[];
+}
+
+export function isFractions3D(visual: unknown): visual is Fractions3DVisual {
+  return typeof visual === "object" && visual !== null && (visual as { kind?: unknown }).kind === "fracciones3d";
+}
+
 export interface ExercisePublic {
   /** Ausente en fixtures viejos de prueba — tratar como "solve" si falta. */
   mode?: "solve";
@@ -146,7 +157,7 @@ export interface ExercisePublic {
   difficultyLevel?: number;
   options: ExerciseOptionPublic[];
   /** Ausente si el ejercicio todavía no tiene una representación concreta cargada. */
-  visual?: ExerciseVisualDescriptor | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | null;
   /** Ausente/null si el ejercicio no tiene ilustración — se usa `visual`. */
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /** Solo presente en /next-exercise. Se muestra únicamente si el niño pide una pista. */
@@ -168,7 +179,7 @@ export interface SpotErrorExercisePublic {
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /** La respuesta (incorrecta) que dio el personaje — segura de mostrar. */
   characterAnswerLabel: string;
@@ -189,6 +200,15 @@ export interface SpotErrorExercisePublic {
 export interface WorkedStep {
   es: string;
   en: string;
+  /** Dibujo opcional del paso (specs/026): el mismo entero partido en 2, en 4… con una parte marcada. */
+  figure?: StepFigure;
+}
+
+export interface StepFigure {
+  kind: "partes";
+  dens: number[];
+  /** Cómo se dibuja el entero: una cancha de fútbol o una barra simple. */
+  motivo?: "cancha" | "barra";
 }
 /** Paso donde una alternativa incorrecta se desvía, y cómo queda hecho con el error. */
 export interface WrongStep extends WorkedStep {
@@ -206,7 +226,7 @@ export interface FindStepExercisePublic {
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   lines: WorkedStep[];
   characterAnswerLabel: string;
@@ -313,6 +333,8 @@ export interface AttemptResult {
   isCorrect: boolean;
   action: AdaptiveAction;
   level: number;
+  /** Bases de cursos anteriores que se sumaron a «Tu repaso» con esta respuesta (specs/020). */
+  reviewAdded?: number;
   /** Código del tipo de error (p.ej. "E1_OP"), null si acertó o si esa
    * alternativa aún no está clasificada — el cliente cae de vuelta al
    * mensaje genérico cuando no hay código. */
@@ -408,6 +430,18 @@ export interface ProgressResponse {
   feelings?: FeelingsSummary;
   /** Evolución de cada tema practicado, con su juego para la casa. */
   topics?: TopicProgress[];
+  /** Últimas decisiones del motor adaptativo, más recientes primero (specs/026). */
+  decisions?: EngineDecision[];
+}
+
+/** Una decisión registrada del motor adaptativo: la regla que la tomó y el cambio de nivel. */
+export interface EngineDecision {
+  createdAt: string;
+  ruleCode: string;
+  reason: string;
+  previousLevel: number;
+  newLevel: number;
+  skill: { name: string; nameEn: string | null } | null;
 }
 
 export interface WellbeingDay {

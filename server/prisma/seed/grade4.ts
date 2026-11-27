@@ -644,6 +644,23 @@ export function grade4(errorTypeByCode: ErrorIds): SkillBlock[] {
         "3/8 es una parte de un entero: compara 3 con 8.",
         "3/8 is part of one whole: compare 3 with 8.",
         "Entre 0 y 1", [["Entre 3 y 8", "E1_OP"], ["Entre 1 y 2", "E1_OP"], ["Después del 8", "E1_OP"]]),
+      // specs/026: comparar fracciones unitarias con un contexto (el error típico es comparar los
+      // denominadores como números: «4 es más que 2») y luego con material concreto 3D.
+      mk(1, "En una carrera de postas, hasta ahora mi equipo lleva 1/4 de la pista y el otro equipo lleva 1/2. ¿Quién ha corrido más?",
+        "In a relay race, so far my team has run 1/4 of the track and the other team has run 1/2. Who has run farther?",
+        "Imagina la misma pista partida en 4 partes iguales y partida en 2. ¿Qué parte es más larga?",
+        "Picture the same track split into 4 equal parts and split into 2. Which part is longer?",
+        "El otro equipo", [["Mi equipo", "E1_OP"], ["Los dos igual", "E1_OP"], ["No se puede saber", "E3_DATO"]]),
+      {
+        ...mk(1, "Puedes girar el entero. Arrastra las dos piezas sobre él. ¿Cuál de las dos piezas cubre más del entero?",
+          "You can turn the whole. Drag both pieces onto it. Which of the two pieces covers more of the whole?",
+          "Pon las dos piezas sobre el mismo entero y mira cuánto cubre cada una.",
+          "Put both pieces on the same whole and see how much each one covers.",
+          "1/2", [["1/4", "E1_OP"], ["Ocupan lo mismo", "E1_OP"], ["Depende de cómo se gire", "E1_OP"]]),
+        // Material concreto 3D (cilindro que se puede ver como cubo): el niño compara las piezas
+        // sobre el mismo entero antes de responder.
+        visual: { kind: "fracciones3d", whole: "cilindro", pieces: [{ num: 1, den: 2 }, { num: 1, den: 4 }] },
+      },
     ],
   ));
 

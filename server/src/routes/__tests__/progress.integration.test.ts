@@ -134,6 +134,26 @@ describe("GET /api/children/:childId/progress (T6.1)", () => {
     expect(body.skillsToReview).toEqual([]);
   });
 
+  it("muestra las decisiones del motor con su regla y motivo, más recientes primero y sin «ninguna regla aplicó» (specs/026)", async () => {
+    const session = await prisma.session.findFirstOrThrow({ where: { childProfileId: childId } });
+    const t0 = Date.now();
+    await prisma.adaptiveDecision.createMany({
+      data: [
+        { sessionId: session.id, ruleCode: "TWO_CONCEPTUAL_ERRORS", reason: "2 errores conceptuales consecutivos.", previousLevel: 2, newLevel: 1, createdAt: new Date(t0 - 60_000) },
+        { sessionId: session.id, ruleCode: "NO_RULE_TRIGGERED", reason: "Ninguna regla aplicó.", previousLevel: 1, newLevel: 1, createdAt: new Date(t0 - 30_000) },
+        { sessionId: session.id, ruleCode: "THREE_CORRECT_NO_HELP", reason: "3 respuestas correctas consecutivas sin usar pistas.", previousLevel: 1, newLevel: 2, createdAt: new Date(t0) },
+      ],
+    });
+    const res = await fetch(`${baseUrl}/api/children/${childId}/progress`, { headers: { Cookie: cookie } });
+    const body = (await res.json()) as { decisions: { ruleCode: string; reason: string; previousLevel: number; newLevel: number }[] };
+    const mine = body.decisions.filter((d) => d.ruleCode !== "FAST_THEN_WRONG"); // el error del beforeAll pudo ser rápido
+    expect(mine.map((d) => [d.ruleCode, d.previousLevel, d.newLevel])).toEqual([
+      ["THREE_CORRECT_NO_HELP", 1, 2],
+      ["TWO_CONCEPTUAL_ERRORS", 2, 1],
+    ]);
+    expect(mine[1]!.reason).toBe("2 errores conceptuales consecutivos.");
+  });
+
   it("un adulto no puede ver el progreso de un niño que no es suyo (404) — sin ranking posible", async () => {
     const res = await fetch(`${baseUrl}/api/children/${childId}/progress`, { headers: { Cookie: otherCookie } });
     expect(res.status).toBe(404);

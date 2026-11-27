@@ -9,11 +9,15 @@ import { homeGameFor } from "../domain/homeGames.js";
 import { EMOTION_GUIDANCE, HARDEST_GUIDANCE, summarizeFeelings, topicProgress } from "../domain/feelings.js";
 import { SOCIAL_GUIDANCE, summarizeSocial } from "../domain/social.js";
 import { weeklySummary } from "../domain/weekly.js";
-import { requireFamilyUnlock } from "./family.js";
 
 export const progressRouter = Router({ mergeParams: true });
 
-progressRouter.get("/", requireAuth, requireFamilyUnlock, async (req, res) => {
+/// Cuántas decisiones del motor ve la familia (las más recientes).
+const MAX_DECISIONS = 6;
+
+// Ver el panel familiar no pide PIN (decisión de producto 2026-11-20): se abre desde la sesión del niño.
+// Cambiar consentimientos sigue pidiéndolo (school.ts, social.ts).
+progressRouter.get("/", requireAuth, async (req, res) => {
   const child = await getOwnedChild(String(req.params.childId), req.session.adultUserId!);
   if (!child) {
     res.status(404).json({ error: "child_not_found" });
@@ -128,6 +132,25 @@ progressRouter.get("/", requireAuth, requireFamilyUnlock, async (req, res) => {
   // Ubicación y repaso de bases de cursos anteriores (specs/020): la familia sí ve el curso de origen.
   const review = await loadChildReview(child.id, child.grade);
 
+  // Cómo se ajustó su práctica y por qué (specs/026): las últimas decisiones del motor tal como
+  // quedaron registradas (regla, motivo, nivel antes y después). El cliente las explica en lenguaje
+  // simple; el código de la regla se muestra igual, para que cada ajuste sea auditable.
+  const decisions = (
+    await prisma.adaptiveDecision.findMany({
+      where: { session: { childProfileId: child.id }, ruleCode: { not: "NO_RULE_TRIGGERED" } },
+      orderBy: { createdAt: "desc" },
+      take: MAX_DECISIONS,
+      select: {
+        createdAt: true,
+        ruleCode: true,
+        reason: true,
+        previousLevel: true,
+        newLevel: true,
+        session: { select: { mathSkill: { select: { name: true, nameEn: true } } } },
+      },
+    })
+  ).map(({ session, ...d }) => ({ ...d, skill: session.mathSkill }));
+
   res.status(200).json({
     plan: adult?.plan ?? "gratis",
     week,
@@ -145,5 +168,6 @@ progressRouter.get("/", requireAuth, requireFamilyUnlock, async (req, res) => {
     skillsToReview: toReview,
     feelings,
     topics,
+    decisions,
   });
 });

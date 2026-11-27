@@ -31,7 +31,7 @@ export default defineConfig({
       // Tomas de «Cómo funciona»: el video graba en píxeles CSS, así que se graba un celular de
       // 390 px al doble con zoom (ver video-como-funciona.spec.ts) para que el texto se lea nítido.
       name: "celular-hd",
-      grep: /toma [12] /,
+      grep: /toma [12] |tomás [12] |vertical [123] /,
       use: { viewport: { width: 780, height: 1688 }, video: { mode: "on", size: { width: 780, height: 1688 } }, isMobile: true, hasTouch: true },
     },
     {

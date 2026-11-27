@@ -85,6 +85,7 @@ type Stage =
   | "edit-interests"
   | "edit-mascot"
   | "assessment"
+  | "family-pin"
   | "map"
   | "practice"
   | "home"
@@ -191,15 +192,26 @@ function ChildFlow({ child, isNewChild }: { child: ChildProfile; isNewChild: boo
     );
   }
 
+  if (stage === "family-pin") {
+    // El PIN ya no protege ver el panel, solo cambiar consentimientos (curso, emociones, preguntas sociales).
+    return (
+      <FamilyGateScreen
+        onUnlocked={() => {
+          setFamilyUnlocked(true);
+          setStage("dashboard");
+        }}
+        onBack={() => setStage("dashboard")}
+      />
+    );
+  }
+
   if (stage === "dashboard") {
-    // Espacio familia (specs/018): primero el PIN; si el panel responde que se bloqueó (pasaron los
-    // 30 minutos), vuelve a pedirlo.
-    if (!familyUnlocked) {
-      return <FamilyGateScreen onUnlocked={() => setFamilyUnlocked(true)} onBack={() => setStage("home")} />;
-    }
+    // Espacio familia (specs/018): desde 2026-11-20 se ve sin PIN, también desde la sesión del niño.
     return (
       <FamilyDashboardScreen
         childId={child.id}
+        familyUnlocked={familyUnlocked}
+        onRequestUnlock={() => setStage("family-pin")}
         onLocked={() => setFamilyUnlocked(false)}
         onStartPlacement={() => {
           // La hace el niño: se cierra el espacio familia antes de pasarle el dispositivo.

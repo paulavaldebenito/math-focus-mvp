@@ -126,7 +126,9 @@ function check(grade: number): number {
         }
       }
 
-      if (strict && ex.visual !== null) errors.push(`${at} visual debe ser null en 3°-6°`);
+      // 3°-6° no usan dibujos de emojis; el material concreto 3D de fracciones (specs/026) sí va.
+      const is3d = typeof ex.visual === "object" && ex.visual !== null && (ex.visual as { kind?: unknown }).kind === "fracciones3d";
+      if (strict && ex.visual !== null && !is3d) errors.push(`${at} visual debe ser null en 3°-6°`);
       if (ex.theme !== undefined && !(INTEREST_KEYS as readonly string[]).includes(ex.theme)) {
         errors.push(`${at} theme desconocido "${ex.theme}"`);
       }

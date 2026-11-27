@@ -102,10 +102,6 @@ test.describe("Video para colegios", () => {
       await toHome(page);
       await pause(page, 2000);
       await page.getByRole("button", { name: /Para la familia/ }).click();
-      await page.getByLabel("PIN (4 dígitos)").waitFor();
-      await pause(page, 1200);
-      await page.getByLabel("PIN (4 dígitos)").pressSequentially("2468", { delay: 250 });
-      await page.getByRole("button", { name: "Entrar" }).click();
       await page.getByRole("heading", { name: /La semana de/ }).waitFor();
       await pause(page, 3500);
       await slowScroll(page, 14, 260, 1300);

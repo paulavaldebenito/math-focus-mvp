@@ -21642,6 +21642,30 @@
  {
   "grade": 4,
   "skill": "Fracciones: parte de un todo, comparación y recta numérica",
+  "prompt": "En una carrera de postas, hasta ahora mi equipo lleva 1/4 de la pista y el otro equipo lleva 1/2. ¿Quién ha corrido más?",
+  "id": "cmwewspd00008m6rh26hc0fhg",
+  "options": {
+   "El otro equipo": "cmwewspd50009m6rhgrgl9vg3",
+   "Mi equipo": "cmwewspd5000am6rh49q3xoh8",
+   "Los dos igual": "cmwewspd5000bm6rhazg9f2l8",
+   "No se puede saber": "cmwewspd5000cm6rhn8qahs1o"
+  }
+ },
+ {
+  "grade": 4,
+  "skill": "Fracciones: parte de un todo, comparación y recta numérica",
+  "prompt": "Puedes girar el entero. Arrastra las dos piezas sobre él. ¿Cuál de las dos piezas cubre más del entero?",
+  "id": "cmwewspe4000dm6rhpsrrkqhy",
+  "options": {
+   "1/2": "cmwewspe8000em6rhqwi3rebv",
+   "1/4": "cmwewspe8000fm6rhel9jkhwa",
+   "Ocupan lo mismo": "cmwewspe8000gm6rhdp3dccny",
+   "Depende de cómo se gire": "cmwewspe8000hm6rhg3v3h6ys"
+  }
+ },
+ {
+  "grade": 4,
+  "skill": "Fracciones: parte de un todo, comparación y recta numérica",
   "prompt": "Después del partido, una pizza está cortada en 8 partes iguales y Camila come 3. ¿Qué fracción de la pizza comió?",
   "id": "cmulu2xsp053g4crh1giclebz",
   "options": {
@@ -21649,6 +21673,18 @@
    "3/5": "cmulu2xsq053i4crhi0r6iriz",
    "8/3": "cmulu2xsq053j4crhyynrddnn",
    "5/8": "cmulu2xsq053k4crh74blz3qt"
+  }
+ },
+ {
+  "grade": 4,
+  "skill": "Fracciones: parte de un todo, comparación y recta numérica",
+  "prompt": "En el partido, mi equipo tuvo la pelota 1/4 del tiempo y el otro equipo la tuvo 1/2. ¿Quién tuvo más rato la pelota?",
+  "id": "cmwewspfm000im6rhdeevkgk9",
+  "options": {
+   "El otro equipo": "cmwewspfr000jm6rhd4xochrz",
+   "Mi equipo": "cmwewspfr000km6rhynxcx1qy",
+   "Los dos igual": "cmwewspfr000lm6rhrn1xgoik",
+   "No se puede saber": "cmwewspfr000mm6rhcf2b1ulc"
   }
  },
  {

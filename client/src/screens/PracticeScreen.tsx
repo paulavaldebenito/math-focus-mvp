@@ -107,6 +107,9 @@ export function PracticeScreen({
   const [exercise, setExercise] = useState<NextExercisePublic | null>(null);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [result, setResult] = useState<AttemptResult | null>(null);
+  // Cómo cambió su práctica con esta respuesta (motor adaptativo, specs/026): se le cuenta al niño
+  // con cariño, sin números de rendimiento.
+  const [levelMove, setLevelMove] = useState<"up" | "down" | "review" | null>(null);
   const [hintsUsed, setHintsUsed] = useState(0);
   const [showHint, setShowHint] = useState(false);
   const [answeredCount, setAnsweredCount] = useState(0);
@@ -273,6 +276,9 @@ export function PracticeScreen({
       });
       setResult(res);
       if (res.action.type === "RAISE_LEVEL") playLevelUp();
+      setLevelMove(
+        res.level > level ? "up" : res.level < level ? "down" : res.action.type === "LOWER_LEVEL" && (res.reviewAdded ?? 0) > 0 ? "review" : null,
+      );
       setLevel(res.level);
       setPhase("feedback");
       if (res.isCorrect) {
@@ -307,6 +313,7 @@ export function PracticeScreen({
         chosenCode,
       });
       setResult(res);
+      setLevelMove(null);
       setLevel(res.level);
       setPhase("feedback");
       setFeedbackVariant(spotErrorFeedbackText(lang, res.isCorrect, res.correctCode!));
@@ -330,6 +337,7 @@ export function PracticeScreen({
     try {
       const res = await endpoints.submitFindStepAttempt(sessionId, { exerciseId: exercise.id, wrongOptionId: exercise.wrongOptionId, chosenLine: line });
       setResult(res);
+      setLevelMove(null);
       setLevel(res.level);
       setPhase("feedback");
       // Sin el feedback de la alternativa: está escrito para quien la eligió
@@ -841,6 +849,11 @@ export function PracticeScreen({
               open={!result.isCorrect || exercise.mode === "find_step"}
               whose={exercise.mode === "find_step" ? "friend" : "you"}
             />
+          )}
+          {phase === "feedback" && levelMove && (
+            <p className={`level-move level-move-${levelMove}`} role="status">
+              {levelMove === "up" ? t(lang, "levelMoveUp").replace("{n}", String(level)) : t(lang, levelMove === "down" ? "levelMoveDown" : "levelMoveReview")}
+            </p>
           )}
           {phase === "feedback" && result?.isCorrect && streak >= 2 && (
             <span className="streak-badge">
