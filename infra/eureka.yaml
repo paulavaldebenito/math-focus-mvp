@@ -138,6 +138,7 @@ Parameters:
 Conditions:
   HayAvisosCelular: !And [!Not [!Equals [!Ref VapidClavePublica, ""]], !Not [!Equals [!Ref SecretoVapidArn, ""]]]
   HayRevisores: !Not [!Equals [!Ref CorreosRevisores, ""]]
+  HayAdministracion: !Not [!Equals [!Ref CorreosAdministracion, ""]]
 
 Resources:
   # ---------------------------------------------------------------------------------------------
@@ -576,6 +577,10 @@ Resources:
         - !If
           - HayRevisores
           - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: REVIEWER_EMAILS, Value: !Ref CorreosRevisores }
+          - !Ref AWS::NoValue
+        # Panel Eureka (specs/037): cuentas con métricas de uso.
+        - !If
+          - HayAdministracion
           - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: ADMIN_EMAILS, Value: !Ref CorreosAdministracion }
           - !Ref AWS::NoValue
         # Secretos: EB los lee de Secrets Manager al arrancar cada instancia. Nunca quedan
