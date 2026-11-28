@@ -3,6 +3,8 @@ export interface AdultUser {
   email: string;
   /** true si la cuenta está en REVIEWER_EMAILS del servidor (modo revisión). */
   isReviewer?: boolean;
+  /** Panel Eureka de métricas de uso (specs/037): solo cuentas de ADMIN_EMAILS. */
+  isAdmin?: boolean;
   /** true si tiene un rol (docente/directiva) en algún colegio (specs/014). */
   isStaff?: boolean;
 }

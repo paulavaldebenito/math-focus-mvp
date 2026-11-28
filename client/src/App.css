@@ -2327,3 +2327,34 @@
 
 /* Esquema como ayuda (specs/036): más chico, bajo la pista o el error. */
 .schema-help { width: 100%; max-width: 320px; margin: 0 auto; }
+
+/* ---------- Panel Eureka (specs/037): métricas de uso, solo administración ---------- */
+.admin-screen { justify-content: flex-start; max-width: 60rem; width: 100%; gap: 1rem; align-items: stretch; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.admin-head h1 { margin: 0; }
+.admin-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.6rem; }
+.admin-card {
+  display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.85rem; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.admin-card-value { font-size: var(--text-h2); font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+.admin-card-label { font-size: var(--text-sm); color: var(--ink-soft); }
+.admin-section { display: flex; flex-direction: column; gap: 0.5rem; }
+.admin-section h2 { margin: 0; font-size: var(--text-h2); }
+.admin-section-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.admin-periods { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.admin-periods button {
+  min-height: 2.5rem; padding: 0.3rem 0.8rem; border-radius: 999px; border: 2px solid var(--border);
+  background: var(--surface); color: var(--ink); font-weight: 700; font-size: var(--text-sm);
+}
+.admin-periods button.active { border-color: var(--brand); background: var(--brand-bg); color: var(--brand-dark); }
+.admin-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.admin-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.admin-table th, .admin-table td { padding: 0.45rem 0.7rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.admin-table th:first-child, .admin-table td:first-child { text-align: left; }
+.admin-table th { color: var(--ink-soft); font-weight: 700; background: var(--ground); }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-quiet td { color: var(--ink-faint); }
+.admin-bar { display: inline-block; height: 0.6rem; margin-right: 0.4rem; border-radius: 4px; background: var(--brand); vertical-align: middle; }
+.admin-downloads { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.admin-downloads a { text-decoration: none; }

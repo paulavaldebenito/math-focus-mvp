@@ -3,6 +3,7 @@ import "./App.css";
 import { AuthProvider } from "./context/AuthContext.js";
 import { useAuth } from "./context/useAuth.js";
 import { AuthScreen } from "./screens/AuthScreen.js";
+import { AdminScreen } from "./screens/AdminScreen.js";
 import { ConsentScreen } from "./screens/ConsentScreen.js";
 import { CreateChildScreen } from "./screens/CreateChildScreen.js";
 import { ChooseCompanionScreen } from "./screens/ChooseCompanionScreen.js";
@@ -287,6 +288,7 @@ function AppShell() {
   const [reviewing, setReviewing] = useState(false);
   const [inSchool, setInSchool] = useState(false);
   const [becameStaff, setBecameStaff] = useState(false);
+  const [inAdmin, setInAdmin] = useState(false);
 
   if (loading) {
     return (
@@ -317,10 +319,19 @@ function AppShell() {
     </button>
   );
 
+  // Panel Eureka (specs/037): métricas de uso, solo cuentas de ADMIN_EMAILS.
+  if (inAdmin) return <AdminScreen onExit={() => setInAdmin(false)} />;
+  const adminEntry = adult.isAdmin && !reviewing && !inSchool && (
+    <button className="review-entry" type="button" onClick={() => setInAdmin(true)}>
+      📊 Panel Eureka
+    </button>
+  );
+
   return (
     <>
-      {(reviewEntry || schoolEntry) && (
+      {(reviewEntry || schoolEntry || adminEntry) && (
         <div className="app-entries">
+          {adminEntry}
           {reviewEntry}
           {schoolEntry}
         </div>

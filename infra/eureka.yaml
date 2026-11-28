@@ -118,6 +118,10 @@ Parameters:
     Type: String
     Default: ""
     Description: Cuentas con modo revisión (REVIEWER_EMAILS), separadas por coma. Vacío = nadie.
+  CorreosAdministracion:
+    Type: String
+    Default: ""
+    Description: Cuentas con el Panel Eureka de métricas de uso (ADMIN_EMAILS, specs/037), separadas por coma. Vacío = nadie.
 
   # Avisos al celular (specs/032). Opcionales: sin ellos la app funciona y el panel dice que los avisos al
   # celular se activarán después. La clave privada vive en un secreto creado aparte
@@ -572,6 +576,7 @@ Resources:
         - !If
           - HayRevisores
           - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: REVIEWER_EMAILS, Value: !Ref CorreosRevisores }
+          - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: ADMIN_EMAILS, Value: !Ref CorreosAdministracion }
           - !Ref AWS::NoValue
         # Secretos: EB los lee de Secrets Manager al arrancar cada instancia. Nunca quedan
         # escritos en la configuración del entorno ni en la consola.

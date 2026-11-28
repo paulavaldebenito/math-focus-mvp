@@ -334,3 +334,30 @@ export function redeemCode(code: string) {
 export function cancelSubscription() {
   return api.post<BillingStatus>("/api/family/billing/cancel");
 }
+
+// ---- Panel Eureka (specs/037): métricas de uso, solo cuentas de administración ----
+
+export interface AdminMetrics {
+  today: string;
+  summary: {
+    families: number;
+    children: number;
+    diagnosticsDone: number;
+    childrenPracticed: number;
+    active7: number;
+    active30: number;
+    returned: number;
+    inactive: number;
+    practices: number;
+    answers: number;
+    accuracy: number | null;
+    avgPracticeDays: number | null;
+  };
+  daily: Array<{ day: string; activeChildren: number; practices: number; answers: number; accuracy: number | null }>;
+  codes: Array<{ code: string | null; families: number; children: number; practicing: number; active7: number; practices: number; lastPractice: string | null }>;
+  answerModes: Array<{ mode: string; answers: number; accuracy: number | null }>;
+}
+
+export function getAdminMetrics(days: number) {
+  return api.get<AdminMetrics>(`/api/admin/metrics?dias=${days}`);
+}
