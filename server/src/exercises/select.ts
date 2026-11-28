@@ -59,3 +59,25 @@ export function pickExercise<T extends Pickable>(
   const groups = [...byTheme.values()];
   return pickUniform(pickUniform(groups));
 }
+
+/** Clave de un problema: el ejercicio base y sus variantes temáticas son el mismo problema. */
+export function problemKey(e: { id: string; baseKey: string | null }): string {
+  return e.baseKey ?? e.id;
+}
+
+/**
+ * Sin repetir entre días (specs/031): de un pool ya acotado a la habilidad y al nivel, prefiere los
+ * problemas que el niño nunca vio. Si ya vio todos, deja solo los que vio hace más tiempo (nunca uno de
+ * ayer si hay uno más antiguo). `lastSeen`: problemKey → última vez que lo respondió.
+ */
+export function preferUnseen<T extends { id: string; baseKey: string | null }>(
+  pool: readonly T[],
+  lastSeen: ReadonlyMap<string, Date>,
+): T[] {
+  const unseen = pool.filter((e) => !lastSeen.has(problemKey(e)));
+  if (unseen.length > 0 || pool.length === 0) return unseen.length > 0 ? unseen : [...pool];
+  const oldest = Math.min(...pool.map((e) => lastSeen.get(problemKey(e))!.getTime()));
+  // Mismo día que el más antiguo: así hay variedad entre los igual de antiguos.
+  const DAY = 24 * 60 * 60 * 1000;
+  return pool.filter((e) => lastSeen.get(problemKey(e))!.getTime() < oldest + DAY);
+}

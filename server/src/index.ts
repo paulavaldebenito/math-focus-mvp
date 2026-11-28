@@ -1,5 +1,9 @@
 import "dotenv/config";
 import { familyRouter } from "./routes/family.js";
+import { familyNotificationsRouter, notificationsUnsubscribeRouter } from "./routes/notifications.js";
+import { startNotificationScheduler } from "./notifications/job.js";
+import { mailerFromEnv } from "./notifications/mailer.js";
+import { pushSenderFromEnv } from "./notifications/push.js";
 import { socialCheckInRouter, socialConsentRouter } from "./routes/social.js";
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
@@ -31,7 +35,7 @@ import { childClassroomRouter, schoolRouter } from "./routes/school.js";
 import { crearRutasSalud } from "./routes/health.js";
 import { configurarProxy } from "./lib/proxy.js";
 import { crearApagado } from "./lib/apagado.js";
-import { pool } from "./db/prisma.js";
+import { pool, prisma } from "./db/prisma.js";
 
 export const app = express();
 
@@ -87,7 +91,9 @@ app.use("/api/children/:childId/home-games", homeGamesRouter);
 app.use("/api/sessions/:sessionId/complete", sessionCompleteRouter);
 app.use("/api/children/:childId/home", homeSummaryRouter);
 app.use("/api/children/:childId/skill-path", skillPathRouter);
+app.use("/api/family/notifications", familyNotificationsRouter);
 app.use("/api/family", familyRouter);
+app.use("/api/notifications", notificationsUnsubscribeRouter);
 app.use("/api/children/:childId/social-check-in", socialCheckInRouter);
 app.use("/api/children/:childId/social-consent", socialConsentRouter);
 app.use("/api/review", reviewRouter);
@@ -122,6 +128,8 @@ if (process.env.NODE_ENV !== "test") {
   const server = app.listen(PORT, () => {
     console.log(`Eureka server listening on http://localhost:${PORT}`);
   });
+  // Avisos por correo a la familia (specs/031). NOTIFICATIONS=off los apaga (p. ej. en una instancia de prueba).
+  if (process.env.NOTIFICATIONS !== "off") startNotificationScheduler(prisma, mailerFromEnv(), pushSenderFromEnv());
   // Elastic Beanstalk detiene el proceso con SIGTERM en cada despliegue (specs/025).
   const apagar = crearApagado({ server, cerrarRecursos: () => pool.end() });
   process.once("SIGTERM", () => void apagar("SIGTERM"));

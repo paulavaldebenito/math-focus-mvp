@@ -262,3 +262,33 @@ export function submitSocialCheckIn(childId: string, answer: { recess?: number; 
 export function setSocialConsent(childId: string, enabled: boolean, deleteAnswers = false) {
   return api.put<{ enabled: boolean }>(`/api/children/${childId}/social-consent`, deleteAnswers ? { enabled, deleteAnswers } : { enabled });
 }
+
+/** Avisos por correo a la familia (specs/031). */
+export interface NotificationPrefs {
+  email: string;
+  notifyDailyProgress: boolean;
+  notifyInactivity: boolean;
+  /** "resend" = se envían de verdad; "archivo" o "desactivado" = todavía no salen correos. */
+  provider?: string;
+  /** Avisos también por correo (specs/032). */
+  notifyByEmail?: boolean;
+  /** Celulares de la familia que reciben avisos. */
+  pushDevices?: number;
+  /** Clave pública para suscribir el celular; null = avisos al celular no configurados en el servidor. */
+  pushPublicKey?: string | null;
+}
+export function getNotificationPrefs() {
+  return api.get<NotificationPrefs>("/api/family/notifications");
+}
+export function updateNotificationPrefs(prefs: Partial<Pick<NotificationPrefs, "notifyDailyProgress" | "notifyInactivity" | "notifyByEmail">>) {
+  return api.patch<NotificationPrefs>("/api/family/notifications", prefs);
+}
+export function subscribePush(subscription: PushSubscriptionJSON) {
+  return api.post<NotificationPrefs>("/api/family/notifications/push", subscription);
+}
+export function unsubscribePush(endpoint: string) {
+  return api.delete<NotificationPrefs>("/api/family/notifications/push", { endpoint });
+}
+export function testPush() {
+  return api.post<{ delivered: number }>("/api/family/notifications/push/test");
+}

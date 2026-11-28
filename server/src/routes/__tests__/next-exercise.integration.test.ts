@@ -120,6 +120,37 @@ describe("GET /api/children/:childId/next-exercise (T4.3)", () => {
     });
   });
 
+  it("no repite entre días: un problema respondido en una práctica no vuelve en la siguiente mientras haya otros sin ver (specs/031)", async () => {
+    const newSession = async () =>
+      ((await (await fetch(`${baseUrl}/api/children/${childId}/sessions`, { method: "POST", headers: { Cookie: cookie } })).json()) as { sessionId: string }).sessionId;
+    const first = await newSession();
+    const seenKeys = new Set<string>();
+    for (let i = 0; i < 3; i++) {
+      const body = (await (await fetch(`${baseUrl}/api/children/${childId}/next-exercise?sessionId=${first}`, { headers: { Cookie: cookie } })).json()) as {
+        id: string;
+        mode?: string;
+        options?: Array<{ id: string }>;
+      };
+      if (!body.options) continue;
+      await fetch(`${baseUrl}/api/sessions/${first}/attempts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({ exerciseId: body.id, selectedOptionId: body.options[0]!.id }),
+      });
+      const ex = await prisma.exercise.findUnique({ where: { id: body.id }, select: { id: true, baseKey: true } });
+      seenKeys.add(ex!.baseKey ?? ex!.id);
+    }
+    expect(seenKeys.size).toBeGreaterThan(0);
+
+    // Práctica del "día siguiente": ninguno de esos problemas (ni otra historia del mismo) vuelve.
+    const second = await newSession();
+    for (let i = 0; i < 8; i++) {
+      const { id } = (await (await fetch(`${baseUrl}/api/children/${childId}/next-exercise?sessionId=${second}`, { headers: { Cookie: cookie } })).json()) as { id: string };
+      const ex = await prisma.exercise.findUnique({ where: { id }, select: { id: true, baseKey: true } });
+      expect(seenKeys.has(ex!.baseKey ?? ex!.id)).toBe(false);
+    }
+  });
+
   it("no repite un ejercicio ya usado en la misma sesión mientras haya otros disponibles", async () => {
     const sessionRes = await fetch(`${baseUrl}/api/children/${childId}/sessions`, {
       method: "POST",

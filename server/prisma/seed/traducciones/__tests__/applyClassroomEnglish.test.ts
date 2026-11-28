@@ -51,3 +51,16 @@ describe("ingles_de_aula.json", () => {
     }
   });
 });
+
+describe("ingles_de_aula.json y enunciados reescritos después", () => {
+  it("una edición posterior del enunciado parte del inglés de aula ya corregido (no lo pierde)", async () => {
+    const { loadPromptEdits } = await import("../applyPromptEdits.js");
+    const edits = new Map(loadPromptEdits().map((pe) => [pe.exerciseId, pe]));
+    for (const e of loadClassroomEnglish().ejercicios) {
+      const pe = edits.get(e.exerciseId);
+      if (!pe || pe.prompt.old !== e.prompt || !e.promptEn) continue;
+      // La edición parte del inglés de aula ya corregido, o termina en él: nunca lo pierde.
+      expect([pe.promptEn.old, pe.promptEn.new], e.exerciseId).toContain(e.promptEn.new);
+    }
+  });
+});

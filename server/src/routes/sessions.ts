@@ -9,7 +9,7 @@ import { isCheckInDue } from "./checkIns.js";
 import { getCurrentLevelForChild } from "../adaptive/levelLookup.js";
 import { evaluateAdaptiveRules, applyLevelChange, type AttemptRecord } from "../adaptive/adaptiveEngine.js";
 import { shuffle } from "../lib/shuffle.js";
-import { allowedThemeWhere, notAttemptedWhere, pickExercise } from "../exercises/select.js";
+import { allowedThemeWhere, notAttemptedWhere, pickExercise, preferUnseen, problemKey } from "../exercises/select.js";
 import { buildFindStepRound, buildSpotErrorRound, isFindStepEligible, isSpotErrorEligible, wantsSpotErrorRound } from "../exercises/spotError.js";
 import { extraQuestionFor } from "../domain/feelings.js";
 import { flagPrerequisitesFromPractice } from "../assessment/placementData.js";
@@ -417,6 +417,28 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
   if (pool.length === 0 && themeWhere) pool = await findPool(levelWhere, false);
   if (pool.length === 0) pool = await findPool({});
   if (pool.length === 0 && themeWhere) pool = await findPool({}, false);
+
+  // Sin repetir entre días (specs/031): dentro del pool (misma habilidad y nivel), primero los
+  // problemas que el niño nunca respondió; si ya vio todos, los que vio hace más tiempo. Cuenta su
+  // historia completa (práctica y diagnóstico). El nivel nunca se sacrifica por la novedad.
+  const history = await prisma.attempt.findMany({
+    // Por id o por problema base: haber visto otra historia del mismo problema también cuenta.
+    where: {
+      session: { childProfileId: child.id },
+      OR: [
+        { exerciseId: { in: pool.map((e) => e.id) } },
+        { exercise: { baseKey: { in: pool.flatMap((e) => (e.baseKey ? [e.baseKey] : [])) } } },
+      ],
+    },
+    select: { createdAt: true, exercise: { select: { id: true, baseKey: true } } },
+  });
+  const lastSeen = new Map<string, Date>();
+  for (const a of history) {
+    const key = problemKey(a.exercise);
+    const prev = lastSeen.get(key);
+    if (!prev || a.createdAt > prev) lastSeen.set(key, a.createdAt);
+  }
+  pool = preferUnseen(pool, lastSeen);
 
   // Ronda "detecta el error": en vez de resolver desde cero, se le muestra
   // una respuesta ajena ya errada y clasificada, y elige qué le pasó —

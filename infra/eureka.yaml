@@ -119,7 +119,20 @@ Parameters:
     Default: ""
     Description: Cuentas con modo revisión (REVIEWER_EMAILS), separadas por coma. Vacío = nadie.
 
+  # Avisos al celular (specs/032). Opcionales: sin ellos la app funciona y el panel dice que los avisos al
+  # celular se activarán después. La clave privada vive en un secreto creado aparte
+  # (scripts/claves-avisos-celular.sh), nunca en esta plantilla.
+  VapidClavePublica:
+    Type: String
+    Default: ""
+    Description: Clave pública VAPID (npx web-push generate-vapid-keys). Vacío = sin avisos al celular.
+  SecretoVapidArn:
+    Type: String
+    Default: ""
+    Description: ARN del secreto de Secrets Manager con la clave privada VAPID (texto plano).
+
 Conditions:
+  HayAvisosCelular: !And [!Not [!Equals [!Ref VapidClavePublica, ""]], !Not [!Equals [!Ref SecretoVapidArn, ""]]]
   HayRevisores: !Not [!Equals [!Ref CorreosRevisores, ""]]
 
 Resources:
@@ -425,7 +438,10 @@ Resources:
             Statement:
               - Effect: Allow
                 Action: secretsmanager:GetSecretValue
-                Resource: [!Ref SecretoBaseDatos, !Ref SecretoSesion]
+                Resource: !If
+                  - HayAvisosCelular
+                  - [!Ref SecretoBaseDatos, !Ref SecretoSesion, !Ref SecretoVapidArn]
+                  - [!Ref SecretoBaseDatos, !Ref SecretoSesion]
         - PolicyName: leer-paquetes-api
           PolicyDocument:
             Version: "2012-10-17"
@@ -540,6 +556,16 @@ Resources:
         - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: DB_SSL, Value: verificar }
         - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: PG_POOL_MAX, Value: !Ref PgPoolMax }
         - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: SEMBRAR_BANCO, Value: si }
+        # Avisos a la familia (specs/031–032): enlaces de los correos y avisos hacia la app.
+        - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: APP_URL, Value: !Sub "https://${DominioWeb}" }
+        - !If
+          - HayAvisosCelular
+          - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: VAPID_PUBLIC_KEY, Value: !Ref VapidClavePublica }
+          - !Ref AWS::NoValue
+        - !If
+          - HayAvisosCelular
+          - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: VAPID_SUBJECT, Value: "mailto:familias@eurekalatam.com" }
+          - !Ref AWS::NoValue
         - !If
           - HayRevisores
           - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: REVIEWER_EMAILS, Value: !Ref CorreosRevisores }
@@ -548,6 +574,10 @@ Resources:
         # escritos en la configuración del entorno ni en la consola.
         - { Namespace: "aws:elasticbeanstalk:application:environmentsecrets", OptionName: DB_PASSWORD, Value: !Sub "${SecretoBaseDatos}:password" }
         - { Namespace: "aws:elasticbeanstalk:application:environmentsecrets", OptionName: SESSION_SECRET, Value: !Ref SecretoSesion }
+        - !If
+          - HayAvisosCelular
+          - { Namespace: "aws:elasticbeanstalk:application:environmentsecrets", OptionName: VAPID_PRIVATE_KEY, Value: !Ref SecretoVapidArn }
+          - !Ref AWS::NoValue
 
 Outputs:
   DominioCloudFront:

@@ -43,10 +43,13 @@ read -r -p "¿Publicar? Escribe «si» para continuar: " RESPUESTA
 aws s3 sync "$WEB/assets" "s3://$BUCKET/assets" --only-show-errors \
   --cache-control "public, max-age=31536000, immutable"
 aws s3 sync "$WEB" "s3://$BUCKET" --only-show-errors \
-  --exclude "assets/*" --exclude "index.html" --exclude "manifest.webmanifest" \
+  --exclude "assets/*" --exclude "index.html" --exclude "manifest.webmanifest" --exclude "sw.js" \
   --cache-control "public, max-age=86400"
 aws s3 cp "$WEB/manifest.webmanifest" "s3://$BUCKET/manifest.webmanifest" --only-show-errors \
   --content-type "application/manifest+json" --cache-control "public, max-age=86400"
+# Service worker de los avisos al celular (specs/032): no-cache, para que un cambio llegue de inmediato.
+aws s3 cp "$WEB/sw.js" "s3://$BUCKET/sw.js" --only-show-errors \
+  --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
 # index.html al final: recién ahora apunta a los archivos nuevos, que ya están arriba.
 aws s3 cp "$WEB/index.html" "s3://$BUCKET/index.html" --only-show-errors \
   --content-type "text/html; charset=utf-8" --cache-control "no-cache"

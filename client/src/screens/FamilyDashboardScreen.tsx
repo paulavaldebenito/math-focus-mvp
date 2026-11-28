@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
 import { PlanTeaser, SocialPanel, WeekPanel } from "../components/FamilyWeek.js";
+import { FamilyEmailPanel } from "../components/FamilyEmailPanel.js";
 import { PlacementPanel } from "../components/PlacementPanel.js";
 import type { ProgressResponse } from "../api/types.js";
 import { t, useLang, type Lang } from "../lib/i18n.js";
@@ -132,6 +133,9 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
       {progress.week && <WeekPanel week={progress.week} name={progress.child.displayName} lang={lang} feelingsLocked={!paid} />}
 
       {progress.placement && <PlacementPanel placement={progress.placement} lang={lang} onStartPlacement={onStartPlacement} />}
+
+      {/* Avisos por correo (specs/031), en todos los planes. */}
+      <FamilyEmailPanel childId={childId} lang={lang} />
 
       {/* «Con los demás» está en todos los planes: una señal de posible acoso no puede quedar detrás de un pago. */}
       {progress.social && (

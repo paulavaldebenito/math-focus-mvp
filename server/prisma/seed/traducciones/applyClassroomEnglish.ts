@@ -18,6 +18,7 @@
  */
 import { readFileSync } from "node:fs";
 import type { PrismaClient } from "../../../src/generated/prisma/client.js";
+import { loadPromptEdits } from "./applyPromptEdits.js";
 
 export interface TextChange {
   /** Texto anterior aceptado — o varios, si el texto pasó por más de una
@@ -102,11 +103,19 @@ export async function applyClassroomEnglish(prisma: PrismaClient): Promise<Class
     }
   }
 
+  // Un enunciado que después se reescribió (enunciados_editados.json, p. ej. «de N en N» con su
+  // explicación, specs/030) ya no coincide con el español de aquí. Esa edición parte del inglés de
+  // aula ya corregido (su promptEn.old), así que esta corrección quedó incorporada: cuenta como aplicada.
+  const laterEdits = new Map(loadPromptEdits().map((pe) => [pe.exerciseId, pe]));
   for (const e of data.ejercicios) {
     let exercise = await prisma.exercise.findUnique({
       where: { id: e.exerciseId },
       select: { id: true, prompt: true, promptEn: true, procedureNoteEn: true },
     });
+    if (exercise && exercise.prompt !== e.prompt && laterEdits.get(e.exerciseId)?.prompt.new === exercise.prompt) {
+      report.alreadyApplied += 1;
+      continue;
+    }
     if (!exercise || exercise.prompt !== e.prompt) {
       const candidates = await prisma.exercise.findMany({
         where: { prompt: e.prompt, mathSkill: { grade: e.grade } },

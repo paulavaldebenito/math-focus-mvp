@@ -3,7 +3,14 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FamilyDashboardScreen } from "./FamilyDashboardScreen.js";
 
-const mocks = vi.hoisted(() => ({ getProgress: vi.fn(), playHomeGame: vi.fn(), childEnrollment: vi.fn().mockResolvedValue(null) }));
+const mocks = vi.hoisted(() => ({
+  getProgress: vi.fn(),
+  playHomeGame: vi.fn(),
+  childEnrollment: vi.fn().mockResolvedValue(null),
+  // Avisos por correo (specs/031): sin preferencias, el panel no se muestra.
+  getNotificationPrefs: vi.fn().mockRejectedValue(new Error("sin avisos")),
+  updateNotificationPrefs: vi.fn(),
+}));
 vi.mock("../api/endpoints.js", () => mocks);
 
 describe("FamilyDashboardScreen", () => {

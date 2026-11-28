@@ -24,6 +24,15 @@ model AdultUser {
   /// Plan de la familia: "familia" (panel completo) o "gratis" (resumen
   /// básico). Piloto: todos en "familia" hasta habilitar el cobro.
   plan             String          @default("familia")
+  /// Avisos por correo (specs/031). Apagados hasta que la familia los active en su panel.
+  /// notifyDailyProgress: el avance del día (solo los días que el niño practicó).
+  /// notifyInactivity: un aviso amable cuando el niño lleva 5 días sin practicar.
+  notifyDailyProgress Boolean       @default(false)
+  notifyInactivity    Boolean       @default(false)
+  /// Canal correo de esos avisos (specs/032). El canal celular son sus PushSubscription.
+  notifyByEmail       Boolean       @default(true)
+  /// Token del enlace «dejar de recibir» de cada correo (sin iniciar sesión).
+  notificationToken   String?       @unique
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
   consents         Consent[]
@@ -31,6 +40,44 @@ model AdultUser {
   reviewComments   ReviewComment[]
   staffMemberships SchoolStaff[]
   teacherNotes     TeacherNote[]
+  notifications    NotificationLog[]
+  pushSubscriptions PushSubscription[]
+}
+
+/// Celular (o navegador) de la familia donde llegan los avisos (specs/032), con Web Push. Uno por
+/// dispositivo; se borra solo si el servicio de notificaciones dice que ya no existe.
+model PushSubscription {
+  id          String    @id @default(cuid())
+  adultUserId String
+  adultUser   AdultUser @relation(fields: [adultUserId], references: [id])
+  endpoint    String    @unique
+  p256dh      String
+  auth        String
+  createdAt   DateTime  @default(now())
+
+  @@index([adultUserId])
+}
+
+/// Registro de avisos enviados a la familia (specs/031). La clave única (niño, tipo, día) evita
+/// mandar dos veces lo mismo, aunque haya varias instancias del servidor revisando a la vez.
+model NotificationLog {
+  id             String       @id @default(cuid())
+  adultUserId    String
+  adultUser      AdultUser    @relation(fields: [adultUserId], references: [id])
+  childProfileId String
+  childProfile   ChildProfile @relation(fields: [childProfileId], references: [id])
+  /// "progreso_diario" | "sin_practicar"
+  kind           String
+  /// Día en Chile (AAAA-MM-DD) al que corresponde el aviso.
+  dayKey         String
+  /// "enviando" | "enviado" | "error"
+  status         String       @default("enviando")
+  provider       String
+  error          String?
+  createdAt      DateTime     @default(now())
+
+  @@unique([childProfileId, kind, dayKey])
+  @@index([adultUserId])
 }
 
 /// Consentimiento explícito de un adulto. Es obligatorio y precede a la
@@ -100,6 +147,7 @@ model ChildProfile {
 
   // Índices de claves foráneas (specs/024): Postgres no los crea solo.
   @@index([adultUserId])
+  notifications        NotificationLog[]
 }
 
 /// Patrón de error OBSERVABLE (nunca un diagnóstico clínico). Catálogo fijo,

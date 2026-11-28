@@ -2256,3 +2256,17 @@
   background: var(--brand-bg); color: var(--brand-dark);
 }
 @media (prefers-reduced-motion: reduce) { .expedition-walker { transition: none; } }
+
+/* Avisos por correo a la familia (specs/031) */
+.family-email { display: grid; gap: 0.6rem; width: 100%; max-width: 100%; box-sizing: border-box; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.family-email h2 { margin: 0; }
+.family-email-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.6rem 0; border-top: 1px solid var(--border); }
+.family-email-switch { display: flex; align-items: flex-start; gap: 0.7rem; flex: 1 1 16rem; cursor: pointer; }
+.family-email-switch input { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; accent-color: var(--brand); flex: none; }
+.family-email-switch strong { display: block; }
+.family-email-help { display: block; font-size: var(--text-sm); color: var(--ink-soft); }
+.family-email-preview { align-self: center; font-size: var(--text-sm); font-weight: 700; color: var(--brand); min-height: 44px; display: inline-flex; align-items: center; }
+.family-email-test { font-style: italic; }
+.family-email-channels { display: grid; gap: 0.6rem; padding: 0.8rem 0; border-top: 1px solid var(--border); }
+.family-email-channel-title { margin: 0; font-weight: 700; }
+.family-email-phone { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
