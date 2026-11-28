@@ -32,6 +32,7 @@ import { joinCodeLimiter, loginLimiter, passwordCheckLimiter, registerLimiter } 
 import { checkInsRouter } from "./routes/checkIns.js";
 import { reviewRouter } from "./routes/review.js";
 import { homeGamesRouter, reflectionRouter } from "./routes/reflection.js";
+import { sessionScoreRouter } from "./routes/score.js";
 import { childClassroomRouter, schoolRouter } from "./routes/school.js";
 import { crearRutasSalud } from "./routes/health.js";
 import { configurarProxy } from "./lib/proxy.js";
@@ -90,6 +91,7 @@ app.use("/api/sessions/:sessionId/check-in", checkInsRouter);
 app.use("/api/sessions/:sessionId/reflection", reflectionRouter);
 app.use("/api/children/:childId/home-games", homeGamesRouter);
 app.use("/api/sessions/:sessionId/complete", sessionCompleteRouter);
+app.use("/api/sessions/:sessionId/score", sessionScoreRouter);
 app.use("/api/children/:childId/home", homeSummaryRouter);
 app.use("/api/children/:childId/skill-path", skillPathRouter);
 app.use("/api/family/notifications", familyNotificationsRouter);

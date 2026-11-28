@@ -21,12 +21,31 @@ const mocks = vi.hoisted(() => ({
   submitCheckIn: vi.fn(),
   getHomeSummary: vi.fn(),
   completeSession: vi.fn(),
+  getSessionScore: vi.fn(),
+  signSessionScore: vi.fn(),
 }));
 
 vi.mock("../api/endpoints.js", () => mocks);
 
 mocks.getHomeSummary.mockResolvedValue({ companion: "capi", totalStars: 0, starsToday: 0, streak: 0 });
 mocks.completeSession.mockResolvedValue({ id: "s1", starAwarded: true });
+const SCORE = { points: 1250, place: 1, inTable: true, newRecord: true, firstGame: false, canSign: true, name: null, pointsToTable: null };
+mocks.getSessionScore.mockResolvedValue({
+  ...SCORE,
+  table: [
+    { place: 1, points: 1250, name: null, mine: true },
+    { place: 2, points: 900, name: "SOFI", mine: false },
+  ],
+});
+mocks.signSessionScore.mockResolvedValue({
+  ...SCORE,
+  canSign: false,
+  name: "CAMPEONA",
+  table: [
+    { place: 1, points: 1250, name: "CAMPEONA", mine: true },
+    { place: 2, points: 900, name: "SOFI", mine: false },
+  ],
+});
 
 /** El check-in de caritas es lo primero de la sesión — se salta. */
 async function skipCheckIn(user: ReturnType<typeof userEvent.setup>, skipLabel = "Saltar") {
@@ -67,6 +86,25 @@ async function answerAndContinue(user: ReturnType<typeof userEvent.setup>, label
 }
 
 describe("PracticeScreen", () => {
+  it("el esquema que repite el enunciado no va con la pregunta: aparece al pedir pista (specs/036)", async () => {
+    const img = { es: "/exercise-images/x__part_whole.png", en: "/exercise-images/x__part_whole.png" };
+    mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
+    mocks.getNextExercise.mockResolvedValueOnce({
+      id: "exs",
+      prompt: "Hay 15 camisetas: 8 son rojas. ¿Cuántas son azules?",
+      procedureNote: "Resta las rojas del total.",
+      image: { kind: "part_whole", source: "banco_visual", src: img, alt: { es: "Esquema parte-todo", en: "Part-whole" }, size: { es: { width: 10, height: 6 }, en: { width: 10, height: 6 } } },
+      options: [{ id: "a", label: "7" }, { id: "b", label: "8" }],
+    });
+    render(<PracticeScreen childId="child-1" startingLevel={2} onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    await screen.findByText(/15 camisetas/);
+    expect(screen.queryByAltText("Esquema parte-todo")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Necesito una pista" }));
+    expect(await screen.findByAltText("Esquema parte-todo")).toBeInTheDocument();
+  });
+
   it("responde una pregunta, muestra feedback respetuoso y pasa a la siguiente", async () => {
     mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
     mocks.getNextExercise.mockResolvedValueOnce(ex1).mockResolvedValueOnce(ex2);
@@ -397,6 +435,18 @@ describe("PracticeScreen", () => {
     await screen.findByRole("heading", { name: "¡Práctica terminada!" });
     expect(screen.getByText("6/6")).toBeInTheDocument();
     expect(screen.getByText(/3 días seguidos/)).toBeInTheDocument();
+
+    // Premio de puntaje (specs/035): récord, tabla propia y firma del nombre de campeón.
+    expect(await screen.findByText("🏆 ¡Nuevo récord!")).toBeInTheDocument();
+    expect(mocks.getSessionScore).toHaveBeenCalledWith("s1");
+    expect(screen.getByText("SOFI")).toBeInTheDocument();
+    const input = screen.getByLabelText("Escribe tu nombre de campeón");
+    await user.type(input, "campeona");
+    expect(input).toHaveValue("CAMPEONA");
+    await user.click(screen.getByRole("button", { name: "Guardar en la tabla" }));
+    expect(mocks.signSessionScore).toHaveBeenCalledWith("s1", "CAMPEONA");
+    expect(await screen.findByText(/Quedó escrito, CAMPEONA/)).toBeInTheDocument();
+    expect(screen.queryByLabelText("Escribe tu nombre de campeón")).not.toBeInTheDocument();
   });
 
   it("si el error está clasificado, muestra un mensaje concreto de cómo mejorar en vez del genérico", async () => {

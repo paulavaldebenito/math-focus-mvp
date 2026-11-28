@@ -21,6 +21,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${CLIENT_PORT}`,
     trace: "retain-on-failure",
+    // Los globos flotan sin parar; sin movimiento Playwright puede hacer clic (specs/034).
+    contextOptions: { reducedMotion: "reduce" },
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // Arranca cliente y servidor reales. Las variables de entorno del

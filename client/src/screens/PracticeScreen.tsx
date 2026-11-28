@@ -3,7 +3,10 @@ import * as endpoints from "../api/endpoints.js";
 import type { CheckInInput } from "../api/endpoints.js";
 import type { AttemptResult, NextExercisePublic } from "../api/types.js";
 import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
+import { ExerciseImage } from "../components/ExerciseImage.js";
+import { isSchemaImage } from "../lib/schemaImages.js";
 import { BreathingPause } from "../components/BreathingPause.js";
+import { ChampionBoard } from "../components/ChampionBoard.js";
 import { MovementPause } from "../components/MovementPause.js";
 import { MoodCheckIn } from "../components/MoodCheckIn.js";
 import {
@@ -179,6 +182,7 @@ export function PracticeScreen({
   const [answeredCount, setAnsweredCount] = useState(0);
   const [level, setLevel] = useState(startingLevel);
   const [starsThisSession, setStarsThisSession] = useState(0);
+  const [scoreReady, setScoreReady] = useState(false);
   // Para el reporte de fin de sesión (pulido "estilo Duolingo"): cuántas de
   // las QUESTIONS_PER_SESSION fueron correctas, y la racha de días que ya
   // traía el niño al empezar (se lee una sola vez, no cambia durante la
@@ -323,9 +327,13 @@ export function PracticeScreen({
     sessionCompleted.current = true;
     setStarsThisSession((s) => s + 1);
     playComplete();
-    void endpoints.completeSession(sessionId).catch(() => {
-      // El cierre de sesión nunca bloquea la vuelta al inicio, aunque falle.
-    });
+    void endpoints
+      .completeSession(sessionId)
+      // El premio de puntaje (specs/035) se pide recién con la práctica cerrada en el servidor.
+      .then(() => setScoreReady(true))
+      .catch(() => {
+        // El cierre de sesión nunca bloquea la vuelta al inicio, aunque falle.
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, sessionId]);
 
@@ -867,6 +875,7 @@ export function PracticeScreen({
             <span className="label">{t(lang, "sessionCorrectCount")}</span>
           </div>
         </div>
+        {scoreReady && sessionId && <ChampionBoard sessionId={sessionId} lang={lang} />}
         {dayStreak > 0 && (
           <span className="streak-pill">
             🔥 {dayStreak}{" "}
@@ -1060,7 +1069,7 @@ export function PracticeScreen({
           {/* En pantallas anchas, la pregunta va a la izquierda y las respuestas a la derecha. */}
           <div className="practice-question">
             <ExerciseIllustration
-              image={exercise.image}
+              image={isSchemaImage(exercise.image) ? null : exercise.image}
               visual={exercise.visual}
               interest={interest}
               options={"options" in exercise ? exercise.options : undefined}
@@ -1320,6 +1329,14 @@ export function PracticeScreen({
                 </p>
               )}
 
+            {/* Esquema que repite el enunciado (specs/036): no va con la pregunta; aparece como ayuda
+              al pedir pista o al equivocarse. */}
+            {isSchemaImage(exercise.image) &&
+              ((phase === "question" && showHint) || (phase === "feedback" && result && !result.isCorrect)) && (
+                <div className="schema-help">
+                  <ExerciseImage image={exercise.image} options={"options" in exercise ? exercise.options : undefined} />
+                </div>
+              )}
             {phase === "feedback" && result && (
               <div
                 className={`feedback-card ${result.isCorrect ? "correct" : "retry"}`}

@@ -3,6 +3,7 @@ import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
 import type { ExercisePublic, InitialAssessmentResult, PlacementStep } from "../api/types.js";
 import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
+import { isSchemaImage } from "../lib/schemaImages.js";
 import { BrickCompanionAvatar } from "../components/BrickCompanionAvatar.js";
 import { BreathingPause } from "../components/BreathingPause.js";
 import { companionByKey, type Companion } from "../lib/companions.js";
@@ -10,6 +11,9 @@ import { interestByKey } from "../lib/interests.js";
 import { cancelSpeech, speak, speechSupported } from "../lib/speech.js";
 import { playClick, playConfirm, playReady, playSelect } from "../lib/sound.js";
 import { ExpeditionTrail } from "../components/ExpeditionTrail.js";
+import { BalloonAnswer } from "../components/games/BalloonAnswer.js";
+import { MazeAnswer } from "../components/games/MazeAnswer.js";
+import { fitsGame } from "../lib/answerMode.js";
 import { Confetti } from "../components/Confetti.js";
 import { sceneFor, sceneText } from "../lib/gameScenes.js";
 import { localize, t, useLang } from "../lib/i18n.js";
@@ -327,6 +331,9 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
   // ejercicio (acento de color, emoji si el contenido es neutro) — nunca
   // cambia qué ejercicio llega, eso lo decide el servidor.
   const interest = interestByKey(childInterests[0]);
+  // Rotación de formas de responder (specs/034): globos → laberinto → botones. Si no cabe, botones.
+  const rotation = (["globos", "laberinto", "botones"] as const)[progress.answered % 3]!;
+  const answerView = rotation !== "botones" && fitsGame(current, lang, rotation) ? rotation : "botones";
   const accentStyle = interest
     ? ({ "--interest-color": interest.color, "--interest-accent": interest.color } as React.CSSProperties)
     : undefined;
@@ -349,7 +356,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         <span className="fc-bl" aria-hidden="true" />
         <span className="fc-br" aria-hidden="true" />
 
-        <ExerciseIllustration image={current.image} visual={current.visual} interest={interest} options={current.options} />
+        <ExerciseIllustration image={isSchemaImage(current.image) ? null : current.image} visual={current.visual} interest={interest} options={current.options} />
 
         <h1>{localize(lang, current.prompt, current.promptEn)}</h1>
 
@@ -367,7 +374,17 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         )}
 
         <div className="form">
-          {current.options.map((opt) => (
+          {/* Formas de responder que se alternan solas (specs/034): globos, laberinto y botones. Mismas
+              alternativas y mismo tiempo de respuesta (el del toque); nunca se muestra si acertó. Si una
+              pregunta no cabe en el juego, se responde con botones. */}
+          {answerView === "globos" && (
+            <BalloonAnswer key={current.id} options={current.options} lang={lang} phase="question" selectedOptionId={null} isCorrect={undefined} scene={scene} onAnswer={(id) => void handleAnswer(id)} />
+          )}
+          {answerView === "laberinto" && (
+            <MazeAnswer key={current.id} options={current.options} lang={lang} phase="question" selectedOptionId={null} isCorrect={undefined} scene={scene} walkerEmoji={companion.emoji} onAnswer={(id) => void handleAnswer(id)} />
+          )}
+          {answerView === "botones" &&
+            current.options.map((opt) => (
             <button
               key={opt.id}
               className="option-btn"
@@ -377,7 +394,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
             >
               {localize(lang, opt.label, opt.labelEn)}
             </button>
-          ))}
+            ))}
           {/* Mejor que adivinar: cuenta como «todavía no» y la evaluación baja a algo más fácil. */}
           <button
             className="btn-link assessment-dont-know"

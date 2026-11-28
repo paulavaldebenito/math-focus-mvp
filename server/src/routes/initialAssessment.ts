@@ -42,7 +42,8 @@ async function sessionAnswers(sessionId: string): Promise<Answered[]> {
 async function exerciseFor(child: Child, skillId: string, answered: Answered[]) {
   const ids = answered.map((a) => a.exerciseId);
   const baseKeys = answered.flatMap((a) => (a.exercise.baseKey ? [a.exercise.baseKey] : []));
-  const include = { options: { select: { id: true, label: true, labelEn: true } } }; // sin isCorrect
+  // Sin isCorrect. gameLabel: versión corta para responder con globos o laberinto (specs/034).
+  const include = { options: { select: { id: true, label: true, labelEn: true, gameLabel: true, gameLabelEn: true } } };
   const find = (extra: object) =>
     prisma.exercise.findMany({ where: { AND: [{ mathSkillId: skillId, retired: false }, allowedThemeWhere(child.interests), extra] }, include });
   const chosen =

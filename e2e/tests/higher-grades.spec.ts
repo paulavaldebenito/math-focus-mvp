@@ -11,7 +11,7 @@ import { test, expect, type Page } from "@playwright/test";
 if (process.env.PW_CHANNEL) test.use({ channel: process.env.PW_CHANNEL });
 
 function enabledOption(page: Page) {
-  return page.locator(".option-btn:not([disabled])").first();
+  return page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
 }
 
 for (const grade of [3, 4, 5, 6]) {
@@ -48,7 +48,7 @@ for (const grade of [3, 4, 5, 6]) {
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
-  await page.getByRole("heading", { name: "¡Vamos de expedición!" }).waitFor();
+  await page.getByRole("heading", { name: "¡Partimos con una prueba inicial!" }).waitFor();
     await page.getByRole("button", { name: "Empezar" }).click();
     const doneAssessment = page.getByRole("heading", { name: "¡Mapa descubierto!" });
     let firstShot = true;
@@ -63,7 +63,7 @@ for (const grade of [3, 4, 5, 6]) {
         continue;
       }
       if (await doneAssessment.isVisible()) break;
-      expect(await page.locator(".option-btn").count()).toBeGreaterThanOrEqual(2);
+      expect(await page.locator(".option-btn, .balloon, .maze-sign").count()).toBeGreaterThanOrEqual(2);
       if (firstShot && process.env.SHOTS) {
         await page.screenshot({ path: `screenshots/grade-${grade}-2-evaluacion.png` });
         firstShot = false;

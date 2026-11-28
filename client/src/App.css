@@ -2287,3 +2287,43 @@
 .plan-code-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .plan-code-row input { flex: 1 1 10rem; min-height: 44px; font: inherit; padding: 0 0.75rem; border: 2px solid var(--border); border-radius: 12px; }
 @media (max-width: 380px) { .plan-options { grid-template-columns: 1fr; } }
+
+/* ---------- Premio de puntaje y tabla de campeones (specs/035) ---------- */
+.champion-board {
+  width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  background: var(--surface); border: 3px solid var(--star-dark, #B7791F); border-radius: 20px;
+  padding: 0.9rem 1rem 1rem; box-shadow: 0 5px 0 var(--star-dark, #B7791F);
+}
+.champion-board.record { background: linear-gradient(180deg, var(--star-bg, #FFF4D6), var(--surface)); }
+.champion-label { margin: 0; font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.champion-points {
+  margin: 0; font-family: var(--font-app); font-weight: 700; font-size: clamp(2.4rem, 2rem + 3vw, 3.2rem);
+  line-height: 1; color: var(--star-dark, #B7791F); font-variant-numeric: tabular-nums;
+}
+.champion-board.record .champion-points { animation: champion-pop 0.6s ease-out 1s both; }
+@keyframes champion-pop { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.champion-headline { margin: 0; font-weight: 700; color: var(--ink); text-align: center; }
+.champion-sign { width: 100%; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.25rem; }
+.champion-sign label { font-weight: 700; text-align: center; }
+.champion-sign-row { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+.champion-sign input {
+  flex: 1 1 10rem; min-width: 0; font-family: var(--font-app); font-size: var(--text-lg); font-weight: 700;
+  letter-spacing: 0.12em; text-align: center; padding: 0.55rem 0.6rem; border-radius: 12px;
+  border: 3px dashed var(--star-dark, #B7791F); background: var(--star-bg, #FFF4D6); color: var(--ink);
+}
+.champion-sign .btn-primary { flex: 0 0 auto; }
+.champion-title { margin: 0.4rem 0 0; font-size: var(--text-h2); }
+.champion-table { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 0.3rem; }
+.champion-table li {
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.6rem; border-radius: 12px; background: var(--ground);
+}
+.champion-table li.mine { background: var(--star-bg, #FFF4D6); outline: 3px solid var(--star-dark, #B7791F); font-weight: 700; }
+.champion-medal { text-align: center; font-size: 1.2rem; font-weight: 700; color: var(--ink-soft); }
+.champion-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0.06em; }
+.champion-row-points { font-variant-numeric: tabular-nums; font-weight: 700; }
+.champion-howto { margin: 0.2rem 0 0; font-size: var(--text-sm); color: var(--ink-faint); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .champion-board.record .champion-points { animation: none; } }
+
+/* Esquema como ayuda (specs/036): más chico, bajo la pista o el error. */
+.schema-help { width: 100%; max-width: 320px; margin: 0 auto; }

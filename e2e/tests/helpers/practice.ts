@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 
 function enabledOption(page: Page) {
-  return page.locator(".option-btn:not([disabled])").first();
+  return page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
 }
 
 /**

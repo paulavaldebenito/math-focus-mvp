@@ -38,13 +38,13 @@ test("mapa de habilidades: solo el primer nodo está disponible, elegirlo muestr
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
-  await page.getByRole("heading", { name: "¡Vamos de expedición!" }).waitFor();
+  await page.getByRole("heading", { name: "¡Partimos con una prueba inicial!" }).waitFor();
   await page.getByRole("button", { name: "Empezar" }).click();
   const doneAssessment = page.getByRole("heading", { name: "¡Mapa descubierto!" });
   // Ubicación adaptativa (specs/020): hasta 15 preguntas.
   for (let i = 0; i < 20; i++) {
     if (await doneAssessment.isVisible()) break;
-    const option = page.locator(".option-btn:not([disabled])").first();
+    const option = page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
     // Campamento de mitad de camino (specs/029): se sigue caminando.
     const camp = page.getByRole("button", { name: "Seguir caminando" });
     await Promise.race([doneAssessment.waitFor({ state: "visible" }), option.waitFor({ state: "visible" }), camp.waitFor({ state: "visible" })]);
@@ -86,7 +86,7 @@ test("mapa de habilidades: solo el primer nodo está disponible, elegirlo muestr
   const pauseDecline = page.getByRole("button", { name: "Prefiero seguir" });
   for (let i = 0; i < 20; i++) {
     if (await sessionDone.isVisible()) break;
-    const option = page.locator(".option-btn:not([disabled])").first();
+    const option = page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
     await Promise.race([
       sessionDone.waitFor({ state: "visible" }),
       pauseDecline.waitFor({ state: "visible" }),

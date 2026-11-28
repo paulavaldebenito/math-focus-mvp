@@ -7,7 +7,7 @@ import { finishPlacementAssessment, finishPracticeSession } from "./helpers/prac
 test.use({ channel: "chrome" });
 
 function enabledOption(page: Page) {
-  return page.locator(".option-btn:not([disabled])").first();
+  return page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
 }
 
 test("captura de pantallas con el reskin Lego", async ({ page }) => {
@@ -43,7 +43,7 @@ test("captura de pantallas con el reskin Lego", async ({ page }) => {
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
-  await page.getByRole("heading", { name: "¡Vamos de expedición!" }).waitFor();
+  await page.getByRole("heading", { name: "¡Partimos con una prueba inicial!" }).waitFor();
   await page.screenshot({ path: "screenshots/04-assessment-intro.png" });
   await page.getByRole("button", { name: "Empezar" }).click();
 

@@ -159,6 +159,27 @@ export function completeSession(sessionId: string) {
   return api.post<{ id: string; starAwarded: boolean }>(`/api/sessions/${sessionId}/complete`);
 }
 
+/// Premio de puntaje al terminar la práctica (specs/035): su tabla de campeones (solo propia).
+export interface SessionScore {
+  points: number;
+  place: number;
+  inTable: boolean;
+  newRecord: boolean;
+  firstGame: boolean;
+  canSign: boolean;
+  name: string | null;
+  pointsToTable: number | null;
+  table: Array<{ place: number; points: number; name: string | null; mine: boolean }>;
+}
+
+export function getSessionScore(sessionId: string) {
+  return api.post<SessionScore>(`/api/sessions/${sessionId}/score`);
+}
+
+export function signSessionScore(sessionId: string, name: string) {
+  return api.post<SessionScore>(`/api/sessions/${sessionId}/score/name`, { name });
+}
+
 export function getHomeSummary(childId: string) {
   return api.get<HomeSummary>(`/api/children/${childId}/home`);
 }

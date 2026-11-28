@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computePlacement, reviewSkillIds, verdict, type PlacementAnswer, type PlacementSkill } from "../placement.js";
+import { computePlacement, PLACEMENT_MAX_QUESTIONS, reviewSkillIds, verdict, type PlacementAnswer, type PlacementSkill } from "../placement.js";
 import { PREREQUISITES } from "../../domain/prerequisites.js";
 
 // Las habilidades de Números y operaciones tal como están en el banco (id = código OA).
@@ -25,16 +25,20 @@ function run(grade: number, knows: Set<string>, max?: number) {
 }
 
 describe("verdict", () => {
-  it("una sola respuesta nunca decide", () => {
-    expect(verdict([true])).toBeNull();
+  it("un acierto a la primera basta; un error solo nunca marca «reforzar» (specs/034)", () => {
+    expect(verdict([true])).toBe("dominada");
     expect(verdict([false])).toBeNull();
   });
-  it("2 de 2 domina, 0 de 2 reforzar, 1 de 2 pide una tercera", () => {
-    expect(verdict([true, true])).toBe("dominada");
+  it("2 errores reforzar; error y acierto piden una tercera (2 de 3)", () => {
     expect(verdict([false, false])).toBe("reforzar");
-    expect(verdict([true, false])).toBeNull();
-    expect(verdict([true, false, true])).toBe("dominada");
+    expect(verdict([false, true])).toBeNull();
+    expect(verdict([false, true, true])).toBe("dominada");
     expect(verdict([false, true, false])).toBe("reforzar");
+  });
+  it("bajando desde algo que falló, un error basta y un acierto también", () => {
+    expect(verdict([false], true)).toBe("reforzar");
+    expect(verdict([true], true)).toBe("dominada");
+    expect(verdict([], true)).toBeNull();
   });
 });
 
@@ -42,7 +46,8 @@ describe("computePlacement", () => {
   it("niño de 5° que no sabe las tablas: baja hasta las tablas y deja el repaso desde ahí", () => {
     // Domina todo lo de 1° y 2° salvo las tablas del 2, 5 y 10; de 3° en adelante solo valor posicional y suma/resta.
     const knows = new Set(["MA01 OA01", "MA01 OA04", "MA01 OA06", "MA01 OA09", "MA02 OA07", "MA02 OA09", "MA03 OA05", "MA03 OA06", "MA04 OA01", "MA05 OA01"]);
-    const { state } = run(5, knows);
+    // Con un tope largo (el algoritmo sabe bajar varios cursos); el tope de producción es 8 (specs/034).
+    const { state } = run(5, knows, 15);
     expect(state.results["MA05 OA04"]).toBe("reforzar");
     expect(state.results["MA03 OA08"]).toBe("reforzar");
     expect(state.results["MA02 OA11"]).toBe("reforzar");
@@ -58,7 +63,7 @@ describe("computePlacement", () => {
   it("niño que domina su curso: no baja, y sus bases quedan dominadas por inferencia", () => {
     const all = new Set(SKILLS.map((s) => s.id));
     const { state, answers } = run(5, all);
-    expect(answers).toHaveLength(6); // 3 habilidades de 5° × 2 preguntas
+    expect(answers).toHaveLength(3); // 3 habilidades de 5°, un acierto cada una (specs/034)
     expect(state.results["MA03 OA08"]).toBe("dominada");
     expect(state.evaluated).not.toContain("MA03 OA08");
     expect(reviewSkillIds(5, SKILLS, state.results)).toEqual([]);
@@ -66,7 +71,7 @@ describe("computePlacement", () => {
 
   it("nunca pasa del tope de preguntas", () => {
     const { answers, state } = run(6, new Set());
-    expect(answers.length).toBeLessThanOrEqual(15);
+    expect(answers.length).toBeLessThanOrEqual(PLACEMENT_MAX_QUESTIONS);
     expect(state.done).toBe(true);
   });
 
@@ -78,7 +83,7 @@ describe("computePlacement", () => {
   });
 
   it("es determinista: las mismas respuestas dan el mismo estado", () => {
-    const answers: PlacementAnswer[] = [{ skillId: "MA05 OA01", isCorrect: true }, { skillId: "MA05 OA01", isCorrect: false }];
+    const answers: PlacementAnswer[] = [{ skillId: "MA05 OA01", isCorrect: false }, { skillId: "MA05 OA01", isCorrect: true }];
     expect(computePlacement(5, SKILLS, PREREQUISITES, answers)).toEqual(computePlacement(5, SKILLS, PREREQUISITES, answers));
     expect(computePlacement(5, SKILLS, PREREQUISITES, answers).nextSkillId).toBe("MA05 OA01"); // 1 de 2 → tercera
   });
@@ -103,9 +108,16 @@ describe("computePlacement", () => {
 });
 
 describe("bases inferidas con evidencia en contra", () => {
+  it("con el tope de 8, nunca pasa de 8 preguntas y deja «reforzar» la habilidad de su curso que falló (specs/034)", () => {
+    const knows = new Set(["MA01 OA01", "MA01 OA04", "MA01 OA06", "MA01 OA09", "MA02 OA07", "MA02 OA09", "MA03 OA05", "MA03 OA06", "MA04 OA01", "MA05 OA01"]);
+    const { state, answers } = run(5, knows);
+    expect(answers.length).toBeLessThanOrEqual(8);
+    expect(state.results["MA05 OA04"]).toBe("reforzar");
+  });
+
   it("si acierta fracciones (que infiere las tablas) pero falla la división, igual pregunta las tablas", () => {
     const knows = new Set(SKILLS.map((s) => s.id).filter((id) => !["MA05 OA04", "MA04 OA06", "MA03 OA09", "MA03 OA08", "MA02 OA11"].includes(id)));
-    const { state, answers } = run(5, knows);
+    const { state, answers } = run(5, knows, 15);
     expect(answers.map((a) => a.skillId)).toContain("MA03 OA08");
     expect(state.results["MA03 OA08"]).toBe("reforzar");
     expect(reviewSkillIds(5, SKILLS, state.results)).toContain("MA03 OA08");

@@ -23,7 +23,7 @@ if (process.env.PW_CHANNEL) test.use({ channel: process.env.PW_CHANNEL });
 // el click espere para siempre a que se habiliten, cuando en realidad van a
 // ser reemplazados por completo.
 function enabledOption(page: Page) {
-  return page.locator(".option-btn:not([disabled])").first();
+  return page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
 }
 
 // Evaluación de ubicación (InitialAssessmentScreen, specs/020): cada respuesta avanza directo a la
@@ -118,7 +118,7 @@ test("registro, consentimiento, perfil, mascota, evaluación inicial, práctica 
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
   // Evaluación inicial breve.
-  await expect(page.getByRole("heading", { name: "¡Vamos de expedición!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¡Partimos con una prueba inicial!" })).toBeVisible();
   await page.getByRole("button", { name: "Empezar" }).click();
   await answerAssessmentUntil(page, "¡Mapa descubierto!", 20);
   await page.getByRole("button", { name: "Vamos a practicar" }).click();

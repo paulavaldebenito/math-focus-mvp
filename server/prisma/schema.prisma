@@ -182,6 +182,7 @@ model ChildProfile {
   enrollments          ClassEnrollment[]
   placements           SkillPlacement[]
   teacherNotes         TeacherNote[]
+  scoreRecords         ScoreRecord[]
 
   // Índices de claves foráneas (specs/024): Postgres no los crea solo.
   @@index([adultUserId])
@@ -350,6 +351,7 @@ model Session {
   pauseEvents       PauseEvent[]
   adaptiveDecisions AdaptiveDecision[]
   starEvents        StarEvent[]
+  scoreRecord       ScoreRecord?
   checkIns          WellbeingCheckIn[]
   reflection        SessionReflection?
 
@@ -702,4 +704,20 @@ model HttpSession {
 
   @@index([expire])
   @@map("http_session")
+}
+
+/// Puntaje de una práctica terminada (specs/035). La «tabla de campeones» es solo del propio niño:
+/// sus 5 mejores puntajes. Nunca se compara con otros niños ni se muestra fuera de su cuenta.
+model ScoreRecord {
+  id             String       @id @default(cuid())
+  childProfileId String
+  childProfile   ChildProfile @relation(fields: [childProfileId], references: [id], onDelete: Cascade)
+  sessionId      String       @unique
+  session        Session      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  points         Int
+  /// Nombre o apodo de campeón que escribió el niño al entrar a su tabla (máx. 12). NULL = no escribió.
+  name           String?      @db.VarChar(12)
+  createdAt      DateTime     @default(now())
+
+  @@index([childProfileId, points])
 }

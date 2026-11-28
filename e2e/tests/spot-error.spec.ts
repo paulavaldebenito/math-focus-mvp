@@ -13,7 +13,7 @@ import { test, expect, type Page } from "@playwright/test";
 if (process.env.PW_CHANNEL) test.use({ channel: process.env.PW_CHANNEL });
 
 function enabledOption(page: Page) {
-  return page.locator(".option-btn:not([disabled])").first();
+  return page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
 }
 
 async function answerAssessmentUntil(page: Page, doneHeading: string, maxSteps: number) {
@@ -61,7 +61,7 @@ test("detecta el error: aparece dentro de la sesión, muestra la respuesta ajena
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
-  await page.getByRole("heading", { name: "¡Vamos de expedición!" }).waitFor();
+  await page.getByRole("heading", { name: "¡Partimos con una prueba inicial!" }).waitFor();
   await page.getByRole("button", { name: "Empezar" }).click();
   await answerAssessmentUntil(page, "¡Mapa descubierto!", 20);
   await page.getByRole("button", { name: "Vamos a practicar" }).click();
