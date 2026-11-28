@@ -1,6 +1,6 @@
 // Envío de correos (specs/031). El servicio se elige con MAIL_PROVIDER:
 // - "archivo" (por defecto fuera de producción): guarda cada correo como .html en server/.correos/ para verlo.
-// - "resend": API de Resend (RESEND_API_KEY y MAIL_FROM, p. ej. «Eureka <familias@eurekalatam.com>»).
+// - "resend": API de Resend (RESEND_API_KEY y MAIL_FROM, p. ej. «Eureka <contacto@eurekalatam.com>»).
 // - "desactivado" (por defecto en producción mientras no se configure): no manda nada y lo deja registrado.
 // Sin dependencias: Resend se llama con fetch.
 import { mkdirSync, writeFileSync } from "node:fs";

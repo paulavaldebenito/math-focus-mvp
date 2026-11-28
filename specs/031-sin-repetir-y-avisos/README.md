@@ -62,6 +62,6 @@ Pantalla y correos probados en el navegador a 360 y 390 px.
 3. Variables en el servidor:
    - `MAIL_PROVIDER=resend`
    - `RESEND_API_KEY`
-   - `MAIL_FROM="Eureka <familias@eurekalatam.com>"`
+   - `MAIL_FROM="Eureka <contacto@eurekalatam.com>"`
    - `APP_URL=https://app.eurekalatam.com`
 4. Mencionar los avisos y el servicio de envío en la política de privacidad.

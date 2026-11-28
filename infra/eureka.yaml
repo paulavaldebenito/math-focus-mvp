@@ -512,7 +512,10 @@ Resources:
         - { Namespace: "aws:autoscaling:launchconfiguration", OptionName: RootVolumeType, Value: gp3 }
         # Red: subredes públicas de la VPC por defecto, sin NAT Gateway (≈ USD 40/mes menos).
         - { Namespace: "aws:ec2:vpc", OptionName: VPCId, Value: !Ref VpcId }
-        - { Namespace: "aws:ec2:vpc", OptionName: Subnets, Value: !Join [",", !Ref SubredesInstancias] }
+        # Las instancias van en las mismas zonas que el ALB: una instancia en una zona donde el ALB no
+        # está queda «Target.NotInUse» y la API responde 503 (primer despliegue, 2026-11-27). RDS sigue
+        # usando SubredesInstancias (3 zonas) en su grupo de subredes.
+        - { Namespace: "aws:ec2:vpc", OptionName: Subnets, Value: !Join [",", !Ref SubredesBalanceador] }
         - { Namespace: "aws:ec2:vpc", OptionName: ELBSubnets, Value: !Join [",", !Ref SubredesBalanceador] }
         - { Namespace: "aws:ec2:vpc", OptionName: AssociatePublicIpAddress, Value: "true" }
         - { Namespace: "aws:ec2:vpc", OptionName: ELBScheme, Value: public }
@@ -528,7 +531,7 @@ Resources:
         - { Namespace: "aws:elasticbeanstalk:environment:process:default", OptionName: MatcherHTTPCode, Value: "200" }
         - { Namespace: "aws:elasticbeanstalk:environment:process:default", OptionName: HealthCheckInterval, Value: "15" }
         # Al sacar una instancia, 20 s para terminar lo que esté en curso (no los 300 por defecto).
-        - { Namespace: "aws:elasticbeanstalk:environment:process:default", OptionName: DeregistrationTimeout, Value: "20" }
+        - { Namespace: "aws:elasticbeanstalk:environment:process:default", OptionName: DeregistrationDelay, Value: "20" }
         # Despliegues
         - { Namespace: "aws:elasticbeanstalk:command", OptionName: DeploymentPolicy, Value: !Ref PoliticaDespliegue }
         - { Namespace: "aws:elasticbeanstalk:command", OptionName: BatchSizeType, Value: Fixed }
@@ -564,7 +567,7 @@ Resources:
           - !Ref AWS::NoValue
         - !If
           - HayAvisosCelular
-          - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: VAPID_SUBJECT, Value: "mailto:familias@eurekalatam.com" }
+          - { Namespace: "aws:elasticbeanstalk:application:environment", OptionName: VAPID_SUBJECT, Value: "mailto:contacto@eurekalatam.com" }
           - !Ref AWS::NoValue
         - !If
           - HayRevisores

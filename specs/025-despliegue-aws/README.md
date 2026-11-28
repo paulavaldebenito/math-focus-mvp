@@ -372,3 +372,38 @@ Nada de esto toca AWS ni la base de desarrollo.
 - [ ] Ensayar una restauración de RDS a un punto en el tiempo.
 - [ ] Alarmas: un presupuesto de AWS Budgets y alarmas de CloudWatch (5xx del ALB, CPU y conexiones
       de RDS, espacio libre) antes de usuarios reales.
+
+## Primer despliegue real (2026-11-27)
+
+En línea en **https://app.eurekalatam.com** (cuenta 034726292734, sa-east-1). Versión `1755b9b`.
+
+Tres arreglos durante el despliegue, ya en la plantilla:
+
+1. **`DeregistrationTimeout` no existe.** La opción correcta del proceso del ALB es `DeregistrationDelay`. Al
+   fallar, el rollback quedó en ROLLBACK_FAILED por la protección de borrado de RDS. La base estaba recién
+   creada y vacía: se desactivó la protección, se borró la pila y se borró la instantánea final.
+   - Ahora cada opción de EB se valida antes con `validate-configuration-settings`, sobre una aplicación
+     temporal que después se borra.
+2. **Plataforma retirada.** La de octubre (v6.12.0) ya no existe y se usa `64bit Amazon Linux 2023 v6.12.4
+   running Node.js 22` (parámetro `PilaPlataformaEb`).
+3. **503 desde la API.** La instancia quedó en sa-east-1c, una zona sin ALB (`Target.NotInUse`). Las
+   instancias ahora usan `SubredesBalanceador`; RDS sigue con `SubredesInstancias`.
+
+Además:
+- `APP_URL`;
+- claves VAPID de producción (secreto `eureka/vapid-privada`, creado con `scripts/claves-avisos-celular.sh`);
+- `VAPID_SUBJECT=mailto:contacto@eurekalatam.com`;
+- `sw.js` sin caché.
+
+DNS en Lovable (Settings → Workspace domains):
+- `api-origen` → ALB;
+- `app` → CloudFront.
+
+**Comprobado:**
+- `/api/health` → `{"ok":true}`; `/api/health/db` → `{"ok":true,"db":"ok"}`;
+- cabeceras HSTS, CSP y X-Frame-Options;
+- el origen directo está bloqueado;
+- recorrido completo en el navegador a 390 px (registro, diagnóstico, práctica con los cuatro juegos,
+  panel y avisos), sin errores de consola ni pedidos fallidos.
+
+En producción quedaron cuentas de prueba `prueba.produccion.*@example.test`.

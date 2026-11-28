@@ -31,7 +31,7 @@ export function pushSenderFromEnv(env: NodeJS.ProcessEnv = process.env): PushSen
   if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) {
     return { provider: "desactivado", publicKey: null, send: async () => "ok" };
   }
-  webpush.setVapidDetails(VAPID_SUBJECT ?? "mailto:familias@eurekalatam.com", VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+  webpush.setVapidDetails(VAPID_SUBJECT ?? "mailto:contacto@eurekalatam.com", VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
   return {
     provider: "webpush",
     publicKey: VAPID_PUBLIC_KEY,
