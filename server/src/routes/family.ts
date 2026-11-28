@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "../db/prisma.js";
 import { requireAuth } from "../auth/session.js";
 import { hashPassword, verifyPassword } from "../auth/password.js";
+import { planFor } from "../billing/service.js";
 import { PASSWORD_MAX_LENGTH } from "../auth/schemas.js";
 
 /**
@@ -44,11 +45,11 @@ export const requireFamilyUnlock: RequestHandler = async (req, res, next) => {
 export const familyRouter = Router();
 
 familyRouter.get("/status", requireAuth, async (req, res) => {
-  const adult = await prisma.adultUser.findUnique({ where: { id: req.session.adultUserId! }, select: { familyPinHash: true, plan: true } });
+  const adult = await prisma.adultUser.findUnique({ where: { id: req.session.adultUserId! }, select: { familyPinHash: true } });
   res.status(200).json({
     hasPin: !!adult?.familyPinHash,
     unlocked: !!req.session.familyUnlockedUntil && req.session.familyUnlockedUntil > Date.now(),
-    plan: adult?.plan ?? "gratis",
+    plan: await planFor(prisma, req.session.adultUserId!),
   });
 });
 

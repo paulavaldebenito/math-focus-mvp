@@ -21,9 +21,10 @@ model AdultUser {
   /// la contraseña. NULL = aún no lo crea: el panel familiar lo pide antes de
   /// abrirse. Separa lo que ve el niño de lo que ve el adulto en la misma app.
   familyPinHash    String?
-  /// Plan de la familia: "familia" (panel completo) o "gratis" (resumen
-  /// básico). Piloto: todos en "familia" hasta habilitar el cobro.
-  plan             String          @default("familia")
+  /// Plan concedido a mano: "familia" (piloto, colegio) o "gratis". Desde specs/033 el plan
+  /// efectivo también sale de una suscripción pagada o de un código (ver domain/billing.ts). Las
+  /// familias creadas antes del cobro quedaron en "familia"; las nuevas parten en "gratis".
+  plan             String          @default("gratis")
   /// Avisos por correo (specs/031). Apagados hasta que la familia los active en su panel.
   /// notifyDailyProgress: el avance del día (solo los días que el niño practicó).
   /// notifyInactivity: un aviso amable cuando el niño lleva 5 días sin practicar.
@@ -42,6 +43,43 @@ model AdultUser {
   teacherNotes     TeacherNote[]
   notifications    NotificationLog[]
   pushSubscriptions PushSubscription[]
+  subscriptions    Subscription[]
+}
+
+/// Suscripción al plan Familia (specs/033). La paga un adulto, nunca el niño. "cancelada" mantiene el
+/// plan hasta currentPeriodEnd; después vuelve a "gratis" sin que haga falta otra acción.
+model Subscription {
+  id               String    @id @default(cuid())
+  adultUserId      String
+  adultUser        AdultUser @relation(fields: [adultUserId], references: [id])
+  /// "mensual" | "anual" | "codigo"
+  cycle            String
+  /// "pendiente" | "activa" | "cancelada"
+  status           String    @default("pendiente")
+  /// "mercadopago" | "simulado" | "codigo"
+  provider         String
+  /// Id de la suscripción en el medio de pago (preapproval de Mercado Pago).
+  providerRef      String?   @unique
+  amountClp        Int
+  /// Código promocional canjeado (en minúsculas). Un código se canjea una vez por familia.
+  promoCode        String?
+  currentPeriodEnd DateTime?
+  cancelledAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@unique([adultUserId, promoCode])
+  @@index([adultUserId])
+}
+
+/// Códigos promocionales (specs/033): días gratis del plan Familia, sin tarjeta. Se guardan en minúsculas.
+model PromoCode {
+  code           String    @id
+  freeDays       Int
+  active         Boolean   @default(true)
+  expiresAt      DateTime?
+  maxRedemptions Int?
+  createdAt      DateTime  @default(now())
 }
 
 /// Celular (o navegador) de la familia donde llegan los avisos (specs/032), con Web Push. Uno por

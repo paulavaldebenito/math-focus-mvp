@@ -292,3 +292,24 @@ export function unsubscribePush(endpoint: string) {
 export function testPush() {
   return api.post<{ delivered: number }>("/api/family/notifications/push/test");
 }
+
+/** Cobro del plan Familia (specs/033). */
+export interface BillingStatus {
+  plan: "familia" | "gratis";
+  subscription: { cycle: "mensual" | "anual" | "codigo"; status: "activa" | "cancelada"; currentPeriodEnd: string; provider: string } | null;
+  prices: { mensual: number; anual: number };
+  /** "mercadopago" | "simulado" (pruebas, sin dinero) | "desactivado" (pagos todavía no habilitados). */
+  provider: string;
+}
+export function getBilling() {
+  return api.get<BillingStatus>("/api/family/billing");
+}
+export function startCheckout(cycle: "mensual" | "anual") {
+  return api.post<{ url: string }>("/api/family/billing/checkout", { cycle });
+}
+export function redeemCode(code: string) {
+  return api.post<BillingStatus>("/api/family/billing/code", { code });
+}
+export function cancelSubscription() {
+  return api.post<BillingStatus>("/api/family/billing/cancel");
+}

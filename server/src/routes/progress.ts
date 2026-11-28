@@ -8,6 +8,7 @@ import { buildWellbeingCross, localDay, skillsToReview } from "../domain/wellbei
 import { homeGameFor } from "../domain/homeGames.js";
 import { EMOTION_GUIDANCE, HARDEST_GUIDANCE, summarizeFeelings, topicProgress } from "../domain/feelings.js";
 import { SOCIAL_GUIDANCE, summarizeSocial } from "../domain/social.js";
+import { planFor } from "../billing/service.js";
 import { weeklySummary } from "../domain/weekly.js";
 
 export const progressRouter = Router({ mergeParams: true });
@@ -128,7 +129,8 @@ progressRouter.get("/", requireAuth, async (req, res) => {
     socialEnabled: child.socialCheckInConsent,
     social: socialSummary,
   });
-  const adult = await prisma.adultUser.findUnique({ where: { id: req.session.adultUserId! }, select: { plan: true } });
+  // Plan efectivo (specs/033): concedido, pagado o por código.
+  const adultPlan = await planFor(prisma, req.session.adultUserId!);
   // Ubicación y repaso de bases de cursos anteriores (specs/020): la familia sí ve el curso de origen.
   const review = await loadChildReview(child.id, child.grade);
 
@@ -152,7 +154,7 @@ progressRouter.get("/", requireAuth, async (req, res) => {
   ).map(({ session, ...d }) => ({ ...d, skill: session.mathSkill }));
 
   res.status(200).json({
-    plan: adult?.plan ?? "gratis",
+    plan: adultPlan,
     week,
     placement: { placedAt: review.placedAt, review: review.nodes },
     social,

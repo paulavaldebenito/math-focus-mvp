@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { familyRouter } from "./routes/family.js";
 import { familyNotificationsRouter, notificationsUnsubscribeRouter } from "./routes/notifications.js";
+import { billingRouter, familyBillingRouter } from "./routes/billing.js";
 import { startNotificationScheduler } from "./notifications/job.js";
 import { mailerFromEnv } from "./notifications/mailer.js";
 import { pushSenderFromEnv } from "./notifications/push.js";
@@ -92,8 +93,10 @@ app.use("/api/sessions/:sessionId/complete", sessionCompleteRouter);
 app.use("/api/children/:childId/home", homeSummaryRouter);
 app.use("/api/children/:childId/skill-path", skillPathRouter);
 app.use("/api/family/notifications", familyNotificationsRouter);
+app.use("/api/family/billing", familyBillingRouter);
 app.use("/api/family", familyRouter);
 app.use("/api/notifications", notificationsUnsubscribeRouter);
+app.use("/api/billing", billingRouter);
 app.use("/api/children/:childId/social-check-in", socialCheckInRouter);
 app.use("/api/children/:childId/social-consent", socialConsentRouter);
 app.use("/api/review", reviewRouter);

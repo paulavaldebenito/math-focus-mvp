@@ -11,14 +11,17 @@ const COPY = {
  * preguntas sociales) los da un adulto: sin el espacio familia desbloqueado, en lugar de los
  * controles se muestra un botón que pide el PIN.
  */
-export function ConsentLock({ unlocked, onRequestUnlock, lang, children }: {
+export function ConsentLock({ unlocked, onRequestUnlock, lang, children, note, button }: {
   unlocked: boolean;
   onRequestUnlock?: () => void;
   lang: Lang;
   children: ReactNode;
+  /** Textos propios (p. ej. pagos, specs/033); por defecto, los de las autorizaciones. */
+  note?: string;
+  button?: string;
 }) {
   if (unlocked || !onRequestUnlock) return <>{children}</>;
-  const c = COPY[lang];
+  const c = { note: note ?? COPY[lang].note, button: button ?? COPY[lang].button };
   return (
     <div className="consent-lock">
       <p className="hint-text">{c.note}</p>

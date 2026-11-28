@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
-import { PlanTeaser, SocialPanel, WeekPanel } from "../components/FamilyWeek.js";
+import { SocialPanel, WeekPanel } from "../components/FamilyWeek.js";
+import { PlanPanel } from "../components/PlanPanel.js";
 import { FamilyEmailPanel } from "../components/FamilyEmailPanel.js";
 import { PlacementPanel } from "../components/PlacementPanel.js";
 import type { ProgressResponse } from "../api/types.js";
@@ -180,7 +181,8 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         <ClassroomLink childId={childId} lang={lang} />
       </ConsentLock>
 
-      {!paid && <PlanTeaser lang={lang} />}
+      {/* Plan Familia (specs/033): estado, pago con Mercado Pago y códigos. */}
+      <PlanPanel lang={lang} unlocked={familyUnlocked} onRequestUnlock={onRequestUnlock} onChanged={() => setReload((n) => n + 1)} />
 
       {paid && errorEntries.length > 0 && (
         <div className="dash-errors">

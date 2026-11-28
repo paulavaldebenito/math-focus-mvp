@@ -65,7 +65,8 @@ describe("Espacio familia con PIN y pregunta social semanal (specs/018)", () => 
     expect((await call("/api/family/pin", "PUT", { pin: "12a4", password })).status).toBe(400);
     expect((await call("/api/family/pin", "PUT", { pin: "2468", password })).status).toBe(204);
     const status = (await (await call("/api/family/status")).json()) as { hasPin: boolean; unlocked: boolean; plan: string };
-    expect(status).toEqual({ hasPin: true, unlocked: true, plan: "familia" });
+    // Desde specs/033 una familia nueva parte en el plan gratis (el Familia se paga o se activa con un código).
+    expect(status).toEqual({ hasPin: true, unlocked: true, plan: "gratis" });
     expect((await call(`/api/children/${childId}/progress`)).status).toBe(200);
   });
 
