@@ -4003,11 +4003,30 @@
   "grade": 1,
   "prompt": {
    "old": "Párate en el número 5 y da 3 saltos hacia adelante. ¿En qué número quedaste?",
-   "new": "Estás en el número 5. Da 3 saltos hacia adelante (cada salto suma 1). ¿En qué número quedas?"
+   "new": "Estás en el 5. Das 3 saltos hacia adelante. Cada salto es de 1. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 5. Da 3 saltos hacia adelante (cada salto suma 1). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "Stand on number 5 and take 3 jumps forward. Which number did you land on?",
-   "new": "You are on number 5. Take 3 jumps forward (each jump adds 1). Which number do you land on?"
+   "new": "You are on 5. You take 3 jumps forward. Each jump moves 1. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 5. Take 3 jumps forward (each jump adds 1). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 5,
+   "legs": [
+    {
+     "step": 1,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4015,11 +4034,30 @@
   "grade": 1,
   "prompt": {
    "old": "Párate en el número 12 y da 4 saltos hacia atrás. ¿En qué número quedaste?",
-   "new": "Estás en el número 12. Da 4 saltos hacia atrás (cada salto resta 1). ¿En qué número quedas?"
+   "new": "Estás en el 12. Das 4 saltos hacia atrás. Cada salto es de 1. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 12. Da 4 saltos hacia atrás (cada salto resta 1). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "Stand on number 12 and take 4 jumps backward. Which number did you land on?",
-   "new": "You are on number 12. Take 4 jumps back (each jump subtracts 1). Which number do you land on?"
+   "new": "You are on 12. You take 4 jumps back. Each jump moves 1. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 12. Take 4 jumps back (each jump subtracts 1). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 12,
+   "legs": [
+    {
+     "step": 1,
+     "count": 4,
+     "back": true
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4027,11 +4065,30 @@
   "grade": 1,
   "prompt": {
    "old": "Estabas parado en el número 20 y diste saltos hacia atrás, de a uno, hasta quedar en el número 6. ¿Cuántos saltos hacia atrás diste?",
-   "new": "Estás en el número 20. Saltas hacia atrás de 1 en 1 (cada salto resta 1). Llegas al 6. ¿Cuántos saltos diste?"
+   "new": "Estás en el 20. Saltas hacia atrás hasta llegar al 6. Cada salto es de 1. ¿Cuántos saltos diste?",
+   "alsoFrom": [
+    "Estás en el número 20. Saltas hacia atrás de 1 en 1 (cada salto resta 1). Llegas al 6. ¿Cuántos saltos diste?"
+   ]
   },
   "promptEn": {
    "old": "You were standing on number 20 and took jumps backward, one at a time, until you landed on number 6. How many jumps backward did you take?",
-   "new": "You are on number 20. You jump back by 1s (each jump subtracts 1). You land on 6. How many jumps did you take?"
+   "new": "You are on 20. You jump back until you reach 6. Each jump moves 1. How many jumps did you take?",
+   "alsoFrom": [
+    "You are on number 20. You jump back by 1s (each jump subtracts 1). You land on 6. How many jumps did you take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 20,
+   "legs": [
+    {
+     "step": 1,
+     "count": null,
+     "back": true
+    }
+   ],
+   "end": 6
   }
  },
  {
@@ -4039,11 +4096,30 @@
   "grade": 1,
   "prompt": {
    "old": "Empiezas en el número 0 y das saltos de 2 en 2. Después de dar 4 saltos, ¿en qué número quedaste?",
-   "new": "Estás en el 0. Das 4 saltos de 2 en 2 (cada salto suma 2). ¿En qué número quedas?"
+   "new": "Estás en el 0. Das 4 saltos hacia adelante. Cada salto es de 2. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 4 saltos de 2 en 2 (cada salto suma 2). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "You start at number 0 and take jumps of 2. After taking 4 jumps, which number did you land on?",
-   "new": "You are on 0. You take 4 jumps by 2s (each jump adds 2). Which number do you land on?"
+   "new": "You are on 0. You take 4 jumps forward. Each jump moves 2. Which number do you land on?",
+   "alsoFrom": [
+    "You are on 0. You take 4 jumps by 2s (each jump adds 2). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 2,
+     "count": 4,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4051,11 +4127,30 @@
   "grade": 1,
   "prompt": {
    "old": "Estás en el número 5 y saltas de 5 en 5 tres veces más. ¿En qué número terminas?",
-   "new": "Estás en el número 5. Das 3 saltos hacia adelante, de 5 en 5 (cada salto suma 5). ¿En qué número terminas?"
+   "new": "Estás en el 5. Das 3 saltos hacia adelante. Cada salto es de 5. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 5. Das 3 saltos hacia adelante, de 5 en 5 (cada salto suma 5). ¿En qué número terminas?"
+   ]
   },
   "promptEn": {
    "old": "You are at number 5 and take 3 more jumps of 5. Which number do you end on?",
-   "new": "You are on number 5. You take 3 jumps forward by 5s (each jump adds 5). Which number do you end on?"
+   "new": "You are on 5. You take 3 jumps forward. Each jump moves 5. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 5. You take 3 jumps forward by 5s (each jump adds 5). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 5,
+   "legs": [
+    {
+     "step": 5,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4063,11 +4158,30 @@
   "grade": 1,
   "prompt": {
    "old": "Un sapito está en el número 20 y da saltos de 2 en 2 hacia atrás. Después de 5 saltos, ¿en qué número quedó?",
-   "new": "Un sapito está en el número 20. Da 5 saltos hacia atrás, de 2 en 2 (cada salto resta 2). ¿En qué número queda?"
+   "new": "Un sapito está en el 20. Da 5 saltos hacia atrás. Cada salto es de 2. ¿En qué número queda?",
+   "alsoFrom": [
+    "Un sapito está en el número 20. Da 5 saltos hacia atrás, de 2 en 2 (cada salto resta 2). ¿En qué número queda?"
+   ]
   },
   "promptEn": {
    "old": "A little frog is at number 20 and takes jumps of 2 backward. After 5 jumps, which number is it on?",
-   "new": "A little frog is on number 20. It takes 5 jumps back by 2s (each jump subtracts 2). Which number is it on?"
+   "new": "A little frog is on 20. It takes 5 jumps back. Each jump moves 2. Which number does it land on?",
+   "alsoFrom": [
+    "A little frog is on number 20. It takes 5 jumps back by 2s (each jump subtracts 2). Which number is it on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🐸",
+   "start": 20,
+   "legs": [
+    {
+     "step": 2,
+     "count": 5,
+     "back": true
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4075,11 +4189,30 @@
   "grade": 1,
   "prompt": {
    "old": "Estás parado en el número 30 y das saltos de 10 en 10 hacia adelante. ¿Cuántos saltos necesitas dar para llegar al número 80?",
-   "new": "Estás en el número 30. Saltas hacia adelante de 10 en 10 (cada salto suma 10). ¿Cuántos saltos necesitas para llegar al 80?"
+   "new": "Estás en el 30. Saltas hacia adelante hasta llegar al 80. Cada salto es de 10. ¿Cuántos saltos das?",
+   "alsoFrom": [
+    "Estás en el número 30. Saltas hacia adelante de 10 en 10 (cada salto suma 10). ¿Cuántos saltos necesitas para llegar al 80?"
+   ]
   },
   "promptEn": {
    "old": "You are standing on number 30 and take jumps of 10 forward. How many jumps do you need to reach number 80?",
-   "new": "You are on number 30. You jump forward by 10s (each jump adds 10). How many jumps do you need to reach 80?"
+   "new": "You are on 30. You jump forward until you reach 80. Each jump moves 10. How many jumps do you take?",
+   "alsoFrom": [
+    "You are on number 30. You jump forward by 10s (each jump adds 10). How many jumps do you need to reach 80?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 30,
+   "legs": [
+    {
+     "step": 10,
+     "count": null,
+     "back": false
+    }
+   ],
+   "end": 80
   }
  },
  {
@@ -4363,11 +4496,17 @@
   "grade": 2,
   "prompt": {
    "old": "Sara cuenta sus saltos de cuerda de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
-   "new": "Sara cuenta sus saltos de cuerda de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+   "new": "Sara salta la cuerda y cuenta de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes del 90?",
+   "alsoFrom": [
+    "Sara cuenta sus saltos de cuerda de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+   ]
   },
   "promptEn": {
    "old": "Sara counts her jump rope skips by 10s starting at 30: 30, 40, 50… What number does she say right before reaching 90?",
-   "new": "Sara counts her jump rope skips by 10s (add 10 each time) starting at 30: 30, 40, 50… What number does she say right before reaching 90?"
+   "new": "Sara jumps rope and counts by 10s from 30: 30, 40, 50… Which number does she say right before 90?",
+   "alsoFrom": [
+    "Sara counts her jump rope skips by 10s (add 10 each time) starting at 30: 30, 40, 50… What number does she say right before reaching 90?"
+   ]
   }
  },
  {
@@ -4555,11 +4694,30 @@
   "grade": 2,
   "prompt": {
    "old": "Estás parado en el número 46 y das 8 saltos hacia adelante, de uno en uno. ¿En qué número quedaste?",
-   "new": "Estás en el número 46. Das 8 saltos hacia adelante, de 1 en 1 (cada salto suma 1). ¿En qué número quedas?"
+   "new": "Estás en el 46. Das 8 saltos hacia adelante. Cada salto es de 1. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 46. Das 8 saltos hacia adelante, de 1 en 1 (cada salto suma 1). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "You are standing on number 46 and take 8 jumps forward, one at a time. Which number did you land on?",
-   "new": "You are on number 46. You take 8 jumps forward by 1s (each jump adds 1). Which number do you land on?"
+   "new": "You are on 46. You take 8 jumps forward. Each jump moves 1. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 46. You take 8 jumps forward by 1s (each jump adds 1). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 46,
+   "legs": [
+    {
+     "step": 1,
+     "count": 8,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4567,11 +4725,30 @@
   "grade": 2,
   "prompt": {
    "old": "Estás parado en el número 72 y das 15 saltos hacia atrás, de uno en uno. ¿En qué número quedaste?",
-   "new": "Estás en el número 72. Das 15 saltos hacia atrás, de 1 en 1 (cada salto resta 1). ¿En qué número quedas?"
+   "new": "Estás en el 72. Das 15 saltos hacia atrás. Cada salto es de 1. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 72. Das 15 saltos hacia atrás, de 1 en 1 (cada salto resta 1). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "You are standing on number 72 and take 15 jumps backward, one at a time. Which number did you land on?",
-   "new": "You are on number 72. You take 15 jumps back by 1s (each jump subtracts 1). Which number do you land on?"
+   "new": "You are on 72. You take 15 jumps back. Each jump moves 1. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 72. You take 15 jumps back by 1s (each jump subtracts 1). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 72,
+   "legs": [
+    {
+     "step": 1,
+     "count": 15,
+     "back": true
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4579,11 +4756,30 @@
   "grade": 2,
   "prompt": {
    "old": "Estabas parado en el número 90 y diste saltos hacia atrás, de a uno, hasta quedar en el número 63. ¿Cuántos saltos hacia atrás diste?",
-   "new": "Estás en el número 90. Saltas hacia atrás de 1 en 1 (cada salto resta 1). Llegas al 63. ¿Cuántos saltos diste?"
+   "new": "Estás en el 90. Saltas hacia atrás hasta llegar al 63. Cada salto es de 1. ¿Cuántos saltos diste?",
+   "alsoFrom": [
+    "Estás en el número 90. Saltas hacia atrás de 1 en 1 (cada salto resta 1). Llegas al 63. ¿Cuántos saltos diste?"
+   ]
   },
   "promptEn": {
    "old": "You were standing on number 90 and took jumps backward, one at a time, until you landed on number 63. How many jumps backward did you take?",
-   "new": "You are on number 90. You jump back by 1s (each jump subtracts 1). You land on 63. How many jumps did you take?"
+   "new": "You are on 90. You jump back until you reach 63. Each jump moves 1. How many jumps did you take?",
+   "alsoFrom": [
+    "You are on number 90. You jump back by 1s (each jump subtracts 1). You land on 63. How many jumps did you take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 90,
+   "legs": [
+    {
+     "step": 1,
+     "count": null,
+     "back": true
+    }
+   ],
+   "end": 63
   }
  },
  {
@@ -4591,11 +4787,30 @@
   "grade": 2,
   "prompt": {
    "old": "Estás parado en el número 34 y das 5 saltos hacia adelante, de 10 en 10. ¿En qué número quedaste?",
-   "new": "Estás en el número 34. Das 5 saltos hacia adelante, de 10 en 10 (cada salto suma 10). ¿En qué número quedas?"
+   "new": "Estás en el 34. Das 5 saltos hacia adelante. Cada salto es de 10. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 34. Das 5 saltos hacia adelante, de 10 en 10 (cada salto suma 10). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "You are standing on number 34 and take 5 jumps forward, by 10s. Which number did you land on?",
-   "new": "You are on number 34. You take 5 jumps forward by 10s (each jump adds 10). Which number do you land on?"
+   "new": "You are on 34. You take 5 jumps forward. Each jump moves 10. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 34. You take 5 jumps forward by 10s (each jump adds 10). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 34,
+   "legs": [
+    {
+     "step": 10,
+     "count": 5,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4603,11 +4818,30 @@
   "grade": 2,
   "prompt": {
    "old": "Estás parado en el número 95 y das 6 saltos hacia atrás, de 5 en 5. ¿En qué número quedaste?",
-   "new": "Estás en el número 95. Das 6 saltos hacia atrás, de 5 en 5 (cada salto resta 5). ¿En qué número quedas?"
+   "new": "Estás en el 95. Das 6 saltos hacia atrás. Cada salto es de 5. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 95. Das 6 saltos hacia atrás, de 5 en 5 (cada salto resta 5). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "You are standing on number 95 and take 6 jumps backward, by 5s. Which number did you land on?",
-   "new": "You are on number 95. You take 6 jumps back by 5s (each jump subtracts 5). Which number do you land on?"
+   "new": "You are on 95. You take 6 jumps back. Each jump moves 5. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 95. You take 6 jumps back by 5s (each jump subtracts 5). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 95,
+   "legs": [
+    {
+     "step": 5,
+     "count": 6,
+     "back": true
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4615,11 +4849,36 @@
   "grade": 2,
   "prompt": {
    "old": "Estás parado en el número 50. Primero das 20 saltos hacia adelante, de uno en uno, y después das 8 saltos hacia atrás, de uno en uno. ¿En qué número terminaste?",
-   "new": "Estás en el número 50. Primero das 20 saltos hacia adelante (cada salto suma 1). Después das 8 saltos hacia atrás (cada salto resta 1). ¿En qué número terminas?"
+   "new": "Estás en el 50. Cada salto es de 1. Primero das 20 saltos hacia adelante. Después das 8 saltos hacia atrás. ¿En qué número terminas?",
+   "alsoFrom": [
+    "Estás en el número 50. Primero das 20 saltos hacia adelante (cada salto suma 1). Después das 8 saltos hacia atrás (cada salto resta 1). ¿En qué número terminas?",
+    "Estás en el 50. Primero das 20 saltos hacia adelante. Después das 8 saltos hacia atrás. Cada salto es de 1. ¿En qué número terminas?"
+   ]
   },
   "promptEn": {
    "old": "You are standing on number 50. First you take 20 jumps forward, one at a time, and then 8 jumps backward, one at a time. Which number did you end on?",
-   "new": "You are on number 50. First you take 20 jumps forward (each jump adds 1). Then you take 8 jumps back (each jump subtracts 1). Which number do you end on?"
+   "new": "You are on 50. Each jump moves 1. First you take 20 jumps forward. Then you take 8 jumps back. Which number do you end on?",
+   "alsoFrom": [
+    "You are on number 50. First you take 20 jumps forward (each jump adds 1). Then you take 8 jumps back (each jump subtracts 1). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 50,
+   "legs": [
+    {
+     "step": 1,
+     "count": 20,
+     "back": false
+    },
+    {
+     "step": 1,
+     "count": 8,
+     "back": true
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4627,11 +4886,30 @@
   "grade": 2,
   "prompt": {
    "old": "Si saltas de 2 en 2 y das 6 saltos partiendo del 0, ¿en qué número quedas?",
-   "new": "Estás en el 0. Das 6 saltos de 2 en 2 (cada salto suma 2). ¿En qué número quedas?"
+   "new": "Estás en el 0. Das 6 saltos hacia adelante. Cada salto es de 2. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 6 saltos de 2 en 2 (cada salto suma 2). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "If you jump by 2s and take 6 jumps starting from 0, which number do you land on?",
-   "new": "You are on 0. You take 6 jumps by 2s (each jump adds 2). Which number do you land on?"
+   "new": "You are on 0. You take 6 jumps forward. Each jump moves 2. Which number do you land on?",
+   "alsoFrom": [
+    "You are on 0. You take 6 jumps by 2s (each jump adds 2). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 2,
+     "count": 6,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4639,11 +4917,30 @@
   "grade": 2,
   "prompt": {
    "old": "Saltas de 5 en 5 y das 4 saltos partiendo del 0. ¿En qué número terminas?",
-   "new": "Estás en el 0. Das 4 saltos de 5 en 5 (cada salto suma 5). ¿En qué número terminas?"
+   "new": "Estás en el 0. Das 4 saltos hacia adelante. Cada salto es de 5. ¿En qué número terminas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 4 saltos de 5 en 5 (cada salto suma 5). ¿En qué número terminas?"
+   ]
   },
   "promptEn": {
    "old": "You jump by 5s and take 4 jumps starting from 0. Which number do you end on?",
-   "new": "You are on 0. You take 4 jumps by 5s (each jump adds 5). Which number do you end on?"
+   "new": "You are on 0. You take 4 jumps forward. Each jump moves 5. Which number do you end on?",
+   "alsoFrom": [
+    "You are on 0. You take 4 jumps by 5s (each jump adds 5). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 5,
+     "count": 4,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4651,11 +4948,30 @@
   "grade": 2,
   "prompt": {
    "old": "Un canguro salta de 10 en 10 desde el número 0. Si da 7 saltos, ¿en qué número queda?",
-   "new": "Un canguro está en el 0. Salta de 10 en 10 (cada salto suma 10). Si da 7 saltos, ¿en qué número queda?"
+   "new": "Un canguro está en el 0. Da 7 saltos hacia adelante. Cada salto es de 10. ¿En qué número queda?",
+   "alsoFrom": [
+    "Un canguro está en el 0. Salta de 10 en 10 (cada salto suma 10). Si da 7 saltos, ¿en qué número queda?"
+   ]
   },
   "promptEn": {
    "old": "A kangaroo jumps by 10s starting from number 0. If it takes 7 jumps, which number is it on?",
-   "new": "A kangaroo is on 0. It jumps by 10s (each jump adds 10). If it takes 7 jumps, which number is it on?"
+   "new": "A kangaroo is on 0. It takes 7 jumps forward. Each jump moves 10. Which number does it land on?",
+   "alsoFrom": [
+    "A kangaroo is on 0. It jumps by 10s (each jump adds 10). If it takes 7 jumps, which number is it on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦘",
+   "start": 0,
+   "legs": [
+    {
+     "step": 10,
+     "count": 7,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4663,11 +4979,30 @@
   "grade": 2,
   "prompt": {
    "old": "Un grillo da saltos de 5 en 5 desde el número 0 y llega justo al número 45. ¿Cuántos saltos dio?",
-   "new": "Un grillo está en el 0. Salta de 5 en 5 (cada salto suma 5). Llega justo al 45. ¿Cuántos saltos dio?"
+   "new": "Un grillo está en el 0. Salta hacia adelante hasta llegar justo al 45. Cada salto es de 5. ¿Cuántos saltos dio?",
+   "alsoFrom": [
+    "Un grillo está en el 0. Salta de 5 en 5 (cada salto suma 5). Llega justo al 45. ¿Cuántos saltos dio?"
+   ]
   },
   "promptEn": {
    "old": "A cricket jumps by 5s from number 0 and lands exactly on number 45. How many jumps did it take?",
-   "new": "A cricket is on 0. It jumps by 5s (each jump adds 5). It lands exactly on 45. How many jumps did it take?"
+   "new": "A cricket is on 0. It jumps forward until it lands exactly on 45. Each jump moves 5. How many jumps did it take?",
+   "alsoFrom": [
+    "A cricket is on 0. It jumps by 5s (each jump adds 5). It lands exactly on 45. How many jumps did it take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦗",
+   "start": 0,
+   "legs": [
+    {
+     "step": 5,
+     "count": null,
+     "back": false
+    }
+   ],
+   "end": 45
   }
  },
  {
@@ -4675,11 +5010,31 @@
   "grade": 2,
   "prompt": {
    "old": "Un canguro bebé da saltos de 2 en 2 metros. Si da 8 saltos, ¿cuántos metros recorrió en total?",
-   "new": "Un canguro bebé salta de 2 en 2 metros (avanza 2 metros en cada salto). Si da 8 saltos, ¿cuántos metros recorre en total?"
+   "new": "Un canguro bebé parte en el 0. Da 8 saltos hacia adelante. En cada salto avanza 2 metros. ¿Cuántos metros avanza en total?",
+   "alsoFrom": [
+    "Un canguro bebé salta de 2 en 2 metros (avanza 2 metros en cada salto). Si da 8 saltos, ¿cuántos metros recorre en total?",
+    "Un canguro bebé da 8 saltos. En cada salto avanza 2 metros. ¿Cuántos metros avanza en total?"
+   ]
   },
   "promptEn": {
    "old": "A baby kangaroo jumps in leaps of 2 meters. If it takes 8 jumps, how many meters did it travel in total?",
-   "new": "A baby kangaroo jumps 2 meters at a time (it moves 2 meters with each jump). If it takes 8 jumps, how many meters does it travel in total?"
+   "new": "A baby kangaroo starts at 0. It takes 8 jumps forward. Each jump moves it 2 meters. How many meters does it move in total?",
+   "alsoFrom": [
+    "A baby kangaroo jumps 2 meters at a time (it moves 2 meters with each jump). If it takes 8 jumps, how many meters does it travel in total?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦘",
+   "start": 0,
+   "legs": [
+    {
+     "step": 2,
+     "count": 8,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4687,11 +5042,36 @@
   "grade": 2,
   "prompt": {
    "old": "Martina da saltos de 5 en 5 empezando en el 0. Después de dar 6 saltos, retrocede 3 saltos más, de 1 en 1. ¿En qué número quedó?",
-   "new": "Martina está en el 0. Da 6 saltos de 5 en 5 (cada salto suma 5). Después da 3 saltos hacia atrás, de 1 en 1 (cada salto resta 1). ¿En qué número queda?"
+   "new": "Martina está en el 0. Primero da 6 saltos hacia adelante. Cada salto es de 5. Después da 3 saltos hacia atrás. Cada salto es de 1. ¿En qué número queda?",
+   "alsoFrom": [
+    "Martina está en el 0. Da 6 saltos de 5 en 5 (cada salto suma 5). Después da 3 saltos hacia atrás, de 1 en 1 (cada salto resta 1). ¿En qué número queda?",
+    "Martina está en el 0. Primero da 6 saltos hacia adelante, y cada salto es de 5. Después da 3 saltos hacia atrás, y cada salto es de 1. ¿En qué número queda?"
+   ]
   },
   "promptEn": {
    "old": "Martina takes jumps of 5, starting at 0. After taking 6 jumps, she steps back 3 more times, one at a time. Which number is she on?",
-   "new": "Martina is on 0. She takes 6 jumps by 5s (each jump adds 5). Then she takes 3 jumps back by 1s (each jump subtracts 1). Which number is she on?"
+   "new": "Martina is on 0. First she takes 6 jumps forward. Each jump moves 5. Then she takes 3 jumps back. Each jump moves 1. Which number does she land on?",
+   "alsoFrom": [
+    "Martina is on 0. She takes 6 jumps by 5s (each jump adds 5). Then she takes 3 jumps back by 1s (each jump subtracts 1). Which number is she on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "👧",
+   "start": 0,
+   "legs": [
+    {
+     "step": 5,
+     "count": 6,
+     "back": false
+    },
+    {
+     "step": 1,
+     "count": 3,
+     "back": true
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4699,11 +5079,30 @@
   "grade": 2,
   "prompt": {
    "old": "Salta de 3 en 3 partiendo del número 0 y da 4 saltos. ¿En qué número quedaste?",
-   "new": "Estás en el 0. Das 4 saltos de 3 en 3 (cada salto suma 3). ¿En qué número quedas?"
+   "new": "Estás en el 0. Das 4 saltos hacia adelante. Cada salto es de 3. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 4 saltos de 3 en 3 (cada salto suma 3). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "Jump by 3s starting at number 0 and take 4 jumps. Which number did you land on?",
-   "new": "You are on 0. You take 4 jumps by 3s (each jump adds 3). Which number do you land on?"
+   "new": "You are on 0. You take 4 jumps forward. Each jump moves 3. Which number do you land on?",
+   "alsoFrom": [
+    "You are on 0. You take 4 jumps by 3s (each jump adds 3). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 3,
+     "count": 4,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4711,11 +5110,30 @@
   "grade": 2,
   "prompt": {
    "old": "Estás parado en el número 6 y sigues saltando de 3 en 3 hacia adelante. Si das 5 saltos más, ¿en qué número terminas?",
-   "new": "Estás en el número 6. Das 5 saltos hacia adelante, de 3 en 3 (cada salto suma 3). ¿En qué número terminas?"
+   "new": "Estás en el 6. Das 5 saltos hacia adelante. Cada salto es de 3. ¿En qué número terminas?",
+   "alsoFrom": [
+    "Estás en el número 6. Das 5 saltos hacia adelante, de 3 en 3 (cada salto suma 3). ¿En qué número terminas?"
+   ]
   },
   "promptEn": {
    "old": "You are standing on number 6 and keep jumping forward by 3s. If you take 5 more jumps, which number do you end on?",
-   "new": "You are on number 6. You take 5 jumps forward by 3s (each jump adds 3). Which number do you end on?"
+   "new": "You are on 6. You take 5 jumps forward. Each jump moves 3. Which number do you end on?",
+   "alsoFrom": [
+    "You are on number 6. You take 5 jumps forward by 3s (each jump adds 3). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 6,
+   "legs": [
+    {
+     "step": 3,
+     "count": 5,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4723,11 +5141,30 @@
   "grade": 2,
   "prompt": {
    "old": "Cuentas hacia atrás de 3 en 3 empezando en el número 21. Si das 4 saltos hacia atrás, ¿en qué número terminas?",
-   "new": "Estás en el número 21. Das 4 saltos hacia atrás, de 3 en 3 (cada salto resta 3). ¿En qué número terminas?"
+   "new": "Estás en el 21. Das 4 saltos hacia atrás. Cada salto es de 3. ¿En qué número terminas?",
+   "alsoFrom": [
+    "Estás en el número 21. Das 4 saltos hacia atrás, de 3 en 3 (cada salto resta 3). ¿En qué número terminas?"
+   ]
   },
   "promptEn": {
    "old": "You count back by 3s starting at number 21. If you take 4 jumps backward, which number do you end on?",
-   "new": "You are on number 21. You take 4 jumps back by 3s (each jump subtracts 3). Which number do you end on?"
+   "new": "You are on 21. You take 4 jumps back. Each jump moves 3. Which number do you end on?",
+   "alsoFrom": [
+    "You are on number 21. You take 4 jumps back by 3s (each jump subtracts 3). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 21,
+   "legs": [
+    {
+     "step": 3,
+     "count": 4,
+     "back": true
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4735,11 +5172,30 @@
   "grade": 2,
   "prompt": {
    "old": "Un canguro da saltos de 4 en 4 partiendo del número 2. Si da 3 saltos hacia adelante, ¿en qué número queda?",
-   "new": "Un canguro está en el número 2. Da 3 saltos hacia adelante, de 4 en 4 (cada salto suma 4). ¿En qué número queda?"
+   "new": "Un canguro está en el 2. Da 3 saltos hacia adelante. Cada salto es de 4. ¿En qué número queda?",
+   "alsoFrom": [
+    "Un canguro está en el número 2. Da 3 saltos hacia adelante, de 4 en 4 (cada salto suma 4). ¿En qué número queda?"
+   ]
   },
   "promptEn": {
    "old": "A kangaroo takes jumps of 4, starting from number 2. If it takes 3 jumps forward, which number does it land on?",
-   "new": "A kangaroo is on number 2. It takes 3 jumps forward by 4s (each jump adds 4). Which number does it land on?"
+   "new": "A kangaroo is on 2. It takes 3 jumps forward. Each jump moves 4. Which number does it land on?",
+   "alsoFrom": [
+    "A kangaroo is on number 2. It takes 3 jumps forward by 4s (each jump adds 4). Which number does it land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦘",
+   "start": 2,
+   "legs": [
+    {
+     "step": 4,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4951,11 +5407,30 @@
   "grade": 3,
   "prompt": {
    "old": "Si saltas de 4 en 4 y das 5 saltos partiendo del 0, ¿en qué número quedas?",
-   "new": "Estás en el 0. Das 5 saltos de 4 en 4 (cada salto suma 4). ¿En qué número quedas?"
+   "new": "Estás en el 0. Das 5 saltos hacia adelante. Cada salto es de 4. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 5 saltos de 4 en 4 (cada salto suma 4). ¿En qué número quedas?"
+   ]
   },
   "promptEn": {
    "old": "If you jump by 4s and take 5 jumps starting from 0, which number do you land on?",
-   "new": "You are on 0. You take 5 jumps by 4s (each jump adds 4). Which number do you land on?"
+   "new": "You are on 0. You take 5 jumps forward. Each jump moves 4. Which number do you land on?",
+   "alsoFrom": [
+    "You are on 0. You take 5 jumps by 4s (each jump adds 4). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 4,
+     "count": 5,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4963,11 +5438,30 @@
   "grade": 3,
   "prompt": {
    "old": "Un canguro da saltos de 6 en 6 desde el número 0. Si da 5 saltos, ¿en qué número queda?",
-   "new": "Un canguro está en el 0. Da 5 saltos de 6 en 6 (cada salto suma 6). ¿En qué número queda?"
+   "new": "Un canguro está en el 0. Da 5 saltos hacia adelante. Cada salto es de 6. ¿En qué número queda?",
+   "alsoFrom": [
+    "Un canguro está en el 0. Da 5 saltos de 6 en 6 (cada salto suma 6). ¿En qué número queda?"
+   ]
   },
   "promptEn": {
    "old": "A kangaroo takes jumps of 6 from number 0. If it takes 5 jumps, which number is it on?",
-   "new": "A kangaroo is on 0. It takes 5 jumps by 6s (each jump adds 6). Which number is it on?"
+   "new": "A kangaroo is on 0. It takes 5 jumps forward. Each jump moves 6. Which number does it land on?",
+   "alsoFrom": [
+    "A kangaroo is on 0. It takes 5 jumps by 6s (each jump adds 6). Which number is it on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦘",
+   "start": 0,
+   "legs": [
+    {
+     "step": 6,
+     "count": 5,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -4975,11 +5469,30 @@
   "grade": 3,
   "prompt": {
    "old": "Un grillo salta de 8 en 8 desde el número 0 y llega justo al número 56. ¿Cuántos saltos dio?",
-   "new": "Un grillo está en el 0. Salta de 8 en 8 (cada salto suma 8). Llega justo al 56. ¿Cuántos saltos dio?"
+   "new": "Un grillo está en el 0. Salta hacia adelante hasta llegar justo al 56. Cada salto es de 8. ¿Cuántos saltos dio?",
+   "alsoFrom": [
+    "Un grillo está en el 0. Salta de 8 en 8 (cada salto suma 8). Llega justo al 56. ¿Cuántos saltos dio?"
+   ]
   },
   "promptEn": {
    "old": "A cricket jumps by 8s from number 0 and lands exactly on number 56. How many jumps did it take?",
-   "new": "A cricket is on 0. It jumps by 8s (each jump adds 8). It lands exactly on 56. How many jumps did it take?"
+   "new": "A cricket is on 0. It jumps forward until it lands exactly on 56. Each jump moves 8. How many jumps did it take?",
+   "alsoFrom": [
+    "A cricket is on 0. It jumps by 8s (each jump adds 8). It lands exactly on 56. How many jumps did it take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦗",
+   "start": 0,
+   "legs": [
+    {
+     "step": 8,
+     "count": null,
+     "back": false
+    }
+   ],
+   "end": 56
   }
  },
  {
@@ -4987,11 +5500,30 @@
   "grade": 3,
   "prompt": {
    "old": "Estás en el número 24 y das saltos hacia atrás de 4 en 4 hasta llegar al 0. ¿Cuántos saltos diste?",
-   "new": "Estás en el número 24. Saltas hacia atrás de 4 en 4 (cada salto resta 4) hasta llegar al 0. ¿Cuántos saltos diste?"
+   "new": "Estás en el 24. Saltas hacia atrás hasta llegar al 0. Cada salto es de 4. ¿Cuántos saltos diste?",
+   "alsoFrom": [
+    "Estás en el número 24. Saltas hacia atrás de 4 en 4 (cada salto resta 4) hasta llegar al 0. ¿Cuántos saltos diste?"
+   ]
   },
   "promptEn": {
    "old": "You are at number 24 and take jumps backward of 4 until you reach 0. How many jumps did you take?",
-   "new": "You are on number 24. You jump back by 4s (each jump subtracts 4) until you reach 0. How many jumps did you take?"
+   "new": "You are on 24. You jump back until you reach 0. Each jump moves 4. How many jumps did you take?",
+   "alsoFrom": [
+    "You are on number 24. You jump back by 4s (each jump subtracts 4) until you reach 0. How many jumps did you take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 24,
+   "legs": [
+    {
+     "step": 4,
+     "count": null,
+     "back": true
+    }
+   ],
+   "end": 0
   }
  },
  {
@@ -4999,11 +5531,30 @@
   "grade": 3,
   "prompt": {
    "old": "Estás en el número 45 y das saltos hacia atrás de 5 en 5 hasta llegar al 0. ¿Cuántos saltos diste?",
-   "new": "Estás en el número 45. Saltas hacia atrás de 5 en 5 (cada salto resta 5) hasta llegar al 0. ¿Cuántos saltos diste?"
+   "new": "Estás en el 45. Saltas hacia atrás hasta llegar al 0. Cada salto es de 5. ¿Cuántos saltos diste?",
+   "alsoFrom": [
+    "Estás en el número 45. Saltas hacia atrás de 5 en 5 (cada salto resta 5) hasta llegar al 0. ¿Cuántos saltos diste?"
+   ]
   },
   "promptEn": {
    "old": "You are at number 45 and take jumps backward of 5 until you reach 0. How many jumps did you take?",
-   "new": "You are on number 45. You jump back by 5s (each jump subtracts 5) until you reach 0. How many jumps did you take?"
+   "new": "You are on 45. You jump back until you reach 0. Each jump moves 5. How many jumps did you take?",
+   "alsoFrom": [
+    "You are on number 45. You jump back by 5s (each jump subtracts 5) until you reach 0. How many jumps did you take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 45,
+   "legs": [
+    {
+     "step": 5,
+     "count": null,
+     "back": true
+    }
+   ],
+   "end": 0
   }
  },
  {
@@ -5011,11 +5562,30 @@
   "grade": 3,
   "prompt": {
    "old": "Un sapo está en el número 63 y quiere llegar al 0 dando saltos hacia atrás, todos del mismo tamaño. Si da exactamente 9 saltos, ¿de cuánto en cuánto salta?",
-   "new": "Un sapo está en el número 63. Quiere llegar al 0 con saltos hacia atrás, todos del mismo tamaño. Da justo 9 saltos. ¿De cuánto en cuánto salta?"
+   "new": "Un sapo está en el 63. Da 9 saltos hacia atrás, todos del mismo tamaño, y llega justo al 0. ¿De cuánto es cada salto?",
+   "alsoFrom": [
+    "Un sapo está en el número 63. Quiere llegar al 0 con saltos hacia atrás, todos del mismo tamaño. Da justo 9 saltos. ¿De cuánto en cuánto salta?"
+   ]
   },
   "promptEn": {
    "old": "A frog is at number 63 and wants to reach 0 by taking jumps backward, all the same size. If it takes exactly 9 jumps, how big is each jump?",
-   "new": "A frog is on number 63. It wants to reach 0 with jumps back, all the same size. It takes exactly 9 jumps. How big is each jump?"
+   "new": "A frog is on 63. It takes 9 jumps back, all the same size, and lands exactly on 0. How big is each jump?",
+   "alsoFrom": [
+    "A frog is on number 63. It wants to reach 0 with jumps back, all the same size. It takes exactly 9 jumps. How big is each jump?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🐸",
+   "start": 63,
+   "legs": [
+    {
+     "step": null,
+     "count": 9,
+     "back": true
+    }
+   ],
+   "end": 0
   }
  },
  {
@@ -5023,11 +5593,17 @@
   "grade": 3,
   "prompt": {
    "old": "Un niño salta de 3 en 3 empezando en el número 2: 2, 5, 8, 11, … Si sigue el mismo patrón, ¿qué número sigue?",
-   "new": "Un niño salta de 3 en 3 (cada salto suma 3), empezando en el número 2: 2, 5, 8, 11, … ¿Qué número sigue?"
+   "new": "Un niño salta de 3 en 3, empezando en el 2: 2, 5, 8, 11… ¿Qué número sigue?",
+   "alsoFrom": [
+    "Un niño salta de 3 en 3 (cada salto suma 3), empezando en el número 2: 2, 5, 8, 11, … ¿Qué número sigue?"
+   ]
   },
   "promptEn": {
    "old": "A boy jumps by 3s starting at number 2: 2, 5, 8, 11, … If he keeps the same pattern, which number comes next?",
-   "new": "A boy jumps by 3s (each jump adds 3), starting at number 2: 2, 5, 8, 11, … Which number comes next?"
+   "new": "A boy jumps by 3s, starting at 2: 2, 5, 8, 11… Which number comes next?",
+   "alsoFrom": [
+    "A boy jumps by 3s (each jump adds 3), starting at number 2: 2, 5, 8, 11, … Which number comes next?"
+   ]
   }
  },
  {
@@ -5143,11 +5719,30 @@
   "grade": 4,
   "prompt": {
    "old": "En una recta numérica partes en 2.000 y avanzas 3 saltos de 1.000. ¿En qué número llegas?",
-   "new": "En una recta numérica partes en el 2.000. Das 3 saltos hacia adelante, de 1.000 en 1.000 (cada salto suma 1.000). ¿A qué número llegas?"
+   "new": "En una recta numérica partes en el 2.000. Das 3 saltos hacia adelante. Cada salto es de 1.000. ¿A qué número llegas?",
+   "alsoFrom": [
+    "En una recta numérica partes en el 2.000. Das 3 saltos hacia adelante, de 1.000 en 1.000 (cada salto suma 1.000). ¿A qué número llegas?"
+   ]
   },
   "promptEn": {
    "old": "On a number line you start at 2,000 and take 3 jumps of 1,000. Which number do you reach?",
-   "new": "On a number line you start at 2,000. You take 3 jumps forward by 1,000s (each jump adds 1,000). Which number do you reach?"
+   "new": "On a number line you start at 2,000. You take 3 jumps forward. Each jump moves 1,000. Which number do you reach?",
+   "alsoFrom": [
+    "On a number line you start at 2,000. You take 3 jumps forward by 1,000s (each jump adds 1,000). Which number do you reach?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 2000,
+   "legs": [
+    {
+     "step": 1000,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
   }
  },
  {
@@ -5155,11 +5750,30 @@
   "grade": 4,
   "prompt": {
    "old": "Una nave de juguete parte en el 2.000 de una recta numérica y avanza 3 saltos de 1.000. ¿En qué número llega?",
-   "new": "Una nave de juguete parte en el 2.000 de una recta numérica. Da 3 saltos hacia adelante, de 1.000 en 1.000 (cada salto suma 1.000). ¿A qué número llega?"
+   "new": "Una nave de juguete parte en el 2.000 de una recta numérica. Da 3 saltos hacia adelante. Cada salto es de 1.000. ¿A qué número llega?",
+   "alsoFrom": [
+    "Una nave de juguete parte en el 2.000 de una recta numérica. Da 3 saltos hacia adelante, de 1.000 en 1.000 (cada salto suma 1.000). ¿A qué número llega?"
+   ]
   },
   "promptEn": {
    "old": "A toy spaceship starts at 2,000 on a number line and takes 3 jumps of 1,000. Which number does it reach?",
-   "new": "A toy spaceship starts at 2,000 on a number line. It takes 3 jumps forward by 1,000s (each jump adds 1,000). Which number does it reach?"
+   "new": "A toy spaceship starts at 2,000 on a number line. It takes 3 jumps forward. Each jump moves 1,000. Which number does it reach?",
+   "alsoFrom": [
+    "A toy spaceship starts at 2,000 on a number line. It takes 3 jumps forward by 1,000s (each jump adds 1,000). Which number does it reach?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🚀",
+   "start": 2000,
+   "legs": [
+    {
+     "step": 1000,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
   }
  }
 ]

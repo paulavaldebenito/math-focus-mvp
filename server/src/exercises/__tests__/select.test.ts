@@ -108,3 +108,15 @@ describe("preferUnseen (sin repetir entre días, specs/031)", () => {
     expect(preferUnseen([], new Map())).toEqual([]);
   });
 });
+
+describe("hasHelpfulVisual: el diagnóstico prefiere preguntas con dibujo (specs/038)", () => {
+  it("emojis, saltos o imagen del banco cuentan; los esquemas que repiten el enunciado no", async () => {
+    const { hasHelpfulVisual } = await import("../select.js");
+    expect(hasHelpfulVisual({ visual: { kind: "takeaway", total: 5, removed: 2 }, image: null })).toBe(true);
+    expect(hasHelpfulVisual({ visual: { kind: "saltos" }, image: null })).toBe(true);
+    expect(hasHelpfulVisual({ visual: null, image: { kind: "pictograph" } })).toBe(true);
+    expect(hasHelpfulVisual({ visual: null, image: { kind: "clocks" } })).toBe(true);
+    expect(hasHelpfulVisual({ visual: null, image: { kind: "part_whole" } })).toBe(false);
+    expect(hasHelpfulVisual({ visual: null, image: null })).toBe(false);
+  });
+});

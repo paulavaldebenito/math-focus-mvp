@@ -2358,3 +2358,45 @@
 .admin-bar { display: inline-block; height: 0.6rem; margin-right: 0.4rem; border-radius: 4px; background: var(--brand); vertical-align: middle; }
 .admin-downloads { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .admin-downloads a { text-decoration: none; }
+
+/* ---------- Saltos en la recta (specs/038): el sapito y sus saltos ---------- */
+.jumps-track {
+  display: flex; align-items: flex-end; justify-content: center; width: 100%; max-width: 26rem; margin: 0.25rem auto 0.5rem;
+  padding: 2.6rem 0.5rem 0.35rem; border-bottom: 4px solid var(--ink-faint); border-radius: 0 0 6px 6px;
+}
+.jumps-track.back { flex-direction: row-reverse; }
+.jumps-stop { position: relative; display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; margin-bottom: -1.05rem; z-index: 1; }
+.jumps-walker { position: absolute; bottom: 100%; font-size: 1.9rem; line-height: 1; margin-bottom: 0.1rem; }
+.jumps-num {
+  min-width: 2.3rem; padding: 0.2rem 0.45rem; border-radius: 10px; text-align: center; font-weight: 700;
+  font-size: var(--text-md); background: var(--surface); border: 3px solid var(--brand); color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.jumps-stop.mid .jumps-num { min-width: 0.9rem; padding: 0.1rem 0.25rem; border-width: 2px; color: var(--brand); }
+.jumps-stop.end.unknown .jumps-num { background: var(--star-bg); border-color: var(--star-dark); color: var(--star-dark); }
+.jumps-arc {
+  position: relative; flex: 1 1 2.4rem; max-width: 3.6rem; min-width: 1.6rem; height: 1.7rem; margin: 0 -0.1rem 0.15rem;
+  border: 3px solid var(--success); border-bottom: none; border-radius: 999px 999px 0 0;
+}
+.jumps-arc.wide { flex: 3 1 8rem; max-width: 12rem; }
+.jumps-arc::after {
+  content: ""; position: absolute; right: -6px; bottom: -3px; border: 6px solid transparent; border-top: 8px solid var(--success); border-bottom: 0;
+}
+.jumps-arc.to-back { border-color: var(--danger, #E5533D); border-bottom: none; }
+.jumps-arc.to-back::after { border-top-color: var(--danger, #E5533D); }
+.jumps-track.back .jumps-arc::after { right: auto; left: -6px; }
+.jumps-arc.wide .jumps-step { text-align: center; line-height: 1.15; }
+.jumps-track:has(.jumps-arc.wide) { padding-top: 3.6rem; }
+.jumps-step {
+  position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 0.1rem; white-space: nowrap;
+  font-weight: 700; font-size: var(--text-sm); color: var(--ink);
+}
+
+/* ---------- Pausas guiadas paso a paso (specs/039) ---------- */
+.cue-breath { display: flex; justify-content: center; align-items: center; height: 7rem; }
+.cue-icon { font-size: 4.5rem; line-height: 1; animation: cue-pop 0.5s ease-out both; }
+@keyframes cue-pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+.cue-label { min-height: 3.2em; font-size: var(--text-lg); font-weight: 700; }
+.cue-progress { display: flex; gap: 0.35rem; justify-content: center; margin-top: 0.4rem; }
+.cue-progress span { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border); }
+.cue-progress span.done { background: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .cue-icon { animation: none; } }

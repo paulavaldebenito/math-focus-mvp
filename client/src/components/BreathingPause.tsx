@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { BreathingExercise } from "../lib/pauses.js";
 import { randomBreathing } from "../lib/pauses.js";
 import type { Lang } from "../lib/i18n.js";
@@ -78,6 +78,15 @@ export function BreathingPause({ lang, companion, onDone, exclude = [] }: Props)
   const exercise: BreathingExercise = useMemo(() => randomBreathing(exclude), []);
   const totalSec = useMemo(() => exercise.phases.reduce((s, p) => s + p, 0), [exercise]);
   const copy = exercise[lang] ?? exercise.es;
+  // Guiado paso a paso (specs/039): la indicación cambia sola en cada fase.
+  const [step, setStep] = useState(0);
+  const guided = !!exercise.stepIcons;
+
+  useEffect(() => {
+    if (!guided || step >= exercise.phases.length - 1) return;
+    const timer = setTimeout(() => setStep((s) => s + 1), exercise.phases[step]! * 1000);
+    return () => clearTimeout(timer);
+  }, [guided, step, exercise.phases]);
 
   useEffect(() => {
     const timer = setTimeout(() => onDone(exercise.key), totalSec * 1000);
@@ -99,7 +108,25 @@ export function BreathingPause({ lang, companion, onDone, exclude = [] }: Props)
         {exercise.visual === "hand" && <HandBreath totalSec={totalSec} />}
         {exercise.visual === "wave" && <WaveBreath totalSec={totalSec} />}
         {exercise.visual === "companion" && <CircleBreath totalSec={totalSec} icon={exercise.icon} />}
-        <p className="pause-label">{copy.labels.join(" · ")}</p>
+        {guided ? (
+          <>
+            <div className="cue-breath" aria-hidden="true">
+              <span className="cue-icon" key={step}>
+                {exercise.stepIcons![step]}
+              </span>
+            </div>
+            <p className="pause-label cue-label" aria-live="polite">
+              {copy.labels[step]}
+            </p>
+            <div className="cue-progress" aria-hidden="true">
+              {exercise.phases.map((_, i) => (
+                <span key={i} className={i <= step ? "done" : undefined} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <p className="pause-label">{copy.labels.join(" · ")}</p>
+        )}
       </div>
     </div>
   );

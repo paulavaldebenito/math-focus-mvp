@@ -22,11 +22,17 @@
 import { readFileSync } from "node:fs";
 import type { PrismaClient } from "../../../src/generated/prisma/client.js";
 
+/** `alsoFrom`: versiones intermedias ya publicadas (p. ej. la de specs/030) que también se reemplazan. */
+type TextChange = { old: string; new: string; alsoFrom?: string[] };
+
 export interface PromptEdit {
   exerciseId: string;
   grade: number;
-  prompt: { old: string; new: string };
-  promptEn: { old: string; new: string };
+  prompt: TextChange;
+  promptEn: TextChange;
+  /** Dibujo que acompaña al enunciado editado (specs/038: el sapito y sus saltos). Se escribe en cada
+   * siembra, porque la siembra base deja `visual` como viene del banco. */
+  visual?: Record<string, unknown>;
   /** Pistas editadas junto al enunciado (p. ej. "del pictograma"). */
   procedureNote?: { old: string; new: string };
   procedureNoteEn?: { old: string; new: string };
@@ -34,6 +40,13 @@ export interface PromptEdit {
    * pasa de 2 a 1 parte: "Leo, 2/4" → "Leo, 1/4"). Por id de alternativa;
    * nunca cambia cuál es la correcta ni su tipo de error. */
   options?: Array<{ optionId: string; label: { old: string; new: string } }>;
+}
+
+/** JSON con las claves ordenadas: Postgres (jsonb) no conserva el orden de las claves. */
+function stableJson(v: unknown): string {
+  return JSON.stringify(v, (_k, val: unknown) =>
+    val && typeof val === "object" && !Array.isArray(val) ? Object.fromEntries(Object.entries(val).sort(([a], [b]) => a.localeCompare(b))) : val,
+  );
 }
 
 export function loadPromptEdits(): PromptEdit[] {
@@ -47,7 +60,7 @@ export async function applyPromptEdits(
   for (const e of loadPromptEdits()) {
     const ex = await prisma.exercise.findUnique({
       where: { id: e.exerciseId },
-      select: { prompt: true, promptEn: true, procedureNote: true, procedureNoteEn: true },
+      select: { prompt: true, promptEn: true, procedureNote: true, procedureNoteEn: true, visual: true },
     });
     if (!ex) {
       report.problems.push(`${e.exerciseId}: no existe (edición de enunciado)`);
@@ -60,15 +73,19 @@ export async function applyPromptEdits(
       if (!change) continue;
       const cur = ex[field];
       if (cur === change.new) report.already += 1;
-      else if (cur === change.old) data[field] = change.new;
+      else if (cur === change.old || (cur !== null && (change as TextChange).alsoFrom?.includes(cur))) data[field] = change.new;
       else if (field in esOf) {
         // El inglés sigue al español: si el campo ES de esta edición está en su texto anterior o en el
         // nuevo, la EN queda la nueva aunque la anterior venga del inglés de aula (BD existentes).
         const es = esOf[field as keyof typeof esOf];
         const esChange = e[es];
-        if (esChange && (ex[es] === esChange.old || ex[es] === esChange.new)) data[field] = change.new;
+        if (esChange && (ex[es] === esChange.old || ex[es] === esChange.new || (esChange as TextChange).alsoFrom?.includes(ex[es]))) data[field] = change.new;
         else report.problems.push(`${e.exerciseId}: ${field} distinto del esperado, no se edita`);
       } else report.problems.push(`${e.exerciseId}: ${field} distinto del esperado, no se edita`);
+    }
+    if (e.visual && stableJson(ex.visual) !== stableJson(e.visual)) {
+      await prisma.exercise.update({ where: { id: e.exerciseId }, data: { visual: e.visual as never } });
+      report.written += 1;
     }
     if (Object.keys(data).length > 0) {
       await prisma.exercise.update({ where: { id: e.exerciseId }, data });

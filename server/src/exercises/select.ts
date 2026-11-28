@@ -81,3 +81,13 @@ export function preferUnseen<T extends { id: string; baseKey: string | null }>(
   const DAY = 24 * 60 * 60 * 1000;
   return pool.filter((e) => lastSeen.get(problemKey(e))!.getTime() < oldest + DAY);
 }
+
+/// Esquemas que solo repiten el enunciado en cajas (specs/036): no cuentan como dibujo que ayude.
+const SCHEMA_IMAGE_KINDS = new Set(["part_whole", "sharing", "repeated_quantity", "components"]);
+
+/// Trae un dibujo que ayuda a pensar: emojis, saltos en la recta, fracciones o una imagen del banco visual.
+export function hasHelpfulVisual(ex: { visual: unknown; image: unknown }): boolean {
+  if (ex.visual) return true;
+  const kind = (ex.image as { kind?: string } | null)?.kind;
+  return !!ex.image && !SCHEMA_IMAGE_KINDS.has(kind ?? "");
+}

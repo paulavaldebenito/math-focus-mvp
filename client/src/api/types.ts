@@ -139,6 +139,23 @@ export type ImageLegend =
  * leen con soltura: dos grupos a combinar (suma), o un grupo del que se
  * quita una cantidad (resta).
  */
+/**
+ * Saltos en la recta (specs/038): quién salta, desde dónde, y cada tramo con su tamaño de salto y cantidad.
+ * Lo desconocido va en null y se dibuja «?»: el número final (end null), cuántos saltos (count null) o de
+ * cuánto es cada salto (step null). Nunca trae la respuesta.
+ */
+export interface JumpsVisual {
+  kind: "saltos";
+  emoji: string;
+  start: number;
+  legs: Array<{ step: number | null; count: number | null; back: boolean }>;
+  end: number | null;
+}
+
+export function isJumpsVisual(visual: unknown): visual is JumpsVisual {
+  return typeof visual === "object" && visual !== null && (visual as { kind?: unknown }).kind === "saltos";
+}
+
 export type ExerciseVisualDescriptor =
   | { kind: "combine"; a: number; b: number; emoji?: string }
   | { kind: "takeaway"; total: number; removed: number; emoji?: string }
@@ -165,7 +182,7 @@ export interface ExercisePublic {
   difficultyLevel?: number;
   options: ExerciseOptionPublic[];
   /** Ausente si el ejercicio todavía no tiene una representación concreta cargada. */
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | null;
   /** Ausente/null si el ejercicio no tiene ilustración — se usa `visual`. */
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /**
@@ -194,7 +211,7 @@ export interface SpotErrorExercisePublic {
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /** La respuesta (incorrecta) que dio el personaje — segura de mostrar. */
   characterAnswerLabel: string;
@@ -243,7 +260,7 @@ export interface FindStepExercisePublic {
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   lines: WorkedStep[];
   characterAnswerLabel: string;
