@@ -2400,3 +2400,31 @@
 .cue-progress span { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border); }
 .cue-progress span.done { background: var(--brand); }
 @media (prefers-reduced-motion: reduce) { .cue-icon { animation: none; } }
+
+/* ---------- Dibujos con emojis para operar (specs/040) ---------- */
+.em-model {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.35rem 0.5rem;
+  width: 100%; max-width: 26rem; margin: 0.25rem auto 0.5rem; padding: 0.6rem; border-radius: 16px;
+  background: var(--surface); border: 2px solid var(--border); font-size: 1.35rem; line-height: 1.2;
+}
+.em-col { flex-direction: column; }
+.em-left { align-items: stretch; }
+.em-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem; }
+.em-qty { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.05rem; max-width: 15rem; }
+.em-qty.loose { max-width: 15.5rem; font-size: 1.15rem; }
+.em-ten { font-size: 1.25rem; }
+.em-group { display: inline-flex; padding: 0.2rem 0.35rem; border: 2px dashed var(--brand); border-radius: 12px; background: var(--brand-bg); }
+.em-pile { display: inline-flex; padding: 0.3rem 0.5rem; border-radius: 14px; background: var(--ground); }
+.em-slot { display: inline-flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.2rem 0.35rem; border: 2px solid var(--border); border-radius: 12px; }
+.em-arrow { font-size: 1rem; }
+.em-op { font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+.em-num { font-weight: 700; font-size: 1.4rem; padding: 0.1rem 0.5rem; border-radius: 10px; border: 3px solid var(--brand); background: var(--surface); }
+.em-ask { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; min-height: 2.2rem; border-radius: 10px; background: var(--star-bg); border: 3px solid var(--star-dark); font-size: 1.2rem; }
+.em-blocks { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.em-blocks-row { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.05rem; max-width: 14rem; font-size: 1.15rem; }
+.em-caption { font-size: var(--text-sm); font-weight: 700; color: var(--ink-soft); }
+.em-labeled { display: grid; grid-template-columns: minmax(4.5rem, auto) 1fr; align-items: center; gap: 0.5rem; }
+.em-label { font-size: var(--text-sm); font-weight: 700; color: var(--ink-soft); text-align: right; }
+.em-labeled .em-qty { justify-content: flex-start; max-width: none; }
+.em-pct-bar, .em-frac { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.05rem; }
+.em-frac { font-size: 1.5rem; }

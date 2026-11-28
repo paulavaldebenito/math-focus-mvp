@@ -5775,5 +5775,89 @@
    ],
    "end": null
   }
+ },
+ {
+  "exerciseId": "cmulu2xjy04uk4crhgm89bvms",
+  "grade": 4,
+  "prompt": {
+   "old": "Un personaje recorre 157 metros en cada mapa. ¿Cuántos metros recorre en 6 mapas?",
+   "new": "Un personaje recorre 157 metros en cada mapa. ¿Cuántos metros recorre en 6 mapas?"
+  },
+  "promptEn": {
+   "old": "A character travels 157 meters on each map. How many meters does he travel on 6 maps?",
+   "new": "A character travels 157 meters on each map. How many meters does he travel on 6 maps?"
+  },
+  "options": [
+   {
+    "optionId": "cmulu2xjz04ul4crhsleylas6",
+    "label": {
+     "old": "942 km",
+     "new": "942 metros"
+    }
+   },
+   {
+    "optionId": "cmulu2xjz04um4crh04759d69",
+    "label": {
+     "old": "602 km",
+     "new": "602 metros"
+    }
+   },
+   {
+    "optionId": "cmulu2xjz04un4crhnhiv6ga2",
+    "label": {
+     "old": "163 km",
+     "new": "163 metros"
+    }
+   },
+   {
+    "optionId": "cmulu2xjz04uo4crh5nrve8w6",
+    "label": {
+     "old": "952 km",
+     "new": "952 metros"
+    }
+   }
+  ]
+ },
+ {
+  "exerciseId": "cmulu2xol04za4crh62w5ykub",
+  "grade": 4,
+  "prompt": {
+   "old": "Un mapa de 78 unidades de largo se divide en 6 zonas iguales. ¿Cuántas unidades mide cada zona?",
+   "new": "Un mapa de 78 unidades de largo se divide en 6 zonas iguales. ¿Cuántas unidades mide cada zona?"
+  },
+  "promptEn": {
+   "old": "A 78-unit long map is divided into 6 equal zones. How many units long is each zone?",
+   "new": "A 78-unit long map is divided into 6 equal zones. How many units long is each zone?"
+  },
+  "options": [
+   {
+    "optionId": "cmulu2xom04zb4crhllpuso99",
+    "label": {
+     "old": "13 cm",
+     "new": "13 unidades"
+    }
+   },
+   {
+    "optionId": "cmulu2xom04zc4crhsnacgdn7",
+    "label": {
+     "old": "84 cm",
+     "new": "84 unidades"
+    }
+   },
+   {
+    "optionId": "cmulu2xom04zd4crhymjclluh",
+    "label": {
+     "old": "12 cm",
+     "new": "12 unidades"
+    }
+   },
+   {
+    "optionId": "cmulu2xom04ze4crhm0kfa8bc",
+    "label": {
+     "old": "14 cm",
+     "new": "14 unidades"
+    }
+   }
+  ]
  }
 ]

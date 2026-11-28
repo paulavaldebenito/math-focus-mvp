@@ -1,0 +1,6349 @@
+[
+ {
+  "exerciseId": "cmtsx18t20093ftrht45iw6us",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana tiene 8 stickers y Pedro tiene 13. ¿Quién tiene más?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmtsx18t70096ftrhfwed0kkt",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás tiene 16 lápices y Sofía tiene 9. ¿Quién tiene menos lápices?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmtsx18td0099ftrhn4c7jh3t",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Camila leyó 12 páginas y Beto leyó 19. ¿Quién leyó más páginas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🔵",
+    "label": {
+     "es": "Camila",
+     "en": "Camila"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🟠",
+    "label": {
+     "es": "Beto",
+     "en": "Beto"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmtsx18th009cftrhlee0rrmr",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "En el jardín hay 6 flores rojas y 14 flores amarillas. ¿Hay más flores rojas o amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 6,
+    "emoji": "🔴",
+    "label": {
+     "es": "flores rojas",
+     "en": "red flowers"
+    }
+   },
+   "b": {
+    "n": 14,
+    "emoji": "🟡",
+    "label": {
+     "es": "flores amarillas",
+     "en": "yellow flowers"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t7c00oa4crheo78zylb",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana tiene 8 tarjetas de jugadores y Pedro tiene 13. ¿Quién tiene más tarjetas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t7g00od4crh3nhtllax",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás tiene 16 láminas de un álbum de fútbol y Sofía tiene 9. ¿Quién tiene menos láminas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t7l00og4crhk162y5w4",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Camila dio 12 pases y Beto dio 19 pases en el recreo. ¿Quién dio más pases?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🔵",
+    "label": {
+     "es": "Camila",
+     "en": "Camila"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🟠",
+    "label": {
+     "es": "Beto",
+     "en": "Beto"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t7q00oj4crhftvz37xj",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "En el camarín hay 6 camisetas rojas y 14 camisetas amarillas. ¿Hay más camisetas rojas o amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 6,
+    "emoji": "🔴",
+    "label": {
+     "es": "camisetas rojas",
+     "en": "red jerseys"
+    }
+   },
+   "b": {
+    "n": 14,
+    "emoji": "🟡",
+    "label": {
+     "es": "camisetas amarillas",
+     "en": "yellow jerseys"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t8v00pc4crh9lsv8urx",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana tiene 8 peces en su pecera y Pedro tiene 13 peces en la suya. ¿Quién tiene más peces?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9700pl4crhtnaih4ye",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "En el jardín de mariposas hay 6 mariposas rojas y 14 mariposas amarillas. ¿Hay más mariposas rojas o amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 6,
+    "emoji": "🔴",
+    "label": {
+     "es": "mariposas rojas",
+     "en": "red butterflies"
+    }
+   },
+   "b": {
+    "n": 14,
+    "emoji": "🟡",
+    "label": {
+     "es": "mariposas amarillas",
+     "en": "yellow butterflies"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9b00po4crh7tfl7aph",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana ensayó 8 canciones y Pedro ensayó 13. ¿Quién ensayó más canciones?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9f00pr4crh0p1jgr66",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás tiene 16 púas de guitarra y Sofía tiene 9. ¿Quién tiene menos púas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9l00pu4crh708t9v0m",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Camila practicó 12 minutos de flauta y Beto practicó 19 minutos. ¿Quién practicó más minutos?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🔵",
+    "label": {
+     "es": "Camila",
+     "en": "Camila"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🟠",
+    "label": {
+     "es": "Beto",
+     "en": "Beto"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9q00px4crhh088xi6r",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "En la sala hay 6 guitarras rojas y 14 guitarras amarillas. ¿Hay más guitarras rojas o amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 6,
+    "emoji": "🔴",
+    "label": {
+     "es": "guitarras rojas",
+     "en": "red guitars"
+    }
+   },
+   "b": {
+    "n": 14,
+    "emoji": "🟡",
+    "label": {
+     "es": "guitarras amarillas",
+     "en": "yellow guitars"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2taa00qc4crhzzcsyc3f",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana armó 8 cohetes de cartón y Pedro armó 13. ¿Quién armó más cohetes?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tae00qf4crh2a4q2sob",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás dibujó 16 estrellas y Sofía dibujó 9. ¿Quién dibujó menos estrellas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2taj00qi4crh3ie6wjpf",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Camila contó 12 estrellas con su telescopio y Beto contó 19. ¿Quién contó más estrellas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🔵",
+    "label": {
+     "es": "Camila",
+     "en": "Camila"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🟠",
+    "label": {
+     "es": "Beto",
+     "en": "Beto"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tan00ql4crhka3gni80",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "En un mapa del cielo hay 6 estrellas rojas y 14 estrellas amarillas. ¿Hay más estrellas rojas o amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 6,
+    "emoji": "🔴",
+    "label": {
+     "es": "estrellas rojas",
+     "en": "red stars"
+    }
+   },
+   "b": {
+    "n": 14,
+    "emoji": "🟡",
+    "label": {
+     "es": "estrellas amarillas",
+     "en": "yellow stars"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tbq00re4crha6tw4594",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana encontró 8 huellas de dinosaurio y Pedro encontró 13. ¿Quién encontró más?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tbu00rh4crhp5dw41ge",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás tiene 16 dinosaurios de juguete y Sofía tiene 9. ¿Quién tiene menos dinosaurios?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tbz00rk4crhmur2yq3m",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Camila leyó 12 páginas de un libro de fósiles y Beto leyó 19. ¿Quién leyó más páginas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🔵",
+    "label": {
+     "es": "Camila",
+     "en": "Camila"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🟠",
+    "label": {
+     "es": "Beto",
+     "en": "Beto"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2td700s64crhj5vdhggf",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana horneó 8 galletas y Pedro horneó 13 galletas. ¿Quién horneó más?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tdc00s94crh8thvitf4",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás preparó 16 cupcakes y Sofía preparó 9 cupcakes. ¿Quién preparó menos cupcakes?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tdf00sc4crh942ta5t4",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Camila decoró 12 galletas y Beto decoró 19 galletas. ¿Quién decoró más galletas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🔵",
+    "label": {
+     "es": "Camila",
+     "en": "Camila"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🟠",
+    "label": {
+     "es": "Beto",
+     "en": "Beto"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tdk00sf4crhkey2bihf",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Para una tarta hay 6 manzanas rojas y 14 manzanas amarillas. ¿Hay más manzanas rojas o amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 6,
+    "emoji": "🔴",
+    "label": {
+     "es": "manzanas rojas",
+     "en": "red apples"
+    }
+   },
+   "b": {
+    "n": 14,
+    "emoji": "🟡",
+    "label": {
+     "es": "manzanas amarillas",
+     "en": "yellow apples"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2te900sy4crhkk2mpdcb",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana juntó 8 conchitas y Pedro juntó 13. ¿Quién juntó más?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2ted00t14crh51pqdvj5",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás plantó 16 semillas y Sofía plantó 9. ¿Quién plantó menos semillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tei00t44crh1b35qzi8",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Al lado del sendero hay 6 flores rojas y 14 flores amarillas. ¿Hay más flores rojas o amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 6,
+    "emoji": "🔴",
+    "label": {
+     "es": "flores rojas",
+     "en": "red flowers"
+    }
+   },
+   "b": {
+    "n": 14,
+    "emoji": "🟡",
+    "label": {
+     "es": "flores amarillas",
+     "en": "yellow flowers"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tel00t74crhgpkvo23w",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás tiene 16 pelotas de tenis de mesa y Sofía tiene 9. ¿Quién tiene menos pelotas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2teq00ta4crh71clgzw9",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "En el gimnasio hay 6 pelotas rojas y 14 pelotas amarillas. ¿Hay más pelotas rojas o amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 6,
+    "emoji": "🔴",
+    "label": {
+     "es": "pelotas rojas",
+     "en": "red balls"
+    }
+   },
+   "b": {
+    "n": 14,
+    "emoji": "🟡",
+    "label": {
+     "es": "pelotas amarillas",
+     "en": "yellow balls"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tev00td4crhsk98b23g",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Ana tiene 8 autitos de juguete y Pedro tiene 13. ¿Quién tiene más autitos?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🔵",
+    "label": {
+     "es": "Ana",
+     "en": "Ana"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🟠",
+    "label": {
+     "es": "Pedro",
+     "en": "Pedro"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tf100tg4crhr4mmanyw",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Tomás tiene 16 buses de juguete y Sofía tiene 9. ¿Quién tiene menos buses?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "🔵",
+    "label": {
+     "es": "Tomás",
+     "en": "Tomás"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "🟠",
+    "label": {
+     "es": "Sofía",
+     "en": "Sofía"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tf400tj4crha1kk57v4",
+  "grade": 1,
+  "oa": "MA01 OA04",
+  "prompt": "Camila contó 12 trenes y Beto contó 19 trenes desde el puente. ¿Quién contó más trenes?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🔵",
+    "label": {
+     "es": "Camila",
+     "en": "Camila"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🟠",
+    "label": {
+     "es": "Beto",
+     "en": "Beto"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmuli7i0x001t6krhjv4vtmvm",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "¿Cuánto le falta a 5 para llegar a 8?",
+  "visual": {
+   "kind": "faltante",
+   "known": 5,
+   "total": 8,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmuli7i23002n6krhhnfwfxws",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 15 fichas: 8 son rojas y las demás son azules. ¿Cuántas fichas son azules?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmuli7i2r002x6krht3ui493f",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana tiene 9 galletas. Le regala algunas a su hermano y se queda con 4. ¿Cuántas galletas regaló?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmuli7i3900326krhrzngzs94",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En un bus viajan 18 personas. 11 son adultos y las demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmuli7i3d00376krh7kdezsjs",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere juntar 20 figuritas para llenar su álbum. Ya tiene 12. ¿Cuántas le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tln00zg4crhuq4wy3qz",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 15 camisetas: 8 son rojas y las demás son azules. ¿Cuántas camisetas son azules?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tls00zl4crhco6gnv5c",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana tiene 9 pelotas de entrenamiento. Presta algunas a otro equipo y se queda con 4. ¿Cuántas pelotas prestó?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tlw00zq4crh63rcof8b",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En el bus del equipo viajan 18 personas. 11 son adultos y las demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tm200zv4crhmpzwkqpf",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere juntar 20 láminas para llenar su álbum de fútbol. Ya tiene 12. ¿Cuántas le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tm501004crheon8i8sc",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Un cuidador tiene 5 peces y quiere tener 8. ¿Cuántos peces le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 5,
+   "total": 8,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tma01054crhg8gostzx",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 9 aves: 5 están en el árbol y las demás están en el suelo. ¿Cuántas aves están en el suelo?",
+  "visual": {
+   "kind": "faltante",
+   "known": 5,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tmd010a4crhk5jv4g82",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 12 patos: 10 están en el agua y los demás están en la orilla. ¿Cuántos patos están en la orilla?",
+  "visual": {
+   "kind": "faltante",
+   "known": 10,
+   "total": 12,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tmh010f4crh1mcwmcyg",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 15 animales en la granja: 8 son gallinas y los demás son patos. ¿Cuántos patos hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tmm010k4crh69pxwaxx",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana tiene 9 zanahorias para sus conejos. Les da algunas y se queda con 4. ¿Cuántas zanahorias les dio?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tmq010p4crhllrp1d7c",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En un zoológico hay 18 monos. 11 son adultos y los demás son crías. ¿Cuántas crías hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tmw010u4crhtter0afp",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere tener 20 peces en su acuario grande. Ya tiene 12. ¿Cuántos peces le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tmz010z4crh7ow5zha3",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "La melodía tiene 8 notas y Ema ya tocó 5. ¿Cuántas notas le faltan por tocar?",
+  "visual": {
+   "kind": "faltante",
+   "known": 5,
+   "total": 8,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tn401144crh97v3a61q",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En la banda hay 15 instrumentos: 8 son de cuerdas y los demás son de viento. ¿Cuántos son de viento?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tn801194crhetahqf4u",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana tiene 9 cascabeles. Le regala algunos a su hermano y se queda con 4. ¿Cuántos cascabeles regaló?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tnc011e4crhabet61t2",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En el concierto del colegio hay 18 personas en el público. 11 son adultos y las demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tng011j4crhgmap2u2w",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere reunir 20 instrumentos para la banda del curso. Ya tiene 12. ¿Cuántos le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tnl011o4crhqvuq36qn",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Tienes 5 estrellas y necesitas 8 para desbloquear un nivel. ¿Cuántas estrellas te faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 5,
+   "total": 8,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tnq011t4crhw6nw2fra",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Un puzle del juego tiene 15 piezas: 8 son rojas y las demás son azules. ¿Cuántas piezas son azules?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tnw011y4crh70dmwjmw",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Valentina tiene 9 gemas. Le regala algunas a su hermano y se queda con 4. ¿Cuántas gemas regaló?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2to001234crhh09io1dx",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En un torneo amistoso juegan 18 personas. 11 usan control y las demás usan teclado. ¿Cuántas personas usan teclado?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2to401284crhbknwjt5q",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Isidora necesita 20 monedas para comprar un accesorio en la tienda del juego. Ya tiene 12. ¿Cuántas monedas le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2to9012d4crho44nsvas",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En un mapa estelar hay 15 estrellas: 8 son rojas y las demás son azules. ¿Cuántas estrellas son azules?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tod012i4crhn944bxet",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana tiene 9 stickers de planetas. Le regala algunos a su hermano y se queda con 4. ¿Cuántos stickers regaló?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2toi012n4crh8mua5wt7",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En una nave espacial de un cuento viajan 18 pasajeros. 11 son adultos y los demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tol012s4crhh04mk36i",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere juntar 20 láminas de planetas y estrellas para llenar su álbum del espacio. Ya tiene 12. ¿Cuántas le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2top012x4crhx3n5dwbk",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 15 huevos en el nido: 8 son grandes y los demás son chicos. ¿Cuántos huevos son chicos?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tov01324crht3t6100p",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Una dinomamá tenía 9 hojas. Le regaló algunas a su cría y se quedó con 4. ¿Cuántas hojas regaló?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2toz01374crhxcminm2w",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En un bus al museo de dinosaurios viajan 18 personas. 11 son adultos y las demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tp4013c4crhb8eqozhm",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere juntar 20 figuritas de dinosaurios para llenar su álbum. Ya tiene 12. ¿Cuántas le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tp7013h4crhs6xgo0pg",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 15 cupcakes: 8 tienen glaseado rojo y los demás tienen glaseado azul. ¿Cuántos cupcakes tienen glaseado azul?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tpc013m4crh3j39gfh1",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana preparó 9 galletas con su abuelo. Le regala algunas a su hermano y se queda con 4. ¿Cuántas galletas regaló?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tpg013r4crhxqc14inv",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En la feria de pasteles hay 18 personas en la fila. 11 son adultos y las demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tpl013w4crhnm4ijti8",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere armar una caja con 20 galletas para la feria. Ya tiene 12 listas. ¿Cuántas galletas le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tpp01414crh9uwie02a",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Tienes 5 conchitas y quieres juntar 8. ¿Cuántas conchitas te faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 5,
+   "total": 8,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tpt01464crhbgfgcm5c",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 9 flores en total: 5 son rojas y las demás son amarillas. ¿Cuántas flores son amarillas?",
+  "visual": {
+   "kind": "faltante",
+   "known": 5,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tpy014b4crhf2jwtl2a",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 15 flores en el jardín: 8 son rojas y las demás son amarillas. ¿Cuántas flores son amarillas?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tq2014g4crh10zw82d7",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana tiene 9 semillas de girasol. Planta algunas en el huerto y se queda con 4. ¿Cuántas semillas plantó?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tq7014l4crhby11tnt4",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En una excursión al bosque van 18 personas. 11 son adultos y las demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tqb014q4crhm0yd2l9k",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere plantar 20 lechugas en su huerto. Ya plantó 12. ¿Cuántas le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tqg014v4crh4wvl650w",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 15 pelotas en el gimnasio: 8 son de vóleibol y las demás son de básquetbol. ¿Cuántas pelotas son de básquetbol?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tqj01504crhsxz02mna",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana tiene 9 cintas de gimnasia. Le presta algunas a una compañera y se queda con 4. ¿Cuántas cintas prestó?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tqn01554crh64qvboo2",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En un bus del club deportivo viajan 18 personas. 11 son adultos y las demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tqu015a4crhy86nw0xp",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere juntar 20 stickers de deportes para llenar su álbum. Ya tiene 12. ¿Cuántos le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tqy015f4crhhqwr89ys",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Hay 15 autitos: 8 son rojos y los demás son azules. ¿Cuántos autitos son azules?",
+  "visual": {
+   "kind": "faltante",
+   "known": 8,
+   "total": 15,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tr3015k4crhcrahw3o1",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Ana tenía 9 autitos de juguete. Le prestó algunos a su hermano y se quedó con 4. ¿Cuántos autitos prestó?",
+  "visual": {
+   "kind": "faltante",
+   "known": 4,
+   "total": 9,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tr6015p4crh7vno9ux7",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "En un metro viajan 18 pasajeros. 11 son adultos y los demás son niños. ¿Cuántos niños hay?",
+  "visual": {
+   "kind": "faltante",
+   "known": 11,
+   "total": 18,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmulu2trb015u4crhrhi3ej85",
+  "grade": 1,
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere juntar 20 autitos de juguete para llenar su estante. Ya tiene 12. ¿Cuántos le faltan?",
+  "visual": {
+   "kind": "faltante",
+   "known": 12,
+   "total": 20,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmun91ezv000itwrhhjjrf9sd",
+  "grade": 1,
+  "oa": "MA01 OA09",
+  "prompt": "Da 6 palmadas y después 5 palmadas más. ¿Cuántas palmadas diste en total?",
+  "visual": {
+   "kind": "combine",
+   "a": 6,
+   "b": 5,
+   "emoji": "🔵"
+  }
+ },
+ {
+  "exerciseId": "cmuli7icy00aa6krhm9wtutbl",
+  "grade": 2,
+  "oa": "MA02 OA07",
+  "prompt": "¿Qué número es 50 + 7?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    50,
+    7
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2unu020w4crhr0t05dj8",
+  "grade": 2,
+  "oa": "MA02 OA09",
+  "prompt": "Había 76 jugadores conectados a un torneo en línea y 32 se desconectaron. ¿Cuántos jugadores quedan conectados?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    76,
+    32
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmun91g7y001mtwrhc74rlef5",
+  "grade": 2,
+  "oa": "MA02 OA09",
+  "prompt": "Da 24 palmadas y después 18 palmadas más. ¿Cuántas palmadas diste en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    24,
+    18
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmuli7idw00ba6krhb27uilwr",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "¿Cuánto es 6 × 2?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 6,
+   "each": 2,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ie100bf6krhb9wp8hnr",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "¿Cuánto es 3 × 5?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 3,
+   "each": 5,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ie600bk6krhwuxjkm4r",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "¿Cuánto es 7 × 10?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    10,
+    7
+   ],
+   "op": "×"
+  }
+ },
+ {
+  "exerciseId": "cmuli7iec00bp6krh5d752tx8",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "¿Cuánto es 9 × 2?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 9,
+   "each": 2,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7if600cj6krhliivoiv3",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "En el kiosco, cada helado cuesta $10. Si compras 6 helados, ¿cuánto pagas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    10,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2uy802ac4crhj8e283ft",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "En el kiosco del club, cada botella de agua cuesta $10. Si compras 6 botellas, ¿cuánto pagas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    10,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2uzr02c54crha5cry020",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "En el coro hay 2 filas con 6 niños cada una. ¿Cuántos niños hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 2,
+   "each": 6,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2uzv02ca4crhk1zac3na",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "Cada tambor se toca con 2 baquetas. ¿Cuántas baquetas se necesitan para 7 tambores?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 2,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v0a02cp4crhhx7ql3ms",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "En el concierto del colegio, cada entrada cuesta $10. Si compras 6 entradas, ¿cuánto pagas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    10,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2v1l02dt4crhpwvo5cx8",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "En la tienda del museo del espacio, cada cohete de juguete cuesta $10. Si compras 6 cohetes, ¿cuánto pagas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    10,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2v2l02ex4crhu5ripdbo",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "Hay 6 bandejas con 2 galletas cada una. ¿Cuántas galletas hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 6,
+   "each": 2,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v2q02f24crhlww981ts",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "Hay 3 cajas con 5 alfajores cada una. ¿Cuántos alfajores hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 3,
+   "each": 5,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v2v02f74crhw1l1oxk6",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "Hay 7 bandejas con 10 empanadas cada una. ¿Cuántas empanadas hay en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    10,
+    7
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2v3g02fw4crhcztlyriu",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "En la feria, cada cupcake cuesta $10. Si compras 6 cupcakes, ¿cuánto pagas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    10,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2v3t02gb4crhup4lol3u",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "Hay 2 baldes con 6 pescados cada uno. ¿Cuántos pescados hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 2,
+   "each": 6,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v3y02gg4crhx5gt0852",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "Hay 5 macetas con 3 flores cada una. ¿Cuántas flores hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 5,
+   "each": 3,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v4202gl4crh7qkmz7fj",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "Hay 10 filas con 7 lechugas cada una en el huerto. ¿Cuántas lechugas hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 10,
+   "each": 7,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v4702gq4crhzuea1fjm",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "Hay 2 ramas con 9 hojas cada una. ¿Cuántas hojas hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 2,
+   "each": 9,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v5102hp4crh8e6hc0lg",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "En una carrera de ciclismo escolar, cada bicicleta tiene 2 ruedas. ¿Cuántas ruedas hay en 7 bicicletas?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 2,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v5802hz4crh7ypnaq93",
+  "grade": 2,
+  "oa": "MA02 OA11",
+  "prompt": "En el kiosco del gimnasio, cada jugo cuesta $10. Si compras 6 jugos, ¿cuánto pagas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    10,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmuli7inq00l66krhh9rvvhg7",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "¿Cuánto es 243 + 125?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    243,
+    125
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmuli7inu00lb6krh4ekeat8q",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "¿Cuánto es 685 − 243?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    685,
+    243
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmuli7io000lg6krhzm96p75l",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "¿Cuánto es 512 + 346?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    512,
+    346
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmuli7io500ll6krhcw7wx09b",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "¿Cuánto es 258 + 167?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    258,
+    167
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ioa00lq6krhbqkvv7so",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "¿Cuánto es 346 + 289?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    346,
+    289
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ioe00lv6krh3k9yvfwk",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "¿Cuánto es 604 − 278?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    604,
+    278
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ioi00m06krhjfxng2yf",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "¿Cuánto es 452 − 187?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    452,
+    187
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ion00m56krhh7r08ys0",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En la feria del colegio se vendieron 385 bebidas el sábado y 279 el domingo. ¿Cuántas bebidas se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ior00ma6krhiaw48jww",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una biblioteca tenía 800 libros y prestó 356. ¿Cuántos libros quedan en la biblioteca?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w1k03d84crh33up0g54",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En el campeonato escolar se vendieron 385 entradas el sábado y 279 el domingo. ¿Cuántas entradas se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w1o03dd4crhqq44wm6m",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una tienda deportiva tenía 800 balones y vendió 356. ¿Cuántos balones quedan en la tienda?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w2003ds4crh7295t3sy",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En un zoológico entraron 385 personas el sábado y 279 el domingo. ¿Cuántas personas entraron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w2a03dx4crh70orf1t8",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una granja tenía 800 huevos y vendió 356. ¿Cuántos huevos quedan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w2i03e74crhf6e1c0oy",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En el festival de música del colegio se vendieron 385 entradas el sábado y 279 el domingo. ¿Cuántas entradas se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w2o03ec4crhbwex1ttv",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "La biblioteca de música tenía 800 partituras y prestó 356. ¿Cuántas partituras quedan en la biblioteca?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w3103er4crh1gag0mtv",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Un jugador gana 243 monedas en un nivel y 125 monedas en otro. ¿Cuántas monedas gana en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    243,
+    125
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w3403ew4crhus8g4m4a",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En un torneo en línea jugaron 385 partidas el sábado y 279 el domingo. ¿Cuántas partidas se jugaron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w3e03f64crh1s7wsb04",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En la feria de ciencias del colegio se vendieron 385 entradas al planetario el sábado y 279 el domingo. ¿Cuántas entradas se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w3k03fb4crhxlop00r6",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una nave de carga tenía 800 paquetes de comida y se usaron 356 en la misión. ¿Cuántos paquetes quedan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w3s03fl4crhxmvwglyk",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En el museo de dinosaurios entraron 385 visitantes el sábado y 279 el domingo. ¿Cuántas personas entraron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w3w03fq4crhbhj2ll4d",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "El museo tenía 800 fósiles en la bodega y prestó 356 a otro museo. ¿Cuántos fósiles quedan en la bodega?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w4503g04crh9xp9sh2b",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En una pastelería se vendieron 243 galletas el sábado y 125 galletas el domingo. ¿Cuántas galletas se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    243,
+    125
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w4a03g54crhmyhc19d9",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una panadería tenía 685 marraquetas y vendió 243. ¿Cuántas marraquetas quedan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    685,
+    243
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w4f03ga4crho54tipgc",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Para la feria se hicieron 512 galletas de avena y 346 galletas de chocolate. ¿Cuántas galletas hay en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    512,
+    346
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w4j03gf4crhty0hkelp",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En la feria de pasteles se vendieron 258 cupcakes el viernes y 167 cupcakes el sábado. ¿Cuántos cupcakes se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    258,
+    167
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w4o03gk4crhs04ywzgb",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una pastelería usó 346 huevos el lunes y 289 huevos el martes. ¿Cuántos huevos usó en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    346,
+    289
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w4r03gp4crhnudsx78v",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Había 604 galletas en la feria y se vendieron 278. ¿Cuántas galletas quedan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    604,
+    278
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w4v03gu4crhg9tfg7j9",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una pastelería tenía 452 huevos y usó 187 para hacer queques. ¿Cuántos huevos quedan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    452,
+    187
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w5003gz4crh6a2vfzh3",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En la feria del colegio se vendieron 385 empanadas el sábado y 279 el domingo. ¿Cuántas empanadas se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w5403h44crhznan0rbw",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una pastelería tenía 800 huevos y usó 356 durante la semana. ¿Cuántos huevos quedan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w5j03hj4crh2evquf3m",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En una limpieza de playa se juntaron 243 botellas por la mañana y 125 por la tarde. ¿Cuántas botellas se juntaron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    243,
+    125
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w5n03ho4crheopc9yie",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Un vivero tenía 685 plantines y ya se plantaron 243 en el cerro. ¿Cuántos plantines quedan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    685,
+    243
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w5s03ht4crha1k0tftc",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En un parque hay 512 árboles jóvenes y 346 árboles adultos. ¿Cuántos árboles hay en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    512,
+    346
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w5w03hy4crh3vszz3g0",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una cooperativa de pescadores vendió 258 kilos de pescado el viernes y 167 kilos el sábado. ¿Cuántos kilos vendió en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    258,
+    167
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w6003i34crhb1ewk41h",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Un huerto comunitario cosechó 346 tomates y 289 zanahorias. ¿Cuántas verduras cosechó en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    346,
+    289
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w6403i84crhfityaiu9",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Una bolsa tenía 604 semillas y se sembraron 278. ¿Cuántas semillas quedan en la bolsa?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    604,
+    278
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w6803id4crh85kyjnn2",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Un vivero tenía 452 arbolitos y regaló 187 a los vecinos para plantar. ¿Cuántos arbolitos le quedan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    452,
+    187
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w6e03ii4crhyc32z3al",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En una feria de plantas se vendieron 385 macetas el sábado y 279 el domingo. ¿Cuántas macetas se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w6j03in4crhfgdn8np9",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Un vivero tenía 800 plantitas y entregó 356 a un colegio. ¿Cuántas plantitas quedan en el vivero?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w6s03ix4crhf25h2xk7",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En la olimpiada del colegio se vendieron 385 botellas de agua el sábado y 279 el domingo. ¿Cuántas botellas se vendieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w6y03j24crhwd9r5abr",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Un gimnasio municipal tenía 800 pelotas y prestó 356 a escuelas del barrio. ¿Cuántas pelotas quedan en el gimnasio?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w7a03jc4crhwn8lbbe9",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "En el terminal de buses salieron 385 pasajeros el sábado y 279 el domingo. ¿Cuántos pasajeros salieron en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    385,
+    279
+   ],
+   "op": "+"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w7f03jh4crhjgjae93v",
+  "grade": 3,
+  "oa": "MA03 OA06",
+  "prompt": "Un estacionamiento tenía 800 autos y salieron 356. ¿Cuántos autos quedan en el estacionamiento?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    800,
+    356
+   ],
+   "op": "−"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ip800mq6krhqjlvbban",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "¿Cuánto es 6 × 7?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 6,
+   "each": 7,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ipb00mv6krhgtc7y45p",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "¿Cuánto es 8 × 4?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 8,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ipk00n56krh253crtt0",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "¿Cuánto es 9 × 6?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 9,
+   "each": 6,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7iq300np6krhb7ya2spt",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En un curso hay 7 mesas y en cada una se sientan 4 estudiantes. ¿Cuántos estudiantes hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w8p03jw4crhhc1pl5rt",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En un torneo de baby fútbol juegan 7 equipos y en cada equipo hay 4 jugadores. ¿Cuántos jugadores hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w9103kb4crho7b76okx",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En una granja hay 7 corrales y en cada uno viven 4 conejos. ¿Cuántos conejos hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w9e03kq4crhfk6l5028",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En un ensayo hay 7 filas y en cada una se sientan 4 estudiantes del coro. ¿Cuántos estudiantes hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2w9x03la4crho8vhqbf8",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En un mapa hay 7 zonas y en cada una hay 4 monedas escondidas. ¿Cuántas monedas hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wa603lk4crh3ruqhwgl",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En un simulador de vuelo hay 7 cabinas y en cada una se sientan 4 estudiantes. ¿Cuántos estudiantes hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wal03lz4crh45ws7vdv",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En el taller de fósiles del museo hay 7 mesas y en cada una se sientan 4 niños. ¿Cuántos niños hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2waz03me4crhp54m0nei",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "Hay 6 bandejas con 7 cupcakes cada una. ¿Cuántos cupcakes hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 6,
+   "each": 7,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wb303mj4crhikzbktov",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "Una pastelería arma 8 cajas con 4 alfajores cada una. ¿Cuántos alfajores hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 8,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wbe03mt4crhtm6ze8it",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En el taller de cocina hay 7 mesas y en cada una trabajan 4 estudiantes. ¿Cuántos estudiantes hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wbs03n84crhm119vlvl",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "Un huerto tiene 6 surcos con 7 lechugas cada uno. ¿Cuántas lechugas hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 6,
+   "each": 7,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wbw03nd4crh12itihel",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En la caleta hay 8 botes y en cada uno van 4 pescadores. ¿Cuántos pescadores hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 8,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wc103ni4crhxpzdlaf9",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "Hay 9 bandejas con 6 plantines cada una. ¿Cuántos plantines hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 9,
+   "each": 6,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wc903ns4crhc3sbx1xt",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En una excursión al bosque hay 7 grupos y en cada uno van 4 estudiantes. ¿Cuántos estudiantes hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wco03o74crhvpfh3mgn",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En un taller deportivo hay 7 equipos y cada equipo tiene 4 estudiantes. ¿Cuántos estudiantes hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wd003om4crh304o8jqe",
+  "grade": 3,
+  "oa": "MA03 OA08",
+  "prompt": "En un bus escolar hay 7 filas y en cada una se sientan 4 estudiantes. ¿Cuántos estudiantes hay en total?",
+  "visual": {
+   "kind": "grupos",
+   "groups": 7,
+   "each": 4,
+   "unknown": "total",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7iqi00o56krh07v5hwec",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "¿Cuánto es 42 ÷ 6?",
+  "visual": {
+   "kind": "grupos",
+   "total": 42,
+   "groups": 6,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7iqm00oa6krhr3cbthja",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "¿Cuánto es 48 ÷ 8?",
+  "visual": {
+   "kind": "grupos",
+   "total": 48,
+   "groups": 8,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7iqq00of6krhccozx7al",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 lápices en partes iguales entre 4 niños. ¿Cuántos lápices recibe cada niño?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ir400op6krhd89p0e5y",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "¿Cuánto es 63 ÷ 9?",
+  "visual": {
+   "kind": "grupos",
+   "total": 63,
+   "groups": 9,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7irh00p46krhbvd14it8",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 estudiantes que se juntan en equipos de 5. ¿Cuántos equipos se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7irm00p96krhnmvv1511",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Una cinta de 45 cm se corta en trozos de 9 cm cada uno. ¿Cuántos trozos salen?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    45,
+    9
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7iru00pj6krhmb6uaonc",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Ocho cuadernos iguales cuestan $72 en total. ¿Cuánto cuesta cada cuaderno?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    72,
+    8
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2we003p14crhm3vldm4n",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 pelotas en partes iguales entre 4 equipos. ¿Cuántas pelotas recibe cada equipo?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2we403p64crhtithsy7o",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 niños que se juntan para jugar a la pelota en equipos de 5. ¿Cuántos equipos se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wei03pl4crhhkyyquif",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Un cuidador reparte 20 zanahorias en partes iguales entre 4 conejos. ¿Cuántas zanahorias recibe cada conejo?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wem03pq4crh5jtr01df",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Un granjero tiene 30 gallinas y las pone en gallineros de 5 gallinas cada uno. ¿Cuántos gallineros usa?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wer03pv4crh6mjwinrq",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Una cuerda de 45 cm se corta en trozos de 9 cm cada uno para hacer juguetes de tirar para cachorros. ¿Cuántos trozos salen?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    45,
+    9
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wev03q04crhl5w339ii",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 baquetas en partes iguales entre 4 niños. ¿Cuántas baquetas recibe cada niño?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wey03q54crhoc18bt9q",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 estudiantes que se juntan en grupos de 5 para cantar. ¿Cuántos grupos se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wf303qa4crhzecna7jx",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Una cinta de 45 cm para decorar un tambor se corta en trozos de 9 cm cada uno. ¿Cuántos trozos salen?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    45,
+    9
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wfh03qp4crhgdye3xld",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 monedas en partes iguales entre 4 jugadores de un equipo. ¿Cuántas monedas recibe cada jugador?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wfm03qu4crhzldd5b79",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 jugadores que se juntan en equipos de 5 para un torneo. ¿Cuántos equipos se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wft03r44crh5sia3dfx",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 estrellas de papel en partes iguales entre 4 niños. ¿Cuántas estrellas recibe cada niño?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wfy03r94crhz7ohumhq",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 estudiantes que forman tripulaciones de 5 para una misión de juego. ¿Cuántas tripulaciones se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wg103re4crhnz0epdbb",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Un cable de 45 cm para una nave de juguete se corta en trozos de 9 cm cada uno. ¿Cuántos trozos salen?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    45,
+    9
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wgh03rt4crhmro3xcjs",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 hojas en partes iguales entre 4 crías de dinosaurio herbívoro. ¿Cuántas hojas recibe cada cría?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wgk03ry4crhxhtfbcq4",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 niños en un taller de paleontología que se juntan en equipos de 5. ¿Cuántos equipos se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wgt03s84crhnittu23l",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Se reparten 42 galletas en partes iguales en 6 platos. ¿Cuántas galletas hay en cada plato?",
+  "visual": {
+   "kind": "grupos",
+   "total": 42,
+   "groups": 6,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wgw03sd4crh5cllhoqj",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Se guardan 48 alfajores en cajas de 8. ¿Cuántas cajas se llenan?",
+  "visual": {
+   "kind": "grupos",
+   "total": 48,
+   "each": 8,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wh203si4crhvi2coff8",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 galletas en partes iguales entre 4 niños. ¿Cuántas galletas recibe cada niño?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wh503sn4crh3u5cbem3",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Se reparten 63 frutillas en partes iguales sobre 9 tortas. ¿Cuántas frutillas lleva cada torta?",
+  "visual": {
+   "kind": "grupos",
+   "total": 63,
+   "groups": 9,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2whb03ss4crhvlflcsac",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 estudiantes en el taller de cocina que se juntan en equipos de 5. ¿Cuántos equipos se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2whf03sx4crh6eh5nleg",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Una tira de masa de 45 cm se separa en trozos de 9 cm cada uno. ¿Cuántos trozos salen?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    45,
+    9
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2who03t74crh8ccbom85",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Ocho cupcakes iguales cuestan $72 en total. ¿Cuánto cuesta cada cupcake?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    72,
+    8
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wht03tc4crhuik9jk8a",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Se reparten 42 plantines en partes iguales entre 6 surcos. ¿Cuántos plantines hay en cada surco?",
+  "visual": {
+   "kind": "grupos",
+   "total": 42,
+   "groups": 6,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2whw03th4crhs9khz0nx",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "48 kilos de pescado se reparten en partes iguales en 8 cajas. ¿Cuántos kilos van en cada caja?",
+  "visual": {
+   "kind": "grupos",
+   "total": 48,
+   "groups": 8,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wi003tm4crhtynea8ot",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 semillas en partes iguales entre 4 macetas. ¿Cuántas semillas va en cada maceta?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wi503tr4crh9welvd4q",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 63 plantas para ordenar en 9 filas iguales. ¿Cuántas plantas van en cada fila?",
+  "visual": {
+   "kind": "grupos",
+   "total": 63,
+   "groups": 9,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wia03tw4crh21748tsl",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 estudiantes en una excursión que se juntan en equipos de 5 para buscar hojas. ¿Cuántos equipos se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wif03u14crhknlwvbnd",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Una cuerda de 45 cm para amarrar plantas se corta en trozos de 9 cm cada uno. ¿Cuántos trozos salen?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    45,
+    9
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wio03ub4crhb1u91lcm",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 cintas de gimnasia en partes iguales entre 4 niños. ¿Cuántas cintas recibe cada niño?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wis03ug4crhn27ufflb",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 estudiantes en el taller de vóleibol que se juntan en equipos de 5. ¿Cuántos equipos se forman?",
+  "visual": {
+   "kind": "grupos",
+   "total": 30,
+   "each": 5,
+   "unknown": "groups",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wiw03ul4crh8khoskcs",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Una cinta de gimnasia de 45 cm se corta en trozos de 9 cm cada uno. ¿Cuántos trozos salen?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    45,
+    9
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wj403uv4crhaw7q3pio",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 autitos de juguete en partes iguales entre 4 niños. ¿Cuántos autitos recibe cada niño?",
+  "visual": {
+   "kind": "grupos",
+   "total": 20,
+   "groups": 4,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wje03v54crh2wyigrlo",
+  "grade": 3,
+  "oa": "MA03 OA09",
+  "prompt": "Una pista de autitos de 45 cm se arma con tramos de 9 cm cada uno. ¿Cuántos tramos se necesitan?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    45,
+    9
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7is100pp6krh8k51jbw9",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una pizza se corta en 4 partes iguales y te comes 1. ¿Qué fracción de la pizza te comiste?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmuli7isk00q96krh17rqb6ci",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cuerda se corta en 3 partes iguales y se usan 2. ¿Qué fracción de la cuerda se usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmuli7ist00qj6krhr1419an5",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Dos figuras iguales se dividen en 3 partes iguales. Marta pinta 2 partes de la suya y Luis pinta 1 parte de la otra. ¿Quién pintó más?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    },
+    {
+     "den": 3,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmuli7it100qt6krhus8cyqvy",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una jarra se divide en 3 partes iguales. Vicente toma 1 parte y Ana toma 1 parte. ¿Qué fracción de la jarra tomaron entre los dos?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmuli7it700qy6krhqpa91j90",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta se corta en 4 partes iguales. Ema usa 2 partes y Leo usa 1 parte. ¿Quién usó más cinta y qué fracción de la cinta usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wkb03vk4crh4pgj6xpt",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Después del partido, una pizza se corta en 4 partes iguales y te comes 1. ¿Qué fracción de la pizza te comiste?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wkk03vu4crhtgcgz1pz",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta para marcar la cancha se corta en 3 partes iguales y se usan 2. ¿Qué fracción de la cinta se usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wkt03w44crhjcisvrt7",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una botella de agua del equipo se divide en 3 partes iguales. Vicente toma 1 parte y Ana toma 1 parte. ¿Qué fracción de la botella tomaron entre los dos?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wkz03w94crhqgkt0hjb",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta para decorar la cancha se corta en 4 partes iguales. Ema usa 2 partes y Leo usa 1 parte. ¿Quién usó más cinta y qué fracción de la cinta usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wl203we4crhh3az5clo",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un corral se divide en 4 partes iguales y las ovejas pastan en 3 de esas partes. ¿Qué fracción del corral ocupan las ovejas?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wlc03wo4crhg7gwxdpj",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un bebedero de agua para aves se divide en 3 partes iguales. Un jilguero toma 1 parte y un gorrión toma 1 parte. ¿Qué fracción del bebedero tomaron entre los dos?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wlm03wy4crhb13rkpid",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta del pandero se corta en 3 partes iguales y se usan 2. ¿Qué fracción de la cinta se usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wlr03x34crhhivpvzpt",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Dos afiches iguales del concierto se dividen en 3 partes iguales. Marta pinta 2 partes del suyo y Luis pinta 1 parte del otro. ¿Quién pintó más?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    },
+    {
+     "den": 3,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wlv03x84crhudbhlgxu",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta para decorar el escenario se corta en 4 partes iguales. Ema usa 2 partes y Leo usa 1 parte. ¿Quién usó más cinta y qué fracción de la cinta usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wm003xd4crhplnbocpo",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un mapa se divide en 4 zonas iguales y ya exploraste 1. ¿Qué fracción del mapa exploraste?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wmf03xs4crhfea3e47r",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una galleta redonda decorada como un planeta se corta en 4 partes iguales y te comes 1. ¿Qué fracción de la galleta te comiste?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wmt03y74crh45agw2ho",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un cable se corta en 3 partes iguales y se usan 2 para armar un satélite de juguete. ¿Qué fracción del cable se usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wmx03yc4crhaz9nut0m",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Dos planetas de cartón iguales se dividen en 3 partes iguales. Marta pinta 2 partes del suyo y Luis pinta 1 parte del otro. ¿Quién pintó más?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    },
+    {
+     "den": 3,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wn603ym4crhxpy7jjan",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "El tanque de agua de una estación de juguete se divide en 3 partes iguales. Vicente llena 1 parte y Ana llena 1 parte. ¿Qué fracción del tanque llenaron entre los dos?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wna03yr4crhk74yawbg",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un cable se corta en 4 partes iguales. Ema usa 2 partes y Leo usa 1 parte. ¿Quién usó más cable y qué fracción del cable usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wnk03z14crhgeh910n2",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cuerda para marcar una excavación se corta en 3 partes iguales y se usan 2. ¿Qué fracción de la cuerda se usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wnt03zb4crhy1jm65rs",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta para decorar la sala de los dinosaurios se corta en 4 partes iguales. Ema usa 2 partes y Leo usa 1 parte. ¿Quién usó más cinta y qué fracción de la cinta usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wny03zg4crhjmjd6ubp",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una pizza casera se reparte en 4 porciones iguales y tú comes 1. ¿Qué fracción de la pizza comiste?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2woa03zv4crh5alzzhnj",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un queque se divide en 3 partes iguales y se comen 2. ¿Qué fracción del queque se comió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wof04004crhhgs81usk",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una barra de chocolate se divide en 3 partes iguales. Marta come 2 partes y Luis come 1 parte. ¿Quién comió más chocolate?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wok04054crhobn34ss1",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una tarta se divide en 4 porciones iguales. Sofía come 1 porción y regala 2 porciones. ¿Qué fracción de la tarta le queda?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2woo040a4crha5abnoe9",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una torta se divide en 3 partes iguales. Vicente come 1 parte y Ana come 1 parte. ¿Qué fracción de la torta comieron entre los dos?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wot040f4crh34hf04h3",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una lámina de masa de pizza se corta en 4 partes iguales. Ema usa 2 partes y Leo usa 1 parte. ¿Quién usó más masa y qué fracción de la masa usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wox040k4crhhdw8hwq1",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un huerto se divide en 4 partes iguales y plantas lechugas en 1 de ellas. ¿Qué fracción del huerto tiene lechugas?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wp9040z4crh84shmq9d",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cuerda para amarrar un bote se corta en 3 partes iguales y se usan 2. ¿Qué fracción de la cuerda se usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wpf04144crhozj6o79w",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Dos jardines iguales se dividen en 3 partes iguales. Marta siembra 2 partes del suyo y Luis siembra 1 parte del otro. ¿Quién sembró más?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    },
+    {
+     "den": 3,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wpi04194crhzt2qjnw8",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un bidón de agua para regar se divide en 3 partes iguales. Vicente usa 1 parte y Ana usa 1 parte. ¿Qué fracción del bidón usaron entre los dos?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wpn041e4crh8m7hlhls",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un cordel se corta en 4 partes iguales. Ema usa 2 partes y Leo usa 1 parte. ¿Quién usó más cordel y qué fracción del cordel usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wpw041o4crhcgh2dq59",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta de gimnasia se corta en 3 partes iguales y se usan 2. ¿Qué fracción de la cinta se usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wq0041t4crhtx35usy5",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un bidón de agua para el entrenamiento se divide en 3 partes iguales. Vicente toma 1 parte y Ana toma 1 parte. ¿Qué fracción del bidón tomaron entre los dos?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wq4041y4crhyvxaqmqa",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta de gimnasia se corta en 4 partes iguales. Ema usa 2 partes y Leo usa 1 parte. ¿Quién usó más cinta y qué fracción de la cinta usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wq904234crhdtvmc97s",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un camino se divide en 4 partes iguales y un auto recorre 1. ¿Qué fracción del camino recorrió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wqk042d4crhccfb95la",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un camino de tierra se divide en 3 tramos iguales y un tractor recorre 2. ¿Qué fracción del camino recorrió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2wqs042n4crh073hwczj",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una pista se divide en 4 tramos iguales. Ema recorre 2 tramos y Leo recorre 1 tramo. ¿Quién recorrió más pista y qué fracción de la pista recorrió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvha42mj000dybrhfdxxby0b",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cancha se divide en 2 partes iguales y tu equipo defiende 1. ¿Qué fracción de la cancha defiende tu equipo?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 2,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvha42ry000nybrhzahswxqh",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una bandera para la nave se divide en 2 partes iguales y se pinta 1. ¿Qué fracción de la bandera está pintada?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 2,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvha42vm000sybrhmeakqy35",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un sándwich se corta en 2 partes iguales y te comes 1. ¿Qué fracción del sándwich te comiste?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 2,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvha42ys000xybrhcvyzis0e",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un huerto se divide en 2 partes iguales y se plantan tomates en 1. ¿Qué fracción del huerto tiene tomates?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 2,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvha43270012ybrhj00zl82b",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un estacionamiento se divide en 2 partes iguales y los buses ocupan 1. ¿Qué fracción del estacionamiento ocupan los buses?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 2,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvjh3nfe002ga6rh66elvtot",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Sofía corta una tortilla en 3 partes iguales y se come 2. ¿Qué fracción de la tortilla se comió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 3,
+     "parts": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvjh3ngg002la6rh7kk41c7j",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Un huerto se divide en 4 partes iguales. En 1 parte se plantan lechugas y en las demás, zanahorias. ¿Qué fracción del huerto tiene zanahorias?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvjh3nof003ka6rhb91pwyq5",
+  "grade": 3,
+  "oa": "MA03 OA11",
+  "prompt": "Una cinta se corta en 4 partes iguales. Se usa 1 parte para envolver un regalo y 2 partes para adornar un cuaderno. ¿Qué fracción de la cinta se usó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 4,
+     "parts": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmuli7j0b00y26krhudsi7aor",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "¿Cuánto es 120 × 3?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    120,
+    3
+   ],
+   "op": "×"
+  }
+ },
+ {
+  "exerciseId": "cmuli7j0f00y76krhonfofth2",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "¿Cuánto es 212 × 3?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    212,
+    3
+   ],
+   "op": "×"
+  }
+ },
+ {
+  "exerciseId": "cmuli7j0o00yh6krhj7n19aan",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "¿Cuánto es 234 × 3?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    234,
+    3
+   ],
+   "op": "×"
+  }
+ },
+ {
+  "exerciseId": "cmuli7j1100yw6krhuxf4fp2t",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Un bus recorre 157 km cada día. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmuli7j1a00z66krhsmycqji0",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 cuadernos de $950 cada uno. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xiq04t64crhhupgd6po",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "El bus de un equipo recorre 157 km cada día de gira. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xiz04tg4crhq69cmbj4",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 sobres de láminas de fútbol de $950 cada uno. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xj404tl4crh0nuceenv",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Un camión que lleva alimento a una granja recorre 157 km cada día. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xjc04tv4crhxxiajwqb",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 juguetes para su gato de $950 cada uno. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xjg04u04crhiwyl8omy",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Una banda escolar viaja en bus 157 km cada día durante una gira. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xjq04ua4crhepblgrd3",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 flautas dulces de $950 cada una. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xjy04uk4crhgm89bvms",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Un personaje recorre 157 metros en cada mapa. ¿Cuántos metros recorre en 6 mapas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xk204up4crh4nou78re",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 juegos de $950 cada uno en la tienda del juego. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xk604uu4crh2fyowa72",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Un vehículo explorador de un cuento recorre 157 km cada día. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xke04v44crhhzsit14d",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 afiches de planetas de $950 cada uno. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xkj04v94crhsbrjskef",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Un bus de excursión a museos de dinosaurios recorre 157 km cada día. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xkt04vj4crhtd5dzbse",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 libros de dinosaurios de $950 cada uno. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xkx04vo4crhpyl8hhzw",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Una pastelería hornea 120 galletas cada día. ¿Cuántas galletas hornea en 3 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    120,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xl004vt4crhv7ehku0g",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Una panadería vende 212 marraquetas cada día. ¿Cuántas marraquetas vende en 3 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    212,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xl904w34crh1no5s1a4",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Una pastelería usa 234 huevos cada día. ¿Cuántos huevos usa en 3 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    234,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xlh04wd4crhh47i3uc8",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 empanadas de $950 cada una. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xlo04wi4crhi0s2l77z",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Un vivero tiene 3 bandejas con 120 plantines cada una. ¿Cuántos plantines hay en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    120,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xm404x24crhkqq3bsjk",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Un bus de turismo recorre 157 km cada día para llevar visitantes a un parque nacional. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xm804x74crh4a0bc7yt",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Una ciclista recorre 157 km cada día en su gira de entrenamiento. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xmg04xh4crhr5g85lqw",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 pares de calcetas deportivas de $950 cada par. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xmm04xm4crhjff9q415",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Un tren recorre 157 km cada día. ¿Cuántos kilómetros recorre en 6 días?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    157,
+    6
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2xmu04xw4crh655wyqeo",
+  "grade": 4,
+  "oa": "MA04 OA05",
+  "prompt": "Ana compra 3 pasajes de bus de $950 cada uno. ¿Cuánto paga en total?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    950,
+    3
+   ],
+   "op": "×",
+   "repeat": true
+  }
+ },
+ {
+  "exerciseId": "cmuli7j1h00zc6krh7njh6oq1",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "¿Cuánto es 48 ÷ 6?",
+  "visual": {
+   "kind": "grupos",
+   "total": 48,
+   "groups": 6,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7j1q00zm6krh6z3hz182",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "¿Cuánto es 84 ÷ 4?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    84,
+    4
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7j1t00zr6krh98x1ecge",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "¿Cuánto es 75 ÷ 5?",
+  "visual": {
+   "kind": "grupos",
+   "total": 75,
+   "groups": 5,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmuli7j2601066krh8jeump7b",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Un cordón de 78 cm se corta en 6 partes iguales. ¿Cuánto mide cada parte?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xne04y14crho3f0tiyw",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Un cordón de botín de fútbol de 78 cm se corta en 6 partes iguales para hacer pulseras. ¿Cuánto mide cada parte?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xo204yq4crhnt0y9wob",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Un cordón de 78 cm para decorar el escenario se corta en 6 partes iguales. ¿Cuánto mide cada parte?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xof04z54crhxsjf286q",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Repartes 84 monedas en partes iguales entre 4 jugadores. ¿Cuántas monedas recibe cada uno?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    84,
+    4
+   ],
+   "op": "÷",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xol04za4crh62w5ykub",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Un mapa de 78 unidades de largo se divide en 6 zonas iguales. ¿Cuántas unidades mide cada zona?",
+  "visual": {
+   "kind": "grupos",
+   "total": 78,
+   "groups": 6,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xou04zk4crhrsvljub7",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Un cable de 78 cm para una nave de juguete se corta en 6 partes iguales. ¿Cuánto mide cada parte?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xp604zz4crhuaxe54hr",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Una cuerda de 78 cm para marcar una excavación se corta en 6 partes iguales. ¿Cuánto mide cada parte?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xpj050e4crhs4vqcpfu",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Se reparten 48 galletas en partes iguales en 6 cajas. ¿Cuántas galletas hay en cada caja?",
+  "visual": {
+   "kind": "grupos",
+   "total": 48,
+   "groups": 6,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xpr050o4crh3bhwx6ds",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Se reparten 84 frutillas en partes iguales sobre 4 tortas. ¿Cuántas frutillas lleva cada torta?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    84,
+    4
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xpw050t4crh65ghd4q7",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Se reparten 75 galletas en partes iguales en 5 bolsas. ¿Cuántas galletas hay en cada bolsa?",
+  "visual": {
+   "kind": "grupos",
+   "total": 75,
+   "groups": 5,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xq405134crhdwu8nbb8",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Un rollo de masa de 78 cm se divide en 6 partes iguales. ¿Cuánto mide cada parte?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xqj051i4crhznao395e",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Se reparten 48 semillas en partes iguales entre 6 macetas. ¿Cuántas semillas hay en cada maceta?",
+  "visual": {
+   "kind": "grupos",
+   "total": 48,
+   "groups": 6,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xqr051s4crh57ydxlif",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Se reparten 84 conchitas en partes iguales entre 4 cajas. ¿Cuántas conchitas van en cada caja?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    84,
+    4
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xqv051x4crhrigyx0m8",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Se plantan 75 árboles en 5 filas iguales. ¿Cuántos árboles hay en cada fila?",
+  "visual": {
+   "kind": "grupos",
+   "total": 75,
+   "groups": 5,
+   "unknown": "each",
+   "emoji": "🔵",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xr305274crh19h0rvaa",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Una cuerda de 78 cm para amarrar plantas se corta en 6 partes iguales. ¿Cuánto mide cada parte?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xrh052m4crhhr7choyz",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Una cinta de gimnasia de 78 cm se corta en 6 partes iguales. ¿Cuánto mide cada parte?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xrv05314crhuceljx89",
+  "grade": 4,
+  "oa": "MA04 OA06",
+  "prompt": "Una pista de juguete de 78 cm se corta en 6 tramos iguales. ¿Cuánto mide cada tramo?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    78,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7j2m010m6krhl5nhaw0u",
+  "grade": 4,
+  "oa": "MA04 OA08",
+  "prompt": "Una pizza está cortada en 8 partes iguales y Camila come 3. ¿Qué fracción de la pizza comió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2xsp053g4crh1giclebz",
+  "grade": 4,
+  "oa": "MA04 OA08",
+  "prompt": "Después del partido, una pizza está cortada en 8 partes iguales y Camila come 3. ¿Qué fracción de la pizza comió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2xtw054u4crhjwgd8mch",
+  "grade": 4,
+  "oa": "MA04 OA08",
+  "prompt": "Un mapa se divide en 8 zonas iguales y un jugador ya exploró 3. ¿Qué fracción del mapa exploró?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmvjiu5sp002laqrhzkwc5s26",
+  "grade": 4,
+  "oa": "MA04 OA08",
+  "prompt": "Un pastel se corta en 12 partes iguales y se comen 5. ¿Qué fracción del pastel queda?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 12,
+     "parts": [
+      5
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmuli7ja1018k6krhdz174dd2",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "¿Cuánto es 156 ÷ 3?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    156,
+    3
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ja5018p6krh28p8uei6",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "¿Cuánto es 248 ÷ 4?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    248,
+    4
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ja9018u6krhenql28g0",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "¿Cuánto es 435 ÷ 5?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    435,
+    5
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7jae018z6krhim8vc7mg",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "¿Cuánto es 372 ÷ 6?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    372,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7jb1019o6krhja3ut69y",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 alfajores para poner en cajas de 6. ¿Cuántas cajas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ykx05uy4crhvixxqlc4",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 botellas de agua para el torneo y se guardan en cajas de 6. ¿Cuántas cajas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ylc05vd4crhivygxtrz",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 huevos para poner en cartones de 6. ¿Cuántos cartones se pueden llenar completos?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ylp05vs4crhgdd0io83",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 partituras para poner en carpetas de 6. ¿Cuántas carpetas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ym105w74crhc42qzxoq",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Repartes 156 monedas en partes iguales entre 3 jugadores. ¿Cuántas monedas recibe cada uno?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    156,
+    3
+   ],
+   "op": "÷",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ym605wc4crhyyz4ayzs",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 monedas para poner en cofres de 6 monedas cada uno. ¿Cuántos cofres se pueden llenar completos?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ymh05wm4crh7euqx8ru",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 paquetes de comida espacial para guardar en cajas de 6. ¿Cuántas cajas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ymt05x14crhmkbn6aor",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 huevos de juguete para poner en cajas de 6. ¿Cuántas cajas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yn405xg4crhsdhrckej",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Una pastelería reparte 156 galletas en partes iguales en 3 cajas. ¿Cuántas galletas lleva cada caja?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    156,
+    3
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ynb05xl4crhxx1n1gli",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Se guardan 248 alfajores en 4 cajas iguales. ¿Cuántos alfajores lleva cada caja?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    248,
+    4
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yne05xq4crhkm3rburx",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Se reparten 435 empanadas en partes iguales entre 5 puestos de la feria. ¿Cuántas empanadas recibe cada puesto?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    435,
+    5
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ynj05xv4crhd8k1jm65",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Se reparten 372 cupcakes en partes iguales en 6 cajas. ¿Cuántos cupcakes lleva cada caja?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    372,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yo305yk4crhw48n25c9",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 cupcakes para poner en cajas de 6. ¿Cuántas cajas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yoh05yz4crhl2qlb4aj",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Un vivero reparte 156 plantines en partes iguales entre 3 colegios. ¿Cuántos plantines recibe cada colegio?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    156,
+    3
+   ],
+   "op": "÷",
+   "container": "🧒"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yol05z44crhnthn00pt",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Se reparten 248 semillas en 4 bolsas iguales. ¿Cuántas semillas hay en cada bolsa?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    248,
+    4
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yoq05z94crhtqsrw432",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Se plantan 435 árboles en 5 zonas iguales de un parque. ¿Cuántos árboles van en cada zona?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    435,
+    5
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yot05ze4crhg03ldrji",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Una cooperativa de pescadores reparte 372 kilos de pescado en 6 cajones iguales. ¿Cuántos kilos van en cada cajón?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    372,
+    6
+   ],
+   "op": "÷",
+   "container": "📦"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yp205zo4crh5s0gcjgl",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 plantines para poner en bandejas de 6. ¿Cuántas bandejas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ypn06034crhjh6mcmth",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 pelotas de tenis de mesa para guardar en cajas de 6. ¿Cuántas cajas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmulu2yq8060i4crh6o1ji331",
+  "grade": 5,
+  "oa": "MA05 OA04",
+  "prompt": "Hay 245 autitos de juguete para poner en cajas de 6. ¿Cuántas cajas se pueden llenar completas?",
+  "visual": {
+   "kind": "bloques",
+   "terms": [
+    245,
+    6
+   ],
+   "op": "÷"
+  }
+ },
+ {
+  "exerciseId": "cmuli7jbu01ae6krhcd5crh10",
+  "grade": 5,
+  "oa": "MA05 OA07",
+  "prompt": "Una barra de chocolate se divide en 8 partes iguales y se comen 3. ¿Qué fracción de la barra se comió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2yr6060x4crhjgamlb9e",
+  "grade": 5,
+  "oa": "MA05 OA07",
+  "prompt": "Después del partido, una pizza se divide en 8 partes iguales y se comen 3. ¿Qué fracción de la pizza se comió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2yru061r4crhj5ioe6vv",
+  "grade": 5,
+  "oa": "MA05 OA07",
+  "prompt": "Un mapa se divide en 8 zonas iguales y ya se exploraron 3. ¿Qué fracción del mapa se exploró?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2ys906264crhzflgs0qd",
+  "grade": 5,
+  "oa": "MA05 OA07",
+  "prompt": "Un afiche del sistema solar se divide en 8 partes iguales y se pintan 3. ¿Qué fracción del afiche se pintó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2ysv062v4crh5p5whalg",
+  "grade": 5,
+  "oa": "MA05 OA07",
+  "prompt": "Una tarta se divide en 8 partes iguales y se comen 3. ¿Qué fracción de la tarta se comió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2yte063f4crh3to5xagx",
+  "grade": 5,
+  "oa": "MA05 OA07",
+  "prompt": "Un huerto se divide en 8 partes iguales y se cosechan 3. ¿Qué fracción del huerto se cosechó?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2ytr063u4crhem7lswqc",
+  "grade": 5,
+  "oa": "MA05 OA07",
+  "prompt": "Una ruta de ciclismo se divide en 8 tramos iguales y se recorren 3. ¿Qué fracción de la ruta se recorrió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2yu406494crhcy55jn9c",
+  "grade": 5,
+  "oa": "MA05 OA07",
+  "prompt": "Una ruta se divide en 8 tramos iguales y se recorren 3. ¿Qué fracción de la ruta se recorrió?",
+  "visual": {
+   "kind": "fraccion",
+   "bars": [
+    {
+     "den": 8,
+     "parts": [
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmuli7jjb01hw6krhxmpsz1cy",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una bolsa hay 3 pelotas rojas y 5 pelotas azules. ¿Cuál es la razón entre pelotas rojas y pelotas azules?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🔴",
+    "label": {
+     "es": "pelotas rojas",
+     "en": "red balls"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🔵",
+    "label": {
+     "es": "pelotas azules",
+     "en": "blue balls"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmuli7jjs01i66krhanvj0gxm",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un estuche hay 2 lápices grafito y 6 lápices de colores. ¿Cuál es la razón entre lápices de colores y lápices grafito?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟠",
+    "label": {
+     "es": "lápices de colores",
+     "en": "colored pencils"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "✏️",
+    "label": {
+     "es": "lápices grafito",
+     "en": "regular pencils"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zfd06oy4crha8mqxi7b",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una bolsa hay 3 balones rojos y 5 balones azules. ¿Cuál es la razón entre balones rojos y balones azules?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🔴",
+    "label": {
+     "es": "balones rojos",
+     "en": "red balls"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🔵",
+    "label": {
+     "es": "balones azules",
+     "en": "blue balls"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zg106pn4crh1kc530ac",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un refugio hay 3 gatos y 5 perros. ¿Cuál es la razón entre gatos y perros?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🐱",
+    "label": {
+     "es": "gatos",
+     "en": "cats"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🐶",
+    "label": {
+     "es": "perros",
+     "en": "dogs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zg506ps4crhqzfu9uue",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un acuario hay 2 tortugas y 6 peces. ¿Cuál es la razón entre peces y tortugas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "peces",
+     "en": "fish"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "tortugas",
+     "en": "turtles"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zgl06qc4crhot1epg3e",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una caja hay 3 flautas rojas y 5 flautas azules. ¿Cuál es la razón entre flautas rojas y flautas azules?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🔴",
+    "label": {
+     "es": "flautas rojas",
+     "en": "red flutes"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🔵",
+    "label": {
+     "es": "flautas azules",
+     "en": "blue flutes"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zgp06qh4crh77t2rhaq",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En el concierto, el coro cantó 7 canciones rápidas y 4 canciones lentas. ¿Cuál es la razón entre canciones rápidas y canciones lentas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 7,
+    "emoji": "🟠",
+    "label": {
+     "es": "canciones rápidas",
+     "en": "fast songs"
+    }
+   },
+   "b": {
+    "n": 4,
+    "emoji": "🟣",
+    "label": {
+     "es": "canciones lentas",
+     "en": "slow songs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zgw06qm4crh940zqrxv",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una caja hay 2 baquetas de madera y 6 baquetas de plástico. ¿Cuál es la razón entre baquetas de plástico y baquetas de madera?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "baquetas de plástico",
+     "en": "plastic drumsticks"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "baquetas de madera",
+     "en": "wooden drumsticks"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zh806r14crhu2mcc42d",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un inventario hay 2 espadas y 6 escudos. ¿Cuál es la razón entre escudos y espadas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "escudos",
+     "en": "shields"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "espadas",
+     "en": "swords"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zhm06rg4crhq0a6xw60",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un mapa estelar hay 3 estrellas rojas y 5 estrellas azules. ¿Cuál es la razón entre estrellas rojas y estrellas azules?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🔴",
+    "label": {
+     "es": "estrellas rojas",
+     "en": "red stars"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🔵",
+    "label": {
+     "es": "estrellas azules",
+     "en": "blue stars"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zhw06rq4crh6fr0bdad",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una caja hay 2 cohetes pequeños y 6 cohetes grandes de juguete. ¿Cuál es la razón entre cohetes grandes y cohetes pequeños?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "cohetes grandes de juguete",
+     "en": "large toy rockets"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "cohetes pequeños",
+     "en": "small toy rockets"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zih06sf4crh7ptfc2xg",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una bolsa hay 3 huevos de juguete rojos y 5 huevos de juguete azules. ¿Cuál es la razón entre huevos rojos y huevos azules?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🔴",
+    "label": {
+     "es": "huevos de juguete rojos",
+     "en": "red toy eggs"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🔵",
+    "label": {
+     "es": "huevos de juguete azules",
+     "en": "blue toy eggs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zil06sk4crh4fbuqyk9",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una caja hay 2 dinosaurios de juguete grandes y 6 dinosaurios de juguete pequeños. ¿Cuál es la razón entre dinosaurios pequeños y dinosaurios grandes?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "dinosaurios de juguete pequeños",
+     "en": "small toy dinosaurs"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "dinosaurios de juguete grandes",
+     "en": "big toy dinosaurs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2ziw06su4crhku820vih",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una bandeja hay 3 galletas de frutilla y 5 galletas de chocolate. ¿Cuál es la razón entre galletas de frutilla y galletas de chocolate?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🍓",
+    "label": {
+     "es": "galletas de frutilla",
+     "en": "strawberry cookies"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🍪",
+    "label": {
+     "es": "galletas de chocolate",
+     "en": "chocolate cookies"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zj106sz4crh82cbscgo",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una caja hay 2 cupcakes de vainilla y 6 cupcakes de chocolate. ¿Cuál es la razón entre cupcakes de chocolate y cupcakes de vainilla?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "cupcakes de chocolate",
+     "en": "chocolate cupcakes"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "cupcakes de vainilla",
+     "en": "vanilla cupcakes"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zjh06tj4crhx9pnfgoq",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un jardín hay 3 flores rojas y 5 flores amarillas. ¿Cuál es la razón entre flores rojas y flores amarillas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🔴",
+    "label": {
+     "es": "flores rojas",
+     "en": "red flowers"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🟡",
+    "label": {
+     "es": "flores amarillas",
+     "en": "yellow flowers"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zjm06to4crhx5rm840y",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En una playa hay 2 gaviotas y 6 patos. ¿Cuál es la razón entre patos y gaviotas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "patos",
+     "en": "ducks"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "gaviotas",
+     "en": "seagulls"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zk406u84crhxg4o48q5",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un cesto del gimnasio hay 3 pelotas de vóleibol y 5 pelotas de básquetbol. ¿Cuál es la razón entre pelotas de vóleibol y pelotas de básquetbol?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🟠",
+    "label": {
+     "es": "pelotas de vóleibol",
+     "en": "volleyballs"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🟣",
+    "label": {
+     "es": "pelotas de básquetbol",
+     "en": "basketballs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zkc06ui4crhu09j78hl",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un bolso deportivo hay 2 paletas de tenis de mesa y 6 pelotas. ¿Cuál es la razón entre pelotas y paletas?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "pelotas",
+     "en": "balls"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "paletas de tenis de mesa",
+     "en": "table tennis paddles"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zl106v74crhw2083ciq",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un estacionamiento hay 3 autos rojos y 5 autos azules. ¿Cuál es la razón entre autos rojos y autos azules?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🔴",
+    "label": {
+     "es": "autos rojos",
+     "en": "red cars"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🔵",
+    "label": {
+     "es": "autos azules",
+     "en": "blue cars"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zl906vh4crh66zt29xl",
+  "grade": 6,
+  "oa": "MA06 OA03",
+  "prompt": "En un garaje hay 2 camiones y 6 autos. ¿Cuál es la razón entre autos y camiones?",
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 6,
+    "emoji": "🟣",
+    "label": {
+     "es": "autos",
+     "en": "cars"
+    }
+   },
+   "b": {
+    "n": 2,
+    "emoji": "🟠",
+    "label": {
+     "es": "camiones",
+     "en": "trucks"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmuli7jl301jl6krh5twuqfj4",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "¿Cuál es el 50% de 80?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 50,
+   "cells": 10,
+   "total": 80,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmuli7jlc01jv6krhutoyuohm",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "¿Cuál es el 25% de 60?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 60,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmuli7jli01k06krhl6i51jzx",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "¿Cuál es el 10% de 350?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 10,
+   "cells": 10,
+   "total": 350,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmuli7jlr01ka6krhzlyq5mpg",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Una polera cuesta $8.000 y tiene 25% de descuento. ¿Cuánto hay que pagar por la polera?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmuli7jm001kk6krh1b67odum",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía $12.000. Gastó el 35% en un regalo. ¿Cuánto dinero le queda?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zme06w64crhyn6o93nv",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un equipo dio 60 pases en un partido y el 25% fueron pases largos. ¿Cuántos pases largos dio?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 60,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zmi06wb4crhjotpdweu",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un club tiene 350 socios y el 10% son socios juveniles. ¿Cuántos socios juveniles hay?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 10,
+   "cells": 10,
+   "total": 350,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zmr06wl4crhrtg21x3r",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Una camiseta de fútbol cuesta $8.000 y tiene 25% de descuento. ¿Cuánto hay que pagar por la camiseta?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zn106wv4crhbtnpdgp2",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía $12.000. Gastó el 35% en unos botines de fútbol. ¿Cuánto dinero le queda?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zn606x04crhj958ilap",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un refugio tiene 80 animales y el 50% son perros. ¿Cuántos perros hay?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 50,
+   "cells": 10,
+   "total": 80,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zna06x54crh6uy7m5sg",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "En una granja hay 60 aves y el 25% son gansos. ¿Cuántos gansos hay?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 60,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zne06xa4crhf4xvsteo",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "En una laguna hay 350 aves y el 10% son cisnes. ¿Cuántos cisnes hay?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 10,
+   "cells": 10,
+   "total": 350,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2znm06xk4crhijdi6bfo",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Una flauta dulce cuesta $8.000 y tiene 25% de descuento. ¿Cuánto hay que pagar por la flauta?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2znw06xu4crhb0d8kdp2",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía $12.000. Gastó el 35% en entradas para un concierto. ¿Cuánto dinero le queda?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zo106xz4crhzp8ez1fr",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un personaje tiene 60 puntos de energía y usa el 25% en un ataque especial. ¿Cuántos puntos usa?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 60,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zo506y44crh3bi81vh4",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un juego cuesta $8.000 y tiene 25% de descuento en la tienda. ¿Cuánto hay que pagar por el juego?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zoa06y94crhmm92xrhy",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía 12.000 monedas del juego. Gastó el 35% en un objeto nuevo. ¿Cuántas monedas le quedan?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zoh06yj4crhzo2cte7l",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un telescopio de juguete cuesta $8.000 y tiene 25% de descuento. ¿Cuánto hay que pagar por el telescopio?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zoq06yt4crh9ueb3uqu",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía $12.000. Gastó el 35% en un telescopio. ¿Cuánto dinero le queda?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zp106z34crhvecfyfr0",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un museo tiene 80 fósiles y el 50% está en exhibición. ¿Cuántos fósiles están en exhibición?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 50,
+   "cells": 10,
+   "total": 80,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zp606z84crhbg1dusd6",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un paleontólogo tiene 60 huesos y el 25% son huesos chicos. ¿Cuántos huesos chicos hay?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 60,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zpa06zd4crht1nfiuf7",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un museo de dinosaurios recibió 350 visitantes y el 10% llegó en bus escolar. ¿Cuántos visitantes llegaron en bus escolar?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 10,
+   "cells": 10,
+   "total": 350,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zpf06zi4crhd7p3cp0g",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Una polera con un dinosaurio dibujado cuesta $8.000 y tiene 25% de descuento. ¿Cuánto hay que pagar por la polera?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zpj06zn4crh95fm4c3l",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía $12.000. Gastó el 35% en un libro de dinosaurios. ¿Cuánto dinero le queda?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zpo06zs4crhiynqem8f",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Una pastelería hornea 80 galletas y el 50% son de chocolate. ¿Cuántas galletas son de chocolate?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 50,
+   "cells": 10,
+   "total": 80,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zps06zx4crh5bz502le",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "En una caja hay 60 galletas y el 25% tiene chispas de chocolate. ¿Cuántas galletas tienen chispas?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 60,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zpy07024crhkb3j1rom",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Para una feria se prepararon 350 cupcakes y el 10% son de limón. ¿Cuántos cupcakes son de limón?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 10,
+   "cells": 10,
+   "total": 350,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zq207074crh6jqkkthi",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Una torta cuesta $8.000 y tiene 25% de descuento. ¿Cuánto hay que pagar por la torta?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zq6070c4crh8ney5ai8",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía $12.000. Gastó el 35% en ingredientes para hacer pasteles. ¿Cuánto dinero le queda?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zqb070h4crh1teevmbe",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "En un huerto hay 80 plantas y el 50% son lechugas. ¿Cuántas lechugas hay?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 50,
+   "cells": 10,
+   "total": 80,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zqe070m4crh2y6s8jv4",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "En una plaza hay 60 árboles y el 25% cambia sus hojas a color rojo en otoño. ¿Cuántos árboles cambian a color rojo?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 60,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zqj070r4crht3dkjw7k",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "En una caleta se descargan 350 kilos de pescado y el 10% se dona a un comedor. ¿Cuántos kilos se donan?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 10,
+   "cells": 10,
+   "total": 350,
+   "money": false
+  }
+ },
+ {
+  "exerciseId": "cmulu2zqs07114crhxg0335f6",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Una polera deportiva cuesta $8.000 y tiene 25% de descuento. ¿Cuánto hay que pagar por la polera?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zr4071b4crhmk30i8x6",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía $12.000. Gastó el 35% en unas zapatillas deportivas. ¿Cuánto dinero le queda?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zr8071g4crh6msj4545",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Un casco de bicicleta cuesta $8.000 y tiene 25% de descuento. ¿Cuánto hay que pagar por el casco?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 25,
+   "cells": 4,
+   "total": 8000,
+   "money": true
+  }
+ },
+ {
+  "exerciseId": "cmulu2zri071q4crh4bch3ygc",
+  "grade": 6,
+  "oa": "MA06 OA04",
+  "prompt": "Camila tenía $12.000. Gastó el 35% en pasajes de bus. ¿Cuánto dinero le queda?",
+  "visual": {
+   "kind": "porcentaje",
+   "percent": 35,
+   "cells": 20,
+   "total": 12000,
+   "money": true
+  }
+ }
+]

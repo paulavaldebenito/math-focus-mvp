@@ -152,6 +152,43 @@ export interface JumpsVisual {
   end: number | null;
 }
 
+/**
+ * Dibujos con emojis para operar (specs/040). Nunca traen la respuesta: lo que se pregunta se dibuja «❓».
+ * El emoji «🔵» es neutro y se reemplaza por el del interés del niño, igual que en `combine`/`takeaway`.
+ */
+export type EmojiModelVisual =
+  /** Parte conocida + ❓ = total («¿cuántos faltan?», «los demás son…»). */
+  | { kind: "faltante"; known: number; total: number; emoji: string }
+  /** Grupos iguales: lo desconocido es el total (multiplicar), cuánto va en cada grupo (repartir) o cuántos grupos (agrupar). */
+  | {
+      kind: "grupos";
+      unknown: "total" | "each" | "groups";
+      groups?: number;
+      each?: number;
+      total?: number;
+      emoji: string;
+      container: string;
+    }
+  /** Números grandes con bloques 💯 🔟 y unidades, y la operación entre ellos. */
+  | { kind: "bloques"; terms: [number, number]; op: "+" | "−" | "×" | "÷"; repeat?: boolean; container?: string | null }
+  /** Dos grupos con nombre: comparar (1°) o razón (6°). */
+  | {
+      kind: "dosgrupos";
+      mode: "compara" | "razon";
+      a: { n: number; emoji: string; label: Record<"es" | "en", string> };
+      b: { n: number; emoji: string; label: Record<"es" | "en", string> };
+    }
+  /** Barra del 100 %: cada cuadrito vale 100/cells %; se pinta el porcentaje del enunciado. */
+  | { kind: "porcentaje"; percent: number; cells: number; total: number; money: boolean }
+  /** Un entero partido en partes iguales, con las partes que nombra el enunciado pintadas. */
+  | { kind: "fraccion"; bars: Array<{ den: number; parts: number[] }> };
+
+const EMOJI_MODEL_KINDS = new Set(["faltante", "grupos", "bloques", "dosgrupos", "porcentaje", "fraccion"]);
+
+export function isEmojiModel(visual: unknown): visual is EmojiModelVisual {
+  return typeof visual === "object" && visual !== null && EMOJI_MODEL_KINDS.has(String((visual as { kind?: unknown }).kind));
+}
+
 export function isJumpsVisual(visual: unknown): visual is JumpsVisual {
   return typeof visual === "object" && visual !== null && (visual as { kind?: unknown }).kind === "saltos";
 }
@@ -182,7 +219,7 @@ export interface ExercisePublic {
   difficultyLevel?: number;
   options: ExerciseOptionPublic[];
   /** Ausente si el ejercicio todavía no tiene una representación concreta cargada. */
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
   /** Ausente/null si el ejercicio no tiene ilustración — se usa `visual`. */
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /**
@@ -211,7 +248,7 @@ export interface SpotErrorExercisePublic {
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /** La respuesta (incorrecta) que dio el personaje — segura de mostrar. */
   characterAnswerLabel: string;
@@ -260,7 +297,7 @@ export interface FindStepExercisePublic {
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   lines: WorkedStep[];
   characterAnswerLabel: string;

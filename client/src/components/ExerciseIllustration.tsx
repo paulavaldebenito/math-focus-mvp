@@ -1,5 +1,6 @@
-import type { EmojiPictographPublic, ExerciseImagePublic, ExerciseOptionPublic, ExerciseVisualDescriptor, Fractions3DVisual, JumpsVisual } from "../api/types.js";
-import { isEmojiPictograph, isFractions3D, isJumpsVisual } from "../api/types.js";
+import type { EmojiPictographPublic, ExerciseImagePublic, ExerciseOptionPublic, ExerciseVisualDescriptor, EmojiModelVisual, Fractions3DVisual, JumpsVisual } from "../api/types.js";
+import { isEmojiModel, isEmojiPictograph, isFractions3D, isJumpsVisual } from "../api/types.js";
+import { EmojiModel } from "./EmojiModel.js";
 import { JumpsTrack } from "./JumpsTrack.js";
 import { useLang } from "../lib/i18n.js";
 import { Fractions3D } from "./Fractions3D.js";
@@ -10,7 +11,7 @@ import { ExerciseVisual } from "./ExerciseVisual.js";
 
 interface Props {
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
   interest?: Interest;
   options?: ExerciseOptionPublic[];
 }
@@ -23,6 +24,9 @@ interface Props {
  */
 export function ExerciseIllustration({ image, visual, interest, options }: Props) {
   const { lang } = useLang();
+  // Los dibujos con emojis para operar (specs/040) van antes que una imagen del banco: se pidió
+  // expresamente que las preguntas tuvieran emojis (no imágenes PNG/JPG).
+  if (isEmojiModel(visual)) return <EmojiModel visual={visual} lang={lang} interestEmoji={interest?.emoji} />;
   if (image && isEmojiPictograph(image)) return <EmojiPictograph image={image} />;
   if (image) return <ExerciseImage image={image} options={options} />;
   if (isJumpsVisual(visual)) return <JumpsTrack visual={visual} lang={lang} />;

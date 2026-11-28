@@ -120,3 +120,14 @@ describe("hasHelpfulVisual: el diagnóstico prefiere preguntas con dibujo (specs
     expect(hasHelpfulVisual({ visual: null, image: null })).toBe(false);
   });
 });
+
+describe("hasEmojiVisual: emojis antes que imágenes PNG en el diagnóstico (specs/040)", () => {
+  it("cuentan los dibujos con emojis; las PNG y las fracciones 3D no", async () => {
+    const { hasEmojiVisual } = await import("../select.js");
+    expect(hasEmojiVisual({ visual: { kind: "grupos" }, image: { kind: "sharing" } })).toBe(true);
+    expect(hasEmojiVisual({ visual: { kind: "bloques" }, image: null })).toBe(true);
+    expect(hasEmojiVisual({ visual: null, image: { kind: "pictograph", source: "emoji_pictograph" } })).toBe(true);
+    expect(hasEmojiVisual({ visual: null, image: { kind: "fractions", source: "banco_visual" } })).toBe(false);
+    expect(hasEmojiVisual({ visual: { kind: "fracciones3d" }, image: null })).toBe(false);
+  });
+});

@@ -91,3 +91,11 @@ export function hasHelpfulVisual(ex: { visual: unknown; image: unknown }): boole
   const kind = (ex.image as { kind?: string } | null)?.kind;
   return !!ex.image && !SCHEMA_IMAGE_KINDS.has(kind ?? "");
 }
+
+/// Trae un dibujo con emojis (specs/040): sumas y restas, saltos, grupos, bloques, porcentajes, fracciones o
+/// el pictograma de emojis. Las fracciones 3D y las imágenes PNG del banco no cuentan como emojis.
+export function hasEmojiVisual(ex: { visual: unknown; image: unknown }): boolean {
+  const kind = (ex.visual as { kind?: string } | null)?.kind;
+  if (kind && kind !== "fracciones3d") return true;
+  return (ex.image as { source?: string } | null)?.source === "emoji_pictograph";
+}

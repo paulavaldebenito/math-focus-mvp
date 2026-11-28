@@ -10,6 +10,7 @@
  * el curso de la carpeta coincide con el de la habilidad, y que los SVG de
  * ambos idiomas existen en client/public. Sale con código 1 si algo falla.
  */
+import { applyEmojiVisuals } from "./seed/emojis/applyEmojiVisuals.js";
 import "dotenv/config";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -41,6 +42,12 @@ export async function integrateImageBank(): Promise<string[]> {
   const pe = await applyPromptEdits(prisma);
   console.log(`Enunciados editados: ${pe.written} textos escritos en esta corrida (${pe.already} ya estaban al día).`);
   problems.push(...pe.problems);
+
+  // Dibujos con emojis para operar (specs/040): después de los enunciados editados, porque solo dibujan
+  // sobre el enunciado exacto con que se comprobaron.
+  const em = await applyEmojiVisuals(prisma);
+  console.log(`Dibujos con emojis: ${em.written} escritos en esta corrida (${em.already} ya estaban, ${em.skipped} con otro dibujo).`);
+  problems.push(...em.problems);
 
   // Correcciones de la revisión pedagógica (tipo de error, distractores
   // reemplazados, alternativas agregadas, pistas y niveles): temprano, como

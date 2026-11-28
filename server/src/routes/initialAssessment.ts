@@ -9,7 +9,7 @@ import { loadPlacementSkills } from "../assessment/placementData.js";
 import { getCurrentLevelForChild } from "../adaptive/levelLookup.js";
 import { PREREQUISITES } from "../domain/prerequisites.js";
 import { shuffle } from "../lib/shuffle.js";
-import { allowedThemeWhere, hasHelpfulVisual, notAttemptedWhere, pickExercise } from "../exercises/select.js";
+import { allowedThemeWhere, hasEmojiVisual, hasHelpfulVisual, notAttemptedWhere, pickExercise } from "../exercises/select.js";
 
 /**
  * Evaluación de ubicación adaptativa (specs/020-ubicacion-adaptativa). Reemplaza al control de 3
@@ -34,8 +34,10 @@ async function sessionAnswers(sessionId: string): Promise<Answered[]> {
   });
 }
 
-/// El diagnóstico prefiere preguntas con dibujo (specs/038): si hay alguna, elige entre esas.
+/// El diagnóstico prefiere preguntas con emojis (specs/040) y, si no hay, con un dibujo que ayude (specs/038).
 function withVisualFirst<T extends { visual: unknown; image: unknown }>(list: T[]): T[] {
+  const emoji = list.filter(hasEmojiVisual);
+  if (emoji.length > 0) return emoji;
   const visual = list.filter(hasHelpfulVisual);
   return visual.length > 0 ? visual : list;
 }
