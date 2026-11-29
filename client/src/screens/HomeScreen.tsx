@@ -1,3 +1,4 @@
+import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import type { HomeSummary } from "../api/types.js";
@@ -48,16 +49,31 @@ export function HomeScreen({
   const companion = companionByKey(summary?.companion);
 
   return (
-    <main className="screen screen-wide">
-      <SceneHabitat companion={companion} totalStars={summary?.totalStars ?? 0} />
+    <main className="screen screen-wide home-screen">
+      <SceneHabitat
+        companion={companion}
+        totalStars={summary?.totalStars ?? 0}
+      />
       <h1>{companionName(companion, lang, summary?.mascotName)}</h1>
       <p className="hint-text">
         {t(lang, "profileGreetingPrefix")} {displayName}
       </p>
 
+      <Button
+        className="btn-primary"
+        type="button"
+        onClick={() => {
+          playConfirm();
+          onOpenMap();
+        }}
+      >
+        {t(lang, "practiceAgain")}
+      </Button>
+
       {summary && summary.streak > 0 && (
         <span className="streak-pill">
-          🔥 {summary.streak} {t(lang, summary.streak === 1 ? "streakDay" : "streakDays")}
+          🔥 {summary.streak}{" "}
+          {t(lang, summary.streak === 1 ? "streakDay" : "streakDays")}
         </span>
       )}
 
@@ -67,14 +83,20 @@ export function HomeScreen({
             🏅 {t(lang, "rankLabel")} {summary.rank}
           </span>
           <div className="rank-bar-track">
-            <div className="rank-bar-fill" style={{ width: `${(summary.starsIntoRank / (summary.starsIntoRank + summary.starsToNextRank)) * 100}%` }} />
+            <div
+              className="rank-bar-fill"
+              style={{
+                width: `${(summary.starsIntoRank / (summary.starsIntoRank + summary.starsToNextRank)) * 100}%`,
+              }}
+            />
           </div>
           <span className="rank-bar-hint">
             {summary.starsToNextRank === 1 ? (
               t(lang, "starsToNextRankOne")
             ) : (
               <>
-                {t(lang, "starsToNextRankPrefix") && `${t(lang, "starsToNextRankPrefix")} `}
+                {t(lang, "starsToNextRankPrefix") &&
+                  `${t(lang, "starsToNextRankPrefix")} `}
                 {summary.starsToNextRank} {t(lang, "starsToNextRankSuffix")}
               </>
             )}
@@ -95,59 +117,62 @@ export function HomeScreen({
         </div>
       )}
 
-      <button
-        className="btn-primary"
-        type="button"
-        onClick={() => {
-          playConfirm();
-          onOpenMap();
-        }}
-      >
-        {t(lang, "practiceAgain")}
-      </button>
-      <button
-        className="btn-secondary"
-        type="button"
-        onClick={() => {
-          playClick();
-          onChangeInterests();
-        }}
-      >
-        {t(lang, "changeInterests")}
-      </button>
-      <button
-        className="btn-secondary"
-        type="button"
-        onClick={() => {
-          playClick();
-          onChangeMascotName(summary?.companion ?? null, summary?.mascotName ?? null, summary?.mascotNames ?? {});
-        }}
-      >
-        {t(lang, "changeMascotName")}
-      </button>
-      <button
-        className="btn-secondary"
-        type="button"
-        onClick={() => {
-          playBack();
-          void logout();
-        }}
-      >
-        {t(lang, "logout")}
-      </button>
-      {/* Espacio familia (specs/018): discreto y con PIN. El punto avisa que hay una señal nueva;
+      <div className="home-customise">
+        <Button
+          className="btn-secondary"
+          type="button"
+          onClick={() => {
+            playClick();
+            onChangeInterests();
+          }}
+        >
+          {t(lang, "changeInterests")}
+        </Button>
+        <Button
+          className="btn-secondary"
+          type="button"
+          onClick={() => {
+            playClick();
+            onChangeMascotName(
+              summary?.companion ?? null,
+              summary?.mascotName ?? null,
+              summary?.mascotNames ?? {},
+            );
+          }}
+        >
+          {t(lang, "changeMascotName")}
+        </Button>
+      </div>
+      <div className="home-adult-actions">
+        <Button
+          className="btn-link"
+          type="button"
+          onClick={() => {
+            playBack();
+            void logout();
+          }}
+        >
+          {t(lang, "logout")}
+        </Button>
+        {/* Espacio familia (specs/018): discreto y con PIN. El punto avisa que hay una señal nueva;
           qué es, lo ve solo el adulto. */}
-      <button
-        className="btn-family"
-        type="button"
-        onClick={() => {
-          playClick();
-          onViewProgress();
-        }}
-      >
-        {t(lang, "viewProgress")}
-        {summary?.familyAlert && <span className="family-alert-dot" aria-label={t(lang, "familyAlertLabel")} />}
-      </button>
+        <Button
+          className="btn-family"
+          type="button"
+          onClick={() => {
+            playClick();
+            onViewProgress();
+          }}
+        >
+          {t(lang, "viewProgress")}
+          {summary?.familyAlert && (
+            <span
+              className="family-alert-dot"
+              aria-label={t(lang, "familyAlertLabel")}
+            />
+          )}
+        </Button>
+      </div>
     </main>
   );
 }

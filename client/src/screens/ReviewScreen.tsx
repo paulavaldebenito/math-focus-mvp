@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { AnswerOption } from "../components/AnswerOption.js";
+import { Button } from "../components/ui/Button.js";
+import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import type {
   ReviewAnswerResult,
@@ -11,7 +13,12 @@ import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
 import { WorkedSolution } from "../components/WorkedSolution.js";
 import { interestByKey } from "../lib/interests.js";
 import { speak, speechSupported } from "../lib/speech.js";
-import { FEEDBACK_CORRECT_VARIANTS, localize, t, useLang } from "../lib/i18n.js";
+import {
+  FEEDBACK_CORRECT_VARIANTS,
+  localize,
+  t,
+  useLang,
+} from "../lib/i18n.js";
 import { wrongFeedbackText } from "../lib/feedback.js";
 
 const GRADES = [1, 2, 3, 4, 5, 6];
@@ -22,7 +29,10 @@ interface Props {
 
 type SkillRef = Pick<ReviewSkill, "id" | "name" | "nameEn" | "oaCode">;
 
-type View = { kind: "skills" } | { kind: "pending" } | { kind: "exercise"; skill: SkillRef; index: number };
+type View =
+  | { kind: "skills" }
+  | { kind: "pending" }
+  | { kind: "exercise"; skill: SkillRef; index: number };
 
 /**
  * Modo revisión (specs/011-modo-revision): solo para cuentas revisoras.
@@ -59,7 +69,10 @@ export function ReviewScreen({ onExit }: Props) {
     try {
       const r = await endpoints.reviewSkillExercises(skill.id);
       setList(r.exercises);
-      const index = Math.max(0, exerciseId ? r.exercises.findIndex((e) => e.id === exerciseId) : 0);
+      const index = Math.max(
+        0,
+        exerciseId ? r.exercises.findIndex((e) => e.id === exerciseId) : 0,
+      );
       setView({ kind: "exercise", skill, index });
     } catch {
       setError(true);
@@ -80,9 +93,16 @@ export function ReviewScreen({ onExit }: Props) {
     return (
       <main className="screen">
         <p className="error">{t(lang, "authErrGeneric")}</p>
-        <button className="btn-primary" type="button" onClick={() => { setError(false); setView({ kind: "skills" }); }}>
+        <Button
+          className="btn-primary"
+          type="button"
+          onClick={() => {
+            setError(false);
+            setView({ kind: "skills" });
+          }}
+        >
           {t(lang, "reviewBackToGrades")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -97,7 +117,11 @@ export function ReviewScreen({ onExit }: Props) {
         index={view.index}
         onIndex={(index) => setView({ ...view, index })}
         onBack={() => setView({ kind: "skills" })}
-        onCommentsChanged={(id, n) => setList((l) => l.map((e) => (e.id === id ? { ...e, openComments: n } : e)))}
+        onCommentsChanged={(id, n) =>
+          setList((l) =>
+            l.map((e) => (e.id === id ? { ...e, openComments: n } : e)),
+          )
+        }
       />
     );
   }
@@ -105,29 +129,44 @@ export function ReviewScreen({ onExit }: Props) {
   if (view.kind === "pending") {
     return (
       <main className="screen review-screen">
-        <button className="btn-secondary" type="button" onClick={() => setView({ kind: "skills" })}>
+        <Button
+          className="btn-secondary"
+          type="button"
+          onClick={() => setView({ kind: "skills" })}
+        >
           {t(lang, "reviewBackToGrades")}
-        </button>
+        </Button>
         <h1>{t(lang, "reviewPendingList")}</h1>
         {pending === null && <p>{t(lang, "loading")}</p>}
-        {pending?.length === 0 && <p className="hint-text">{t(lang, "reviewNoPending")}</p>}
+        {pending?.length === 0 && (
+          <p className="hint-text">{t(lang, "reviewNoPending")}</p>
+        )}
         <ul className="review-list">
           {pending?.map((c) => (
             <li key={c.id}>
-              <button
+              <Button
                 type="button"
                 className="review-row"
                 onClick={() => {
                   setGrade(c.exercise.skill.grade);
-                  void openSkill({ id: c.exercise.skill.id, name: c.exercise.skill.name, nameEn: null, oaCode: null }, c.exercise.id);
+                  void openSkill(
+                    {
+                      id: c.exercise.skill.id,
+                      name: c.exercise.skill.name,
+                      nameEn: null,
+                      oaCode: null,
+                    },
+                    c.exercise.id,
+                  );
                 }}
               >
                 <span className="review-meta">
-                  {c.exercise.skill.grade}° · {c.exercise.skill.name} · {c.exercise.theme ?? t(lang, "reviewNeutral")}
+                  {c.exercise.skill.grade}° · {c.exercise.skill.name} ·{" "}
+                  {c.exercise.theme ?? t(lang, "reviewNeutral")}
                 </span>
                 <span className="review-prompt">{c.exercise.prompt}</span>
                 <span className="review-comment-text">💬 {c.text}</span>
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -141,7 +180,7 @@ export function ReviewScreen({ onExit }: Props) {
       <p className="hint-text">{t(lang, "reviewIntro")}</p>
       <div className="review-grades" role="tablist">
         {GRADES.map((g) => (
-          <button
+          <Button
             key={g}
             type="button"
             role="tab"
@@ -150,29 +189,41 @@ export function ReviewScreen({ onExit }: Props) {
             onClick={() => setGrade(g)}
           >
             {g}° {t(lang, "reviewGrade")}
-          </button>
+          </Button>
         ))}
       </div>
       {skills === null && <p>{t(lang, "loading")}</p>}
       <ul className="review-list">
         {skills?.map((s) => (
           <li key={s.id}>
-            <button type="button" className="review-row" onClick={() => void openSkill(s)}>
-              <span className="review-prompt">{localize(lang, s.name, s.nameEn)}</span>
-              <span className="review-meta">
-                {s.oaCode ?? ""} · {s.exerciseCount} {t(lang, "reviewExercises")}
-                {s.openComments > 0 && ` · 💬 ${s.openComments} ${t(lang, "reviewOpenComments")}`}
+            <Button
+              type="button"
+              className="review-row"
+              onClick={() => void openSkill(s)}
+            >
+              <span className="review-prompt">
+                {localize(lang, s.name, s.nameEn)}
               </span>
-            </button>
+              <span className="review-meta">
+                {s.oaCode ?? ""} · {s.exerciseCount}{" "}
+                {t(lang, "reviewExercises")}
+                {s.openComments > 0 &&
+                  ` · 💬 ${s.openComments} ${t(lang, "reviewOpenComments")}`}
+              </span>
+            </Button>
           </li>
         ))}
       </ul>
-      <button className="btn-secondary" type="button" onClick={() => void openPending()}>
+      <Button
+        className="btn-secondary"
+        type="button"
+        onClick={() => void openPending()}
+      >
         {t(lang, "reviewPendingList")}
-      </button>
-      <button className="btn-secondary" type="button" onClick={onExit}>
+      </Button>
+      <Button className="btn-secondary" type="button" onClick={onExit}>
         {t(lang, "reviewExit")}
-      </button>
+      </Button>
     </main>
   );
 }
@@ -198,6 +249,8 @@ function ReviewExerciseView({
   const summary = list[index];
   const [exercise, setExercise] = useState<ReviewExercise | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [answerPending, setAnswerPending] = useState(false);
+  const answerInFlight = useRef(false);
   const [result, setResult] = useState<ReviewAnswerResult | null>(null);
   const [feedbackText, setFeedbackText] = useState("");
   const [showHint, setShowHint] = useState(false);
@@ -223,20 +276,31 @@ function ReviewExerciseView({
   }
 
   async function answer(optionId: string) {
-    if (!exercise) return;
+    if (!exercise || answerInFlight.current) return;
+    answerInFlight.current = true;
+    setAnswerPending(true);
     setSelected(optionId);
     try {
       const res = await endpoints.reviewAnswer(exercise.id, optionId);
       setResult(res);
       if (res.isCorrect) {
         const variants = FEEDBACK_CORRECT_VARIANTS[lang];
-        setFeedbackText(res.feedback ? localize(lang, res.feedback, res.feedbackEn) : variants[Math.floor(Math.random() * variants.length)]!);
+        setFeedbackText(
+          res.feedback
+            ? localize(lang, res.feedback, res.feedbackEn)
+            : (variants[Math.floor(Math.random() * variants.length)] ??
+                variants[0] ??
+                ""),
+        );
       } else {
         setFeedbackText(wrongFeedbackText(lang, res));
       }
     } catch {
       setSelected(null);
       setLoadErr(true);
+    } finally {
+      answerInFlight.current = false;
+      setAnswerPending(false);
     }
   }
 
@@ -248,7 +312,10 @@ function ReviewExerciseView({
       const comments = [...exercise.comments, c];
       setExercise({ ...exercise, comments });
       setDraft("");
-      onCommentsChanged(exercise.id, comments.filter((x) => !x.resolvedAt).length);
+      onCommentsChanged(
+        exercise.id,
+        comments.filter((x) => !x.resolvedAt).length,
+      );
     } catch {
       setCommentErr(true);
     }
@@ -260,7 +327,10 @@ function ReviewExerciseView({
       await endpoints.reviewDeleteComment(id);
       const comments = exercise.comments.filter((c) => c.id !== id);
       setExercise({ ...exercise, comments });
-      onCommentsChanged(exercise.id, comments.filter((x) => !x.resolvedAt).length);
+      onCommentsChanged(
+        exercise.id,
+        comments.filter((x) => !x.resolvedAt).length,
+      );
     } catch {
       setCommentErr(true);
     }
@@ -268,18 +338,32 @@ function ReviewExerciseView({
 
   const nav = (
     <div className="review-nav">
-      <button className="btn-secondary review-back" type="button" onClick={onBack}>
+      <Button
+        className="btn-secondary review-back"
+        type="button"
+        onClick={onBack}
+      >
         {t(lang, "reviewBackToSkills")}
-      </button>
-      <button className="btn-secondary" type="button" disabled={index === 0} onClick={() => onIndex(index - 1)}>
+      </Button>
+      <Button
+        className="btn-secondary"
+        type="button"
+        disabled={index === 0}
+        onClick={() => onIndex(index - 1)}
+      >
         {t(lang, "reviewPrev")}
-      </button>
+      </Button>
       <span className="review-meta">
         {index + 1} / {list.length}
       </span>
-      <button className="btn-secondary" type="button" disabled={index >= list.length - 1} onClick={() => onIndex(index + 1)}>
+      <Button
+        className="btn-secondary"
+        type="button"
+        disabled={index >= list.length - 1}
+        onClick={() => onIndex(index + 1)}
+      >
         {t(lang, "reviewNext")}
-      </button>
+      </Button>
     </div>
   );
 
@@ -305,14 +389,15 @@ function ReviewExerciseView({
   const correctOption = options.find((o) => o.id === result?.correctOptionId);
 
   return (
-    <main className="screen review-screen">
+    <main className="screen review-screen exercise-screen">
       {nav}
       <label className="review-jump">
         {t(lang, "reviewJumpTo")}
         <select value={index} onChange={(e) => onIndex(Number(e.target.value))}>
           {list.map((e, i) => (
             <option key={e.id} value={i}>
-              {i + 1}. {e.theme ?? t(lang, "reviewNeutral")} · {e.prompt.slice(0, 60)}
+              {i + 1}. {e.theme ?? t(lang, "reviewNeutral")} ·{" "}
+              {e.prompt.slice(0, 60)}
               {e.openComments > 0 ? ` 💬${e.openComments}` : ""}
             </option>
           ))}
@@ -320,7 +405,8 @@ function ReviewExerciseView({
       </label>
       <p className="skill-name-chip">{skillName}</p>
       <p className="review-meta">
-        {exercise.skill.grade}° · {oaCode ?? exercise.skill.oaCode ?? ""} · {t(lang, "reviewLevel")} {exercise.difficultyLevel} ·{" "}
+        {exercise.skill.grade}° · {oaCode ?? exercise.skill.oaCode ?? ""} ·{" "}
+        {t(lang, "reviewLevel")} {exercise.difficultyLevel} ·{" "}
         {exercise.theme ?? t(lang, "reviewNeutral")}
       </p>
 
@@ -328,46 +414,87 @@ function ReviewExerciseView({
       <div className="focus-frame">
         <span className="fc-bl" aria-hidden="true" />
         <span className="fc-br" aria-hidden="true" />
-        <ExerciseIllustration image={exercise.image} visual={exercise.visual} interest={interestByKey(exercise.theme ?? undefined)} options={options} />
+        <ExerciseIllustration
+          image={exercise.image}
+          visual={exercise.visual}
+          interest={interestByKey(exercise.theme ?? undefined)}
+          options={options}
+        />
         <h1>{localize(lang, exercise.prompt, exercise.promptEn)}</h1>
         {!answered && speechSupported && (
-          <button className="btn-listen" type="button" onClick={() => speak(localize(lang, exercise.prompt, exercise.promptEn), lang)}>
+          <Button
+            className="btn-listen"
+            type="button"
+            onClick={() =>
+              speak(localize(lang, exercise.prompt, exercise.promptEn), lang)
+            }
+          >
             {t(lang, "listenAgain")}
-          </button>
+          </Button>
         )}
         <div className="form">
           {options.map((opt) => {
             let cls = "option-btn";
-            if (result && opt.id === selected) cls += result.isCorrect ? " correct" : " incorrect";
+            if (result && opt.id === selected)
+              cls += result.isCorrect ? " correct" : " incorrect";
             return (
-              <button key={opt.id} className={cls} type="button" disabled={answered} onClick={() => void answer(opt.id)}>
+              <AnswerOption
+                key={opt.id}
+                className={cls}
+                selected={opt.id === selected}
+                pending={answerPending && opt.id === selected}
+                type="button"
+                disabled={answered || answerPending}
+                onClick={() => void answer(opt.id)}
+              >
                 {localize(lang, opt.label, opt.labelEn)}
-              </button>
+              </AnswerOption>
             );
           })}
         </div>
         {!answered && !showHint && (
-          <button className="btn-secondary" type="button" onClick={() => setShowHint(true)}>
+          <Button
+            className="btn-secondary"
+            type="button"
+            onClick={() => setShowHint(true)}
+          >
             {t(lang, "needHint")}
-          </button>
+          </Button>
         )}
         {!answered && showHint && exercise.procedureNote && (
           <p className="hint-text">
-            {t(lang, "hintLabel")}: {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
+            {t(lang, "hintLabel")}:{" "}
+            {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
           </p>
         )}
         {result && (
-          <div className={`feedback-card ${result.isCorrect ? "correct" : "retry"}`} aria-live="polite">
-            <span className="icon" aria-hidden="true">{result.isCorrect ? "✓" : "↻"}</span>
+          <div
+            className={`feedback-card ${result.isCorrect ? "correct" : "retry"}`}
+            aria-live="polite"
+          >
+            <span className="icon" aria-hidden="true">
+              {result.isCorrect ? "✓" : "↻"}
+            </span>
             <span>{feedbackText}</span>
           </div>
         )}
-        {result && !result.isCorrect && exercise.procedureNote && !result.solution && (
-          <p className="hint-text strategy-note">
-            {t(lang, "strategyLabel")}: {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
-          </p>
+        {result &&
+          !result.isCorrect &&
+          exercise.procedureNote &&
+          !result.solution && (
+            <p className="hint-text strategy-note">
+              {t(lang, "strategyLabel")}:{" "}
+              {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
+            </p>
+          )}
+        {result?.solution && (
+          <WorkedSolution
+            lang={lang}
+            steps={result.solution}
+            wrongStep={result.wrongStep}
+            open={!result.isCorrect}
+          />
         )}
-        {result?.solution && <WorkedSolution lang={lang} steps={result.solution} wrongStep={result.wrongStep} open={!result.isCorrect} />}
       </div>
 
       {/* Solo para la revisora: lo que el niño no ve. */}
@@ -375,7 +502,8 @@ function ReviewExerciseView({
         <div className="review-panel">
           {!result.isCorrect && correctOption && (
             <p>
-              <b>{t(lang, "reviewCorrectWas")}:</b> {localize(lang, correctOption.label, correctOption.labelEn)}
+              <b>{t(lang, "reviewCorrectWas")}:</b>{" "}
+              {localize(lang, correctOption.label, correctOption.labelEn)}
             </p>
           )}
           {result.allWrongSteps && result.allWrongSteps.length > 0 && (
@@ -387,7 +515,9 @@ function ReviewExerciseView({
                 {result.allWrongSteps.map((w) => (
                   <li key={w.label}>
                     <span>
-                      <b>{localize(lang, w.label, w.labelEn)}</b> · {t(lang, "findStepStep")} {w.wrongStep.step + 1}: {localize(lang, w.wrongStep.es, w.wrongStep.en)}
+                      <b>{localize(lang, w.label, w.labelEn)}</b> ·{" "}
+                      {t(lang, "findStepStep")} {w.wrongStep.step + 1}:{" "}
+                      {localize(lang, w.wrongStep.es, w.wrongStep.en)}
                     </span>
                   </li>
                 ))}
@@ -395,12 +525,17 @@ function ReviewExerciseView({
             </div>
           )}
           <div className="review-nav">
-            <button className="btn-secondary" type="button" onClick={reset}>
+            <Button className="btn-secondary" type="button" onClick={reset}>
               {t(lang, "reviewRetry")}
-            </button>
-            <button className="btn-primary" type="button" disabled={index >= list.length - 1} onClick={() => onIndex(index + 1)}>
+            </Button>
+            <Button
+              className="btn-primary"
+              type="button"
+              disabled={index >= list.length - 1}
+              onClick={() => onIndex(index + 1)}
+            >
               {t(lang, "reviewNext")}
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -412,12 +547,18 @@ function ReviewExerciseView({
             <li key={c.id}>
               <span>💬 {c.text}</span>
               <span className="review-meta">
-                {new Date(c.createdAt).toLocaleDateString(lang === "en" ? "en-US" : "es-CL")}
+                {new Date(c.createdAt).toLocaleDateString(
+                  lang === "en" ? "en-US" : "es-CL",
+                )}
                 {c.resolvedAt ? " · ✓" : ""}
               </span>
-              <button className="review-link" type="button" onClick={() => void deleteComment(c.id)}>
+              <Button
+                className="review-link"
+                type="button"
+                onClick={() => void deleteComment(c.id)}
+              >
                 {t(lang, "reviewCommentDelete")}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -431,9 +572,14 @@ function ReviewExerciseView({
           onChange={(e) => setDraft(e.target.value)}
         />
         {commentErr && <p className="error">{t(lang, "reviewCommentErr")}</p>}
-        <button className="btn-primary" type="button" disabled={!draft.trim()} onClick={() => void saveComment()}>
+        <Button
+          className="btn-primary"
+          type="button"
+          disabled={!draft.trim()}
+          onClick={() => void saveComment()}
+        >
           {t(lang, "reviewCommentSave")}
-        </button>
+        </Button>
       </section>
     </main>
   );

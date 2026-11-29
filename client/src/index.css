@@ -1,151 +1,165 @@
+/* Eureka: the website's visual language, with child-friendly interaction sizes. */
 :root {
-  /* Letra de toda la app: Comic Neue, la misma en computador, iPhone y Android
-     (antes se prefería Comic Sans, que solo existe en computador, y la app se veía
-     distinta en el celular). Va dentro de la app (@fontsource, importada en
-     main.tsx): no depende de Google Fonts ni le manda a Google la IP de los niños. */
-  --font-app: "Comic Neue", "Comic Sans MS", "Chalkboard SE", sans-serif;
-
-  /* Escala de letra única de la app — ningún texto usa otro tamaño. rem = 19.2 px
-     (ver `html` abajo). Nada baja de --text-sm (~17 px): por debajo, a un niño que
-     recién lee le cuesta. Emojis, dibujos y avatares no son texto y no la usan. */
-  --text-sm: 0.875rem;  /* ~17 px: etiquetas, tablas y datos secundarios (adultos) */
-  --text-md: 1rem;      /* ~19 px: texto general, formularios */
-  --text-lg: 1.15rem;   /* ~22 px: botones principales */
-  /* Todo lo que el niño lee al practicar —pregunta, alternativas, feedback, pista,
-     «así se resuelve», pasos— va en UN tamaño: ~22 px en celular, hasta 25 px en
-     pantallas grandes. La pregunta se distingue por la negrita, no por el tamaño. */
+  --font-app: "Nunito", "Trebuchet MS", sans-serif;
+  --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
   --text-read: clamp(1.15rem, 1rem + 0.8vw, 1.3rem);
-  --text-h2: 1.3rem;    /* ~25 px: subtítulos, cifras destacadas */
-  --text-h1: clamp(1.4rem, 1.15rem + 1.2vw, 1.75rem); /* ~27 px en celular */
-  --ground: #FBF3E3;
-  --surface: #FFFFFF;
-  --border: #E8D9B8;
-  --ink: #3A2A1A;
-  --ink-soft: #7A6650;
-  --ink-faint: #A6937A;
-
-  /* Azul de confianza — color principal de marca y navegación. */
-  --brand: #1D68C4;
-  --brand-bg: #DCE9FA;
-  --brand-dark: #12488C;
-
-  /* Verde Lego. */
-  --success: #2E9E3F;
-  --success-bg: #DCF3DE;
-  --success-dark: #1F7A2E;
-
-  /* Solo para errores técnicos reales (conexión, servidor) — nunca para una
-     respuesta incorrecta del niño. Ver --retry para eso. Naranja a
-     propósito: se mantiene como familia de color distinta de --brand,
-     nunca rojo, para no leerse como una alarma. */
-  --alert: #FF7A45;
-  --alert-bg: #FFE3D5;
-
-  /* Amarillo Lego. */
-  --star: #F5B400;
-  --star-bg: #FFF0C2;
-  --star-dark: #C98A00;
-
-  /* "Probemos otra estrategia" — deliberadamente NO es rojo/rust, para no
-     leerse como una alarma ante un error del niño. */
-  --retry: #7A5C99;
-  --retry-bg: #E6DEEF;
-
-  /* Azul Lego. */
-  --info: #2A7DE1;
-  --info-bg: #DCEBFB;
-
-  --baseplate-dot: rgba(0, 0, 0, 0.06);
-
+  --text-h2: 1.3rem;
+  --text-h1: clamp(1.4rem, 1.15rem + 1.2vw, 1.75rem);
+  --ground: oklch(0.985 0.012 85);
+  --surface: oklch(1 0 0);
+  --border: oklch(0.9 0.02 85);
+  --ink: oklch(0.32 0.06 225);
+  --ink-soft: oklch(0.45 0.045 225);
+  --ink-faint: oklch(0.49 0.04 225);
+  --brand: oklch(0.38 0.07 225);
+  --brand-bg: oklch(0.93 0.04 185);
+  --brand-dark: oklch(0.3 0.07 225);
+  --on-brand: oklch(0.99 0 0);
+  --secondary: oklch(0.68 0.1 185);
+  --secondary-bg: oklch(0.93 0.04 185);
+  --coral: oklch(0.74 0.12 40);
+  --coral-bg: oklch(0.94 0.035 40);
+  --success: oklch(0.48 0.1 170);
+  --success-bg: oklch(0.95 0.035 165);
+  --success-dark: oklch(0.35 0.075 170);
+  --alert: oklch(0.52 0.12 40);
+  --alert-bg: oklch(0.95 0.035 40);
+  --star: oklch(0.82 0.14 82);
+  --star-bg: oklch(0.95 0.05 85);
+  --star-dark: oklch(0.43 0.085 75);
+  /* An incorrect answer is supportive, never a danger alarm. */
+  --retry: oklch(0.43 0.07 225);
+  --retry-bg: oklch(0.94 0.025 225);
+  --info: oklch(0.4 0.075 210);
+  --info-bg: oklch(0.95 0.028 200);
+  --illustration-surface: oklch(1 0 0);
+  --scrim: oklch(0.18 0.025 225 / 85%);
+  --shadow-color: oklch(0.32 0.06 225 / 12%);
+  --shadow-subtle: 0 2px 8px color-mix(in oklab, var(--ink) 6%, transparent);
+  --shadow-soft: 0 16px 40px -20px
+    color-mix(in oklab, var(--brand) 25%, transparent);
+  --control-shadow: 0 4px 0 var(--border);
+  --control-radius: 12px;
+  --interest-sport: var(--secondary);
+  --interest-nature: var(--success);
+  --interest-music: var(--star);
+  --interest-play: var(--secondary);
+  --interest-space: var(--info);
+  --interest-creative: var(--coral);
+  --interest-water: var(--info);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
   color-scheme: light;
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #180F26;
-    --surface: #221733;
-    --border: #3A2C52;
-    --ink: #F1ECFB;
-    --ink-soft: #B7AECD;
-    --ink-faint: #8A80A0;
-
-    --brand: #4A8FE0;
-    --brand-bg: #12283F;
-    --brand-dark: #1D68C4;
-
-    --success: #4ADE80;
-    --success-bg: #10301D;
-    --success-dark: #2E9E3F;
-
-    --alert: #FF9466;
-    --alert-bg: #3A2013;
-
-    --star: #FFC94D;
-    --star-bg: #3A2C10;
-    --star-dark: #C98A00;
-
-    --retry: #B49BD1;
-    --retry-bg: #2E2740;
-
-    --info: #6CB0F5;
-    --info-bg: #112B47;
-
-    --baseplate-dot: rgba(255, 255, 255, 0.05);
-
+    --ground: oklch(0.19 0.018 210);
+    --surface: oklch(0.245 0.02 210);
+    --border: oklch(0.38 0.025 210);
+    --ink: oklch(0.96 0.012 85);
+    --ink-soft: oklch(0.84 0.02 200);
+    --ink-faint: oklch(0.77 0.025 200);
+    --brand: oklch(0.79 0.08 185);
+    --brand-bg: oklch(0.3 0.04 185);
+    --brand-dark: oklch(0.86 0.06 185);
+    --on-brand: oklch(0.2 0.035 210);
+    --secondary: oklch(0.79 0.08 185);
+    --secondary-bg: oklch(0.3 0.04 185);
+    --coral: oklch(0.8 0.1 40);
+    --coral-bg: oklch(0.31 0.045 40);
+    --success: oklch(0.79 0.1 165);
+    --success-bg: oklch(0.28 0.045 165);
+    --success-dark: oklch(0.86 0.085 165);
+    --alert: oklch(0.82 0.1 40);
+    --alert-bg: oklch(0.3 0.045 40);
+    --star: oklch(0.85 0.12 82);
+    --star-bg: oklch(0.31 0.045 82);
+    --star-dark: oklch(0.86 0.1 82);
+    --retry: oklch(0.84 0.05 210);
+    --retry-bg: oklch(0.3 0.03 210);
+    --info: oklch(0.82 0.065 200);
+    --info-bg: oklch(0.3 0.035 200);
+    --shadow-color: oklch(0.12 0.025 210 / 25%);
     color-scheme: dark;
   }
 }
-
-* { box-sizing: border-box; }
-
-/* Tamaño base de toda la app: como el resto de las reglas usa unidades
-   rem/em (relativas a ESTE font-size del <html>, no al de <body>), subirlo
-   acá —no en body— es lo que hace que títulos, botones y textos
-   secundarios escalen todos juntos sin tocarlos uno por uno. */
-html { font-size: 1.2rem; }
-
-html, body, #root { height: 100%; }
-
+* {
+  box-sizing: border-box;
+}
+html {
+  font-size: 16px;
+}
+html,
+body,
+#root {
+  min-height: 100%;
+}
 body {
   margin: 0;
-  background-color: var(--ground);
-  /* Textura "placa base" — el guiño Lego más reconocible, presente en
-     todas las pantallas sin tocar ningún componente. */
-  background-image: radial-gradient(circle, var(--baseplate-dot) 2.5px, transparent 3px);
-  background-size: 28px 28px;
+  background: var(--ground);
   color: var(--ink);
   font-family: var(--font-app);
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
   text-wrap: balance;
-  font-family: var(--font-app);
 }
-
-button {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
-  font-size: var(--text-md);
+  font-size: 1rem;
+}
+button {
   cursor: pointer;
 }
-
-input, select, textarea {
-  font-family: inherit;
-  font-size: var(--text-md);
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
 }
-
-button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 4px;
 }
-
+button:disabled {
+  cursor: default;
+}
+[hidden] {
+  display: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -154,11 +168,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   position: relative;
   margin-top: 1.25rem;
   background: transparent;
-  border: 1px dashed var(--ink-soft, #8a94a6);
-  color: var(--ink-soft, #5b6476);
+  border: 1px dashed var(--ink-soft, var(--ink-soft));
+  color: var(--ink-soft, var(--ink-soft));
   border-radius: 999px;
   padding: 0.45rem 1rem;
-  font-size: var(--text-sm);
+  font-size: 0.9rem;
   cursor: pointer;
 }
 .family-alert-dot {
@@ -168,8 +182,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #f28b82;
-  border: 2px solid #fff;
+  background: var(--coral);
+  border: 2px solid var(--surface);
 }
 .btn-link {
   background: none;
@@ -190,13 +204,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .week-card {
   border-radius: 16px;
   padding: 0.9rem 1rem;
-  border: 2px solid #d9dee8;
-  background: #fff;
+  border: 2px solid var(--border);
+  background: var(--surface);
   text-align: left;
 }
 .week-card h3 {
   margin: 0 0 0.25rem;
-  font-size: var(--text-md);
+  font-size: 1rem;
 }
 .week-card p {
   margin: 0.25rem 0;
@@ -204,14 +218,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .week-status {
   font-weight: 700;
 }
-.week-card.status-bien { border-color: #8fd3a8; background: #f2fbf5; }
+.week-card.status-bien {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
 .week-card.status-atento,
-.week-card.status-conversar { border-color: #f2c96b; background: #fff9ea; }
-.week-card.status-atencion { border-color: #f2a07b; background: #fff3ee; }
+.week-card.status-conversar {
+  border-color: var(--star);
+  background: var(--star-bg);
+}
+.week-card.status-atencion {
+  border-color: var(--coral);
+  background: var(--coral-bg);
+}
 .week-card.status-sin_datos,
-.week-card.status-desactivado { border-color: #d9dee8; background: #f7f8fb; }
+.week-card.status-desactivado {
+  border-color: var(--border);
+  background: var(--ground);
+}
 .week-link {
-  font-size: var(--text-sm);
+  font-size: 0.9rem;
 }
 .social-signal {
   border-radius: 16px;
@@ -219,33 +245,132 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   margin: 0.75rem 0;
   text-align: left;
 }
-.social-signal.signal-conversar { background: #fff9ea; border: 2px solid #f2c96b; }
-.social-signal.signal-atencion { background: #fff3ee; border: 2px solid #f2a07b; }
-.social-signal h3 { margin-top: 0; }
-.social-signal h4 { margin: 0.9rem 0 0.25rem; }
-.table-scroll { overflow-x: auto; }
-.social-history { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.social-history caption { text-align: left; font-weight: 700; padding: 0.5rem 0; }
-.social-history th, .social-history td { padding: 0.4rem 0.5rem; border-bottom: 1px solid #e6e9f0; text-align: left; }
-.plan-teaser ul { text-align: left; }
-.social-checkin { margin-top: 1rem; }
-.social-urgent { background: #fff; border: 2px solid #f2a07b; border-radius: 12px; padding: 0.5rem 0.9rem; margin-top: 0.9rem; }
-.social-note { background: #f7f8fb; border-radius: 12px; padding: 0.6rem 0.9rem; }
-.social-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.social-signal.signal-conversar {
+  background: var(--star-bg);
+  border: 2px solid var(--star);
+}
+.social-signal.signal-atencion {
+  background: var(--coral-bg);
+  border: 2px solid var(--coral);
+}
+.social-signal h3 {
+  margin-top: 0;
+}
+.social-signal h4 {
+  margin: 0.9rem 0 0.25rem;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.social-history {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.social-history caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.5rem 0;
+}
+.social-history th,
+.social-history td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.plan-teaser ul {
+  text-align: left;
+}
+.social-checkin {
+  margin-top: 1rem;
+}
+.social-urgent {
+  background: var(--surface);
+  border: 2px solid var(--coral);
+  border-radius: 12px;
+  padding: 0.5rem 0.9rem;
+  margin-top: 0.9rem;
+}
+.social-note {
+  background: var(--ground);
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+}
+.social-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
 
 /* Marca Eureka en la pantalla de ingreso. */
-.brand-hero { display: block; width: 100%; max-width: 34rem; max-height: 11rem; object-fit: cover; object-position: 70% center; margin: 0 auto 0.75rem; border-radius: 20px; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.brand-hero {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 11rem;
+  object-fit: cover;
+  object-position: 70% center;
+  margin: 0 auto 0.75rem;
+  border-radius: 20px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* Evaluación de ubicación (specs/020): barra de avance aproximado. */
-.assessment-progress { width: 100%; max-width: 20rem; height: 0.6rem; margin: 0.5rem auto 1rem; border-radius: 999px; background: var(--brand-bg); overflow: hidden; }
-.assessment-progress span { display: block; height: 100%; border-radius: inherit; background: var(--brand); transition: width 0.4s ease; }
+.assessment-progress {
+  width: 100%;
+  max-width: 20rem;
+  height: 0.6rem;
+  margin: 0.5rem auto 1rem;
+  border-radius: 999px;
+  background: var(--brand-bg);
+  overflow: hidden;
+}
+.assessment-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+  transition: width 0.4s ease;
+}
 
 /* Repaso en el mapa (specs/020). */
-.skill-review { margin: 0 0 1.5rem; padding: 1rem; border-radius: 20px; background: var(--brand-bg); }
-.skill-review .skill-axis-header { margin-top: 0; }
-.skill-review-hint { margin: 0 0 0.75rem; font-size: var(--text-sm); }
-.skill-node-after-review { display: inline-block; margin-top: 0.25rem; font-size: var(--text-sm); opacity: 0.8; }
-.placement-list { margin: 0.5rem 0 0.75rem; padding-left: 1.25rem; }
-.placement-list li { margin-bottom: 0.35rem; }
-.assessment-dont-know { margin-top: 0.25rem; }
+.skill-review {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border-radius: 20px;
+  background: var(--brand-bg);
+}
+.skill-review .skill-axis-header {
+  margin-top: 0;
+}
+.skill-review-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+.skill-node-after-review {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.placement-list {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+.placement-list li {
+  margin-bottom: 0.35rem;
+}
+.assessment-dont-know {
+  margin-top: 0.25rem;
+}

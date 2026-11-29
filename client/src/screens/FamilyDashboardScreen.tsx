@@ -1,3 +1,4 @@
+import { Button } from "../components/ui/Button.js";
 import { useEffect, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
@@ -98,7 +99,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         <p className="error-text" role="alert">
           {error}
         </p>
-        <button
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -107,7 +108,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
           }}
         >
           {t(lang, "progressBack")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -216,7 +217,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         </div>
       )}
 
-      <button
+      <Button
         className="btn-secondary"
         type="button"
         onClick={() => {
@@ -225,7 +226,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         }}
       >
         {t(lang, "progressBack")}
-      </button>
+      </Button>
     </main>
   );
 }

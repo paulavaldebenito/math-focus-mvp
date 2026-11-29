@@ -13,16 +13,76 @@ export const MAX_INTERESTS = 3;
 
 /** Debe reflejar exactamente INTEREST_KEYS del servidor (server/src/domain/interests.ts). */
 export const INTERESTS: Interest[] = [
-  { key: "futbol", emoji: "⚽", color: "#0B7FB0", es: "Fútbol", en: "Soccer" },
-  { key: "animales", emoji: "🦊", color: "#16A34A", es: "Animales", en: "Animals" },
-  { key: "musica", emoji: "🎵", color: "#C97D0A", es: "Música", en: "Music" },
-  { key: "videojuegos", emoji: "🎮", color: "#7C3AED", es: "Videojuegos", en: "Video games" },
-  { key: "espacio", emoji: "🚀", color: "#1E3A8A", es: "Espacio y planetas", en: "Space and planets" },
-  { key: "dinosaurios", emoji: "🦕", color: "#15803D", es: "Dinosaurios", en: "Dinosaurs" },
-  { key: "cocina", emoji: "🧁", color: "#DB2777", es: "Cocina y repostería", en: "Cooking and baking" },
-  { key: "naturaleza", emoji: "🌊", color: "#0891B2", es: "Naturaleza y mar", en: "Nature and sea" },
-  { key: "deportes", emoji: "🏀", color: "#EA580C", es: "Otros deportes", en: "Other sports" },
-  { key: "vehiculos", emoji: "🚗", color: "#DC2626", es: "Vehículos", en: "Vehicles" },
+  {
+    key: "futbol",
+    emoji: "⚽",
+    color: "var(--interest-sport)",
+    es: "Fútbol",
+    en: "Soccer",
+  },
+  {
+    key: "animales",
+    emoji: "🦊",
+    color: "var(--interest-nature)",
+    es: "Animales",
+    en: "Animals",
+  },
+  {
+    key: "musica",
+    emoji: "🎵",
+    color: "var(--interest-music)",
+    es: "Música",
+    en: "Music",
+  },
+  {
+    key: "videojuegos",
+    emoji: "🎮",
+    color: "var(--interest-play)",
+    es: "Videojuegos",
+    en: "Video games",
+  },
+  {
+    key: "espacio",
+    emoji: "🚀",
+    color: "var(--interest-space)",
+    es: "Espacio y planetas",
+    en: "Space and planets",
+  },
+  {
+    key: "dinosaurios",
+    emoji: "🦕",
+    color: "var(--interest-nature)",
+    es: "Dinosaurios",
+    en: "Dinosaurs",
+  },
+  {
+    key: "cocina",
+    emoji: "🧁",
+    color: "var(--interest-creative)",
+    es: "Cocina y repostería",
+    en: "Cooking and baking",
+  },
+  {
+    key: "naturaleza",
+    emoji: "🌊",
+    color: "var(--interest-water)",
+    es: "Naturaleza y mar",
+    en: "Nature and sea",
+  },
+  {
+    key: "deportes",
+    emoji: "🏀",
+    color: "var(--interest-sport)",
+    es: "Otros deportes",
+    en: "Other sports",
+  },
+  {
+    key: "vehiculos",
+    emoji: "🚗",
+    color: "var(--interest-creative)",
+    es: "Vehículos",
+    en: "Vehicles",
+  },
 ];
 
 export function interestName(interest: Interest, lang: Lang): string {

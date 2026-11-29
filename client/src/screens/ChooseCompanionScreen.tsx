@@ -1,6 +1,11 @@
+import { Button } from "../components/ui/Button.js";
 import { useState } from "react";
 import * as endpoints from "../api/endpoints.js";
-import { COMPANIONS, companionByKey, companionName } from "../lib/companions.js";
+import {
+  COMPANIONS,
+  companionByKey,
+  companionName,
+} from "../lib/companions.js";
 import { t, useLang } from "../lib/i18n.js";
 import { BrickCompanionAvatar } from "../components/BrickCompanionAvatar.js";
 import { playConfirm, playSelect } from "../lib/sound.js";
@@ -27,12 +32,17 @@ export function ChooseCompanionScreen({
   initialMascotNames = {},
 }: Props) {
   const { lang } = useLang();
-  const [selected, setSelected] = useState<string | null>(initialCompanion ?? null);
+  const [selected, setSelected] = useState<string | null>(
+    initialCompanion ?? null,
+  );
   // Siempre parte con ALGÚN nombre no vacío (el propio si ya tenía, si no el
   // default del personaje elegido) — así nunca se puede enviar vacío, y el
   // niño solo edita si quiere ponerle otro nombre.
   const [mascotName, setMascotNameInput] = useState<string>(
-    initialMascotName?.trim() || (initialCompanion ? companionName(companionByKey(initialCompanion), lang) : ""),
+    initialMascotName?.trim() ||
+      (initialCompanion
+        ? companionName(companionByKey(initialCompanion), lang)
+        : ""),
   );
   const [submitting, setSubmitting] = useState(false);
   // Cada mascota tiene su propio nombre: lo que el niño escribe se recuerda
@@ -40,12 +50,17 @@ export function ChooseCompanionScreen({
   // ellas sin perderlo.
   const [draftNames, setDraftNames] = useState<Record<string, string>>(() => ({
     ...initialMascotNames,
-    ...(initialCompanion && initialMascotName?.trim() ? { [initialCompanion]: initialMascotName.trim() } : {}),
+    ...(initialCompanion && initialMascotName?.trim()
+      ? { [initialCompanion]: initialMascotName.trim() }
+      : {}),
   }));
 
   function handleSelect(key: string) {
     playSelect();
-    const drafts = selected && mascotName.trim() ? { ...draftNames, [selected]: mascotName } : draftNames;
+    const drafts =
+      selected && mascotName.trim()
+        ? { ...draftNames, [selected]: mascotName }
+        : draftNames;
     setDraftNames(drafts);
     setSelected(key);
     // El nombre que ya le había puesto a ESTA mascota; si nunca le puso uno,
@@ -55,7 +70,8 @@ export function ChooseCompanionScreen({
 
   async function handleFinish() {
     if (!selected) return;
-    const finalName = mascotName.trim() || companionName(companionByKey(selected), lang);
+    const finalName =
+      mascotName.trim() || companionName(companionByKey(selected), lang);
     setSubmitting(true);
     try {
       await endpoints.setCompanion(childId, selected);
@@ -70,19 +86,20 @@ export function ChooseCompanionScreen({
   }
 
   return (
-    <main className="screen">
+    <main className="screen companion-screen">
       <h1>{t(lang, "chooseCompanionTitle")}</h1>
       <div className="choice-grid">
         {COMPANIONS.map((c) => (
-          <button
+          <Button
             key={c.key}
             type="button"
             className={`choice-card ${selected === c.key ? "selected" : ""}`}
+            aria-pressed={selected === c.key}
             onClick={() => handleSelect(c.key)}
           >
             <BrickCompanionAvatar companion={c} />
             {companionName(c, lang)}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -101,7 +118,7 @@ export function ChooseCompanionScreen({
         </div>
       )}
 
-      <button
+      <Button
         className="btn-primary"
         type="button"
         disabled={!selected || !mascotName.trim() || submitting}
@@ -111,7 +128,7 @@ export function ChooseCompanionScreen({
         }}
       >
         {t(lang, "chooseCompanionContinue")}
-      </button>
+      </Button>
     </main>
   );
 }

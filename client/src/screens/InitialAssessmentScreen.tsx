@@ -1,3 +1,5 @@
+import { AnswerOption } from "../components/AnswerOption.js";
+import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
@@ -48,6 +50,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>("breathing-offer");
   const [companion, setCompanion] = useState<Companion>(companionByKey(null));
   // Interés ya elegido en ChooseInterestScreen (paso previo al control para
@@ -98,6 +101,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
   }, [current, stage]);
 
   function applyStep(step: PlacementStep) {
+    setSelectedOptionId(null);
     if (step.done) {
       setPendingResult(step);
       setCurrent(null);
@@ -147,7 +151,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           <h1>{t(lang, "prePauseTitle")}</h1>
           <p>{t(lang, "prePauseQuestion")}</p>
         </div>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -156,8 +160,8 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           }}
         >
           {t(lang, "pauseAccept")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -166,7 +170,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           }}
         >
           {t(lang, "prePauseSkip")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -186,7 +190,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         <h1>{t(lang, "assessmentIntroTitle")}</h1>
         <ExpeditionTrail answered={0} max={Math.min(progress.max, 15)} walkerEmoji={companion.emoji} goal={scene.expedition.goal} />
         <p>{t(lang, "assessmentIntroBody").replace("{goal}", goalText)}</p>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -196,7 +200,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           }}
         >
           {t(lang, "assessmentIntroStart")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -219,7 +223,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           {t(lang, "assessmentCampTitle")}
         </h1>
         <p>{t(lang, "assessmentCampBody")}</p>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -228,8 +232,8 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           }}
         >
           {t(lang, "assessmentCampBreathe")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -238,7 +242,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           }}
         >
           {t(lang, "assessmentCampGo")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -262,7 +266,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
             .replace("{goal}", goalText)}
         </p>
         {pendingResult && pendingResult.reviewCount > 0 && <p>{t(lang, "assessmentReviewReady")}</p>}
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -271,7 +275,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           }}
         >
           {t(lang, "assessmentOutroContinue")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -280,6 +284,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
     if (!current || !sessionId || inFlight.current) return;
     inFlight.current = true;
     setSubmitting(true);
+    setSelectedOptionId(answer.selectedOptionId ?? null);
     setFailed(null);
     try {
       const step = await endpoints.answerPlacement(childId, sessionId, { exerciseId: current.id, ...answer });
@@ -315,6 +320,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
   }
 
   function handleAnswer(optionId: string) {
+    if (inFlight.current) return;
     playSelect();
     void send({ selectedOptionId: optionId, responseTimeMs: Date.now() - questionShownAt.current });
   }
@@ -339,8 +345,8 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
     : undefined;
 
   return (
-    <main className="screen">
-      <BrickCompanionAvatar companion={companion} />
+    <main className="screen exercise-screen" aria-busy={submitting}>
+      <BrickCompanionAvatar companion={companion} size="sm" />
 
       {/* Avance como expedición: un paso por respuesta (el largo depende de las respuestas, nunca pasa
           del tope). La frase de ánimo nunca dice si la anterior estuvo bien o mal (specs/029). */}
@@ -361,7 +367,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         <h1>{localize(lang, current.prompt, current.promptEn)}</h1>
 
         {speechSupported && (
-          <button
+          <Button
             className="btn-listen"
             type="button"
             onClick={() => {
@@ -370,7 +376,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
             }}
           >
             {t(lang, "listenAgain")}
-          </button>
+          </Button>
         )}
 
         <div className="form">
@@ -385,18 +391,20 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           )}
           {answerView === "botones" &&
             current.options.map((opt) => (
-            <button
+            <AnswerOption
               key={opt.id}
               className="option-btn"
+              selected={opt.id === selectedOptionId}
+              pending={submitting && opt.id === selectedOptionId}
               type="button"
               disabled={submitting}
               onClick={() => void handleAnswer(opt.id)}
             >
               {localize(lang, opt.label, opt.labelEn)}
-            </button>
+            </AnswerOption>
             ))}
           {/* Mejor que adivinar: cuenta como «todavía no» y la evaluación baja a algo más fácil. */}
-          <button
+          <Button
             className="btn-link assessment-dont-know"
             type="button"
             disabled={submitting}
@@ -406,14 +414,14 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
             }}
           >
             {t(lang, "assessmentDontKnow")}
-          </button>
+          </Button>
         </div>
         {failed && (
           <div className="error-text" role="alert">
             <p>{t(lang, "assessmentRetryErr")}</p>
-            <button className="btn-primary" type="button" onClick={() => void send(failed)}>
+            <Button className="btn-primary" type="button" onClick={() => void send(failed)}>
               {t(lang, "retryButton")}
-            </button>
+            </Button>
           </div>
         )}
       </div>

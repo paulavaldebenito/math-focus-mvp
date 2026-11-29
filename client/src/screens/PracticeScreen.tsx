@@ -1,3 +1,5 @@
+import { AnswerOption } from "../components/AnswerOption.js";
+import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import type { CheckInInput } from "../api/endpoints.js";
@@ -484,6 +486,8 @@ export function PracticeScreen({
 
   async function handleSpotErrorAnswer(chosenCode: string) {
     if (!exercise || exercise.mode !== "spot_error" || !sessionId) return;
+    if (answeringRef.current) return;
+    answeringRef.current = true;
     setSelectedOptionId(chosenCode);
     setMascotMoment(null);
 
@@ -508,6 +512,7 @@ export function PracticeScreen({
         setMood("encourage");
       }
     } catch {
+      answeringRef.current = false;
       retryActionRef.current = () => void handleSpotErrorAnswer(chosenCode);
       setPhase("error");
     }
@@ -515,6 +520,8 @@ export function PracticeScreen({
 
   async function handleFindStepAnswer(line: number) {
     if (!exercise || exercise.mode !== "find_step" || !sessionId) return;
+    if (answeringRef.current) return;
+    answeringRef.current = true;
     setSelectedOptionId(String(line));
     setMascotMoment(null);
     try {
@@ -540,6 +547,7 @@ export function PracticeScreen({
         setMood("encourage");
       }
     } catch {
+      answeringRef.current = false;
       retryActionRef.current = () => void handleFindStepAnswer(line);
       setPhase("error");
     }
@@ -669,7 +677,7 @@ export function PracticeScreen({
         <p className="error-text" role="alert">
           {t(lang, "genericError")}
         </p>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -678,7 +686,7 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "retryButton")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -703,7 +711,7 @@ export function PracticeScreen({
           <h1>{t(lang, "prePauseTitle")}</h1>
           <p>{t(lang, "prePauseQuestion")}</p>
         </div>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -712,8 +720,8 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseAccept")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -722,8 +730,8 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseMovementOption")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -732,7 +740,7 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "prePauseSkip")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -786,7 +794,7 @@ export function PracticeScreen({
             <p className="mascot-cheer">{t(lang, "checkpointMascotCheer")}</p>
           )}
         </div>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -795,8 +803,8 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseAccept")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -805,8 +813,8 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseMovementOption")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -815,7 +823,7 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseDecline")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -899,7 +907,7 @@ export function PracticeScreen({
         )}
         {/* Pregunta social de la semana (specs/018): después de la reflexión, una vez por semana y solo con consentimiento. */}
         {reflectionDone && <SocialCheckIn childId={childId} lang={lang} />}
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -908,7 +916,7 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "backHome")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -947,7 +955,10 @@ export function PracticeScreen({
   const scene = sceneFor(exercise.theme ?? null, childInterests);
 
   return (
-    <main className="screen practice-screen">
+    <main
+      className="screen practice-screen exercise-screen"
+      aria-busy={phase === "question" && answered}
+    >
       {mascotMoment && (
         <MascotMoment
           companion={companion}
@@ -966,6 +977,7 @@ export function PracticeScreen({
         <BrickCompanionAvatar
           companion={companion}
           mood={phase === "feedback" ? mood : "idle"}
+          size="sm"
         />
         <div className="practice-header-info">
           {skillName && (
@@ -1011,7 +1023,7 @@ export function PracticeScreen({
           {ANSWER_MODES.filter(
             (m) => m !== "ruleta" || childInterests.length > 0,
           ).map((m) => (
-            <button
+            <Button
               key={m}
               type="button"
               aria-pressed={answerMode === m}
@@ -1021,7 +1033,7 @@ export function PracticeScreen({
               }}
             >
               {t(lang, MODE_LABEL[m])}
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -1102,7 +1114,7 @@ export function PracticeScreen({
             )}
 
             {phase === "question" && speechSupported && (
-              <button
+              <Button
                 className="btn-listen"
                 type="button"
                 onClick={() =>
@@ -1113,7 +1125,7 @@ export function PracticeScreen({
                 }
               >
                 {t(lang, "listenAgain")}
-              </button>
+              </Button>
             )}
           </div>
 
@@ -1138,11 +1150,13 @@ export function PracticeScreen({
                   )
                     cls += " incorrect";
                   return (
-                    <button
+                    <AnswerOption
                       key={i}
                       className={cls}
+                      selected={String(i) === selectedOptionId}
+                      pending={phase === "question" && String(i) === selectedOptionId}
                       type="button"
-                      disabled={phase === "feedback"}
+                      disabled={phase === "feedback" || selectedOptionId !== null}
                       onClick={() => {
                         playClick();
                         void handleFindStepAnswer(i);
@@ -1152,7 +1166,7 @@ export function PracticeScreen({
                         {t(lang, "findStepStep")} {i + 1}
                       </span>{" "}
                       {localize(lang, line.es, line.en)}
-                    </button>
+                    </AnswerOption>
                   );
                 })
               ) : exercise.mode === "spot_error" ? (
@@ -1162,18 +1176,20 @@ export function PracticeScreen({
                     cls += result?.isCorrect ? " correct" : " incorrect";
                   }
                   return (
-                    <button
+                    <AnswerOption
                       key={code}
                       className={cls}
+                      selected={code === selectedOptionId}
+                      pending={phase === "question" && code === selectedOptionId}
                       type="button"
-                      disabled={phase === "feedback"}
+                      disabled={phase === "feedback" || selectedOptionId !== null}
                       onClick={() => {
                         playClick();
                         void handleSpotErrorAnswer(code);
                       }}
                     >
                       {DIAGNOSIS_CHIPS[lang][code] ?? code}
-                    </button>
+                    </AnswerOption>
                   );
                 })
               ) : gameView === "globos" ? (
@@ -1217,9 +1233,11 @@ export function PracticeScreen({
                   if (thinkingId === opt.id) cls += " thinking";
                   const hidden = hiddenOptionIds.includes(opt.id);
                   return (
-                    <button
+                    <AnswerOption
                       key={opt.id}
                       className={cls + (hidden ? " gone" : "")}
+                      selected={opt.id === selectedOptionId}
+                      pending={phase === "question" && opt.id === selectedOptionId}
                       type="button"
                       disabled={phase === "feedback" || answered || hidden}
                       aria-hidden={hidden || undefined}
@@ -1249,7 +1267,7 @@ export function PracticeScreen({
                           {companion.emoji}💭
                         </span>
                       )}
-                    </button>
+                    </AnswerOption>
                   );
                 })
               )}
@@ -1260,7 +1278,7 @@ export function PracticeScreen({
               !fiftyUsed &&
               "options" in exercise &&
               exercise.options.length > 2 && (
-                <button
+                <Button
                   className="btn-secondary climb-lifeline"
                   type="button"
                   disabled={answered}
@@ -1282,7 +1300,7 @@ export function PracticeScreen({
                 >
                   <span aria-hidden="true">✂️ </span>
                   {t(lang, "fiftyFifty")}
-                </button>
+                </Button>
               )}
             {phase === "question" && hiddenOptionIds.length > 0 && (
               <p className="hint-text">{t(lang, "fiftyFiftyUsed")}</p>
@@ -1303,7 +1321,7 @@ export function PracticeScreen({
               !showHint &&
               !answered &&
               exercise.mode !== "find_step" && (
-                <button
+                <Button
                   className="btn-secondary"
                   type="button"
                   onClick={() => {
@@ -1313,7 +1331,7 @@ export function PracticeScreen({
                   }}
                 >
                   {t(lang, "needHint")}
-                </button>
+                </Button>
               )}
             {phase === "question" &&
               showHint &&
@@ -1414,7 +1432,7 @@ export function PracticeScreen({
             )}
             {/* «Continuar» junto a la respuesta: en pantallas anchas queda a la vista, sin bajar. */}
             {phase === "feedback" && (
-              <button
+              <Button
                 className="btn-primary practice-continue"
                 type="button"
                 onClick={() => {
@@ -1423,7 +1441,7 @@ export function PracticeScreen({
                 }}
               >
                 {t(lang, "continueBtn")}
-              </button>
+              </Button>
             )}
           </div>
         </div>

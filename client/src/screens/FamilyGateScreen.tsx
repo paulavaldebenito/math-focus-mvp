@@ -1,3 +1,4 @@
+import { Button } from "../components/ui/Button.js";
 import { useEffect, useState, type FormEvent } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
@@ -26,8 +27,10 @@ const COPY = {
     errMismatch: "Los dos PIN no coinciden.",
     errFormat: "El PIN debe tener 4 dígitos.",
     errPassword: "La contraseña no es correcta.",
-    errWrong: (left: number) => `PIN incorrecto. Te ${left === 1 ? "queda 1 intento" : `quedan ${left} intentos`}.`,
-    errLocked: (min: number) => `Demasiados intentos. Prueba de nuevo en ${min} ${min === 1 ? "minuto" : "minutos"}.`,
+    errWrong: (left: number) =>
+      `PIN incorrecto. Te ${left === 1 ? "queda 1 intento" : `quedan ${left} intentos`}.`,
+    errLocked: (min: number) =>
+      `Demasiados intentos. Prueba de nuevo en ${min} ${min === 1 ? "minuto" : "minutos"}.`,
     errGeneric: "No se pudo completar. Intenta de nuevo.",
   },
   en: {
@@ -46,8 +49,10 @@ const COPY = {
     errMismatch: "The two PINs don't match.",
     errFormat: "The PIN must have 4 digits.",
     errPassword: "That password isn't right.",
-    errWrong: (left: number) => `Wrong PIN. You have ${left} ${left === 1 ? "try" : "tries"} left.`,
-    errLocked: (min: number) => `Too many tries. Try again in ${min} ${min === 1 ? "minute" : "minutes"}.`,
+    errWrong: (left: number) =>
+      `Wrong PIN. You have ${left} ${left === 1 ? "try" : "tries"} left.`,
+    errLocked: (min: number) =>
+      `Too many tries. Try again in ${min} ${min === 1 ? "minute" : "minutes"}.`,
     errGeneric: "Something went wrong. Please try again.",
   },
 };
@@ -98,7 +103,11 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
       playConfirm();
       onUnlocked();
     } catch (err) {
-      setError(err instanceof ApiError && err.status === 401 ? c.errPassword : c.errGeneric);
+      setError(
+        err instanceof ApiError && err.status === 401
+          ? c.errPassword
+          : c.errGeneric,
+      );
     } finally {
       setBusy(false);
     }
@@ -114,9 +123,21 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
       playConfirm();
       onUnlocked();
     } catch (err) {
-      const body = err instanceof ApiError ? (err.body as { attemptsLeft?: number; retryAfterMs?: number } | null) : null;
-      if (err instanceof ApiError && err.status === 401) setError(c.errWrong(body?.attemptsLeft ?? 1));
-      else if (err instanceof ApiError && err.status === 429) setError(c.errLocked(Math.max(1, Math.ceil((body?.retryAfterMs ?? 60000) / 60000))));
+      const body =
+        err instanceof ApiError
+          ? (err.body as {
+              attemptsLeft?: number;
+              retryAfterMs?: number;
+            } | null)
+          : null;
+      if (err instanceof ApiError && err.status === 401)
+        setError(c.errWrong(body?.attemptsLeft ?? 1));
+      else if (err instanceof ApiError && err.status === 429)
+        setError(
+          c.errLocked(
+            Math.max(1, Math.ceil((body?.retryAfterMs ?? 60000) / 60000)),
+          ),
+        );
       else setError(c.errGeneric);
       setPin("");
     } finally {
@@ -125,7 +146,7 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
   }
 
   const backButton = (
-    <button
+    <Button
       className="btn-secondary"
       type="button"
       onClick={() => {
@@ -134,7 +155,7 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
       }}
     >
       {c.back}
-    </button>
+    </Button>
   );
 
   if (mode === "loading") {
@@ -145,7 +166,12 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
     );
   }
 
-  const pinInput = (label: string, value: string, set: (v: string) => void, id: string) => (
+  const pinInput = (
+    label: string,
+    value: string,
+    set: (v: string) => void,
+    id: string,
+  ) => (
     <label className="field" htmlFor={id}>
       <span>{label}</span>
       <input
@@ -172,11 +198,15 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
               {error}
             </p>
           )}
-          <button className="btn-primary" type="submit" disabled={busy || pin.length !== 4}>
+          <Button
+            className="btn-primary"
+            type="submit"
+            disabled={busy || pin.length !== 4}
+          >
             {c.enter}
-          </button>
+          </Button>
         </form>
-        <button
+        <Button
           className="btn-link"
           type="button"
           onClick={() => {
@@ -186,7 +216,7 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
           }}
         >
           {c.forgot}
-        </button>
+        </Button>
         {backButton}
       </main>
     );
@@ -201,16 +231,26 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
         {pinInput(c.pinRepeat, pin2, setPin2, "family-pin-repeat")}
         <label className="field" htmlFor="family-password">
           <span>{c.password}</span>
-          <input id="family-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input
+            id="family-password"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </label>
         {error && (
           <p className="error-text" role="alert">
             {error}
           </p>
         )}
-        <button className="btn-primary" type="submit" disabled={busy || pin.length !== 4 || pin2.length !== 4 || !password}>
+        <Button
+          className="btn-primary"
+          type="submit"
+          disabled={busy || pin.length !== 4 || pin2.length !== 4 || !password}
+        >
           {c.create}
-        </button>
+        </Button>
       </form>
       {backButton}
     </main>
