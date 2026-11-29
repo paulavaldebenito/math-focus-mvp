@@ -3,7 +3,7 @@ import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import type { CheckInInput } from "../api/endpoints.js";
-import type { AttemptResult, NextExercisePublic } from "../api/types.js";
+import type { AttemptResult, HomeSummary, NextExercisePublic } from "../api/types.js";
 import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
 import { ExerciseImage } from "../components/ExerciseImage.js";
 import { isSchemaImage } from "../lib/schemaImages.js";
@@ -18,6 +18,7 @@ import {
 import { Confetti } from "../components/Confetti.js";
 import { MascotMoment } from "../components/MascotMoment.js";
 import { SessionReflection } from "../components/SessionReflection.js";
+import { SessionRewards } from "../components/SessionRewards.js";
 import { SocialCheckIn } from "../components/SocialCheckIn.js";
 import { WorkedSolution } from "../components/WorkedSolution.js";
 import { BalloonAnswer } from "../components/games/BalloonAnswer.js";
@@ -181,6 +182,9 @@ export function PracticeScreen({
   const [level, setLevel] = useState(startingLevel);
   const [starsThisSession, setStarsThisSession] = useState(0);
   const [scoreReady, setScoreReady] = useState(false);
+  // Resumen confirmado después del cierre: permite celebrar solo los hitos nuevos.
+  const [completedSummary, setCompletedSummary] = useState<HomeSummary | null>(null);
+  const startingSummaryRef = useRef<HomeSummary | null>(null);
   // Para el reporte de fin de sesión (pulido "estilo Duolingo"): cuántas de
   // las QUESTIONS_PER_SESSION fueron correctas, y la racha de días que ya
   // traía el niño al empezar (se lee una sola vez, no cambia durante la
@@ -255,6 +259,7 @@ export function PracticeScreen({
     endpoints
       .getHomeSummary(childId)
       .then((summary) => {
+        startingSummaryRef.current = summary;
         setCompanion(companionByKey(summary.companion));
         setMascotName(summary.mascotName);
         setChildInterests(summary.interests ?? []);
@@ -324,8 +329,15 @@ export function PracticeScreen({
     playComplete();
     void endpoints
       .completeSession(sessionId)
-      // El premio de puntaje (specs/035) se pide recién con la práctica cerrada en el servidor.
-      .then(() => setScoreReady(true))
+      // El puntaje y los hitos se consultan recién con la práctica cerrada en el servidor.
+      .then(async () => {
+        setScoreReady(true);
+        try {
+          setCompletedSummary(await endpoints.getHomeSummary(childId));
+        } catch {
+          // La celebración adicional es informativa: el cierre y el puntaje siguen disponibles.
+        }
+      })
       .catch(() => {
         // El cierre de sesión nunca bloquea la vuelta al inicio, aunque falle.
       });
@@ -849,6 +861,15 @@ export function PracticeScreen({
             <span className="label">{t(lang, "sessionCorrectCount")}</span>
           </div>
         </div>
+        {completedSummary && (
+          <SessionRewards
+            lang={lang}
+            summary={completedSummary}
+            startingSummary={startingSummaryRef.current}
+            companion={companion}
+            mascotName={mascotName}
+          />
+        )}
         {scoreReady && sessionId && <ChampionBoard sessionId={sessionId} lang={lang} />}
         {dayStreak > 0 && (
           <span className="streak-pill">

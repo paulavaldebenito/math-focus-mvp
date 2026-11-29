@@ -9,14 +9,14 @@ vi.mock("../api/endpoints.js", () => ({ getHomeSummary: mocks.getHomeSummary }))
 vi.mock("../context/useAuth.js", () => ({ useAuth: () => ({ logout: mocks.logout }) }));
 
 describe("HomeScreen", () => {
-  it("muestra el compañero, la racha y las estrellas del resumen real", async () => {
+  it("muestra el compañero, la racha y el progreso del resumen real", async () => {
     mocks.getHomeSummary.mockResolvedValue({ companion: "buho", totalStars: 12, starsToday: 3, streak: 4, rank: 2, starsIntoRank: 2, starsToNextRank: 8 });
 
     render(<HomeScreen childId="child-1" displayName="Ana" onOpenMap={vi.fn()} onViewProgress={vi.fn()} onChangeInterests={vi.fn()} onChangeMascotName={vi.fn()} />);
 
-    expect(await screen.findByText("3")).toBeInTheDocument();
-    expect(screen.getByText("12")).toBeInTheDocument();
-    expect(screen.getByText(/4/)).toBeInTheDocument();
+    expect(await screen.findByRole("progressbar", { name: "Progreso de la misión diaria" })).toHaveAttribute("aria-valuenow", "3");
+    expect(screen.getByText("×3")).toBeInTheDocument();
+    expect(screen.getByText(/4 días seguidos/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Búho" })).toBeInTheDocument();
   });
 
@@ -26,7 +26,7 @@ describe("HomeScreen", () => {
     render(<HomeScreen childId="child-2" displayName="Beto" onOpenMap={vi.fn()} onViewProgress={vi.fn()} onChangeInterests={vi.fn()} onChangeMascotName={vi.fn()} />);
 
     await screen.findByRole("heading", { name: "Capi" });
-    expect(screen.queryByText(/días seguidos/)).not.toBeInTheDocument();
+    expect(screen.queryByText((text) => /^\d+\s+días seguidos$/.test(text))).not.toBeInTheDocument();
   });
 
   it("el botón «Cambiar mis intereses» avisa al padre", async () => {

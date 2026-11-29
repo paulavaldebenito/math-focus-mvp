@@ -7,6 +7,7 @@ import { t, useLang } from "../lib/i18n.js";
 import { useAuth } from "../context/useAuth.js";
 import { SceneHabitat } from "../components/SceneHabitat.js";
 import { StoryWheel } from "../components/games/StoryWheel.js";
+import { AdventurePanel } from "../components/AdventurePanel.js";
 import { playBack, playClick, playConfirm } from "../lib/sound.js";
 import { shouldOfferStoryWheel } from "../lib/storyWheelOffer.js";
 
@@ -54,6 +55,11 @@ export function HomeScreen({
 
   const companion = companionByKey(summary?.companion);
 
+  function practice() {
+    playConfirm();
+    onOpenMap();
+  }
+
   return (
     <main className="screen screen-wide home-screen">
       <SceneHabitat
@@ -65,62 +71,12 @@ export function HomeScreen({
         {t(lang, "profileGreetingPrefix")} {displayName}
       </p>
 
-      <Button
-        className="btn-primary"
-        type="button"
-        onClick={() => {
-          playConfirm();
-          onOpenMap();
-        }}
-      >
-        {t(lang, "practiceAgain")}
-      </Button>
-
-      {summary && summary.streak > 0 && (
-        <span className="streak-pill">
-          🔥 {summary.streak}{" "}
-          {t(lang, summary.streak === 1 ? "streakDay" : "streakDays")}
-        </span>
-      )}
-
-      {summary && (
-        <div className="rank-bar">
-          <span className="rank-bar-label">
-            🏅 {t(lang, "rankLabel")} {summary.rank}
-          </span>
-          <div className="rank-bar-track">
-            <div
-              className="rank-bar-fill"
-              style={{
-                width: `${(summary.starsIntoRank / (summary.starsIntoRank + summary.starsToNextRank)) * 100}%`,
-              }}
-            />
-          </div>
-          <span className="rank-bar-hint">
-            {summary.starsToNextRank === 1 ? (
-              t(lang, "starsToNextRankOne")
-            ) : (
-              <>
-                {t(lang, "starsToNextRankPrefix") &&
-                  `${t(lang, "starsToNextRankPrefix")} `}
-                {summary.starsToNextRank} {t(lang, "starsToNextRankSuffix")}
-              </>
-            )}
-          </span>
-        </div>
-      )}
-
-      {summary && (
-        <div className="stat-row">
-          <div className="stat">
-            <span className="value">{summary.starsToday}</span>
-            <span className="label">{t(lang, "starsToday")}</span>
-          </div>
-          <div className="stat">
-            <span className="value">{summary.totalStars}</span>
-            <span className="label">{t(lang, "starsTotal")}</span>
-          </div>
-        </div>
+      {summary ? (
+        <AdventurePanel summary={summary} companion={companion} onPractice={practice} />
+      ) : (
+        <Button className="btn-primary" type="button" onClick={practice}>
+          {t(lang, "practiceAgain")}
+        </Button>
       )}
 
       {offerStoryWheel && onStartStory && (summary?.interests?.length ?? 0) > 0 && summary && (
