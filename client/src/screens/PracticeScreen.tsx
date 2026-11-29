@@ -20,13 +20,13 @@ import { MascotMoment } from "../components/MascotMoment.js";
 import { SessionReflection } from "../components/SessionReflection.js";
 import { SocialCheckIn } from "../components/SocialCheckIn.js";
 import { WorkedSolution } from "../components/WorkedSolution.js";
-import { StoryWheel } from "../components/games/StoryWheel.js";
 import { BalloonAnswer } from "../components/games/BalloonAnswer.js";
 import { MazeAnswer } from "../components/games/MazeAnswer.js";
 import { ClimbProgress } from "../components/games/ClimbProgress.js";
 import { fitsGame } from "../lib/answerMode.js";
 import { isFractions3D } from "../api/types.js";
-import { sceneFor } from "../lib/gameScenes.js";
+import { exerciseSceneFor, sceneFor } from "../lib/gameScenes.js";
+import { exerciseEmoji } from "../lib/exerciseEmoji.js";
 import type { ReflectionQuestion } from "../api/types.js";
 import { wrongFeedbackText } from "../lib/feedback.js";
 import {
@@ -74,6 +74,8 @@ interface Props {
   skillNameEn?: string | null;
   /** Curso del niño (1-6): las pausas de movimiento repasan contenidos de su nivel. */
   grade?: number;
+  /** Historia elegida en la ruleta del inicio; "neutro" representa «Sorpresa». */
+  storyTheme?: string | null;
   onSessionComplete: () => void;
 }
 
@@ -83,7 +85,6 @@ type Phase =
   | "pre-pause-offer"
   | "pre-pause-breathing"
   | "pre-pause-movement"
-  | "spin"
   | "question"
   | "feedback"
   | "pause-offer"
@@ -114,7 +115,6 @@ function spotErrorFeedbackText(
 /** Formas de responder que el niño puede elegir (specs/027). "botones" = Normal. */
 const ANSWER_MODES = [
   "botones",
-  "ruleta",
   "globos",
   "escalera",
   "laberinto",
@@ -123,13 +123,11 @@ type AnswerMode = (typeof ANSWER_MODES)[number];
 const MODE_LABEL: Record<
   AnswerMode,
   | "answerModeNormal"
-  | "answerModeWheel"
   | "answerModeBalloons"
   | "answerModeClimb"
   | "answerModeMaze"
 > = {
   botones: "answerModeNormal",
-  ruleta: "answerModeWheel",
   globos: "answerModeBalloons",
   escalera: "answerModeClimb",
   laberinto: "answerModeMaze",
@@ -140,11 +138,8 @@ const CLIMB_THINK_MS = 900;
  * Colores del escenario de la historia (specs/027), como variables CSS para `.game-scene`. Si la ruleta
  * cayó en «Sorpresa» (historia neutra), se pasa sin intereses para usar el escenario neutro.
  */
-function sceneStyle(
-  theme: string | null,
-  interests: readonly string[],
-): React.CSSProperties {
-  const scene = sceneFor(theme, interests);
+function sceneStyle(theme: string | null): React.CSSProperties {
+  const scene = exerciseSceneFor(theme);
   return {
     "--scene-sky-top": scene.sky[0],
     "--scene-sky-bottom": scene.sky[1],
@@ -158,6 +153,7 @@ export function PracticeScreen({
   skillName,
   skillNameEn,
   grade,
+  storyTheme,
   onSessionComplete,
 }: Props) {
   const { lang } = useLang();
@@ -221,8 +217,7 @@ export function PracticeScreen({
   );
   const [feedbackVariant, setFeedbackVariant] = useState("");
   const questionShownAt = useRef<number>(Date.now());
-  // Cómo prefiere responder (specs/027): "botones" de siempre o "ruleta" de historias. Se recuerda en
-  // este navegador por niño; es una comodidad, la práctica funciona igual sin guardarlo.
+  // Cómo prefiere responder. Se recuerda en este navegador por niño; la práctica funciona igual sin guardarlo.
   const answerModeKey = `eureka.answerMode.${childId}`;
   const [answerMode, setAnswerMode] = useState<AnswerMode>(() => {
     try {
@@ -247,12 +242,8 @@ export function PracticeScreen({
   // Guardias síncronas contra el doble toque y el doble envío (el estado cambia recién al renderizar).
   const tapLockRef = useRef(false);
   const answeringRef = useRef(false);
-  const phaseRef = useRef<Phase>("loading");
-  // La pregunta en pantalla llegó por un giro de la ruleta: se registra así en el intento y se viste con
-  // el escenario de su historia.
+  // La historia llegó desde la ruleta del inicio: se mantiene el escenario durante toda la sesión.
   const spunRef = useRef(false);
-  // Pregunta ya pedida por la ruleta, esperando que termine de girar para mostrarse.
-  const pendingFromWheel = useRef<NextExercisePublic | null>(null);
   const sessionStarted = useRef(false);
   const sessionCompleted = useRef(false);
   // Guarda cómo reintentar la última acción que falló, para que la pantalla
@@ -267,9 +258,6 @@ export function PracticeScreen({
         setCompanion(companionByKey(summary.companion));
         setMascotName(summary.mascotName);
         setChildInterests(summary.interests ?? []);
-        // La ruleta necesita intereses: sin ellos, el modo guardado vuelve a Normal.
-        if ((summary.interests ?? []).length === 0)
-          setAnswerMode((m) => (m === "ruleta" ? "botones" : m));
         setDayStreak(summary.streak);
       })
       .catch(() => {
@@ -291,10 +279,15 @@ export function PracticeScreen({
           // Las preguntas de ánimo van solo en la primera práctica del día.
           checkInDueRef.current = checkInDue === true;
           setLevel(currentLevel);
-          return endpoints.getNextExercise(childId, id);
+          return endpoints.getNextExercise(
+            childId,
+            id,
+            storyTheme === null ? "neutro" : storyTheme,
+          );
         },
       )
       .then((ex) => {
+        spunRef.current = storyTheme !== undefined;
         setExercise(ex);
         setPhase(checkInDueRef.current ? "check-in" : "pre-pause-offer");
         questionShownAt.current = Date.now();
@@ -356,41 +349,19 @@ export function PracticeScreen({
     questionShownAt.current = Date.now();
   }
 
-  const wheelOn = () => answerMode === "ruleta" && childInterests.length > 0;
-
   async function loadNextExercise(currentSessionId: string) {
-    // Con la ruleta, el giro pide la pregunta (ver StoryWheel). Las pausas ya pasaron antes de llegar aquí.
-    if (wheelOn()) {
-      setMascotMoment(null);
-      setPhase("spin");
-      return;
-    }
     try {
       showExercise(
-        await endpoints.getNextExercise(childId, currentSessionId),
-        false,
+        await endpoints.getNextExercise(
+          childId,
+          currentSessionId,
+          storyTheme === null ? "neutro" : storyTheme,
+        ),
+        storyTheme !== undefined,
       );
     } catch {
       retryActionRef.current = () => void loadNextExercise(currentSessionId);
       setPhase("error");
-    }
-  }
-
-  async function spinForExercise(requestedTheme: string) {
-    if (!sessionId) return null;
-    try {
-      const ex = await endpoints.getNextExercise(
-        childId,
-        sessionId,
-        requestedTheme,
-      );
-      pendingFromWheel.current = ex;
-      return ex.theme ?? null;
-    } catch (err) {
-      const current = sessionId;
-      retryActionRef.current = () => void loadNextExercise(current);
-      setPhase("error");
-      throw err;
     }
   }
 
@@ -445,7 +416,7 @@ export function PracticeScreen({
         selectedOptionId: optionId,
         responseTimeMs,
         hintsUsed,
-        answerMode: spunRef.current ? "ruleta" : shownModeRef.current,
+        answerMode: shownModeRef.current,
       });
       setResult(res);
       if (res.action.type === "RAISE_LEVEL") playLevelUp();
@@ -625,13 +596,8 @@ export function PracticeScreen({
     setMascotMoment("pause");
   }
 
-  // Primera pregunta, después de la pausa inicial: con la ruleta se gira también para esta (la ya
-  // pedida al empezar se descarta; el servidor no la cuenta hasta que se responde).
+  // La historia ya se eligió en el inicio; aquí el niño comienza directamente la primera pregunta.
   function startFirstQuestion() {
-    if (wheelOn()) {
-      setPhase("spin");
-      return;
-    }
     setPhase("question");
     questionShownAt.current = Date.now();
   }
@@ -939,7 +905,7 @@ export function PracticeScreen({
   // Las rondas «detecta el error» y «¿en qué paso?» tienen su propia mecánica.
   const solving = exercise.mode === undefined || exercise.mode === "solve";
   const gameView: AnswerMode =
-    !solving || spunRef.current
+    !solving
       ? "botones"
       : answerMode === "escalera"
         ? isFractions3D(exercise.visual)
@@ -949,10 +915,10 @@ export function PracticeScreen({
             fitsGame(exercise, lang, answerMode)
           ? answerMode
           : "botones";
-  phaseRef.current = phase;
   const answered = thinkingId !== null || selectedOptionId !== null;
   shownModeRef.current = gameView;
-  const scene = sceneFor(exercise.theme ?? null, childInterests);
+  const scene = exerciseSceneFor(exercise.theme ?? null);
+  const exerciseIcon = exerciseEmoji(exercise.visual);
 
   return (
     <main
@@ -990,26 +956,16 @@ export function PracticeScreen({
           </p>
         </div>
 
-        {answerMode === "escalera" ? (
-          <ClimbProgress
-            steps={QUESTIONS_PER_SESSION}
-            results={climbResults}
-            scene={sceneFor(exercise.theme ?? null, childInterests)}
-            walkerEmoji={companion.emoji}
-            lang={lang}
-          />
-        ) : (
-          <div className="quest-path" aria-hidden="true" style={accentStyle}>
-            {Array.from({ length: QUESTIONS_PER_SESSION }, (_, i) => (
-              <span
-                key={i}
-                className={`quest-step${i < answeredCount ? " done" : ""}${i === answeredCount ? " current" : ""}`}
-              >
-                {interest ? interest.emoji : "⭐"}
-              </span>
-            ))}
-          </div>
-        )}
+        <div className="quest-path" aria-hidden="true" style={accentStyle}>
+          {Array.from({ length: QUESTIONS_PER_SESSION }, (_, i) => (
+            <span
+              key={i}
+              className={`quest-step${i < answeredCount ? " done" : ""}${i === answeredCount ? " current" : ""}`}
+            >
+              {interest ? interest.emoji : "⭐"}
+            </span>
+          ))}
+        </div>
       </header>
 
       {/* Se elige antes de responder o al ver la respuesta (vale para la siguiente). Nunca durante el
@@ -1020,9 +976,7 @@ export function PracticeScreen({
           role="group"
           aria-label={t(lang, "answerModeLabel")}
         >
-          {ANSWER_MODES.filter(
-            (m) => m !== "ruleta" || childInterests.length > 0,
-          ).map((m) => (
+          {ANSWER_MODES.map((m) => (
             <Button
               key={m}
               type="button"
@@ -1038,22 +992,6 @@ export function PracticeScreen({
         </div>
       )}
 
-      {phase === "spin" && (
-        <StoryWheel
-          key={`wheel-${answeredCount}`}
-          interests={childInterests}
-          lang={lang}
-          onSpin={spinForExercise}
-          onLanded={() => {
-            // Si la práctica ya siguió (error, salida), la ruleta tardía no reemplaza nada.
-            if (phaseRef.current !== "spin") return;
-            const ex = pendingFromWheel.current;
-            pendingFromWheel.current = null;
-            if (ex) showExercise(ex, true);
-          }}
-        />
-      )}
-
       {(phase === "question" || phase === "feedback") && (
         <div
           className={`focus-frame practice-frame${spunRef.current || gameView !== "botones" ? " game-scene" : ""}`}
@@ -1062,15 +1000,12 @@ export function PracticeScreen({
             spunRef.current
               ? {
                   ...accentStyle,
-                  ...sceneStyle(
-                    exercise.theme ?? null,
-                    exercise.theme ? childInterests : [],
-                  ),
+                  ...sceneStyle(exercise.theme ?? null),
                 }
               : gameView !== "botones"
                 ? {
                     ...accentStyle,
-                    ...sceneStyle(exercise.theme ?? null, childInterests),
+                    ...sceneStyle(exercise.theme ?? null),
                   }
                 : accentStyle
           }
@@ -1083,7 +1018,6 @@ export function PracticeScreen({
             <ExerciseIllustration
               image={isSchemaImage(exercise.image) ? null : exercise.image}
               visual={exercise.visual}
-              interest={interest}
               options={"options" in exercise ? exercise.options : undefined}
             />
 
@@ -1202,6 +1136,7 @@ export function PracticeScreen({
                   selectedOptionId={selectedOptionId}
                   isCorrect={result?.isCorrect}
                   scene={scene}
+                  exerciseEmoji={exerciseIcon}
                   onAnswer={(id) => {
                     playClick();
                     void handleAnswer(id);
@@ -1272,6 +1207,16 @@ export function PracticeScreen({
                 })
               )}
             </div>
+
+            {gameView === "escalera" && (
+              <ClimbProgress
+                steps={QUESTIONS_PER_SESSION}
+                results={climbResults}
+                scene={scene}
+                walkerEmoji={companion.emoji}
+                lang={lang}
+              />
+            )}
 
             {phase === "question" &&
               gameView === "escalera" &&

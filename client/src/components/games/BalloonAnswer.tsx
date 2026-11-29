@@ -22,10 +22,12 @@ interface Props {
   selectedOptionId: string | null;
   isCorrect: boolean | undefined;
   scene: GameScene;
+  /** Objeto del enunciado: si existe, acompaña a las alternativas sin reemplazarlo por el tema decorativo. */
+  exerciseEmoji?: string | null;
   onAnswer: (optionId: string) => void;
 }
 
-export function BalloonAnswer({ options, lang, phase, selectedOptionId, isCorrect, scene, onAnswer }: Props) {
+export function BalloonAnswer({ options, lang, phase, selectedOptionId, isCorrect, scene, exerciseEmoji, onAnswer }: Props) {
   const [tapped, setTapped] = useState<string | null>(null);
   const tappedRef = useRef(false);
   const chosen = selectedOptionId ?? tapped;
@@ -63,7 +65,7 @@ export function BalloonAnswer({ options, lang, phase, selectedOptionId, isCorrec
           >
             <span className="balloon-skin">
               <span className="balloon-icon" aria-hidden="true">
-                {scene.key === "neutro" ? "" : scene.target.icon}
+                {exerciseEmoji ?? ""}
               </span>
               <span className="balloon-text">{gameLabelFor(o, lang)}</span>
             </span>

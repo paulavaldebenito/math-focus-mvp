@@ -57,6 +57,7 @@ describe("StoryWheel", () => {
       vi.advanceTimersByTime(700);
     });
     expect(onLanded).toHaveBeenCalledTimes(1);
+    expect(onLanded).toHaveBeenCalledWith("dinosaurios");
   });
 
   it("si falla el pedido, no anuncia nada ni muestra la pregunta", async () => {

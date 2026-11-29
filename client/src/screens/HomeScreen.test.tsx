@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HomeScreen } from "./HomeScreen.js";
+import { shouldOfferStoryWheel } from "../lib/storyWheelOffer.js";
 
 const mocks = vi.hoisted(() => ({ getHomeSummary: vi.fn(), logout: vi.fn() }));
 vi.mock("../api/endpoints.js", () => ({ getHomeSummary: mocks.getHomeSummary }));
@@ -104,5 +105,23 @@ describe("HomeScreen", () => {
 
     expect(await screen.findByText(/Rango 3/)).toBeInTheDocument();
     expect(screen.getByText(/6/)).toBeInTheDocument();
+  });
+
+  it("la ruleta del inicio aparece solo en algunas visitas", () => {
+    expect(shouldOfferStoryWheel(() => 0.49)).toBe(true);
+    expect(shouldOfferStoryWheel(() => 0.5)).toBe(false);
+    expect(shouldOfferStoryWheel(() => 0.99)).toBe(false);
+  });
+
+  it("cuando aparece, la ruleta es una sección del inicio y no una opción de respuesta", async () => {
+    const random = vi.spyOn(Math, "random").mockReturnValue(0);
+    try {
+      mocks.getHomeSummary.mockResolvedValue({ companion: "capi", totalStars: 0, starsToday: 0, streak: 0, rank: 1, starsIntoRank: 0, starsToNextRank: 10, interests: ["futbol"] });
+      render(<HomeScreen childId="child-wheel" displayName="Ana" onOpenMap={vi.fn()} onStartStory={vi.fn()} onViewProgress={vi.fn()} onChangeInterests={vi.fn()} onChangeMascotName={vi.fn()} />);
+      expect(await screen.findByRole("button", { name: "Girar" })).toBeInTheDocument();
+      expect(document.querySelector(".home-story-wheel")).not.toBeNull();
+    } finally {
+      random.mockRestore();
+    }
   });
 });

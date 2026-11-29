@@ -6,12 +6,16 @@ import { companionByKey, companionName } from "../lib/companions.js";
 import { t, useLang } from "../lib/i18n.js";
 import { useAuth } from "../context/useAuth.js";
 import { SceneHabitat } from "../components/SceneHabitat.js";
+import { StoryWheel } from "../components/games/StoryWheel.js";
 import { playBack, playClick, playConfirm } from "../lib/sound.js";
+import { shouldOfferStoryWheel } from "../lib/storyWheelOffer.js";
 
 interface Props {
   childId: string;
   displayName: string;
   onOpenMap: () => void;
+  /** La ruleta eligió una historia y comienza una práctica con ella. */
+  onStartStory?: (theme: string | null) => void;
   onViewProgress: () => void;
   onChangeInterests: () => void;
   onChangeMascotName: (
@@ -25,6 +29,7 @@ export function HomeScreen({
   childId,
   displayName,
   onOpenMap,
+  onStartStory,
   onViewProgress,
   onChangeInterests,
   onChangeMascotName,
@@ -32,6 +37,7 @@ export function HomeScreen({
   const { lang } = useLang();
   const { logout } = useAuth();
   const [summary, setSummary] = useState<HomeSummary | null>(null);
+  const [offerStoryWheel] = useState(() => shouldOfferStoryWheel());
   const started = useRef(false);
 
   useEffect(() => {
@@ -114,6 +120,17 @@ export function HomeScreen({
             <span className="value">{summary.totalStars}</span>
             <span className="label">{t(lang, "starsTotal")}</span>
           </div>
+        </div>
+      )}
+
+      {offerStoryWheel && onStartStory && (summary?.interests?.length ?? 0) > 0 && summary && (
+        <div className="home-story-wheel">
+          <StoryWheel
+            interests={summary.interests}
+            lang={lang}
+            onSpin={async (requestedTheme) => requestedTheme}
+            onLanded={onStartStory}
+          />
         </div>
       )}
 

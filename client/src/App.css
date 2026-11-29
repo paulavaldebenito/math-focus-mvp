@@ -3051,6 +3051,8 @@ td.heat-desarrollo {
 }
 .story-wheel-result { min-height: 1.6em; margin: 0; font-weight: 700; font-size: 1.15rem; }
 .story-wheel-go { min-width: 160px; }
+.home-story-wheel { width: 100%; padding: 1rem 0; border-top: 2px dashed var(--border); border-bottom: 2px dashed var(--border); }
+.home-story-wheel .story-wheel { margin-top: 0; }
 .answer-mode-toggle { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px auto 8px; max-width: 420px; }
 .answer-mode-toggle button {
   font: inherit; font-weight: 700; font-size: 0.9rem; border: 2px solid #e3d6bc; background: #fff; color: #134a63;
@@ -3157,8 +3159,6 @@ td.heat-desarrollo {
 .practice-header .quest-path { grid-column: 2; align-self: start; gap: 0.35rem; }
 .practice-header .quest-step { width: 1.5rem; height: 1.5rem; font-size: var(--text-sm); }
 .practice-header .practice-level { margin: 0; }
-.practice-header .climb { margin: 0; grid-column: 1 / -1; justify-self: stretch; }
-.practice-header .climb-steps { height: 76px; }
 
 /* Selector de juego en una sola fila; en celular se desliza de lado en vez de ocupar 3 filas. */
 .answer-mode-toggle {
@@ -3172,6 +3172,7 @@ td.heat-desarrollo {
 .practice-frame { display: flex; flex-direction: column; gap: 0.75rem; }
 .practice-question, .practice-answer { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; min-width: 0; }
 .practice-answer > * { width: 100%; }
+.practice-answer > .climb { margin: 0 auto; padding-top: 0.25rem; border-top: 2px dashed var(--border); }
 .practice-answer > .btn-secondary, .practice-answer > .streak-badge, .practice-answer > .bonus-star-badge { width: auto; align-self: center; }
 .practice-continue { position: sticky; bottom: 0.75rem; z-index: 3; box-shadow: 0 6px 18px rgba(19, 74, 99, 0.18); }
 
@@ -3198,7 +3199,6 @@ td.heat-desarrollo {
   .practice-header { display: flex; flex-wrap: wrap; justify-content: flex-start; }
   .practice-header .capy-avatar-sm { grid-row: auto; }
   .practice-header .quest-path { margin-left: auto; }
-  .practice-header .climb { flex-basis: auto; margin-left: auto; }
   .answer-mode-toggle { justify-content: flex-end; }
   .practice-frame { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 2.5rem; align-items: start; }
   .practice-question { position: sticky; top: 1rem; }

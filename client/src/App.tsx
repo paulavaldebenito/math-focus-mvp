@@ -128,6 +128,8 @@ function ChildFlow({
     name: string;
     nameEn: string | null;
   } | null>(null);
+  // Historia elegida por la ruleta del inicio; undefined = práctica normal desde el mapa.
+  const [storyTheme, setStoryTheme] = useState<string | null | undefined>(undefined);
   // Valores actuales para precargar la pantalla de editar la mascota — se
   // completan con los datos frescos que ya tiene Inicio al abrir la edición
   // (el `child` de arriba se lee una sola vez y puede estar desactualizado).
@@ -203,6 +205,7 @@ function ChildFlow({
         childId={child.id}
         onSelect={(skill) => {
           setSelectedSkill(skill);
+          setStoryTheme(undefined);
           setStage("practice");
         }}
         onBack={() => setStage("home")}
@@ -219,6 +222,7 @@ function ChildFlow({
         skillName={selectedSkill?.name}
         skillNameEn={selectedSkill?.nameEn}
         grade={child.grade}
+        storyTheme={storyTheme}
         onSessionComplete={() => setStage("home")}
       />
     );
@@ -263,7 +267,15 @@ function ChildFlow({
     <HomeScreen
       childId={child.id}
       displayName={child.displayName}
-      onOpenMap={() => setStage("map")}
+      onOpenMap={() => {
+        setStoryTheme(undefined);
+        setStage("map");
+      }}
+      onStartStory={(theme) => {
+        setSelectedSkill(null);
+        setStoryTheme(theme);
+        setStage("practice");
+      }}
       onViewProgress={() => setStage("dashboard")}
       onChangeInterests={() => setStage("edit-interests")}
       onChangeMascotName={(companion, mascotName, mascotNames) => {

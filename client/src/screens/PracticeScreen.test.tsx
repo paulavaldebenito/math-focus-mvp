@@ -835,3 +835,42 @@ describe("PracticeScreen — ilustración SVG y alternativas bilingües", () => 
     expect(screen.getByText(/Aquí se equivocó tu amigo/)).toBeInTheDocument();
   });
 });
+
+describe("PracticeScreen — escalera y ruleta del inicio", () => {
+  it("la escalera aparece debajo de las alternativas y la ruleta no es una opción de respuesta", async () => {
+    mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
+    mocks.getNextExercise.mockResolvedValueOnce(ex1);
+    render(<PracticeScreen childId="child-1" startingLevel={2} onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    await screen.findByText("¿Cuánto es 6 + 7?");
+
+    expect(screen.queryByRole("button", { name: /Ruleta/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Escalera/ }));
+    await screen.findByText(/0\/6/);
+    const form = document.querySelector(".practice-answer .form");
+    const climb = document.querySelector(".practice-answer > .climb");
+    expect(climb).not.toBeNull();
+    expect(form?.nextElementSibling).toBe(climb);
+    expect(document.querySelector(".practice-header .climb")).toBeNull();
+  });
+
+  it("la historia elegida en el inicio se pide al servidor y se mantiene en la siguiente pregunta", async () => {
+    mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
+    mocks.getNextExercise
+      .mockResolvedValueOnce({ ...ex1, theme: "dinosaurios" })
+      .mockResolvedValueOnce({ ...ex2, theme: "dinosaurios" });
+    mocks.submitAttempt.mockResolvedValue({ isCorrect: true, action: { type: "NO_CHANGE", ruleCode: "NO_RULE_TRIGGERED", reason: "x" }, level: 2 });
+
+    render(<PracticeScreen childId="child-1" startingLevel={2} storyTheme="dinosaurios" onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    await screen.findByText("¿Cuánto es 6 + 7?");
+    expect(mocks.getNextExercise).toHaveBeenCalledWith("child-1", "s1", "dinosaurios");
+
+    await user.click(screen.getByRole("button", { name: "13" }));
+    await user.click(await screen.findByRole("button", { name: "Continuar" }));
+    await screen.findByText("¿Cuánto es 8 + 5?");
+    expect(mocks.getNextExercise).toHaveBeenLastCalledWith("child-1", "s1", "dinosaurios");
+  });
+});

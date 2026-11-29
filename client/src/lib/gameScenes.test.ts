@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SCENE_KEYS, sceneFor } from "./gameScenes.js";
+import { exerciseSceneFor, SCENE_KEYS, sceneFor } from "./gameScenes.js";
 
 describe("sceneFor", () => {
   it("usa el interés de la historia de la pregunta", () => {
@@ -13,6 +13,11 @@ describe("sceneFor", () => {
   it("sin intereses, o con un tema desconocido, usa el escenario neutro", () => {
     expect(sceneFor(null, []).key).toBe("neutro");
     expect(sceneFor("otro", []).key).toBe("neutro");
+  });
+
+  it("un ejercicio neutro nunca hereda objetos del primer interés del niño", () => {
+    expect(exerciseSceneFor(null).key).toBe("neutro");
+    expect(exerciseSceneFor("dinosaurios").key).toBe("dinosaurios");
   });
 
   it("los 10 intereses tienen escenario completo, con premios en español e inglés", () => {

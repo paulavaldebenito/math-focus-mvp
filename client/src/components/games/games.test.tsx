@@ -44,6 +44,14 @@ describe.each([
   });
 });
 
+describe("BalloonAnswer — coherencia con el enunciado", () => {
+  it("muestra el objeto del ejercicio y no el adorno del escenario", () => {
+    render(<BalloonAnswer options={options} lang="es" phase="question" selectedOptionId={null} isCorrect={undefined} scene={sceneFor("animales")} exerciseEmoji="✏️" onAnswer={() => {}} />);
+    expect(screen.getAllByText("✏️")).toHaveLength(4);
+    expect(screen.queryByText("🦋")).not.toBeInTheDocument();
+  });
+});
+
 describe("mazePath", () => {
   it("cada sendero parte abajo al centro y termina bajo su cartel (2 columnas, 2 filas)", () => {
     expect(mazePath(0, 4)).toMatch(/^M160 245 /);

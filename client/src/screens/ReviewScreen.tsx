@@ -11,7 +11,6 @@ import type {
 } from "../api/types.js";
 import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
 import { WorkedSolution } from "../components/WorkedSolution.js";
-import { interestByKey } from "../lib/interests.js";
 import { speak, speechSupported } from "../lib/speech.js";
 import {
   FEEDBACK_CORRECT_VARIANTS,
@@ -417,7 +416,6 @@ function ReviewExerciseView({
         <ExerciseIllustration
           image={exercise.image}
           visual={exercise.visual}
-          interest={interestByKey(exercise.theme ?? undefined)}
           options={options}
         />
         <h1>{localize(lang, exercise.prompt, exercise.promptEn)}</h1>

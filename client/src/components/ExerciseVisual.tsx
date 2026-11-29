@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { ExerciseVisualDescriptor } from "../api/types.js";
-import type { Interest } from "../lib/interests.js";
 
 const DEFAULT_EMOJI = "🔵";
 /** Sobre este umbral, un objeto por unidad deja de ser legible (2° básico
@@ -20,12 +19,6 @@ function popDelay(i: number): string {
 
 interface Props {
   visual: ExerciseVisualDescriptor;
-  /** Interés elegido por el niño (el primero de hasta 3) — si el ejercicio
-   * no trae un emoji propio (contenido neutro, `DEFAULT_EMOJI`), se usa el
-   * suyo en su lugar para que hasta las preguntas sin tema se sientan
-   * elegidas por él. Nunca reemplaza un emoji que el contenido sí definió a
-   * propósito (p. ej. uno ya temático por `theme`). */
-  interest?: Interest;
 }
 
 /**
@@ -82,12 +75,9 @@ function renderQuantity(n: number, removed: number, emoji: string, keyPrefix: st
  * (aria-hidden): el enunciado en texto y la narración por voz siguen siendo
  * el contenido accesible principal.
  */
-export function ExerciseVisual({ visual, interest }: Props) {
-  // Contenido neutro (sin tema propio) queda con DEFAULT_EMOJI a propósito
-  // en el banco — ahí es donde se personaliza con el interés del niño. Un
-  // emoji ya temático (p. ej. 🐟 en un ejercicio de "animales") nunca se
-  // reemplaza: fue elegido a mano para calzar con ese enunciado.
-  const emoji = (!visual.emoji || visual.emoji === DEFAULT_EMOJI ? interest?.emoji : visual.emoji) ?? DEFAULT_EMOJI;
+export function ExerciseVisual({ visual }: Props) {
+  // El objeto pertenece al enunciado: ni los intereses ni el juego lo sustituyen.
+  const emoji = visual.emoji ?? DEFAULT_EMOJI;
 
   if (visual.kind === "combine") {
     return (

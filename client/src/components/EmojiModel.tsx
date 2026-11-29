@@ -44,15 +44,14 @@ function Blocks({ n, unit, lang }: { n: number; unit: string; lang: Lang }) {
 
 const Ask = () => <span className="em-ask">{UNKNOWN}</span>;
 
-export function EmojiModel({ visual, lang, interestEmoji }: { visual: EmojiModelVisual; lang: Lang; interestEmoji?: string }) {
+export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: Lang }) {
   const fmt = (n: number) => n.toLocaleString(lang === "en" ? "en-US" : "es-CL");
-  const pick = (e: string) => (e === NEUTRAL && interestEmoji ? interestEmoji : e);
 
   switch (visual.kind) {
     case "faltante":
       return (
         <div className="em-model" role="img" aria-label={`${fmt(visual.known)} + ? = ${fmt(visual.total)}`}>
-          <Quantity n={visual.known} emoji={pick(visual.emoji)} />
+          <Quantity n={visual.known} emoji={visual.emoji} />
           <span className="em-op">+</span>
           <Ask />
           <span className="em-op">=</span>
@@ -61,7 +60,7 @@ export function EmojiModel({ visual, lang, interestEmoji }: { visual: EmojiModel
       );
 
     case "grupos": {
-      const e = pick(visual.emoji);
+      const e = visual.emoji;
       if (visual.unknown === "total") {
         return (
           <div className="em-model" role="img" aria-label={`${visual.groups} × ${visual.each} = ?`}>
@@ -118,7 +117,7 @@ export function EmojiModel({ visual, lang, interestEmoji }: { visual: EmojiModel
 
     case "bloques": {
       const [a, b] = visual.terms;
-      const unit = interestEmoji ?? NEUTRAL;
+      const unit = NEUTRAL;
       if (visual.op === "×" && visual.repeat) {
         return (
           <div className="em-model em-col" role="img" aria-label={`${b} × ${a} = ?`}>

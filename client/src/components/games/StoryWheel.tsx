@@ -41,8 +41,8 @@ interface Props {
   lang: Lang;
   /** Pide la siguiente pregunta con la historia sorteada y devuelve la historia que llegó (o null). */
   onSpin: (requestedTheme: string) => Promise<string | null | undefined>;
-  /** La ruleta se detuvo: mostrar la pregunta. */
-  onLanded: () => void;
+  /** La ruleta se detuvo: entrega la historia elegida para comenzar o continuar. */
+  onLanded: (theme: string | null) => void;
 }
 
 export function StoryWheel({ interests, lang, onSpin, onLanded }: Props) {
@@ -81,7 +81,7 @@ export function StoryWheel({ interests, lang, onSpin, onLanded }: Props) {
       window.setTimeout(() => {
         done.current = true;
         setLanded(slots[k]!);
-        timers.current.push(window.setTimeout(onLanded, reduce ? 0 : 700));
+        timers.current.push(window.setTimeout(() => onLanded(theme ?? null), reduce ? 0 : 700));
       }, reduce ? 0 : SPIN_MS),
     );
   }

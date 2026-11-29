@@ -362,7 +362,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         <span className="fc-bl" aria-hidden="true" />
         <span className="fc-br" aria-hidden="true" />
 
-        <ExerciseIllustration image={isSchemaImage(current.image) ? null : current.image} visual={current.visual} interest={interest} options={current.options} />
+        <ExerciseIllustration image={isSchemaImage(current.image) ? null : current.image} visual={current.visual} options={current.options} />
 
         <h1>{localize(lang, current.prompt, current.promptEn)}</h1>
 

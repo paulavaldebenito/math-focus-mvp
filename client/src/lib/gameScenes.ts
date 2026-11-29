@@ -122,4 +122,9 @@ export function sceneFor(exerciseTheme: string | null | undefined, childInterest
   return first ? SCENES[first] : SCENES.neutro;
 }
 
+/** Escenario estricto de un ejercicio: una historia neutra nunca toma objetos de otro interés. */
+export function exerciseSceneFor(exerciseTheme: string | null | undefined): GameScene {
+  return isSceneKey(exerciseTheme) ? SCENES[exerciseTheme] : SCENES.neutro;
+}
+
 export const sceneText = (b: Bi, lang: Lang) => b[lang];
