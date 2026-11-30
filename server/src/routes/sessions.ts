@@ -417,9 +417,7 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
     });
 
   // Primero el nivel del niño y después la historia pedida: el nivel nunca se sacrifica por la historia.
-  // Calentamiento (decisión de la dueña del producto, 2026-11-30): la primera pregunta de cada sesión es un
-  // nivel más fácil, para que el niño parta con confianza; desde la segunda vuelve a su nivel.
-  const levelWhere = { difficultyLevel: warmupLevel(currentLevel, attempted.length) };
+  const levelWhere = { difficultyLevel: currentLevel };
   let pool = await findPool(levelWhere);
   if (pool.length === 0 && themeWhere) pool = await findPool(levelWhere, false);
   if (pool.length === 0) pool = await findPool({});
@@ -658,8 +656,3 @@ fiftyFiftyRouter.post("/", requireAuth, async (req, res) => {
   const keep = wrong.find((o) => o.errorType?.code === "E1_OP") ?? wrong[0];
   res.status(200).json({ hideOptionIds: wrong.filter((o) => o !== keep).map((o) => o.id) });
 });
-
-/** Nivel de la pregunta según cuántas lleva en la sesión: la primera, un nivel más fácil (mínimo 1). */
-export function warmupLevel(currentLevel: number, answeredInSession: number): number {
-  return answeredInSession === 0 ? Math.max(1, currentLevel - 1) : currentLevel;
-}
