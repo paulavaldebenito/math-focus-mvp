@@ -7,6 +7,7 @@ import { requireFamilyUnlock } from "./family.js";
 import { addDays, addMonths, normalizeCode, PERIOD_MONTHS, PRICES_CLP } from "../billing/plans.js";
 import { billingProviderFromEnv, verifyMercadoPagoSignature } from "../billing/provider.js";
 import { planFor, syncOne, syncSubscriptions } from "../billing/service.js";
+import { webhookSecretMissing } from "../billing/webhookGuard.js";
 import { apiUrl, appUrl } from "../notifications/job.js";
 
 export const familyBillingRouter = Router();
@@ -130,6 +131,11 @@ billingRouter.post("/webhook/mercadopago", async (req, res) => {
   const dataId = String(req.body?.data?.id ?? req.query["data.id"] ?? req.query.id ?? "");
   const type = String(req.body?.type ?? req.query.type ?? "");
   const secret = process.env.MP_WEBHOOK_SECRET;
+  if (webhookSecretMissing(secret, process.env.NODE_ENV)) {
+    console.error("[cobro] webhook rechazado: falta MP_WEBHOOK_SECRET en producción");
+    res.status(503).json({ error: "webhook_not_configured" });
+    return;
+  }
   if (secret && !verifyMercadoPagoSignature({ secret, signature: req.get("x-signature"), requestId: req.get("x-request-id"), dataId })) {
     res.status(401).json({ error: "invalid_signature" });
     return;
