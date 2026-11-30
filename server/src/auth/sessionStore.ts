@@ -28,7 +28,16 @@ export class PrismaSessionStore extends Store {
   override get(sid: string, cb: (err: unknown, sess?: SessionData | null) => void): void {
     prisma.httpSession
       .findUnique({ where: { sid } })
-      .then((row) => cb(null, row && row.expire > new Date() ? (row.sess as unknown as SessionData) : null))
+      .then((row) => {
+        const valid = !!row && row.expire > new Date();
+        // En pruebas, deja rastro de por qué una cookie no encontró su sesión (falla intermitente en CI).
+        if (!valid && process.env.NODE_ENV === "test") {
+          console.warn(
+            `[sesiones] cookie sin sesión válida: ${row ? `vencida (expire=${row.expire.toISOString()}, ahora=${new Date().toISOString()})` : "no existe la fila"}`,
+          );
+        }
+        cb(null, valid ? (row.sess as unknown as SessionData) : null);
+      })
       .catch(cb);
   }
 
@@ -37,7 +46,10 @@ export class PrismaSessionStore extends Store {
     prisma.httpSession
       .upsert({ where: { sid }, create: { sid, ...data }, update: data })
       .then(() => cb?.())
-      .catch((err) => cb?.(err));
+      .catch((err) => {
+        console.error("[sesiones] no se pudo guardar la sesión:", err);
+        cb?.(err);
+      });
   }
 
   override touch(sid: string, sess: SessionData, cb?: (err?: unknown) => void): void {
