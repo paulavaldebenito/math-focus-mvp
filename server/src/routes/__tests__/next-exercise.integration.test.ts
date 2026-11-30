@@ -63,13 +63,14 @@ describe("GET /api/children/:childId/next-exercise (T4.3)", () => {
     });
   });
 
-  it("devuelve un ejercicio del nivel neutro (2) sin filtrar la respuesta correcta", async () => {
+  it("la primera pregunta es un nivel más fácil que el neutro (2 → 1) y no filtra la respuesta correcta", async () => {
     const res = await fetch(`${baseUrl}/api/children/${childId}/next-exercise`, {
       headers: { Cookie: cookie },
     });
     expect(res.status).toBe(200);
     const body = (await res.json()) as { difficultyLevel: number; options: Array<Record<string, unknown>> };
-    expect(body.difficultyLevel).toBe(2);
+    // Calentamiento: la primera pregunta sin sesión es un nivel más fácil.
+    expect(body.difficultyLevel).toBe(1);
     for (const opt of body.options) {
       expect(opt).not.toHaveProperty("isCorrect");
       // Versión corta para los juegos (specs/027): siempre presente, null si no hace falta.

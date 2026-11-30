@@ -20,6 +20,11 @@ import { allowedThemeWhere, hasEmojiVisual, hasHelpfulVisual, notAttemptedWhere,
  */
 const NEUTRAL_STARTING_LEVEL = 2;
 const PREFERRED_DIFFICULTY = 2;
+/// Progresivo (decisión de la dueña del producto, 2026-11-30): las 2 primeras preguntas son fáciles (nivel 1)
+/// para dar confianza; desde la 3ª, dificultad media. Si no hay del nivel pedido, se usa cualquiera.
+export function placementDifficulty(answeredSoFar: number): number {
+  return answeredSoFar < 2 ? 1 : PREFERRED_DIFFICULTY;
+}
 
 export const initialAssessmentRouter = Router({ mergeParams: true });
 
@@ -55,7 +60,7 @@ async function exerciseFor(child: Child, skillId: string, answered: Answered[]) 
   const find = (extra: object) =>
     prisma.exercise.findMany({ where: { AND: [{ mathSkillId: skillId, retired: false }, allowedThemeWhere(child.interests), extra] }, include });
   const chosen =
-    pickExercise(withVisualFirst(await find({ AND: [notAttemptedWhere(ids, baseKeys), { difficultyLevel: PREFERRED_DIFFICULTY }] }))) ??
+    pickExercise(withVisualFirst(await find({ AND: [notAttemptedWhere(ids, baseKeys), { difficultyLevel: placementDifficulty(answered.length) }] }))) ??
     pickExercise(withVisualFirst(await find(notAttemptedWhere(ids, baseKeys)))) ??
     pickExercise(await find({ id: { notIn: ids } }));
   if (!chosen) return null;
