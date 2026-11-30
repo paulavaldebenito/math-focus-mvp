@@ -1,0 +1,65 @@
+/* Eureka unified layer: one radius, type and colour scale for every screen and question drawing.
+   Selectors start with `html body` so this layer wins regardless of stylesheet load order. */
+:root {
+  --radius-sm: 8px;
+  --radius-md: var(--control-radius);
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --visual-surface: color-mix(in srgb, var(--interest-accent, var(--brand)) 8%, var(--surface));
+  --visual-ink: var(--ink);
+  --chart-category-first: var(--brand);
+  --chart-category-second: var(--coral);
+  --chart-category-third: var(--star);
+  --chart-category-green: var(--success);
+  --chart-category-blue: var(--info);
+  --chart-category-orange: var(--coral);
+  --chart-category-red: var(--alert);
+}
+
+/* Every question drawing sits on the same card: same corners, tint, padding and width. */
+html body :is(.pictorial-row, .emoji-pictograph, .reviewed-bar-chart, .reviewed-grouped-bar-chart,
+  .reviewed-fraction, .reviewed-pie, .reviewed-clock, .exercise-image) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  background: var(--visual-surface);
+  color: var(--visual-ink);
+}
+html body :is(.reviewed-fraction, .reviewed-pie, .reviewed-clock, .emoji-pictograph, .reviewed-bar-chart, .reviewed-grouped-bar-chart) {
+  padding: var(--space-4);
+}
+
+/* Drawing details use brand tokens instead of fixed colours. */
+html body .reviewed-fraction-circle .fraction-part { fill: var(--surface); stroke: var(--ink); }
+html body .reviewed-fraction-circle .fraction-part.shaded { fill: var(--secondary); }
+html body .reviewed-fraction-bar { border-color: var(--ink); border-radius: var(--radius-md); background: var(--surface); }
+html body .reviewed-fraction-bar .fraction-part { border-inline-start-color: var(--ink); }
+html body .reviewed-fraction-bar .fraction-part.shaded { background: var(--secondary); }
+html body :is(.reviewed-fraction-label, .reviewed-pie-legend) { color: var(--ink); }
+html body .reviewed-pie-sector { stroke: var(--surface); }
+html body .reviewed-pie-swatch { border-radius: var(--radius-sm); }
+html body .reviewed-clock-body { border-radius: var(--radius-lg); box-shadow: var(--control-shadow); }
+html body .reviewed-clock-screen { border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font-family: var(--font-display); }
+
+/* Captions and keys under drawings share one size. */
+html body :is(.emoji-pictograph-key, .exercise-image-legend, .reviewed-pie-legend, .reviewed-grouped-bar-chart-legend) {
+  font-family: var(--font-app);
+  font-size: 0.95rem;
+}
+
+/* Secondary text actions look and size the same everywhere. */
+html body :is(.btn-link, .review-link, .school-link, .reflection-listen) {
+  min-height: 44px;
+  font-family: var(--font-app);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+html body .reflection-listen {
+  border-radius: var(--radius-pill);
+}
+
+/* Headings always use the display font. */
+html body :is(h1, h2, h3) { font-family: var(--font-display); }
