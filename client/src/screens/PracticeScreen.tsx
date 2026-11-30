@@ -22,7 +22,8 @@ import { MascotMoment } from "../components/MascotMoment.js";
 import { SessionReflection } from "../components/SessionReflection.js";
 import { SessionRewards } from "../components/SessionRewards.js";
 import { SocialCheckIn } from "../components/SocialCheckIn.js";
-import { WorkedSolution } from "../components/WorkedSolution.js";
+import { FeedbackSolution } from "../components/FeedbackSolution.js";
+import { arithmeticSteps } from "../lib/arithmeticSteps.js";
 import { BalloonAnswer } from "../components/games/BalloonAnswer.js";
 import { MazeAnswer } from "../components/games/MazeAnswer.js";
 import { ClimbProgress } from "../components/games/ClimbProgress.js";
@@ -989,9 +990,9 @@ export function PracticeScreen({
         />
         <div className="practice-header-info">
           {skillName && (
-            <p className="skill-name-chip">
+            <h2 className="practice-skill-title">
               {shortSkillName(lang, skillName, skillNameEn)}
-            </p>
+            </h2>
           )}
           <p className="hint-text practice-level">
             {t(lang, "level")} {level}
@@ -1012,6 +1013,9 @@ export function PracticeScreen({
 
       {/* Se elige antes de responder o al ver la respuesta (vale para la siguiente). Nunca durante el
           giro ni después del toque: así una pregunta no cambia de forma a medias (specs/027). */}
+      {((phase === "question" && !answered) || phase === "feedback") && (
+        <p className="answer-mode-hint">{t(lang, "answerModeHint")}</p>
+      )}
       {((phase === "question" && !answered) || phase === "feedback") && (
         <div
           className="answer-mode-toggle"
@@ -1364,7 +1368,7 @@ export function PracticeScreen({
               (!result.isCorrect || exercise.mode === "spot_error") &&
               "procedureNote" in exercise &&
               exercise.procedureNote &&
-              !result.solution && (
+              !result.solution?.length && !arithmeticSteps(exercise.visual).length && (
                 <p className="hint-text strategy-note">
                   {t(lang, "strategyLabel")}:{" "}
                   {localize(
@@ -1377,9 +1381,10 @@ export function PracticeScreen({
             {/* Desarrollo paso a paso (specs/015): tras un error, abierto y con el
               paso donde se desvió marcado; tras un acierto, desplegable. En
               "encuentra el paso equivocado" se marca el paso del amigo. */}
-            {phase === "feedback" && result?.solution && (
-              <WorkedSolution
+            {phase === "feedback" && result && (
+              <FeedbackSolution
                 lang={lang}
+                visual={exercise.visual}
                 steps={result.solution}
                 wrongStep={
                   exercise.mode === "find_step" &&
@@ -1391,7 +1396,6 @@ export function PracticeScreen({
                       }
                     : result.wrongStep
                 }
-                open={!result.isCorrect || exercise.mode === "find_step"}
                 whose={exercise.mode === "find_step" ? "friend" : "you"}
               />
             )}

@@ -13,9 +13,11 @@ describe("MovementPause", () => {
     const { container } = render(
       <MovementPause lang="es" companion={companionByKey("zorro")} grade={1} onDone={() => {}} />,
     );
-    const mascot = container.querySelector(".mascot-exercise")!;
-    const motion = mascot.getAttribute("data-motion")!;
-    const shown = MATH_MOVEMENT_EXERCISES.find((e) => screen.queryByText(e.es))!;
+    const mascot = container.querySelector(".mascot-exercise");
+    if (!mascot) throw new Error("Missing movement mascot");
+    const motion = mascot.getAttribute("data-motion");
+    const shown = MOVEMENT_EXERCISES.find((e) => screen.queryByText(e.es));
+    if (!shown) throw new Error("Missing simple movement");
     expect(shown.motion).toBe(motion);
     expect(mascot).toHaveClass(`mascot-motion-${motion}`);
     expect(mascot.querySelector("img")).toBeInTheDocument();

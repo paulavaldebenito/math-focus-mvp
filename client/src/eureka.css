@@ -163,7 +163,7 @@ p {
   font-size: 1rem;
   font-weight: 700;
 }
-.field input,
+.field input:not([type="checkbox"]):not([type="radio"]),
 .field select,
 .field textarea {
   width: 100%;

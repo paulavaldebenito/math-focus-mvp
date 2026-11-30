@@ -1,4 +1,6 @@
 import { IllustratedObject } from "./IllustratedObject.js";
+import { BaseTenBlocks } from "./BaseTenBlocks.js";
+import { BaseTenPiece } from "./BaseTenPiece.js";
 import type { ReactNode } from "react";
 import type { EmojiModelVisual } from "../api/types.js";
 import type { Lang } from "../lib/i18n.js";
@@ -15,32 +17,14 @@ const UNKNOWN = "❓";
 function Quantity({ n, emoji, loose = false }: { n: number; emoji: string; loose?: boolean }) {
   const items: ReactNode[] = [];
   const tens = n > 20 && !loose ? Math.floor(n / 10) : 0;
-  for (let i = 0; i < tens; i++) items.push(<span key={`t${i}`} className="em-ten">🔟</span>);
+  for (let i = 0; i < tens; i++) items.push(<span key={`t${i}`} className="em-ten"><BaseTenPiece value={10} /></span>);
   for (let i = 0; i < n - tens * 10; i++) items.push(<span key={`u${i}`}><IllustratedObject emoji={emoji} /></span>);
   return <span className={`em-qty${loose ? " loose" : ""}`}>{items}</span>;
 }
 
 /// Un número como bloques: 💯 centenas, 🔟 decenas y unidades sueltas, con el número escrito debajo.
-function Blocks({ n, unit, lang }: { n: number; unit: string; lang: Lang }) {
-  const h = Math.floor(n / 100);
-  const t = Math.floor((n % 100) / 10);
-  const u = n % 10;
-  return (
-    <span className="em-blocks">
-      <span className="em-blocks-row">
-        {Array.from({ length: h }, (_, i) => (
-          <span key={`h${i}`}>💯</span>
-        ))}
-        {Array.from({ length: t }, (_, i) => (
-          <span key={`t${i}`}>🔟</span>
-        ))}
-        {Array.from({ length: u }, (_, i) => (
-          <span key={`u${i}`}>{unit}</span>
-        ))}
-      </span>
-      <span className="em-caption">{n.toLocaleString(lang === "en" ? "en-US" : "es-CL")}</span>
-    </span>
-  );
+function Blocks({ n, lang }: { n: number; unit?: string; lang: Lang }) {
+  return <BaseTenBlocks n={n} lang={lang} />;
 }
 
 const Ask = () => <span className="em-ask">{UNKNOWN}</span>;
@@ -52,7 +36,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
     case "faltante":
       return (
         <div className="em-model" role="img" aria-label={`${fmt(visual.known)} + ? = ${fmt(visual.total)}`}>
-          <Quantity n={visual.known} emoji={visual.emoji} />
+          {visual.known > 20 ? <BaseTenBlocks n={visual.known} lang={lang} /> : <Quantity n={visual.known} emoji={visual.emoji} />}
           <span className="em-op">+</span>
           <Ask />
           <span className="em-op">=</span>
@@ -118,6 +102,14 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
 
     case "bloques": {
       const [a, b] = visual.terms;
+      if (visual.op === '+' || visual.op === '−') {
+        return <div className="em-model base-ten-operation" role="img" aria-label={`${fmt(a)} ${visual.op} ${fmt(b)} = ?`}>
+          <BaseTenBlocks n={a} upTo={Math.max(a, b)} lang={lang} />
+          <span className="base-ten-operator" aria-hidden="true">{visual.op}</span>
+          <BaseTenBlocks n={b} upTo={Math.max(a, b)} lang={lang} />
+          <span className="base-ten-unknown" aria-hidden="true">= ?</span>
+        </div>;
+      }
       const unit = NEUTRAL;
       if (visual.op === "×" && visual.repeat) {
         return (

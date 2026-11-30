@@ -28,19 +28,21 @@ describe("movimientos matemáticos por curso", () => {
     }
   });
 
-  it("con curso, elige un movimiento matemático de ese curso y no repite en la sesión", () => {
+  it("en todos los cursos ofrece movimientos simples sin repetir hasta agotar el catálogo", () => {
     const used: string[] = [];
-    const forGrade = MATH_MOVEMENT_EXERCISES.filter((e) => e.grades?.includes(4));
-    for (let i = 0; i < forGrade.length; i++) {
+    for (let i = 0; i < MOVEMENT_EXERCISES.length; i++) {
       const m = randomMovement(used, Math.random, 4);
-      expect(m.grades).toContain(4);
+      expect(MOVEMENT_EXERCISES.map(e => e.key)).toContain(m.key);
       expect(used).not.toContain(m.key);
       used.push(m.key);
     }
-    // Agotados los de su curso: sigue con uno genérico, tampoco repetido.
+    // Agotados los simples: vuelve al mismo catálogo, nunca a tareas matemáticas.
     const next = randomMovement(used, Math.random, 4);
     expect(next.grades).toBeUndefined();
-    expect(used).not.toContain(next.key);
+    expect(used).toContain(next.key);
+    for (let grade = 1; grade <= 6; grade++) {
+      expect(MOVEMENT_EXERCISES.map(e => e.key)).toContain(randomMovement([], () => .5, grade).key);
+    }
   });
 
   it("sin curso, sigue usando solo los movimientos genéricos (como antes)", () => {

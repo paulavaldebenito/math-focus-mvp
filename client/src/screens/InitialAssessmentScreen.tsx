@@ -254,19 +254,10 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         <Confetti />
         <BrickCompanionAvatar companion={companion} mood="happy" />
         <h1>{t(lang, "assessmentOutroTitle")}</h1>
-        {pendingResult && (
-          <ExpeditionTrail answered={pendingResult.total} max={pendingResult.total} walkerEmoji={companion.emoji} goal={scene.expedition.goal} />
-        )}
         <p className="expedition-badge">
           <span aria-hidden="true">🧭 </span>
           {t(lang, "assessmentBadge")}
         </p>
-        <p>
-          {t(lang, "assessmentOutroBody")
-            .replace("{n}", String(pendingResult?.total ?? progress.answered))
-            .replace("{goal}", goalText)}
-        </p>
-        {pendingResult && pendingResult.reviewCount > 0 && <p>{t(lang, "assessmentReviewReady")}</p>}
         <Button
           className="btn-primary"
           type="button"
