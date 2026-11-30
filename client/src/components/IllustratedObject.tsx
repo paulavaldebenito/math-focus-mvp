@@ -241,5 +241,5 @@ const objects: Record<string, string> = {
 /** Exact object substitution only; quantities belong to the exercise descriptor. */
 export function IllustratedObject({ emoji }: { emoji: string }) {
   const src = objects[emoji];
-  return src ? <img className="illustrated-object" src={src} alt="" aria-hidden="true" loading="lazy" width={816} height={816} /> : <>{emoji}</>;
+  return src ? <img className="illustrated-object" src={src} alt="" aria-hidden="true" loading="eager" decoding="async" width={816} height={816} /> : <>{emoji}</>;
 }

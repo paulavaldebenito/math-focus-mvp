@@ -277,3 +277,15 @@
 .reviewed-clock { display: flex; justify-content: center; margin: 0; padding: 1rem; }
 .reviewed-clock-body { background: var(--chart-category-first, #1f6f7a); border-radius: 1.25rem; padding: 0.75rem; box-shadow: 0 6px 0 rgb(0 0 0 / 0.15); }
 .reviewed-clock-screen { display: block; min-width: 9rem; padding: 0.5rem 1.25rem; border-radius: 0.75rem; background: #fffaf0; color: #16323a; font-family: 'Fredoka', system-ui, sans-serif; font-size: clamp(2.5rem, 12vw, 3.5rem); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; line-height: 1.1; }
+
+/* Loose objects beside ten-frames use the frame's object size so every unit reads as equal. */
+.pictorial-row:has(.counting-ten-frame) .pictorial-icon:has(.illustrated-object) {
+  width: 20px;
+  height: 24px;
+  flex: 0 0 20px;
+  min-width: 0;
+}
+.pictorial-row:has(.counting-ten-frame) .illustrated-object {
+  width: 20px;
+  height: 24px;
+}
