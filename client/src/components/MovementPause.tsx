@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { randomMovement } from "../lib/pauses.js";
 import { t, type Lang } from "../lib/i18n.js";
 import { BrickCompanionAvatar } from "./BrickCompanionAvatar.js";
+import { MoveCounter, PauseFrame } from "./PauseFrame.js";
 import type { Companion } from "../lib/companions.js";
 
 interface Props {
@@ -11,15 +12,19 @@ interface Props {
   onDone: (exerciseKey: string) => void;
   /** Claves ya usadas en esta sesión — se elige otro ejercicio. */
   exclude?: readonly string[];
+  /** Pausas que a este niño le ayudaron (se ofrecen más seguido). */
+  prefer?: readonly string[];
   /** Curso del niño: elige un movimiento matemático de su nivel. */
   grade?: number;
 }
 
-export function MovementPause({ lang, companion, onDone, exclude = [], grade }: Props) {
+export function MovementPause({ lang, companion, onDone, exclude = [], prefer = [], grade }: Props) {
   // Solo al montar: la pausa en curso no cambia aunque el padre re-renderice.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const exercise = useMemo(() => randomMovement(exclude, Math.random, grade), []);
+  const exercise = useMemo(() => randomMovement(exclude, Math.random, grade, prefer), []);
   const [seated, setSeated] = useState(false);
+  const [reps, setReps] = useState(0);
+  const goal = 5;
 
   const instruction = seated
     ? lang === "en"
@@ -42,9 +47,18 @@ export function MovementPause({ lang, companion, onDone, exclude = [], grade }: 
         <BrickCompanionAvatar companion={companion} mood="happy" />
         <span className="mascot-exercise-shadow" aria-hidden="true" />
       </div>
+      <PauseFrame kind="movement" lang={lang} title={lang === "en" ? "Move with me" : "Muévete conmigo"} icon={exercise.icon}>
       <p className="hint-text">{t(lang, "pauseCheckSpace")}</p>
-      <div className="movement-icon">{exercise.icon}</div>
       <p className="movement-instruction">{instruction}</p>
+      <MoveCounter
+        lang={lang}
+        icon={exercise.icon}
+        count={reps}
+        goal={goal}
+        label={lang === "en" ? "Tap after each move" : "Toca después de cada movimiento"}
+        onTap={() => setReps((r) => Math.min(goal, r + 1))}
+      />
+      </PauseFrame>
 
       {!seated && (
         <button className="btn-secondary" type="button" onClick={() => setSeated(true)}>

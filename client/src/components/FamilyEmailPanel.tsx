@@ -12,7 +12,7 @@ interface Props {
   lang: Lang;
 }
 
-type Kind = "notifyDailyProgress" | "notifyInactivity";
+type Kind = "notifyDailyProgress" | "notifyInactivity" | "notifyReview";
 
 export function FamilyEmailPanel({ childId, lang }: Props) {
   const [prefs, setPrefs] = useState<NotificationPrefs | null>(null);
@@ -80,9 +80,10 @@ export function FamilyEmailPanel({ childId, lang }: Props) {
   }
 
   const preview = (kind: string) => apiHref(`/api/family/notifications/preview?childId=${encodeURIComponent(childId)}&kind=${kind}`);
-  const rows: Array<{ field: Kind; label: string; help: string; kind: string }> = [
+  const rows: Array<{ field: Kind; label: string; help: string; kind: string | null }> = [
     { field: "notifyDailyProgress", label: t(lang, "notifDaily"), help: t(lang, "notifDailyHelp"), kind: "progreso_diario" },
     { field: "notifyInactivity", label: t(lang, "notifInactivity"), help: t(lang, "notifInactivityHelp"), kind: "sin_practicar" },
+    { field: "notifyReview", label: t(lang, "notifReview"), help: t(lang, "notifReviewHelp"), kind: null },
   ];
 
   return (
@@ -92,15 +93,17 @@ export function FamilyEmailPanel({ childId, lang }: Props) {
       {rows.map((r) => (
         <div key={r.field} className="family-email-row">
           <label className="family-email-switch">
-            <input type="checkbox" role="switch" checked={prefs[r.field]} disabled={saving} onChange={() => void save({ [r.field]: !prefs[r.field] })} />
+            <input type="checkbox" role="switch" checked={prefs[r.field] === true} disabled={saving} onChange={() => void save({ [r.field]: !prefs[r.field] })} />
             <span>
               <strong>{r.label}</strong>
               <span className="family-email-help">{r.help}</span>
             </span>
           </label>
-          <a className="family-email-preview" href={preview(r.kind)} target="_blank" rel="noreferrer">
-            {t(lang, "notifPreview")}
-          </a>
+          {r.kind && (
+            <a className="family-email-preview" href={preview(r.kind)} target="_blank" rel="noreferrer">
+              {t(lang, "notifPreview")}
+            </a>
+          )}
         </div>
       ))}
 

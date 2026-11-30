@@ -65,7 +65,7 @@ const COPY = {
 
 interface Props {
   onUnlocked: () => void;
-  onBack: () => void;
+  onBack?: () => void;
 }
 
 type Mode = "loading" | "status-error" | "create" | "enter" | "reset";
@@ -152,7 +152,7 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
     }
   }
 
-  const backButton = (
+  const backButton = onBack && (
     <Button
       className="btn-secondary"
       type="button"

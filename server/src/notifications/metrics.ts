@@ -5,6 +5,8 @@ import { APP_TIME_ZONE } from "../domain/wellbeing.js";
 export const INACTIVITY_DAYS = 5;
 /** Hora de Chile desde la que se mandan los avisos del día (después del colegio y de la práctica). */
 export const SEND_HOUR = 19;
+/** Hora de Chile del recordatorio diario de repaso (después del colegio, antes del avance de las 19:00). */
+export const REVIEW_HOUR = 17;
 
 /** Día en Chile (AAAA-MM-DD) de una fecha. */
 export function localDayKey(date: Date, timeZone: string = APP_TIME_ZONE): string {

@@ -12,8 +12,8 @@ import { sendPushToAdult } from "../notifications/job.js";
 
 export const familyNotificationsRouter = Router();
 
-const PREFS = { email: true, notifyDailyProgress: true, notifyInactivity: true, notifyByEmail: true, _count: { select: { pushSubscriptions: true } } } as const;
-type PrefsRow = { email: string; notifyDailyProgress: boolean; notifyInactivity: boolean; notifyByEmail: boolean; _count: { pushSubscriptions: number } };
+const PREFS = { email: true, notifyDailyProgress: true, notifyInactivity: true, notifyReview: true, notifyByEmail: true, _count: { select: { pushSubscriptions: true } } } as const;
+type PrefsRow = { email: string; notifyDailyProgress: boolean; notifyInactivity: boolean; notifyReview: boolean; notifyByEmail: boolean; _count: { pushSubscriptions: number } };
 const prefsJson = ({ _count, ...rest }: PrefsRow) => ({
   ...rest,
   pushDevices: _count.pushSubscriptions,
@@ -26,7 +26,7 @@ familyNotificationsRouter.get("/", requireAuth, async (req, res) => {
   res.json(prefsJson(await prisma.adultUser.findUniqueOrThrow({ where: { id: req.session.adultUserId! }, select: PREFS })));
 });
 
-const prefsSchema = z.object({ notifyDailyProgress: z.boolean().optional(), notifyInactivity: z.boolean().optional(), notifyByEmail: z.boolean().optional() }).strict();
+const prefsSchema = z.object({ notifyDailyProgress: z.boolean().optional(), notifyInactivity: z.boolean().optional(), notifyReview: z.boolean().optional(), notifyByEmail: z.boolean().optional() }).strict();
 
 familyNotificationsRouter.patch("/", requireAuth, async (req, res) => {
   const parsed = prefsSchema.safeParse(req.body);

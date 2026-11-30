@@ -583,7 +583,7 @@ describe("PracticeScreen", () => {
     expect(screen.getByRole("button", { name: "Usó mal un dato del problema" })).toBeInTheDocument();
   });
 
-  it("diagnóstico correcto: confirma, revela la respuesta correcta y la estrategia", async () => {
+  it("detecta el error: guarda lo que piensa sin decir si acertó, y muestra la estrategia", async () => {
     mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
     mocks.getNextExercise.mockResolvedValueOnce(spotErrorExercise);
     mocks.submitSpotErrorAttempt.mockResolvedValue({
@@ -607,12 +607,13 @@ describe("PracticeScreen", () => {
       wrongOptionId: "opt-wrong-1",
       chosenCode: "E1_OP",
     });
-    expect(await screen.findByText("¡Exacto! Se confundió de operación.")).toBeInTheDocument();
+    expect(await screen.findByText("¡Gracias por contar lo que piensas! Guardamos tu idea: «Se confundió de operación».")).toBeInTheDocument();
+    expect(screen.queryByText(/Exacto|Buen intento/)).not.toBeInTheDocument();
     expect(screen.getByText("La respuesta correcta era: 4")).toBeInTheDocument();
     expect(screen.getByText(/Cuenta de 6 en 6/)).toBeInTheDocument();
   });
 
-  it("diagnóstico equivocado: corrige sin culpar, y también revela la respuesta correcta", async () => {
+  it("detecta el error: si eligió otra idea, tampoco se marca como incorrecta", async () => {
     mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
     mocks.getNextExercise.mockResolvedValueOnce(spotErrorExercise);
     mocks.submitSpotErrorAttempt.mockResolvedValue({
@@ -631,7 +632,9 @@ describe("PracticeScreen", () => {
 
     await user.click(screen.getByRole("button", { name: "Tuvo un error de cálculo" }));
 
-    expect(await screen.findByText("Buen intento, pero fue otra cosa. Se confundió de operación.")).toBeInTheDocument();
+    expect(await screen.findByText("¡Gracias por contar lo que piensas! Guardamos tu idea: «Tuvo un error de cálculo».")).toBeInTheDocument();
+    expect(screen.queryByText(/Buen intento|Exacto/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Tuvo un error de cálculo" })).not.toHaveClass("incorrect");
     expect(screen.getByText("La respuesta correcta era: 4")).toBeInTheDocument();
   });
 
@@ -651,6 +654,7 @@ describe("PracticeScreen", () => {
       kind: "movimiento",
       accepted: true,
       exerciseKey: expect.any(String),
+      durationMs: expect.any(Number),
     });
     expect(await screen.findByText("¡Ganaste una estrella por cuidarte! ⭐")).toBeInTheDocument();
     // La pregunta ya está debajo, sin bloquear el flujo por la celebración.

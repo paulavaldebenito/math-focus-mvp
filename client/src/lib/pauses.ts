@@ -315,8 +315,19 @@ export const MOVEMENT_EXERCISES: MovementExercise[] = [
 /// hechos en esta sesión), para que no se repita el mismo. Si ya se usaron
 /// todos, vuelve a elegir entre el catálogo completo — nunca deja al niño
 /// sin pausa.
-function pickFresh<T extends { key: string }>(items: readonly T[], exclude: readonly string[], rng: () => number): T {
+function pickFresh<T extends { key: string }>(
+  items: readonly T[],
+  exclude: readonly string[],
+  rng: () => number,
+  prefer: readonly string[] = [],
+): T {
   const fresh = items.filter((e) => !exclude.includes(e.key));
+  // Personalización: 6 de cada 10 veces, una pausa que a este niño le ayudó a acertar más
+  // (pause-insights); el resto, variedad para que la experiencia no se repita.
+  if (prefer.length > 0) {
+    const liked = fresh.filter((e) => prefer.includes(e.key));
+    if (liked.length > 0 && rng() < 0.6) return liked[Math.floor(rng() * liked.length)]!;
+  }
   const pool = fresh.length > 0 ? fresh : items;
   return pool[Math.floor(rng() * pool.length)]!;
 }
@@ -510,8 +521,12 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
   },
 ];
 
-export function randomBreathing(exclude: readonly string[] = [], rng: () => number = Math.random): BreathingExercise {
-  return pickFresh(BREATHING_EXERCISES, exclude, rng);
+export function randomBreathing(
+  exclude: readonly string[] = [],
+  rng: () => number = Math.random,
+  prefer: readonly string[] = [],
+): BreathingExercise {
+  return pickFresh(BREATHING_EXERCISES, exclude, rng, prefer);
 }
 
 /// Con curso: primero un movimiento matemático de ese curso que no se haya
@@ -522,12 +537,18 @@ export function randomMovement(
   exclude: readonly string[] = [],
   rng: () => number = Math.random,
   grade?: number,
+  prefer: readonly string[] = [],
 ): MovementExercise {
-  if (grade === undefined) return pickFresh(MOVEMENT_EXERCISES, exclude, rng);
+  if (grade === undefined) return pickFresh(MOVEMENT_EXERCISES, exclude, rng, prefer);
   const forGrade = MATH_MOVEMENT_EXERCISES.filter((e) => e.grades?.includes(grade));
   const freshMath = forGrade.filter((e) => !exclude.includes(e.key));
-  if (freshMath.length > 0) return pickFresh(freshMath, [], rng);
+  if (freshMath.length > 0) return pickFresh(freshMath, [], rng, prefer);
   const freshGeneric = MOVEMENT_EXERCISES.filter((e) => !exclude.includes(e.key));
   if (freshGeneric.length > 0) return pickFresh(freshGeneric, [], rng);
   return pickFresh(forGrade.length > 0 ? forGrade : MOVEMENT_EXERCISES, [], rng);
+}
+
+/** Pausas que le ayudaron a este niño: medidas al menos 2 veces y con más aciertos después que antes. */
+export function helpfulPauseKeys(items: readonly { key: string; measured: number; lift: number | null }[]): string[] {
+  return items.filter((i) => i.measured >= 2 && (i.lift ?? 0) > 0).map((i) => i.key);
 }

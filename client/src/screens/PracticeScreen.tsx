@@ -1,6 +1,7 @@
 import { AnswerOption } from "../components/AnswerOption.js";
 import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
+import { helpfulPauseKeys } from "../lib/pauses.js";
 import * as endpoints from "../api/endpoints.js";
 import type { CheckInInput } from "../api/endpoints.js";
 import type { AttemptResult, HomeSummary, NextExercisePublic } from "../api/types.js";
@@ -101,17 +102,10 @@ type Phase =
  * diagnóstico sobre una respuesta ajena — siempre en base a `correctCode`,
  * revelado recién en la respuesta del servidor (nunca antes de diagnosticar).
  */
-function spotErrorFeedbackText(
-  lang: Lang,
-  isCorrect: boolean,
-  correctCode: string,
-): string {
-  const chip = DIAGNOSIS_CHIPS[lang][correctCode] ?? correctCode;
-  const prefix = t(
-    lang,
-    isCorrect ? "spotErrorCorrectPrefix" : "spotErrorWrongPrefix",
-  );
-  return `${prefix} ${chip}.`;
+function spotErrorFeedbackText(lang: Lang, chosenCode: string): string {
+  // Nunca dice si acertó: solo le devuelve lo que pensó y le agradece.
+  const chip = DIAGNOSIS_CHIPS[lang][chosenCode] ?? chosenCode;
+  return `${t(lang, "spotErrorThanks")} «${chip}».`;
 }
 
 /** Formas de responder que el niño puede elegir (specs/027). "botones" = Normal. */
@@ -165,6 +159,10 @@ export function PracticeScreen({
   // Ejercicios de pausa (respiración o movimiento) ya hechos en esta sesión:
   // la siguiente pausa elige otro, nunca repite el mismo.
   const [usedPauseKeys, setUsedPauseKeys] = useState<string[]>([]);
+  // Pausas que a este niño le ayudaron a acertar más (pause-insights): se ofrecen más seguido.
+  const [preferredPauses, setPreferredPauses] = useState<string[]>([]);
+  // Cuándo empezó la pausa en curso, para guardar cuánto duró.
+  const pauseStartedAt = useRef<number | null>(null);
   const checkInDueRef = useRef(false);
   // Pregunta lúdica del cierre que tocó en esta sesión (rota entre sesiones).
   const [reflectionQuestion, setReflectionQuestion] =
@@ -485,16 +483,11 @@ export function PracticeScreen({
       setLevelMove(null);
       setLevel(res.level);
       setPhase("feedback");
-      setFeedbackVariant(
-        spotErrorFeedbackText(lang, res.isCorrect, res.correctCode ?? chosenCode),
-      );
-      if (res.isCorrect) {
-        applyCorrectEffects(res);
-      } else {
-        setStreak(0);
-        playRetry();
-        setMood("encourage");
-      }
+      setFeedbackVariant(spotErrorFeedbackText(lang, chosenCode));
+      // Ronda de reflexión: no se califica, no corta la racha y siempre suma
+      // su estrella por pensar (el servidor la otorga igual).
+      setStarsThisSession((n) => n + 1);
+      setMood("happy");
     } catch {
       answeringRef.current = false;
       retryActionRef.current = () => void handleSpotErrorAnswer(chosenCode);
@@ -567,6 +560,25 @@ export function PracticeScreen({
     await loadNextExercise(sessionId);
   }
 
+  useEffect(() => {
+    let alive = true;
+    // La personalización nunca bloquea: si falla (o el servidor aún no la tiene), se elige al azar como antes.
+    Promise.resolve()
+      .then(() => endpoints.getPauseInsights?.(childId))
+      .then((r) => {
+        if (alive && r?.items) setPreferredPauses(helpfulPauseKeys(r.items));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [childId]);
+
+  useEffect(() => {
+    if (phase === "pre-pause-breathing" || phase === "pre-pause-movement" || phase === "pause-breathing" || phase === "pause-movement")
+      pauseStartedAt.current = Date.now();
+  }, [phase]);
+
   async function recordPauseEvent(
     kind: "respiracion" | "movimiento",
     accepted: boolean,
@@ -578,10 +590,14 @@ export function PracticeScreen({
       );
     if (!sessionId) return;
     try {
+      const durationMs =
+        accepted && pauseStartedAt.current ? Math.max(1, Date.now() - pauseStartedAt.current) : undefined;
+      pauseStartedAt.current = null;
       await endpoints.submitPauseEvent(sessionId, {
         kind,
         accepted,
         ...(exerciseKey && { exerciseKey }),
+        ...(durationMs && { durationMs }),
       });
       if (accepted) {
         setStarsThisSession((s) => s + 1);
@@ -731,6 +747,7 @@ export function PracticeScreen({
           lang={lang}
           companion={companion}
           exclude={usedPauseKeys}
+          prefer={preferredPauses}
           onDone={(key) => void handlePrePauseDone("respiracion", key)}
         />
       </main>
@@ -745,6 +762,7 @@ export function PracticeScreen({
           companion={companion}
           grade={grade}
           exclude={usedPauseKeys}
+          prefer={preferredPauses}
           onDone={(key) => void handlePrePauseDone("movimiento", key)}
         />
       </main>
@@ -814,6 +832,7 @@ export function PracticeScreen({
           lang={lang}
           companion={companion}
           exclude={usedPauseKeys}
+          prefer={preferredPauses}
           onDone={(key) => void handlePauseDone("respiracion", key)}
         />
       </main>
@@ -828,6 +847,7 @@ export function PracticeScreen({
           companion={companion}
           grade={grade}
           exclude={usedPauseKeys}
+          prefer={preferredPauses}
           onDone={(key) => void handlePauseDone("movimiento", key)}
         />
       </main>
@@ -1045,6 +1065,7 @@ export function PracticeScreen({
             )}
 
             <ExerciseQuestion prompt={exercise.prompt} promptEn={exercise.promptEn}
+              challenge={{ current: Math.min(answeredCount + 1, QUESTIONS_PER_SESSION), total: QUESTIONS_PER_SESSION }}
               image={isSchemaImage(exercise.image) ? null : exercise.image}
               visual={exercise.visual}
               options={"options" in exercise ? exercise.options : undefined}
@@ -1127,7 +1148,7 @@ export function PracticeScreen({
                 exercise.explanationOptions.map((code) => {
                   let cls = "option-btn";
                   if (phase === "feedback" && code === selectedOptionId) {
-                    cls += result?.isCorrect ? " correct" : " incorrect";
+                    cls += " chosen-thought";
                   }
                   return (
                     <AnswerOption
@@ -1322,11 +1343,11 @@ export function PracticeScreen({
               )}
             {phase === "feedback" && result && (
               <div
-                className={`feedback-card ${result.isCorrect ? "correct" : "retry"}`}
+                className={`feedback-card ${exercise.mode === "spot_error" ? "thought" : result.isCorrect ? "correct" : "retry"}`}
                 aria-live="polite"
               >
                 <span className="icon" aria-hidden="true">
-                  {result.isCorrect ? "✓" : "💡"}
+                  {exercise.mode === "spot_error" ? "💭" : result.isCorrect ? "✓" : "💡"}
                 </span>
                 <span>{feedbackVariant}</span>
               </div>
@@ -1386,7 +1407,7 @@ export function PracticeScreen({
                     )}
               </p>
             )}
-            {phase === "feedback" && result?.isCorrect && streak >= 2 && (
+            {phase === "feedback" && result?.isCorrect && exercise.mode !== "spot_error" && streak >= 2 && (
               <span className="streak-badge">
                 🔥 {streak} {t(lang, "comboStreakLabel")}
               </span>

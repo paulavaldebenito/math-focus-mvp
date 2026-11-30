@@ -1,4 +1,5 @@
 import { Button } from "../components/ui/Button.js";
+import { PauseEffectPanel } from "../components/PauseEffectPanel.js";
 import { useEffect, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
@@ -171,6 +172,8 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
 
       {/* Transparencia del motor en todos los planes: la familia siempre puede saber por qué cambió su práctica. */}
       {progress.decisions && <EngineDecisionsPanel decisions={progress.decisions} lang={lang} />}
+
+      <PauseEffectPanel childId={childId} lang={lang} />
 
       {paid && progress.feelings && <FeelingsPanel feelings={progress.feelings} lang={lang} />}
 

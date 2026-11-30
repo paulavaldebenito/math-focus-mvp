@@ -71,6 +71,13 @@ export function dailyPush(name: string, p: DailyProgress, lang: Lang): PushPaylo
   return { title, body: `${lead} ${tail}`, url: "/", tag: "progreso_diario" };
 }
 
+/** Recordatorio diario de repaso: texto amable y corto, sin datos de desempeño (se ve en la pantalla bloqueada). */
+export function reviewPush(name: string, lang: Lang): PushPayload {
+  return lang === "es"
+    ? { title: `📚 Hora de repasar con ${name}`, body: "5 minutos de Eureka hoy ayudan a recordar lo aprendido. ¿Lo hacen juntos?", url: "/", tag: "repaso_diario" }
+    : { title: `📚 Review time with ${name}`, body: "5 minutes of Eureka today helps remember what was learned. Do it together?", url: "/", tag: "repaso_diario" };
+}
+
 export function inactivityPush(name: string, days: number, lang: Lang): PushPayload {
   return lang === "es"
     ? { title: `${name} te espera en Eureka`, body: `Lleva ${days} días sin practicar. Una práctica dura 5 minutos: ¿la hacen juntos hoy?`, url: "/", tag: "sin_practicar" }

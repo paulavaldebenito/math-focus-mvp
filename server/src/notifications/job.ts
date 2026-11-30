@@ -7,12 +7,12 @@
 // aunque haya varias instancias del servidor.
 import { randomBytes } from "node:crypto";
 import type { PrismaClient } from "../generated/prisma/client.js";
-import { dailyProgress, inactivityDue, localDayKey, localHour, SEND_HOUR } from "./metrics.js";
+import { dailyProgress, inactivityDue, localDayKey, localHour, REVIEW_HOUR, SEND_HOUR } from "./metrics.js";
 import { dailyProgressEmail, inactivityEmail } from "./email.js";
 import type { Email, Mailer } from "./mailer.js";
-import { dailyPush, inactivityPush, type PushPayload, type PushSender } from "./push.js";
+import { dailyPush, inactivityPush, reviewPush, type PushPayload, type PushSender } from "./push.js";
 
-export type NotificationKind = "progreso_diario" | "sin_practicar";
+export type NotificationKind = "progreso_diario" | "sin_practicar" | "repaso_diario";
 
 export function appUrl(env: NodeJS.ProcessEnv = process.env): string {
   return env.APP_URL ?? env.CLIENT_ORIGIN ?? "http://localhost:5173";
@@ -48,7 +48,8 @@ async function practiceAttempts(prisma: PrismaClient, childId: string, since: Da
 
 /** Un aviso listo para salir por cada canal: el correo y el texto corto del celular. */
 export interface Notice {
-  email: Email;
+  /** null = aviso solo para el celular (repaso diario). */
+  email: Email | null;
   push: PushPayload;
 }
 
@@ -134,16 +135,19 @@ export interface RunReport {
 
 export async function runNotifications(prisma: PrismaClient, mailer: Mailer, now: Date = new Date(), push: PushSender = noPush): Promise<RunReport> {
   const report: RunReport = { ran: false, sent: 0, failed: 0, skipped: 0 };
-  if (localHour(now) < SEND_HOUR) return report;
+  const hour = localHour(now);
+  if (hour < Math.min(SEND_HOUR, REVIEW_HOUR)) return report;
+  const familyHour = hour >= SEND_HOUR;
   report.ran = true;
   const todayKey = localDayKey(now);
   const adults = await prisma.adultUser.findMany({
-    where: { OR: [{ notifyDailyProgress: true }, { notifyInactivity: true }] },
+    where: { OR: [{ notifyDailyProgress: true }, { notifyInactivity: true }, { notifyReview: true }] },
     select: {
       id: true,
       email: true,
       notifyDailyProgress: true,
       notifyInactivity: true,
+      notifyReview: true,
       notifyByEmail: true,
       _count: { select: { pushSubscriptions: true } },
       children: { select: { id: true, displayName: true, language: true, createdAt: true } },
@@ -156,22 +160,25 @@ export async function runNotifications(prisma: PrismaClient, mailer: Mailer, now
     const token = await ensureNotificationToken(prisma, adult.id);
     for (const child of adult.children) {
       const jobs: Array<[NotificationKind, () => Promise<Notice | null>]> = [];
-      if (adult.notifyDailyProgress) jobs.push(["progreso_diario", () => buildDailyNotice(prisma, adult.email, token, child, todayKey)]);
-      if (adult.notifyInactivity) jobs.push(["sin_practicar", () => buildInactivityNotice(prisma, adult.email, token, child, todayKey)]);
+      if (familyHour && adult.notifyDailyProgress) jobs.push(["progreso_diario", () => buildDailyNotice(prisma, adult.email, token, child, todayKey)]);
+      if (familyHour && adult.notifyInactivity) jobs.push(["sin_practicar", () => buildInactivityNotice(prisma, adult.email, token, child, todayKey)]);
+      // Repaso: solo al celular, todos los días a REVIEW_HOUR, haya practicado o no.
+      if (adult.notifyReview && byPush) jobs.push(["repaso_diario", async () => ({ email: null, push: reviewPush(child.displayName, lang(child.language)) })]);
       for (const [kind, build] of jobs) {
         const notice = await build();
         if (!notice) continue;
+        const viaEmail = adult.notifyByEmail && notice.email !== null;
         // Reclamo atómico: si otra instancia (u otra vuelta) ya lo reclamó, no se manda de nuevo.
         let logId: string;
         try {
-          const provider = [adult.notifyByEmail ? mailer.provider : null, byPush ? push.provider : null].filter(Boolean).join("+");
+          const provider = [viaEmail ? mailer.provider : null, byPush ? push.provider : null].filter(Boolean).join("+");
           logId = (await prisma.notificationLog.create({ data: { adultUserId: adult.id, childProfileId: child.id, kind, dayKey: todayKey, provider } })).id;
         } catch {
           report.skipped += 1;
           continue;
         }
         try {
-          if (adult.notifyByEmail) await mailer.send(notice.email);
+          if (viaEmail && notice.email) await mailer.send(notice.email);
           if (byPush) await sendPushToAdult(prisma, push, adult.id, notice.push);
           await prisma.notificationLog.update({ where: { id: logId }, data: { status: "enviado" } });
           report.sent += 1;

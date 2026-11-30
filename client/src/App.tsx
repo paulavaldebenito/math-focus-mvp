@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import "./eureka.css";
 import "./unify.css";
+import "./games.css";
 import eurekaLogo from "./assets/eureka-logo.png";
 import { AuthProvider } from "./context/AuthContext.js";
 import { useAuth } from "./context/useAuth.js";
@@ -16,6 +17,7 @@ import { SkillPathScreen } from "./screens/SkillPathScreen.js";
 import { PracticeScreen } from "./screens/PracticeScreen.js";
 import { FamilyDashboardScreen } from "./screens/FamilyDashboardScreen.js";
 import { FamilyGateScreen } from "./screens/FamilyGateScreen.js";
+import { PlanRequiredScreen } from "./screens/PlanRequiredScreen.js";
 import { HomeScreen } from "./screens/HomeScreen.js";
 import { ReviewScreen } from "./screens/ReviewScreen.js";
 import { SchoolScreen } from "./screens/SchoolScreen.js";
@@ -26,7 +28,7 @@ import { t, useLang } from "./lib/i18n.js";
 import { SCHOOL } from "./components/school/copy.js";
 import { isMuted, playClick, playSelect, setMuted } from "./lib/sound.js";
 
-type OnboardingStep = "loading-children" | "consent" | "create-child" | "done";
+type OnboardingStep = "loading-children" | "consent" | "create-child" | "create-pin" | "plan" | "done";
 
 function Onboarding({
   onChildReady,
@@ -37,6 +39,13 @@ function Onboarding({
   const [step, setStep] = useState<OnboardingStep>("loading-children");
   const [consentId, setConsentId] = useState<string | null>(null);
   const [socialConsent, setSocialConsent] = useState(false);
+  const [newChild, setNewChild] = useState<ChildProfile | null>(null);
+  const [ready, setReady] = useState<{ child: ChildProfile; isNew: boolean } | null>(null);
+  const proceed = (child: ChildProfile, isNew: boolean) => {
+    // Sin plan Familia activo (pago o código), el niño no puede empezar.
+    setReady({ child, isNew });
+    setStep("plan");
+  };
   const started = useRef(false);
 
   useEffect(() => {
@@ -48,7 +57,7 @@ function Onboarding({
       .then((children) => {
         if (children.length > 0) {
           const firstChild = children[0];
-          if (firstChild) onChildReady(firstChild, false);
+          if (firstChild) proceed(firstChild, false);
         } else {
           setStep("consent");
         }
@@ -82,9 +91,37 @@ function Onboarding({
       <CreateChildScreen
         consentId={consentId}
         socialCheckInConsent={socialConsent}
-        onCreated={(child) => onChildReady(child, true)}
+        onCreated={(child) => {
+          // Primera sesión: el adulto crea su PIN antes de pasarle el dispositivo al niño.
+          // Solo se salta si el servidor confirma que ya existe; si falla, la pantalla permite reintentar.
+          endpoints
+            .getFamilyStatus()
+            .then((s) => {
+              if (s.hasPin) proceed(child, true);
+              else {
+                setNewChild(child);
+                setStep("create-pin");
+              }
+            })
+            .catch(() => {
+              setNewChild(child);
+              setStep("create-pin");
+            });
+        }}
       />
     );
+  }
+
+  if (step === "create-pin" && newChild) {
+    return (
+      <FamilyGateScreen
+        onUnlocked={() => proceed(newChild, true)}
+      />
+    );
+  }
+
+  if (step === "plan" && ready) {
+    return <PlanRequiredScreen onReady={() => onChildReady(ready.child, ready.isNew)} />;
   }
 
   return null;

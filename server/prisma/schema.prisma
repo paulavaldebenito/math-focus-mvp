@@ -30,6 +30,8 @@ model AdultUser {
   /// notifyInactivity: un aviso amable cuando el niño lleva 5 días sin practicar.
   notifyDailyProgress Boolean       @default(false)
   notifyInactivity    Boolean       @default(false)
+  /// notifyReview: recordatorio diario al celular para repasar, a REVIEW_HOUR de Chile, todos los días.
+  notifyReview        Boolean       @default(false)
   /// Canal correo de esos avisos (specs/032). El canal celular son sus PushSubscription.
   notifyByEmail       Boolean       @default(true)
   /// Token del enlace «dejar de recibir» de cada correo (sin iniciar sesión).

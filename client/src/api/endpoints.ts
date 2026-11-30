@@ -131,6 +131,28 @@ export function submitPauseEvent(sessionId: string, input: PauseEventInput) {
   return api.post<{ id: string; accepted: boolean }>(`/api/sessions/${sessionId}/pause-events`, input);
 }
 
+export interface PauseInsightItem {
+  key: string;
+  kind: string;
+  taken: number;
+  measured: number;
+  before: number | null;
+  after: number | null;
+  lift: number | null;
+  improved: number;
+}
+export interface PauseInsights {
+  offered: number;
+  accepted: number;
+  overall: { measured: number; before: number | null; after: number | null; lift: number | null; improved: number };
+  items: PauseInsightItem[];
+}
+
+/** Métrica de éxito de las pausas: aciertos en las respuestas siguientes vs las anteriores. */
+export function getPauseInsights(childId: string) {
+  return api.get<PauseInsights>(`/api/children/${childId}/pause-insights`);
+}
+
 export function getProgress(childId: string) {
   return api.get<ProgressResponse>(`/api/children/${childId}/progress`);
 }
@@ -289,6 +311,8 @@ export interface NotificationPrefs {
   email: string;
   notifyDailyProgress: boolean;
   notifyInactivity: boolean;
+  /** Recordatorio diario de repaso al celular (17:00 de Chile). Ausente en servidores antiguos. */
+  notifyReview?: boolean;
   /** "resend" = se envían de verdad; "archivo" o "desactivado" = todavía no salen correos. */
   provider?: string;
   /** Avisos también por correo (specs/032). */
@@ -301,7 +325,7 @@ export interface NotificationPrefs {
 export function getNotificationPrefs() {
   return api.get<NotificationPrefs>("/api/family/notifications");
 }
-export function updateNotificationPrefs(prefs: Partial<Pick<NotificationPrefs, "notifyDailyProgress" | "notifyInactivity" | "notifyByEmail">>) {
+export function updateNotificationPrefs(prefs: Partial<Pick<NotificationPrefs, "notifyDailyProgress" | "notifyInactivity" | "notifyReview" | "notifyByEmail">>) {
   return api.patch<NotificationPrefs>("/api/family/notifications", prefs);
 }
 export function subscribePush(subscription: PushSubscriptionJSON) {

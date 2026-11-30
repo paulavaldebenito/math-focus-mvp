@@ -63,3 +63,20 @@ describe("pausas guiadas paso a paso (specs/039)", () => {
     }
   });
 });
+
+import { helpfulPauseKeys as _helpful, randomBreathing as _rb } from "./pauses.js";
+describe("pausas personalizadas", () => {
+  it("solo prefiere pausas medidas 2+ veces que subieron los aciertos", () => {
+    expect(
+      _helpful([
+        { key: "globo", measured: 3, lift: 0.3 },
+        { key: "abeja", measured: 1, lift: 0.9 },
+        { key: "estrella", measured: 4, lift: -0.1 },
+      ]),
+    ).toEqual(["globo"]);
+  });
+  it("con preferencia, la mayoría de las veces elige la pausa que le ayudó", () => {
+    expect(_rb([], () => 0.1, ["globo"]).key).toBe("globo");
+    expect(_rb([], () => 0.9, ["globo"]).key).not.toBe(undefined);
+  });
+});
