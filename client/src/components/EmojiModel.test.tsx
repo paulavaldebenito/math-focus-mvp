@@ -15,12 +15,29 @@ describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
     expect((container.textContent ?? "").match(/🔵/g)).toHaveLength(6);
   });
 
-  it("bloques: 💯 🔟 y unidades con el número escrito, y la operación sin el resultado", () => {
+  it("bloques: conserva los operandos de suma sin revelar el resultado", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "bloques", terms: [385, 279], op: "+" }} />);
-    expect((container.textContent ?? "").match(/💯/g)).toHaveLength(5);
-    expect(screen.getByText("385")).toBeInTheDocument();
+    expect(container.textContent).toContain("300 + 80 + 5 = 385");
+    expect(container.textContent).toContain("200 + 70 + 9 = 279");
     expect(container.textContent).not.toContain("664");
     expect(screen.getByRole("img")).toHaveAccessibleName("385 + 279 = ?");
+  });
+
+  it("conserva 452 − 187 como incógnita sin mostrar 265", () => {
+    const { container } = render(<EmojiModel lang="es" visual={{ kind: "bloques", terms: [452, 187], op: "−" }} />);
+    expect(container.textContent).toContain("400 + 50 + 2 = 452");
+    expect(container.textContent).toContain("100 + 80 + 7 = 187");
+    expect(container.textContent).not.toContain("265");
+    expect(screen.getByRole("img")).toHaveAccessibleName("452 − 187 = ?");
+  });
+
+  it("dibuja exactamente un millar, dos centenas, cinco decenas y ocho unidades para 1258", () => {
+    const { container } = render(<EmojiModel lang="es" visual={{ kind: "bloques", terms: [1258, 0], op: "+" }} />);
+    expect(container.querySelectorAll(".base-ten-piece-1000")).toHaveLength(1);
+    expect(container.querySelectorAll(".base-ten-piece-100")).toHaveLength(2);
+    expect(container.querySelectorAll(".base-ten-piece-10")).toHaveLength(5);
+    expect(container.querySelectorAll(".base-ten-piece-1")).toHaveLength(8);
+    expect(screen.getByRole("img")).toHaveAccessibleName("1.258 + 0 = ?");
   });
 
   it("porcentaje: pinta la parte y muestra el total, nunca la respuesta", () => {

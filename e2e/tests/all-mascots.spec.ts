@@ -1,3 +1,4 @@
+import { setupFamilyAccess } from "./helpers/family.js";
 import { test } from "@playwright/test";
 import { finishPlacementAssessment, finishPracticeSession } from "./helpers/practice.js";
 
@@ -22,6 +23,8 @@ for (const companion of COMPANIONS) {
 
     await page.getByRole("checkbox", { name: /doy mi consentimiento/ }).check();
     await page.getByRole("button", { name: "Continuar" }).click();
+
+    await setupFamilyAccess(page);
 
     await page.getByLabel("Nombre").fill("Niño Demo");
     await page.getByRole("button", { name: "1° básico" }).click();

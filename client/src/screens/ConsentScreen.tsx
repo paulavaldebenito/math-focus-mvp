@@ -46,10 +46,14 @@ export function ConsentScreen({ onConsented }: Props) {
   return (
     <main className="screen">
       <h1>{t(lang, "consentTitle")}</h1>
-      <p>{CONSENT_TEXT[lang]}</p>
+      <p>{lang === "es" ? "Usamos su nombre, curso, respuestas y pausas para adaptar la práctica. Las preguntas sobre emociones son opcionales. No guardamos diagnósticos; puedes pedir borrar sus datos." : "We use their name, grade, answers and pauses to adapt practice. Emotion questions are optional. We don't store diagnoses; you can ask to delete their data."}</p>
+      <details className="consent-details">
+        <summary>{lang === "es" ? "Ver qué datos guardamos" : "See what data we store"}</summary>
+        <p>{CONSENT_TEXT[lang]}</p>
+      </details>
 
       <form className="form" onSubmit={handleSubmit}>
-        <label className="field" style={{ flexDirection: "row", alignItems: "flex-start", gap: "0.6rem" }}>
+        <label className="field consent-choice">
           <input
             type="checkbox"
             checked={checked}
@@ -58,12 +62,11 @@ export function ConsentScreen({ onConsented }: Props) {
               else playClick();
               setChecked(e.target.checked);
             }}
-            style={{ marginTop: "0.2rem" }}
           />
           <span>{t(lang, "consentCheckboxLabel")}</span>
         </label>
 
-        <label className="field" style={{ flexDirection: "row", alignItems: "flex-start", gap: "0.6rem" }}>
+        <label className="field consent-choice">
           <input
             type="checkbox"
             checked={social}
@@ -72,10 +75,13 @@ export function ConsentScreen({ onConsented }: Props) {
               else playClick();
               setSocial(e.target.checked);
             }}
-            style={{ marginTop: "0.2rem" }}
           />
-          <span>{SOCIAL_CONSENT[lang]}</span>
+          <span>{lang === "es" ? "Opcional: preguntas semanales sobre sus compañeros. Solo la familia ve las respuestas con PIN; puede saltarlas." : "Optional: weekly questions about classmates. Only family can see the answers with a PIN; they can skip them."}</span>
         </label>
+        <details className="consent-details">
+          <summary>{lang === "es" ? "Ver este permiso y cómo revocarlo" : "See this permission and how to revoke it"}</summary>
+          <p>{SOCIAL_CONSENT[lang]}</p>
+        </details>
 
         {error && (
           <p className="error-text" role="alert">

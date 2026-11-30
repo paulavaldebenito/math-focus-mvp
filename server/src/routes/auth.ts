@@ -55,7 +55,16 @@ authRouter.post("/login", async (req, res) => {
       return;
     }
     req.session.adultUserId = adult.id;
-    res.status(200).json(body);
+    // Guarda la sesión antes de responder: si no se pudo guardar, no se entrega una cookie
+    // que después el servidor no reconocería (la familia quedaría "deslogueada" sin aviso).
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        console.error("[auth] no se pudo guardar la sesión del login:", saveErr);
+        res.status(500).json({ error: "session_error" });
+        return;
+      }
+      res.status(200).json(body);
+    });
   });
 });
 

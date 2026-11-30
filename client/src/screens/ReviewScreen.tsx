@@ -11,7 +11,8 @@ import type {
 } from "../api/types.js";
 import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
 import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
-import { WorkedSolution } from "../components/WorkedSolution.js";
+import { FeedbackSolution } from "../components/FeedbackSolution.js";
+import { arithmeticSteps } from "../lib/arithmeticSteps.js";
 import { speak, speechSupported } from "../lib/speech.js";
 import {
   FEEDBACK_CORRECT_VARIANTS,
@@ -480,18 +481,18 @@ function ReviewExerciseView({
         {result &&
           !result.isCorrect &&
           exercise.procedureNote &&
-          !result.solution && (
+          !result.solution?.length && !arithmeticSteps(exercise.visual).length && (
             <p className="hint-text strategy-note">
               {t(lang, "strategyLabel")}:{" "}
               {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
             </p>
           )}
-        {result?.solution && (
-          <WorkedSolution
+        {result && (
+          <FeedbackSolution
             lang={lang}
+            visual={exercise.visual}
             steps={result.solution}
             wrongStep={result.wrongStep}
-            open={!result.isCorrect}
           />
         )}
       </div>

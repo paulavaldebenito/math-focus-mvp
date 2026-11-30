@@ -14,7 +14,7 @@ interface Props {
   exclude?: readonly string[];
   /** Pausas que a este niño le ayudaron (se ofrecen más seguido). */
   prefer?: readonly string[];
-  /** Curso del niño: elige un movimiento matemático de su nivel. */
+  /** Curso del niño; la pausa ofrece movimientos simples en todos los niveles. */
   grade?: number;
 }
 

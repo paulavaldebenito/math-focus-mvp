@@ -267,9 +267,9 @@ export const MOVEMENT_EXERCISES: MovementExercise[] = [
   {
     key: "saltos-estrella",
     motion: "jump",
-    icon: "🤸",
-    es: "Haz 10 saltos de estrella (brazos y piernas abriendo y cerrando)",
-    en: "Do 10 star jumps (arms and legs opening and closing)",
+    icon: "🐇",
+    es: "Da un saltito suave en tu lugar.",
+    en: "Do a gentle little jump in place.",
     seatedEs: "Abre y cierra los brazos por encima de la cabeza, en tu silla",
     seatedEn: "Open and close your arms above your head while seated",
   },
@@ -277,37 +277,37 @@ export const MOVEMENT_EXERCISES: MovementExercise[] = [
     key: "marcha-cruzada",
     motion: "march",
     icon: "🦵",
-    es: "Marcha en el lugar tocando la rodilla contraria con la mano",
-    en: "March in place, touching your opposite knee with your hand",
-    seatedEs: "Toca la rodilla contraria con la mano, en tu silla",
-    seatedEn: "Touch your opposite knee with your hand while seated",
+    es: "Levanta un pie y bájalo. Luego el otro, sin salir de tu lugar.",
+    en: "Lift one foot and put it down. Then the other, staying in place.",
+    seatedEs: "En tu silla, levanta un pie y bájalo. Luego el otro.",
+    seatedEn: "In your chair, lift one foot and put it down. Then the other.",
   },
   {
     key: "empujar-pared",
-    motion: "push",
-    icon: "🧱",
-    es: "Empuja una pared con ambas manos, fuerte, contando hasta 5",
-    en: "Push against a wall with both hands, hard, counting to 5",
-    seatedEs: "Junta tus palmas y presiona fuerte, contando hasta 5",
-    seatedEn: "Press your palms together hard, counting to 5",
+    motion: "clap",
+    icon: "👏",
+    es: "Junta tus manos y da un aplauso suave.",
+    en: "Bring your hands together and clap gently.",
+    seatedEs: "En tu silla, da un aplauso suave.",
+    seatedEn: "In your chair, clap gently.",
   },
   {
     key: "animal-walks",
-    motion: "walk",
-    icon: "🐻",
-    es: "Camina como oso, cangrejo o rana durante unos pasos",
-    en: "Walk like a bear, a crab, or a frog for a few steps",
-    seatedEs: "Imita el animal solo con los brazos y la cara, en tu silla",
-    seatedEn: "Imitate the animal using just your arms and face, while seated",
+    motion: "stretch",
+    icon: "🙌",
+    es: "Sube tus brazos y bájalos despacito.",
+    en: "Raise your arms and lower them slowly.",
+    seatedEs: "En tu silla, sube tus brazos y bájalos despacito.",
+    seatedEn: "In your chair, raise your arms and lower them slowly.",
   },
   {
     key: "congelados",
     motion: "freeze",
     icon: "🧊",
-    es: "Muévete libremente unos segundos y después congélate como una estatua, sin moverte",
-    en: "Move around freely for a few seconds, then freeze like a statue, without moving",
-    seatedEs: "Igual, en tu silla: mueve los brazos unos segundos y después congélate",
-    seatedEn: "Same, seated: move your arms for a few seconds, then freeze",
+    es: "Mueve tus manos y luego déjalas quietas.",
+    en: "Wiggle your hands, then hold them still.",
+    seatedEs: "En tu silla, mueve tus manos y luego déjalas quietas.",
+    seatedEn: "In your chair, wiggle your hands, then hold them still.",
   },
 ];
 
@@ -529,23 +529,14 @@ export function randomBreathing(
   return pickFresh(BREATHING_EXERCISES, exclude, rng, prefer);
 }
 
-/// Con curso: primero un movimiento matemático de ese curso que no se haya
-/// hecho en la sesión; si ya se hicieron todos, uno genérico no repetido;
-/// y si también se agotaron, cualquiera de los de su curso. Sin curso
-/// (pantallas que no lo conocen), solo genéricos, como antes.
+/// Regulation is a simple physical break, not another math task, at every grade.
 export function randomMovement(
   exclude: readonly string[] = [],
   rng: () => number = Math.random,
-  grade?: number,
+  _grade?: number,
   prefer: readonly string[] = [],
 ): MovementExercise {
-  if (grade === undefined) return pickFresh(MOVEMENT_EXERCISES, exclude, rng, prefer);
-  const forGrade = MATH_MOVEMENT_EXERCISES.filter((e) => e.grades?.includes(grade));
-  const freshMath = forGrade.filter((e) => !exclude.includes(e.key));
-  if (freshMath.length > 0) return pickFresh(freshMath, [], rng, prefer);
-  const freshGeneric = MOVEMENT_EXERCISES.filter((e) => !exclude.includes(e.key));
-  if (freshGeneric.length > 0) return pickFresh(freshGeneric, [], rng);
-  return pickFresh(forGrade.length > 0 ? forGrade : MOVEMENT_EXERCISES, [], rng);
+  return pickFresh(MOVEMENT_EXERCISES, exclude, rng, prefer);
 }
 
 /** Pausas que le ayudaron a este niño: medidas al menos 2 veces y con más aciertos después que antes. */

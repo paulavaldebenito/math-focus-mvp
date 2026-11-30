@@ -1,3 +1,4 @@
+import { setupFamilyAccess } from "./helpers/family.js";
 import { test, expect, type Page } from "@playwright/test";
 
 /**
@@ -32,6 +33,7 @@ for (const grade of [3, 4, 5, 6]) {
     for (let g = 1; g <= 6; g++) {
       await expect(page.getByRole("button", { name: `${g}° básico` })).toBeVisible();
     }
+    await setupFamilyAccess(page);
     await page.getByLabel("Nombre").fill(`Niño ${grade}° E2E`);
     await page.getByRole("button", { name: `${grade}° básico` }).click();
     if (process.env.SHOTS) await page.screenshot({ path: `screenshots/grade-${grade}-1-curso.png` });

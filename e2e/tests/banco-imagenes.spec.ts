@@ -1,3 +1,4 @@
+import { setupFamilyAccess } from "./helpers/family.js";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
@@ -167,6 +168,7 @@ async function reachAssessment(page: Page, grade: number) {
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await page.getByRole("checkbox", { name: /doy mi consentimiento/ }).check();
   await page.getByRole("button", { name: "Continuar" }).click();
+  await setupFamilyAccess(page);
   await page.getByLabel("Nombre").fill(`Niño ${grade}° imágenes`);
   await page.getByRole("button", { name: `${grade}° básico` }).click();
   await page.getByRole("button", { name: "Continuar" }).click();

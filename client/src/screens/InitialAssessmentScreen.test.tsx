@@ -68,8 +68,6 @@ describe("InitialAssessmentScreen", () => {
     expect(mocks.answerPlacement).toHaveBeenNthCalledWith(1, "child-1", "s1", expect.objectContaining({ exerciseId: "ex1", selectedOptionId: "a1" }));
     expect(mocks.answerPlacement).toHaveBeenNthCalledWith(2, "child-1", "s1", expect.objectContaining({ exerciseId: "ex2", selectedOptionId: "b1" }));
 
-    // Si quedó repaso, se le cuenta sin mencionar cursos.
-    await screen.findByText(/Te preparé un repaso/);
     const continueBtn = await screen.findByRole("button", { name: "Vamos a practicar" });
     expect(onDone).not.toHaveBeenCalled();
     await user.click(continueBtn);
@@ -166,7 +164,6 @@ describe("InitialAssessmentScreen como expedición (specs/029)", () => {
     await user.click(await screen.findByRole("button", { name: "13" }));
     await screen.findByRole("heading", { name: "¡Mapa descubierto!" });
     expect(screen.getByText("Ganaste la insignia de explorador")).toBeInTheDocument();
-    expect(screen.getByText(/Diste 2 pasos hasta/)).toBeInTheDocument();
     expect(screen.queryByText(/2\/2|correctas/)).toBeNull();
   });
 

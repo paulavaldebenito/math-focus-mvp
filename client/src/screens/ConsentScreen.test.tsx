@@ -34,7 +34,7 @@ describe("ConsentScreen", () => {
     mocks.createConsent.mockResolvedValue({ id: "consent-456", scope: "x", grantedAt: "2026-10-26" });
     render(<ConsentScreen onConsented={onConsented} />);
     await user.click(screen.getByRole("checkbox", { name: /doy mi consentimiento/ }));
-    await user.click(screen.getByRole("checkbox", { name: /una vez por semana/ }));
+    await user.click(screen.getByRole("checkbox", { name: /preguntas semanales/ }));
     await user.click(screen.getByRole("button", { name: "Continuar" }));
     expect(onConsented).toHaveBeenCalledWith("consent-456", true);
   });

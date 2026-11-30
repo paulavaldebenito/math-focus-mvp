@@ -334,7 +334,8 @@ describe("Sesión de práctica + motor adaptativo (T4.2)", () => {
     expect(rightGuess.level).toBe(levelBefore.currentLevel);
 
     const starsAfterRightGuess = await prisma.starEvent.count({ where: { sessionId, reason: "spot_error_correct" } });
-    expect(starsAfterRightGuess).toBe(1);
+    // Sin estrella (decisión de la dueña del producto, 2026-11-30): la ronda es para pensar, no se premia.
+    expect(starsAfterRightGuess).toBe(0);
 
     // No agrega una AdaptiveDecision nueva (nunca ajusta el nivel de dificultad).
     const decisionsAfterSpotError = await prisma.adaptiveDecision.count({ where: { sessionId } });

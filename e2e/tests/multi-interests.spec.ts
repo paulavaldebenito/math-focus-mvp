@@ -1,3 +1,4 @@
+import { setupFamilyAccess } from "./helpers/family.js";
 import { test, expect } from "@playwright/test";
 
 /**
@@ -33,6 +34,8 @@ test("elegir hasta 3 intereses, la 4ª tarjeta se deshabilita, y llegan pregunta
 
   await page.getByRole("checkbox", { name: /doy mi consentimiento/ }).check();
   await page.getByRole("button", { name: "Continuar" }).click();
+
+  await setupFamilyAccess(page);
 
   await page.getByLabel("Nombre").fill("Niño Intereses E2E");
   await page.getByRole("button", { name: "4° básico" }).click();

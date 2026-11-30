@@ -325,9 +325,6 @@ function TopNav() {
         aria-label="Eureka Latam"
       >
         <img src={eurekaLogo} alt="" width="48" height="48" />
-        <span>
-          Eureka<span className="app-brand-region">Latam</span>
-        </span>
       </a>
       <div className="top-nav-tools">
         <Button

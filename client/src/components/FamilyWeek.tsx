@@ -5,6 +5,7 @@ import type { Lang } from "../lib/i18n.js";
 import { EMOTION_CHOICES } from "../lib/emotions.js";
 import { shortSkillName } from "../lib/skillShortNames.js";
 import { playConfirm } from "../lib/sound.js";
+import { familyRating } from "../lib/familyRating.js";
 
 /**
  * Espacio familia (specs/018): «La semana de…» (tres tarjetas con un estado simple) y «Con los
@@ -51,7 +52,7 @@ const WEEK = {
     noPractice: "Una práctica corta al día ayuda más que una larga a la semana.",
     topEmotion: (e: string) => `Lo que más sintió al practicar: ${e}`,
     before: (e: string) => `(la semana pasada: ${e})`,
-    mood: (x: number) => `Ánimo al empezar: ${x.toFixed(1)} de 5`,
+    mood: (x: number) => `Ánimo al empezar: ${familyRating(x)} de 5`,
     seeBelow: "Ver más abajo ↓",
   },
   en: {
@@ -82,7 +83,7 @@ const WEEK = {
     noPractice: "A short practice every day helps more than a long one each week.",
     topEmotion: (e: string) => `What they felt most while practicing: ${e}`,
     before: (e: string) => `(last week: ${e})`,
-    mood: (x: number) => `Mood before practicing: ${x.toFixed(1)} out of 5`,
+    mood: (x: number) => `Mood before practicing: ${familyRating(x)} out of 5`,
     seeBelow: "See below ↓",
   },
 };
