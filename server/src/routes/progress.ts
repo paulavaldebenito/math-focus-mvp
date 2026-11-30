@@ -2,6 +2,7 @@ import { Router } from "express";
 import { loadChildReview } from "../assessment/placementData.js";
 import { prisma } from "../db/prisma.js";
 import { requireAuth } from "../auth/session.js";
+import { requireFamilyUnlock } from "./family.js";
 import { getOwnedChild } from "./childAccess.js";
 import { getCurrentLevelForChild } from "../adaptive/levelLookup.js";
 import { buildWellbeingCross, localDay, skillsToReview } from "../domain/wellbeing.js";
@@ -16,9 +17,9 @@ export const progressRouter = Router({ mergeParams: true });
 /// Cuántas decisiones del motor ve la familia (las más recientes).
 const MAX_DECISIONS = 6;
 
-// Ver el panel familiar no pide PIN (decisión de producto 2026-11-20): se abre desde la sesión del niño.
-// Cambiar consentimientos sigue pidiéndolo (school.ts, social.ts).
-progressRouter.get("/", requireAuth, async (req, res) => {
+// Ver el panel familiar pide el PIN (decisión de producto 2026-11-30, reemplaza la del 2026-11-20):
+// progreso y emociones son datos sensibles y el niño usa la misma sesión.
+progressRouter.get("/", requireAuth, requireFamilyUnlock, async (req, res) => {
   const child = await getOwnedChild(String(req.params.childId), req.session.adultUserId!);
   if (!child) {
     res.status(404).json({ error: "child_not_found" });

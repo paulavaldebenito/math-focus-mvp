@@ -14,6 +14,7 @@ import { authRouter } from "./routes/auth.js";
 import { consentRouter } from "./routes/consent.js";
 import { childrenRouter } from "./routes/children.js";
 import { progressRouter } from "./routes/progress.js";
+import { pauseInsightsRouter } from "./routes/pauseInsights.js";
 import { initialAssessmentRouter } from "./routes/initialAssessment.js";
 import {
   childSessionsRouter,
@@ -80,6 +81,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/consent", consentRouter);
 app.use("/api/children", childrenRouter);
 app.use("/api/children/:childId/progress", progressRouter);
+app.use("/api/children/:childId/pause-insights", pauseInsightsRouter);
 app.use("/api/children/:childId/initial-assessment", initialAssessmentRouter);
 app.use("/api/children/:childId/sessions", childSessionsRouter);
 app.use("/api/children/:childId/next-exercise", nextExerciseRouter);

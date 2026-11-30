@@ -216,9 +216,8 @@ const spotErrorAttemptSchema = z.object({
 
 // Ronda "detecta el error": el niño diagnostica una respuesta ajena ya
 // errada, no resuelve el ejercicio — no crea AdaptiveDecision ni afecta el
-// nivel (ver el filtro isSpotError:false en sessionAttemptsRouter). Su
-// única consecuencia además del feedback es una estrella si acierta el
-// diagnóstico, siempre trazable y aditiva.
+// nivel (ver el filtro isSpotError:false en sessionAttemptsRouter). Guarda
+// el razonamiento elegido y da una estrella por participar, sin calificarlo.
 spotErrorAttemptsRouter.post("/", requireAuth, async (req, res) => {
   const practiceSession = await getOwnedSession(String(req.params.sessionId), req.session.adultUserId!);
   if (!practiceSession) {
@@ -248,24 +247,30 @@ spotErrorAttemptsRouter.post("/", requireAuth, async (req, res) => {
   const correctCode = wrongOption!.errorType!.code;
   const isCorrect = chosenCode === correctCode;
 
+  // Se guarda lo que pensó el niño (el tipo de error que eligió) junto a la
+  // respuesta ajena que analizó. Al niño nunca se le muestra si acertó: es
+  // un registro de su razonamiento para la familia y el equipo, no una nota.
+  const chosenErrorType = await prisma.errorType.findUnique({ where: { code: chosenCode } });
   await prisma.attempt.create({
     data: {
       sessionId: practiceSession.id,
       exerciseId,
       isCorrect,
       isSpotError: true,
+      selectedOptionId: wrongOptionId,
+      errorTypeId: chosenErrorType?.id ?? null,
     },
   });
 
-  if (isCorrect) {
-    await prisma.starEvent.create({
-      data: {
-        childProfileId: practiceSession.childProfileId,
-        sessionId: practiceSession.id,
-        reason: "spot_error_correct",
-      },
-    });
-  }
+  // Estrella por explicar lo que piensa, acierte o no: premiar solo el
+  // acierto volvería a marcarlo como correcto o incorrecto.
+  await prisma.starEvent.create({
+    data: {
+      childProfileId: practiceSession.childProfileId,
+      sessionId: practiceSession.id,
+      reason: "spot_error_reflection",
+    },
+  });
 
   const level = await getCurrentLevelForChild(practiceSession.childProfileId);
 
