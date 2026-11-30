@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type RequestHandler } from "express";
 import { loadChildReview } from "../assessment/placementData.js";
 import { prisma } from "../db/prisma.js";
 import { requireAuth } from "../auth/session.js";
@@ -19,7 +19,18 @@ const MAX_DECISIONS = 6;
 
 // Ver el panel familiar pide el PIN (decisión de producto 2026-11-30, reemplaza la del 2026-11-20):
 // progreso y emociones son datos sensibles y el niño usa la misma sesión.
-progressRouter.get("/", requireAuth, requireFamilyUnlock, async (req, res) => {
+// Primero se comprueba que el hijo sea de este adulto (404), y recién después el PIN (403): así otra
+// familia nunca sabe si el hijo existe, tenga o no su panel desbloqueado.
+const requireOwnedChild: RequestHandler = async (req, res, next) => {
+  const owned = await getOwnedChild(String(req.params.childId), req.session.adultUserId!);
+  if (!owned) {
+    res.status(404).json({ error: "child_not_found" });
+    return;
+  }
+  next();
+};
+
+progressRouter.get("/", requireAuth, requireOwnedChild, requireFamilyUnlock, async (req, res) => {
   const child = await getOwnedChild(String(req.params.childId), req.session.adultUserId!);
   if (!child) {
     res.status(404).json({ error: "child_not_found" });
