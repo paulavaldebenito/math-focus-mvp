@@ -1,3 +1,4 @@
+import { setupFamilyAccess } from "./helpers/family.js";
 import { test, expect } from "@playwright/test";
 
 /**
@@ -25,6 +26,8 @@ test("mapa de habilidades: solo el primer nodo está disponible, elegirlo muestr
 
   await page.getByRole("checkbox", { name: /doy mi consentimiento/ }).check();
   await page.getByRole("button", { name: "Continuar" }).click();
+
+  await setupFamilyAccess(page);
 
   await page.getByLabel("Nombre").fill("Niño Mapa E2E");
   await page.getByRole("button", { name: "4° básico" }).click();

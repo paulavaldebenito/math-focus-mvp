@@ -1,3 +1,4 @@
+import { setupFamilyAccess, TEST_FAMILY_PIN } from "./helpers/family.js";
 import { test, expect, type Page } from "@playwright/test";
 
 /**
@@ -101,6 +102,7 @@ test("registro, consentimiento, perfil, mascota, evaluación inicial, práctica 
   await page.getByRole("button", { name: "Continuar" }).click();
 
   // Perfil infantil — el curso es obligatorio desde la expansión a 2° básico.
+  await setupFamilyAccess(page);
   await page.getByLabel("Nombre").fill("Niño E2E");
   await page.getByRole("button", { name: "1° básico" }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
@@ -140,16 +142,10 @@ test("registro, consentimiento, perfil, mascota, evaluación inicial, práctica 
   await answerPracticeUntil(page, "¡Práctica terminada!", 20);
   await page.getByRole("button", { name: "Volver al inicio" }).click();
 
-  // Espacio familia (specs/018): botón discreto en el inicio. Desde 2026-11-20 el panel se ve sin PIN;
-  // el PIN (que el adulto crea con su contraseña) solo se pide para cambiar un consentimiento.
+  // Espacio familia: desde 2026-11-30 ver el panel (progreso y emociones) pide el PIN familiar.
   await page.getByRole("button", { name: /Para la familia/ }).click();
-  await expect(page.getByRole("heading", { name: /La semana de/ })).toBeVisible();
-  // La pregunta social semanal es opcional y es un consentimiento aparte: pide el PIN.
-  await page.getByRole("button", { name: "🔒 Ingresar PIN para cambiarla" }).first().click();
-  await page.getByLabel("PIN (4 dígitos)").fill("2468");
-  await page.getByLabel("Repite el PIN").fill("2468");
-  await page.getByLabel("Contraseña de tu cuenta").fill(password);
-  await page.getByRole("button", { name: "Crear PIN y entrar" }).click();
+  await page.getByLabel("PIN (4 dígitos)").fill(TEST_FAMILY_PIN);
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await expect(page.getByRole("heading", { name: /La semana de/ })).toBeVisible();
   await page.getByRole("button", { name: "Activar las preguntas semanales" }).click();
   await expect(page.getByRole("button", { name: "Desactivar las preguntas semanales" })).toBeVisible();

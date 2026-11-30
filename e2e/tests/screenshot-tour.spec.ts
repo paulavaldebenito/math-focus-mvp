@@ -1,3 +1,4 @@
+import { setupFamilyAccess, TEST_FAMILY_PIN } from "./helpers/family.js";
 import { test, type Page } from "@playwright/test";
 import { finishPlacementAssessment, finishPracticeSession } from "./helpers/practice.js";
 
@@ -24,6 +25,8 @@ test("captura de pantallas con el reskin Lego", async ({ page }) => {
 
   await page.getByRole("checkbox", { name: /doy mi consentimiento/ }).check();
   await page.getByRole("button", { name: "Continuar" }).click();
+
+  await setupFamilyAccess(page);
 
   await page.getByLabel("Nombre").fill("Niño Demo");
   await page.getByRole("button", { name: "1° básico" }).click();
@@ -85,6 +88,9 @@ test("captura de pantallas con el reskin Lego", async ({ page }) => {
   await page.screenshot({ path: "screenshots/10-home.png" });
 
   await page.getByRole("button", { name: /Para la familia/ }).click();
+  // Ver el panel familiar pide el PIN (decisión de la dueña del producto, 2026-11-30).
+  await page.getByLabel("PIN (4 dígitos)").fill(TEST_FAMILY_PIN);
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await page.getByRole("button", { name: "🔒 Salir del espacio familia" }).waitFor();
   await page.screenshot({ path: "screenshots/11-family-dashboard.png" });
 });

@@ -1,3 +1,4 @@
+import { setupFamilyAccess } from "./helpers/family.js";
 import { test, expect, type Page } from "@playwright/test";
 
 /**
@@ -48,6 +49,8 @@ test("detecta el error: aparece dentro de la sesión, muestra la respuesta ajena
 
   await page.getByRole("checkbox", { name: /doy mi consentimiento/ }).check();
   await page.getByRole("button", { name: "Continuar" }).click();
+
+  await setupFamilyAccess(page);
 
   await page.getByLabel("Nombre").fill("Niño Detecta Error E2E");
   await page.getByRole("button", { name: "1° básico" }).click();
@@ -115,9 +118,9 @@ test("detecta el error: aparece dentro de la sesión, muestra la respuesta ajena
       await expect(chips).toHaveCount(3);
 
       await chips.first().click();
-      // Feedback: confirma o corrige, y de cualquier forma revela la
-      // respuesta correcta — nunca dos veces la misma alternativa "ganadora".
-      await expect(page.getByText(/¡Exacto!|Buen intento, pero fue otra cosa./)).toBeVisible();
+      // Feedback: nunca dice si acertó (decisión de la dueña del producto, 2026-11-30);
+      // agradece la idea del niño y muestra la respuesta correcta del ejercicio.
+      await expect(page.getByText(/¡Gracias por contar lo que piensas! Guardamos tu idea:/)).toBeVisible();
       await expect(page.getByText("La respuesta correcta era:")).toBeVisible();
 
       const continueBtn = page.getByRole("button", { name: "Continuar" });
