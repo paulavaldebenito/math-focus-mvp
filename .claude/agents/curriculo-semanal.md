@@ -145,6 +145,26 @@ alternativas, pistas y tips salgan de la taxonomía del error. Dos capas, siempr
    Aplica todo lo marcado como "Corregir". De "Mejorar", aplica lo que no cambie enunciados ya
    publicados (esos van por `enunciados_editados.json`). Después vuelve a correr la capa 1.
 
+## Versión de juego (specs/027)
+
+Los niños también responden jugando (globos, laberinto), y ahí cada alternativa debe caber en **≤ 14 caracteres**
+en español y en inglés. Para cada ejercicio nuevo con alguna alternativa más larga:
+1. Agrega en `server/prisma/seed/traducciones/alternativas_juego.json` → `acortadas` una entrada por cada alternativa
+   que cambie: `exerciseId`, `optionId`, `label` (texto actual), `gameLabel` y `gameLabelEn` (`null` = se usa el texto
+   normal). Las condiciones son:
+   - el mismo significado;
+   - el mismo tipo de error;
+   - formato paralelo entre las 4 alternativas, para que la correcta no se distinga por la forma (si acortas una,
+     revisa las otras);
+   - sin dos alternativas que queden iguales.
+2. Si no se puede acortar sin perder lo que se evalúa (justificaciones «porque…», listas ordenadas, situaciones
+   completas, respuestas dobles), agrégalo a `sinJuego` con `exerciseId`, `prompt` y `motivo`. Ese ejercicio se
+   responde con botones.
+3. No hace falta nada para las variantes temáticas: la versión corta se copia sola a las variantes del mismo
+   `baseKey` con el mismo texto de alternativa.
+4. `npm run bank:calidad` avisa los ejercicios largos sin versión de juego ni motivo, y marca error si una versión
+   corta pasa de 14 caracteres o deja dos alternativas iguales. La tanda se entrega sin esos avisos.
+
 ## Cómo medir el banco
 
 Con la base vacía sembrada, cuenta los problemas base por OA (un problema y sus variantes comparten

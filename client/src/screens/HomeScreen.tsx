@@ -1,3 +1,4 @@
+import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import type { HomeSummary } from "../api/types.js";
@@ -5,12 +6,17 @@ import { companionByKey, companionName } from "../lib/companions.js";
 import { t, useLang } from "../lib/i18n.js";
 import { useAuth } from "../context/useAuth.js";
 import { SceneHabitat } from "../components/SceneHabitat.js";
+import { StoryWheel } from "../components/games/StoryWheel.js";
+import { AdventurePanel } from "../components/AdventurePanel.js";
 import { playBack, playClick, playConfirm } from "../lib/sound.js";
+import { shouldOfferStoryWheel } from "../lib/storyWheelOffer.js";
 
 interface Props {
   childId: string;
   displayName: string;
   onOpenMap: () => void;
+  /** La ruleta eligió una historia y comienza una práctica con ella. */
+  onStartStory?: (theme: string | null) => void;
   onViewProgress: () => void;
   onChangeInterests: () => void;
   onChangeMascotName: (
@@ -24,6 +30,7 @@ export function HomeScreen({
   childId,
   displayName,
   onOpenMap,
+  onStartStory,
   onViewProgress,
   onChangeInterests,
   onChangeMascotName,
@@ -31,6 +38,7 @@ export function HomeScreen({
   const { lang } = useLang();
   const { logout } = useAuth();
   const [summary, setSummary] = useState<HomeSummary | null>(null);
+  const [offerStoryWheel] = useState(() => shouldOfferStoryWheel());
   const started = useRef(false);
 
   useEffect(() => {
@@ -47,107 +55,97 @@ export function HomeScreen({
 
   const companion = companionByKey(summary?.companion);
 
+  function practice() {
+    playConfirm();
+    onOpenMap();
+  }
+
   return (
-    <main className="screen screen-wide">
-      <SceneHabitat companion={companion} totalStars={summary?.totalStars ?? 0} />
+    <main className="screen screen-wide home-screen">
+      <SceneHabitat
+        companion={companion}
+        totalStars={summary?.totalStars ?? 0}
+      />
       <h1>{companionName(companion, lang, summary?.mascotName)}</h1>
       <p className="hint-text">
         {t(lang, "profileGreetingPrefix")} {displayName}
       </p>
 
-      {summary && summary.streak > 0 && (
-        <span className="streak-pill">
-          🔥 {summary.streak} {t(lang, summary.streak === 1 ? "streakDay" : "streakDays")}
-        </span>
+      {summary ? (
+        <AdventurePanel summary={summary} companion={companion} onPractice={practice} />
+      ) : (
+        <Button className="btn-primary" type="button" onClick={practice}>
+          {t(lang, "practiceAgain")}
+        </Button>
       )}
 
-      {summary && (
-        <div className="rank-bar">
-          <span className="rank-bar-label">
-            🏅 {t(lang, "rankLabel")} {summary.rank}
-          </span>
-          <div className="rank-bar-track">
-            <div className="rank-bar-fill" style={{ width: `${(summary.starsIntoRank / (summary.starsIntoRank + summary.starsToNextRank)) * 100}%` }} />
-          </div>
-          <span className="rank-bar-hint">
-            {summary.starsToNextRank === 1 ? (
-              t(lang, "starsToNextRankOne")
-            ) : (
-              <>
-                {t(lang, "starsToNextRankPrefix") && `${t(lang, "starsToNextRankPrefix")} `}
-                {summary.starsToNextRank} {t(lang, "starsToNextRankSuffix")}
-              </>
-            )}
-          </span>
+      {offerStoryWheel && onStartStory && (summary?.interests?.length ?? 0) > 0 && summary && (
+        <div className="home-story-wheel">
+          <StoryWheel
+            interests={summary.interests}
+            lang={lang}
+            onSpin={async (requestedTheme) => requestedTheme}
+            onLanded={onStartStory}
+          />
         </div>
       )}
 
-      {summary && (
-        <div className="stat-row">
-          <div className="stat">
-            <span className="value">{summary.starsToday}</span>
-            <span className="label">{t(lang, "starsToday")}</span>
-          </div>
-          <div className="stat">
-            <span className="value">{summary.totalStars}</span>
-            <span className="label">{t(lang, "starsTotal")}</span>
-          </div>
-        </div>
-      )}
-
-      <button
-        className="btn-primary"
-        type="button"
-        onClick={() => {
-          playConfirm();
-          onOpenMap();
-        }}
-      >
-        {t(lang, "practiceAgain")}
-      </button>
-      <button
-        className="btn-secondary"
-        type="button"
-        onClick={() => {
-          playClick();
-          onChangeInterests();
-        }}
-      >
-        {t(lang, "changeInterests")}
-      </button>
-      <button
-        className="btn-secondary"
-        type="button"
-        onClick={() => {
-          playClick();
-          onChangeMascotName(summary?.companion ?? null, summary?.mascotName ?? null, summary?.mascotNames ?? {});
-        }}
-      >
-        {t(lang, "changeMascotName")}
-      </button>
-      <button
-        className="btn-secondary"
-        type="button"
-        onClick={() => {
-          playBack();
-          void logout();
-        }}
-      >
-        {t(lang, "logout")}
-      </button>
-      {/* Espacio familia (specs/018): discreto y con PIN. El punto avisa que hay una señal nueva;
+      <div className="home-customise">
+        <Button
+          className="btn-secondary"
+          type="button"
+          onClick={() => {
+            playClick();
+            onChangeInterests();
+          }}
+        >
+          {t(lang, "changeInterests")}
+        </Button>
+        <Button
+          className="btn-secondary"
+          type="button"
+          onClick={() => {
+            playClick();
+            onChangeMascotName(
+              summary?.companion ?? null,
+              summary?.mascotName ?? null,
+              summary?.mascotNames ?? {},
+            );
+          }}
+        >
+          {t(lang, "changeMascotName")}
+        </Button>
+      </div>
+      <div className="home-adult-actions">
+        <Button
+          className="btn-link"
+          type="button"
+          onClick={() => {
+            playBack();
+            void logout();
+          }}
+        >
+          {t(lang, "logout")}
+        </Button>
+        {/* Espacio familia (specs/018): discreto y con PIN. El punto avisa que hay una señal nueva;
           qué es, lo ve solo el adulto. */}
-      <button
-        className="btn-family"
-        type="button"
-        onClick={() => {
-          playClick();
-          onViewProgress();
-        }}
-      >
-        {t(lang, "viewProgress")}
-        {summary?.familyAlert && <span className="family-alert-dot" aria-label={t(lang, "familyAlertLabel")} />}
-      </button>
+        <Button
+          className="btn-family"
+          type="button"
+          onClick={() => {
+            playClick();
+            onViewProgress();
+          }}
+        >
+          {t(lang, "viewProgress")}
+          {summary?.familyAlert && (
+            <span
+              className="family-alert-dot"
+              aria-label={t(lang, "familyAlertLabel")}
+            />
+          )}
+        </Button>
+      </div>
     </main>
   );
 }

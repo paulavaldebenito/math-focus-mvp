@@ -1,0 +1,202 @@
+/* Eureka unified layer: one radius, type and colour scale for every screen and question drawing.
+   Selectors start with `html body` so this layer wins regardless of stylesheet load order. */
+:root {
+  --radius-sm: 8px;
+  --radius-md: var(--control-radius);
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --visual-surface: color-mix(in srgb, var(--interest-accent, var(--brand)) 8%, var(--surface));
+  --visual-ink: var(--ink);
+  --chart-category-first: var(--brand);
+  --chart-category-second: var(--coral);
+  --chart-category-third: var(--star);
+  --chart-category-green: var(--success);
+  --chart-category-blue: var(--info);
+  --chart-category-orange: var(--coral);
+  --chart-category-red: var(--alert);
+}
+
+/* Every question drawing sits on the same card: same corners, tint, padding and width. */
+html body :is(.pictorial-row, .emoji-pictograph, .reviewed-bar-chart, .reviewed-grouped-bar-chart,
+  .reviewed-fraction, .reviewed-pie, .reviewed-clock, .exercise-image) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  background: var(--visual-surface);
+  color: var(--visual-ink);
+}
+html body :is(.reviewed-fraction, .reviewed-pie, .reviewed-clock, .emoji-pictograph, .reviewed-bar-chart, .reviewed-grouped-bar-chart) {
+  padding: var(--space-4);
+}
+
+/* Drawing details use brand tokens instead of fixed colours. */
+html body .reviewed-fraction-circle .fraction-part { fill: var(--surface); stroke: var(--ink); }
+html body .reviewed-fraction-circle .fraction-part.shaded { fill: var(--secondary); }
+html body .reviewed-fraction-bar { border-color: var(--ink); border-radius: var(--radius-md); background: var(--surface); }
+html body .reviewed-fraction-bar .fraction-part { border-inline-start-color: var(--ink); }
+html body .reviewed-fraction-bar .fraction-part.shaded { background: var(--secondary); }
+html body :is(.reviewed-fraction-label, .reviewed-pie-legend) { color: var(--ink); }
+html body .reviewed-pie-sector { stroke: var(--surface); }
+html body .reviewed-pie-swatch { border-radius: var(--radius-sm); }
+html body .reviewed-clock-body { border-radius: var(--radius-lg); box-shadow: var(--control-shadow); }
+html body .reviewed-clock-screen { border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font-family: var(--font-display); }
+
+/* Captions and keys under drawings share one size. */
+html body :is(.emoji-pictograph-key, .exercise-image-legend, .reviewed-pie-legend, .reviewed-grouped-bar-chart-legend) {
+  font-family: var(--font-app);
+  font-size: 0.95rem;
+}
+
+/* Secondary text actions look and size the same everywhere. */
+html body :is(.btn-link, .review-link, .school-link, .reflection-listen) {
+  min-height: 44px;
+  font-family: var(--font-app);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+html body .reflection-listen {
+  border-radius: var(--radius-pill);
+}
+
+/* Headings always use the display font. */
+html body :is(h1, h2, h3) { font-family: var(--font-display); }
+
+/* Pausas de respiración y movimiento: un solo formato */
+.pause-frame{width:100%;max-width:26rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:1.25rem 1rem 1rem;border-radius:var(--radius-lg,20px);background:var(--visual-surface,#FFFBF2);box-shadow:0 6px 18px rgba(31,59,77,.08);text-align:center}
+.pause-chip{font-family:Nunito,sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.02em;padding:.3rem .75rem;border-radius:999px;background:var(--brand-soft,#E3F4F1);color:var(--brand,#1F6F78)}
+.pause-frame-movement .pause-chip{background:#FDE7DF;color:#B94A33}
+.pause-title{font-family:Fredoka,sans-serif;font-size:1.35rem;margin:0}
+.pause-frame .movement-instruction{font-size:1.1rem;font-weight:700;margin:0}
+.tap-counter{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.tap-counter-btn{width:5.5rem;height:5.5rem;border-radius:50%;border:4px solid var(--brand,#1F6F78);background:#fff;cursor:pointer;font-family:Fredoka,sans-serif;font-size:2.2rem;color:var(--brand,#1F6F78);box-shadow:0 5px 0 var(--brand,#1F6F78);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.tap-counter-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--brand,#1F6F78)}
+.tap-counter-btn:focus-visible{outline:3px solid #F2B84B;outline-offset:3px}
+.tap-counter-num{display:inline-block;animation:tap-pop .3s ease-out}
+@keyframes tap-pop{from{transform:scale(1.5)}to{transform:scale(1)}}
+.tap-counter-label{margin:0;font-size:.95rem;font-weight:700;color:var(--ink-soft,#4A5B66)}
+.tap-counter-dots{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:center}
+.tap-counter-dots span{width:.7rem;height:.7rem;border-radius:50%;background:#E6E0D2;transition:background .2s}
+.tap-counter-dots span.on{background:#F2B84B}
+.pause-timebar{width:100%;height:.5rem;border-radius:999px;background:#EDE6D6;overflow:hidden}
+.pause-timebar span{display:block;height:100%;width:0;background:var(--brand,#1F6F78);border-radius:inherit;animation:pause-fill linear forwards}
+@keyframes pause-fill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.tap-counter-num{animation:none}.pause-timebar span{animation:none;width:100%}}
+/* Burbuja de respiración para niños pequeños: crece al tomar aire, se achica al soltarlo */
+.breath-pacer{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.breath-bubble{width:9.5rem;height:9.5rem;border-radius:50%;border:4px solid #7FB8E6;background:radial-gradient(circle at 35% 30%,#FFFFFF,#D6EBFA 60%,#B5D8F2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;cursor:pointer;touch-action:manipulation;transition-property:transform,background-color;transition-timing-function:ease-in-out;color:#1F3B4D}
+.breath-bubble.breath-in{transform:scale(1.12)}
+.breath-bubble.breath-out{transform:scale(.72);border-color:#86CFA3}
+.breath-bubble:focus-visible{outline:3px solid #F2B84B;outline-offset:4px}
+.breath-bubble-icon{font-size:2.6rem;line-height:1}
+.breath-bubble-text{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.25rem}
+.breath-balloons{display:flex;gap:.35rem;font-size:1.6rem}
+.breath-balloons span{filter:grayscale(1);opacity:.35;transition:filter .3s,opacity .3s,transform .3s}
+.breath-balloons span.on{filter:none;opacity:1;transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.breath-bubble{transition:none}.breath-bubble.breath-in,.breath-bubble.breath-out{transform:none}}
+.move-counter{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.move-btn{width:9.5rem;height:9.5rem;border-radius:50%;border:4px solid #E0604F;background:radial-gradient(circle at 35% 30%,#FFFFFF,#FDE7DF 65%,#F8CDBF);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 0 #C94E3E;transition:transform .08s,box-shadow .08s;color:#1F3B4D}
+.move-btn:active{transform:translateY(5px);box-shadow:0 1px 0 #C94E3E}
+.move-btn.all{border-color:#F2B84B;box-shadow:0 6px 0 #D69A2D}
+.move-btn:focus-visible{outline:3px solid #F2B84B;outline-offset:4px}
+.move-btn-icon{font-size:3rem;line-height:1;display:inline-block;animation:tap-pop .3s ease-out}
+.move-btn-text{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.2rem}
+.move-stars{display:flex;gap:.35rem;font-size:1.7rem}
+.move-stars span{filter:grayscale(1);opacity:.3;transition:filter .3s,opacity .3s,transform .3s}
+.move-stars span.on{filter:none;opacity:1;transform:scale(1.15)}
+@media (prefers-reduced-motion:reduce){.move-btn-icon{animation:none}}
+.pause-effect-main{font-size:1.05rem;margin:.25rem 0}
+.pause-effect-list{margin:.25rem 0 .5rem;padding-left:1.1rem;line-height:1.6}
+
+/* Ronda "detecta el error": reflexión sin calificar, color neutro de marca. */
+.feedback-card.thought {
+  background: color-mix(in srgb, var(--brand-teal, #2a9d8f) 12%, var(--visual-surface, #fffbf2));
+  border: 2px solid color-mix(in srgb, var(--brand-teal, #2a9d8f) 45%, transparent);
+  color: var(--visual-ink, #1d3557);
+}
+.option-btn.chosen-thought {
+  outline: 3px solid var(--brand-teal, #2a9d8f);
+  outline-offset: 2px;
+}
+
+/* Preguntas con presentación de juego: insignia de desafío, tarjeta-burbuja y entrada animada. */
+.question-quest { display: flex; flex-direction: column; align-items: stretch; gap: .75rem; animation: quest-in .45s cubic-bezier(.2,.9,.3,1.2) both; }
+.question-quest-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: .35rem; margin: 0; padding: .3rem .85rem; border-radius: 999px; background: linear-gradient(135deg, #f4c95d, #f6a96b); color: #2b3a4a; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: .95rem; box-shadow: 0 3px 0 rgba(43,58,74,.18); }
+.question-quest-total { opacity: .7; font-weight: 500; }
+.question-quest-title { position: relative; margin: 0; padding: .9rem 1.1rem; border-radius: 1.25rem; background: #fffdf7; border: 2px solid rgba(26,95,107,.18); box-shadow: 0 4px 0 rgba(26,95,107,.12); }
+.question-quest-art { animation: quest-pop .5s .12s cubic-bezier(.2,.9,.3,1.3) both; }
+.answer-option, .answer-options > * { animation: quest-in .35s both; }
+.answer-options > *:nth-child(2) { animation-delay: .06s; }
+.answer-options > *:nth-child(3) { animation-delay: .12s; }
+.answer-options > *:nth-child(4) { animation-delay: .18s; }
+@keyframes quest-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes quest-pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .question-quest, .question-quest-art, .answer-option, .answer-options > * { animation: none; } }
+
+/* Responder como en un juego: letras A/B/C, botón que se aplasta al tocar, brillo al acertar y meneo suave al reintentar. */
+:has(> .answer-option) { counter-reset: quest-opt; }
+.answer-option { counter-increment: quest-opt; transition: transform .12s ease, box-shadow .12s ease; }
+.answer-option .answer-indicator:empty::before { content: counter(quest-opt, upper-alpha); font-family: Fredoka, Nunito, sans-serif; font-weight: 600; }
+.answer-option .answer-indicator { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; border-radius: 999px; background: #e6f4f1; color: #1a5f6b; }
+.answer-option:not(:disabled):hover { transform: translateY(-2px); }
+.answer-option:not(:disabled):active { transform: translateY(2px) scale(.97); box-shadow: 0 1px 0 rgba(26,95,107,.2); }
+.answer-option[data-pending] { animation: quest-pulse .8s ease-in-out infinite; }
+.answer-option.correct { position: relative; animation: quest-win .55s cubic-bezier(.2,.9,.3,1.4) both; box-shadow: 0 0 0 4px rgba(244,201,93,.55), 0 4px 0 rgba(26,95,107,.15); }
+.answer-option.correct .answer-indicator { background: #2a9d8f; color: #fff; }
+.answer-option.correct::after { content: "✨"; position: absolute; right: .75rem; top: 50%; translate: 0 -50%; font-size: 1.3rem; animation: quest-pop .5s .15s both; }
+.answer-option.incorrect { animation: quest-wiggle .4s ease both; }
+.answer-option.incorrect .answer-indicator { background: #fde7dc; color: #b55a3c; }
+@keyframes quest-pulse { 50% { transform: scale(.98); opacity: .85; } }
+@keyframes quest-win { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes quest-wiggle { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .answer-option, .answer-option.correct, .answer-option.incorrect, .answer-option[data-pending], .answer-option.correct::after { animation: none; transition: none; } }
+
+/* Selector de forma de responder como píldoras de juego, iguales al resto de botones. */
+.answer-mode-toggle { display: flex; gap: .4rem; justify-content: center; margin: .5rem auto; }
+.answer-mode-toggle button { padding: .4rem .9rem; border-radius: 999px; border: 2px solid rgba(26,95,107,.2); background: #fffdf7; color: #1a5f6b; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: .9rem; box-shadow: 0 2px 0 rgba(26,95,107,.12); cursor: pointer; }
+.answer-mode-toggle button[aria-pressed="true"] { background: #1a5f6b; border-color: #1a5f6b; color: #fff; }
+
+/* Avisos para la familia: cada aviso en su tarjeta, con interruptor, título y explicación separados. */
+.family-email-row { display: flex; flex-direction: column; gap: .4rem; padding: .9rem 1rem; margin: .6rem 0; border-radius: 1rem; background: #fffdf7; border: 2px solid rgba(26,95,107,.14); }
+.family-email-switch { display: flex; align-items: flex-start; gap: .75rem; cursor: pointer; }
+.family-email-switch > span { display: flex; flex-direction: column; gap: .15rem; }
+.family-email-switch strong { font-family: Fredoka, Nunito, sans-serif; color: #1a5f6b; }
+.family-email-help { font-size: .92rem; line-height: 1.4; color: #4a5a68; }
+.family-email-switch input[role="switch"] { appearance: none; flex: 0 0 auto; width: 2.6rem; height: 1.5rem; margin-top: .1rem; border-radius: 999px; background: #d9e2e4; position: relative; cursor: pointer; transition: background .2s; }
+.family-email-switch input[role="switch"]::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.family-email-switch input[role="switch"]:checked { background: #2a9d8f; }
+.family-email-switch input[role="switch"]:checked::after { transform: translateX(1.1rem); }
+.family-email-switch input[role="switch"]:focus-visible { outline: 3px solid #f4c95d; outline-offset: 2px; }
+.family-email-preview { align-self: flex-start; margin-left: 3.35rem; font-size: .9rem; color: #1a5f6b; font-weight: 600; }
+.family-email-channels { display: flex; flex-direction: column; gap: .5rem; padding: .9rem 1rem; margin: .6rem 0; border-radius: 1rem; background: #f1f8f7; }
+.family-email-channel-title { margin: 0; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; color: #1a5f6b; }
+
+/* Plan Familia: dos tarjetas de precio claras, la anual destacada, y un resumen ordenado. */
+.plan-panel .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1rem 0; }
+.plan-panel .plan-option { position: relative; display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1.4rem .75rem 1rem; border-radius: 1.25rem; background: #fffdf7; border: 2px solid rgba(26,95,107,.18); box-shadow: 0 4px 0 rgba(26,95,107,.1); text-align: center; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.plan-panel .plan-option:hover { transform: translateY(-2px); }
+.plan-panel .plan-option.selected { border-color: #1a5f6b; box-shadow: 0 0 0 3px rgba(42,157,143,.25), 0 4px 0 rgba(26,95,107,.15); background: #f1f8f7; }
+.plan-panel .plan-option input { position: absolute; opacity: 0; pointer-events: none; }
+.plan-panel .plan-option:has(input:focus-visible) { outline: 3px solid #f4c95d; outline-offset: 2px; }
+.plan-panel .plan-option-badge { position: absolute; top: -.75rem; left: 50%; translate: -50% 0; white-space: nowrap; padding: .2rem .7rem; border-radius: 999px; background: linear-gradient(135deg, #f4c95d, #f6a96b); color: #2b3a4a; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: .8rem; }
+.plan-panel .plan-option-name { font-family: Fredoka, Nunito, sans-serif; font-weight: 600; color: #1a5f6b; font-size: 1.05rem; }
+.plan-panel .plan-option-price { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.plan-panel .plan-option-price > span { font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 1.6rem; color: #12324a; }
+.plan-panel .plan-option-price small { font-size: .85rem; color: #4a5a68; }
+.plan-panel .plan-option-save { font-size: .8rem; line-height: 1.3; color: #1f7a5c; background: #e3f5ec; border-radius: .6rem; padding: .3rem .5rem; }
+.plan-panel .billing-summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1rem; border-radius: 1rem; background: #fff7e6; margin: .75rem 0; }
+.plan-panel .billing-summary > div { display: flex; flex-direction: column; }
+.plan-panel .billing-summary > div:last-child { text-align: right; }
+.plan-panel .billing-summary strong { font-family: Fredoka, Nunito, sans-serif; font-size: 1.4rem; color: #12324a; }
+.plan-panel .billing-summary small { font-size: .8rem; color: #4a5a68; }
+@media (max-width: 360px) { .plan-panel .plan-options { grid-template-columns: 1fr; gap: 1.1rem; } }
+
+/* Code field in the Family plan: same control height, radius and focus as every other input. */
+html body .plan-code{display:grid;gap:.5rem;margin-top:1.25rem}
+html body .plan-code label{font-weight:700;color:var(--ink)}
+html body .plan-code-row{display:flex;gap:.5rem;flex-wrap:wrap}
+html body .plan-code-row input{flex:1 1 12rem;min-height:48px;padding:0 1rem;border:2px solid color-mix(in srgb,var(--brand) 30%,transparent);border-radius:var(--radius-md,12px);background:var(--surface);color:var(--ink);font:inherit;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+html body .plan-code-row input:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-color:var(--brand)}
+html body .plan-code-row .eureka-button{flex:0 0 auto;min-height:48px}

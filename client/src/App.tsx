@@ -1,5 +1,10 @@
+import { Button } from "./components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
+import "./eureka.css";
+import "./unify.css";
+import "./games.css";
+import eurekaLogo from "./assets/eureka-logo.png";
 import { AuthProvider } from "./context/AuthContext.js";
 import { useAuth } from "./context/useAuth.js";
 import { AuthScreen } from "./screens/AuthScreen.js";
@@ -12,6 +17,7 @@ import { SkillPathScreen } from "./screens/SkillPathScreen.js";
 import { PracticeScreen } from "./screens/PracticeScreen.js";
 import { FamilyDashboardScreen } from "./screens/FamilyDashboardScreen.js";
 import { FamilyGateScreen } from "./screens/FamilyGateScreen.js";
+import { PlanRequiredScreen } from "./screens/PlanRequiredScreen.js";
 import { HomeScreen } from "./screens/HomeScreen.js";
 import { ReviewScreen } from "./screens/ReviewScreen.js";
 import { SchoolScreen } from "./screens/SchoolScreen.js";
@@ -22,7 +28,7 @@ import { t, useLang } from "./lib/i18n.js";
 import { SCHOOL } from "./components/school/copy.js";
 import { isMuted, playClick, playSelect, setMuted } from "./lib/sound.js";
 
-type OnboardingStep = "loading-children" | "consent" | "create-child" | "done";
+type OnboardingStep = "loading-children" | "consent" | "create-child" | "create-pin" | "plan" | "done";
 
 function Onboarding({
   onChildReady,
@@ -33,6 +39,13 @@ function Onboarding({
   const [step, setStep] = useState<OnboardingStep>("loading-children");
   const [consentId, setConsentId] = useState<string | null>(null);
   const [socialConsent, setSocialConsent] = useState(false);
+  const [newChild, setNewChild] = useState<ChildProfile | null>(null);
+  const [ready, setReady] = useState<{ child: ChildProfile; isNew: boolean } | null>(null);
+  const proceed = (child: ChildProfile, isNew: boolean) => {
+    // Sin plan Familia activo (pago o código), el niño no puede empezar.
+    setReady({ child, isNew });
+    setStep("plan");
+  };
   const started = useRef(false);
 
   useEffect(() => {
@@ -43,7 +56,8 @@ function Onboarding({
       .listChildren()
       .then((children) => {
         if (children.length > 0) {
-          onChildReady(children[0]!, false);
+          const firstChild = children[0];
+          if (firstChild) proceed(firstChild, false);
         } else {
           setStep("consent");
         }
@@ -73,7 +87,41 @@ function Onboarding({
   }
 
   if (step === "create-child" && consentId) {
-    return <CreateChildScreen consentId={consentId} socialCheckInConsent={socialConsent} onCreated={(child) => onChildReady(child, true)} />;
+    return (
+      <CreateChildScreen
+        consentId={consentId}
+        socialCheckInConsent={socialConsent}
+        onCreated={(child) => {
+          // Primera sesión: el adulto crea su PIN antes de pasarle el dispositivo al niño.
+          // Solo se salta si el servidor confirma que ya existe; si falla, la pantalla permite reintentar.
+          endpoints
+            .getFamilyStatus()
+            .then((s) => {
+              if (s.hasPin) proceed(child, true);
+              else {
+                setNewChild(child);
+                setStep("create-pin");
+              }
+            })
+            .catch(() => {
+              setNewChild(child);
+              setStep("create-pin");
+            });
+        }}
+      />
+    );
+  }
+
+  if (step === "create-pin" && newChild) {
+    return (
+      <FamilyGateScreen
+        onUnlocked={() => proceed(newChild, true)}
+      />
+    );
+  }
+
+  if (step === "plan" && ready) {
+    return <PlanRequiredScreen onReady={() => onChildReady(ready.child, ready.isNew)} />;
   }
 
   return null;
@@ -94,17 +142,28 @@ function initialStage(child: ChildProfile, isNewChild: boolean): Stage {
   if (isNewChild) return "choose-companion";
   // Perfil anterior a esta funcionalidad: le falta elegir interés, pero ya
   // hizo su evaluación inicial hace tiempo — no se repite.
-  if (!child.interests || child.interests.length === 0) return "choose-interest";
+  if (!child.interests || child.interests.length === 0)
+    return "choose-interest";
   return "map";
 }
 
-function ChildFlow({ child, isNewChild }: { child: ChildProfile; isNewChild: boolean }) {
+function ChildFlow({
+  child,
+  isNewChild,
+}: {
+  child: ChildProfile;
+  isNewChild: boolean;
+}) {
   const [stage, setStage] = useState<Stage>(initialStage(child, isNewChild));
   const [familyUnlocked, setFamilyUnlocked] = useState(false);
   // Lo elegido en esta sesión; el `child` que llega por props no se refresca.
   const [interests, setInterests] = useState<string[]>(child.interests ?? []);
   // Nodo del mapa de habilidades elegido para la sesión de práctica en curso.
-  const [selectedSkill, setSelectedSkill] = useState<{ id: string; name: string; nameEn: string | null } | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<{
+    id: string;
+    name: string;
+    nameEn: string | null;
+  } | null>(null);
   // Valores actuales para precargar la pantalla de editar la mascota — se
   // completan con los datos frescos que ya tiene Inicio al abrir la edición
   // (el `child` de arriba se lee una sola vez y puede estar desactualizado).
@@ -119,7 +178,12 @@ function ChildFlow({ child, isNewChild }: { child: ChildProfile; isNewChild: boo
   });
 
   if (stage === "choose-companion") {
-    return <ChooseCompanionScreen childId={child.id} onDone={() => setStage("choose-interest")} />;
+    return (
+      <ChooseCompanionScreen
+        childId={child.id}
+        onDone={() => setStage("choose-interest")}
+      />
+    );
   }
 
   if (stage === "choose-interest") {
@@ -161,7 +225,12 @@ function ChildFlow({ child, isNewChild }: { child: ChildProfile; isNewChild: boo
   }
 
   if (stage === "assessment") {
-    return <InitialAssessmentScreen childId={child.id} onDone={() => setStage("map")} />;
+    return (
+      <InitialAssessmentScreen
+        childId={child.id}
+        onDone={() => setStage("map")}
+      />
+    );
   }
 
   if (stage === "map") {
@@ -195,7 +264,12 @@ function ChildFlow({ child, isNewChild }: { child: ChildProfile; isNewChild: boo
     // Espacio familia (specs/018): primero el PIN; si el panel responde que se bloqueó (pasaron los
     // 30 minutos), vuelve a pedirlo.
     if (!familyUnlocked) {
-      return <FamilyGateScreen onUnlocked={() => setFamilyUnlocked(true)} onBack={() => setStage("home")} />;
+      return (
+        <FamilyGateScreen
+          onUnlocked={() => setFamilyUnlocked(true)}
+          onBack={() => setStage("home")}
+        />
+      );
     }
     return (
       <FamilyDashboardScreen
@@ -244,26 +318,60 @@ function TopNav() {
   }
 
   return (
-    <div className="top-nav">
-      <button
-        className="sound-toggle"
-        type="button"
-        onClick={toggleSound}
-        aria-label={t(lang, soundOn ? "soundOnLabel" : "soundOffLabel")}
+    <header className="top-nav">
+      <a
+        className="app-brand"
+        href="https://eurekalatam.com"
+        aria-label="Eureka Latam"
       >
-        {soundOn ? "🔊" : "🔇"}
-      </button>
-      <button
-        className="lang-toggle"
-        type="button"
-        onClick={() => {
-          playClick();
-          setLang(lang === "es" ? "en" : "es");
-        }}
-      >
-        {t(lang, "langToggleLabel")}
-      </button>
-    </div>
+        <img src={eurekaLogo} alt="" width="48" height="48" />
+        <span>
+          Eureka<span className="app-brand-region">Latam</span>
+        </span>
+      </a>
+      <div className="top-nav-tools">
+        <Button
+          className="sound-toggle"
+          type="button"
+          onClick={toggleSound}
+          aria-label={t(lang, soundOn ? "soundOnLabel" : "soundOffLabel")}
+          aria-pressed={soundOn}
+          title={t(lang, soundOn ? "soundOnLabel" : "soundOffLabel")}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            {soundOn ? (
+              <>
+                <path d="M15 8a6 6 0 0 1 0 8" />
+                <path d="M18 5a10 10 0 0 1 0 14" />
+              </>
+            ) : (
+              <path d="m16 9 5 6m0-6-5 6" />
+            )}
+          </svg>
+        </Button>
+        <Button
+          className="lang-toggle"
+          aria-label={t(lang, "chooseLanguageLabel")}
+          title={t(lang, "chooseLanguageLabel")}
+          type="button"
+          onClick={() => {
+            playClick();
+            setLang(lang === "es" ? "en" : "es");
+          }}
+        >
+          <span aria-hidden="true">◎</span> {t(lang, "langToggleLabel")}
+        </Button>
+      </div>
+    </header>
   );
 }
 
@@ -292,17 +400,25 @@ function AppShell() {
   // Se puede entrar antes de crear un niño; al salir se vuelve al flujo
   // normal tal como estaba (ChildFlow no se desmonta mientras se revisa).
   const reviewEntry = adult.isReviewer && !reviewing && !inSchool && (
-    <button className="review-entry" type="button" onClick={() => setReviewing(true)}>
+    <Button
+      className="review-entry"
+      type="button"
+      onClick={() => setReviewing(true)}
+    >
       {t(lang, "reviewEntry")}
-    </button>
+    </Button>
   );
   // Panel escolar (specs/014): siempre para quien tiene un rol en un colegio;
   // antes de crear un perfil de niño, también como "Soy docente o directivo/a".
   const isStaff = adult.isStaff || becameStaff;
   const schoolEntry = !inSchool && !reviewing && (isStaff || !child) && (
-    <button className="school-entry" type="button" onClick={() => setInSchool(true)}>
+    <Button
+      className="school-entry"
+      type="button"
+      onClick={() => setInSchool(true)}
+    >
       {isStaff ? SCHOOL[lang].entry : t(lang, "schoolEntryNew")}
-    </button>
+    </Button>
   );
 
   return (
@@ -314,7 +430,12 @@ function AppShell() {
         </div>
       )}
       {reviewing && <ReviewScreen onExit={() => setReviewing(false)} />}
-      {inSchool && <SchoolScreen onExit={() => setInSchool(false)} onBecameStaff={() => setBecameStaff(true)} />}
+      {inSchool && (
+        <SchoolScreen
+          onExit={() => setInSchool(false)}
+          onBecameStaff={() => setBecameStaff(true)}
+        />
+      )}
       <div hidden={reviewing || inSchool}>
         {!child ? (
           <Onboarding
@@ -334,6 +455,16 @@ function AppShell() {
 export default function App() {
   return (
     <LangProvider>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossOrigin="anonymous"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap"
+      />
       <AuthProvider>
         <TopNav />
         <AppShell />

@@ -3,6 +3,8 @@ export interface AdultUser {
   email: string;
   /** true si la cuenta está en REVIEWER_EMAILS del servidor (modo revisión). */
   isReviewer?: boolean;
+  /** Panel Eureka de métricas de uso (specs/037): solo cuentas de ADMIN_EMAILS. */
+  isAdmin?: boolean;
   /** true si tiene un rol (docente/directiva) en algún colegio (specs/014). */
   isStaff?: boolean;
 }
@@ -82,6 +84,12 @@ export interface ExerciseOptionPublic {
   label: string;
   /** Traducción al inglés — ausente/null si la alternativa no cambia entre idiomas. */
   labelEn?: string | null;
+  /**
+   * Versión corta (≤ 14 caracteres) solo para los juegos de respuesta
+   * (specs/027). Ausente/null = el juego usa label/labelEn.
+   */
+  gameLabel?: string | null;
+  gameLabelEn?: string | null;
 }
 
 /**
@@ -131,10 +139,75 @@ export type ImageLegend =
  * leen con soltura: dos grupos a combinar (suma), o un grupo del que se
  * quita una cantidad (resta).
  */
+/**
+ * Saltos en la recta (specs/038): quién salta, desde dónde, y cada tramo con su tamaño de salto y cantidad.
+ * Lo desconocido va en null y se dibuja «?»: el número final (end null), cuántos saltos (count null) o de
+ * cuánto es cada salto (step null). Nunca trae la respuesta.
+ */
+export interface JumpsVisual {
+  kind: "saltos";
+  emoji: string;
+  start: number;
+  legs: Array<{ step: number | null; count: number | null; back: boolean }>;
+  end: number | null;
+}
+
+/**
+ * Dibujos con emojis para operar (specs/040). Nunca traen la respuesta: lo que se pregunta se dibuja «❓».
+ * El emoji «🔵» es neutro y se reemplaza por el del interés del niño, igual que en `combine`/`takeaway`.
+ */
+export type EmojiModelVisual =
+  /** Parte conocida + ❓ = total («¿cuántos faltan?», «los demás son…»). */
+  | { kind: "faltante"; known: number; total: number; emoji: string }
+  /** Grupos iguales: lo desconocido es el total (multiplicar), cuánto va en cada grupo (repartir) o cuántos grupos (agrupar). */
+  | {
+      kind: "grupos";
+      unknown: "total" | "each" | "groups";
+      groups?: number;
+      each?: number;
+      total?: number;
+      emoji: string;
+      container: string;
+    }
+  /** Números grandes con bloques 💯 🔟 y unidades, y la operación entre ellos. */
+  | { kind: "bloques"; terms: [number, number]; op: "+" | "−" | "×" | "÷"; repeat?: boolean; container?: string | null }
+  /** Dos grupos con nombre: comparar (1°) o razón (6°). */
+  | {
+      kind: "dosgrupos";
+      mode: "compara" | "razon";
+      a: { n: number; emoji: string; label: Record<"es" | "en", string> };
+      b: { n: number; emoji: string; label: Record<"es" | "en", string> };
+    }
+  /** Barra del 100 %: cada cuadrito vale 100/cells %; se pinta el porcentaje del enunciado. */
+  | { kind: "porcentaje"; percent: number; cells: number; total: number; money: boolean }
+  /** Un entero partido en partes iguales, con las partes que nombra el enunciado pintadas. */
+  | { kind: "fraccion"; bars: Array<{ den: number; parts: number[] }> };
+
+const EMOJI_MODEL_KINDS = new Set(["faltante", "grupos", "bloques", "dosgrupos", "porcentaje", "fraccion"]);
+
+export function isEmojiModel(visual: unknown): visual is EmojiModelVisual {
+  return typeof visual === "object" && visual !== null && EMOJI_MODEL_KINDS.has(String((visual as { kind?: unknown }).kind));
+}
+
+export function isJumpsVisual(visual: unknown): visual is JumpsVisual {
+  return typeof visual === "object" && visual !== null && (visual as { kind?: unknown }).kind === "saltos";
+}
+
 export type ExerciseVisualDescriptor =
   | { kind: "combine"; a: number; b: number; emoji?: string }
   | { kind: "takeaway"; total: number; removed: number; emoji?: string }
   | { kind: "compare"; a: number; b: number; emoji?: string };
+
+/** Material concreto 3D de fracciones (specs/026): un entero y piezas que son fracciones de él. */
+export interface Fractions3DVisual {
+  kind: "fracciones3d";
+  whole: "cilindro" | "cubo";
+  pieces: { num: number; den: number }[];
+}
+
+export function isFractions3D(visual: unknown): visual is Fractions3DVisual {
+  return typeof visual === "object" && visual !== null && (visual as { kind?: unknown }).kind === "fracciones3d";
+}
 
 export interface ExercisePublic {
   /** Ausente en fixtures viejos de prueba — tratar como "solve" si falta. */
@@ -146,9 +219,14 @@ export interface ExercisePublic {
   difficultyLevel?: number;
   options: ExerciseOptionPublic[];
   /** Ausente si el ejercicio todavía no tiene una representación concreta cargada. */
-  visual?: ExerciseVisualDescriptor | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
   /** Ausente/null si el ejercicio no tiene ilustración — se usa `visual`. */
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
+  /**
+   * Interés de la historia (futbol, dinosaurios…) o null si es neutra. Solo en /next-exercise. Viste
+   * el juego de respuesta con ese interés (specs/027); no cambia la pregunta.
+   */
+  theme?: string | null;
   /** Solo presente en /next-exercise. Se muestra únicamente si el niño pide una pista. */
   procedureNote?: string;
   procedureNoteEn?: string | null;
@@ -164,11 +242,13 @@ export interface ExercisePublic {
  */
 export interface SpotErrorExercisePublic {
   mode: "spot_error";
+  /** Interés de la historia o null (specs/027). */
+  theme?: string | null;
   id: string;
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /** La respuesta (incorrecta) que dio el personaje — segura de mostrar. */
   characterAnswerLabel: string;
@@ -189,6 +269,15 @@ export interface SpotErrorExercisePublic {
 export interface WorkedStep {
   es: string;
   en: string;
+  /** Dibujo opcional del paso (specs/026): el mismo entero partido en 2, en 4… con una parte marcada. */
+  figure?: StepFigure;
+}
+
+export interface StepFigure {
+  kind: "partes";
+  dens: number[];
+  /** Cómo se dibuja el entero: una cancha de fútbol o una barra simple. */
+  motivo?: "cancha" | "barra";
 }
 /** Paso donde una alternativa incorrecta se desvía, y cómo queda hecho con el error. */
 export interface WrongStep extends WorkedStep {
@@ -202,11 +291,13 @@ export interface WrongStep extends WorkedStep {
  */
 export interface FindStepExercisePublic {
   mode: "find_step";
+  /** Interés de la historia o null (specs/027). */
+  theme?: string | null;
   id: string;
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   lines: WorkedStep[];
   characterAnswerLabel: string;
@@ -313,6 +404,8 @@ export interface AttemptResult {
   isCorrect: boolean;
   action: AdaptiveAction;
   level: number;
+  /** Bases de cursos anteriores que se sumaron a «Tu repaso» con esta respuesta (specs/020). */
+  reviewAdded?: number;
   /** Código del tipo de error (p.ej. "E1_OP"), null si acertó o si esa
    * alternativa aún no está clasificada — el cliente cae de vuelta al
    * mensaje genérico cuando no hay código. */
@@ -408,6 +501,18 @@ export interface ProgressResponse {
   feelings?: FeelingsSummary;
   /** Evolución de cada tema practicado, con su juego para la casa. */
   topics?: TopicProgress[];
+  /** Últimas decisiones del motor adaptativo, más recientes primero (specs/026). */
+  decisions?: EngineDecision[];
+}
+
+/** Una decisión registrada del motor adaptativo: la regla que la tomó y el cambio de nivel. */
+export interface EngineDecision {
+  createdAt: string;
+  ruleCode: string;
+  reason: string;
+  previousLevel: number;
+  newLevel: number;
+  skill: { name: string; nameEn: string | null } | null;
 }
 
 export interface WellbeingDay {

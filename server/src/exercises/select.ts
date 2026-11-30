@@ -59,3 +59,43 @@ export function pickExercise<T extends Pickable>(
   const groups = [...byTheme.values()];
   return pickUniform(pickUniform(groups));
 }
+
+/** Clave de un problema: el ejercicio base y sus variantes temáticas son el mismo problema. */
+export function problemKey(e: { id: string; baseKey: string | null }): string {
+  return e.baseKey ?? e.id;
+}
+
+/**
+ * Sin repetir entre días (specs/031): de un pool ya acotado a la habilidad y al nivel, prefiere los
+ * problemas que el niño nunca vio. Si ya vio todos, deja solo los que vio hace más tiempo (nunca uno de
+ * ayer si hay uno más antiguo). `lastSeen`: problemKey → última vez que lo respondió.
+ */
+export function preferUnseen<T extends { id: string; baseKey: string | null }>(
+  pool: readonly T[],
+  lastSeen: ReadonlyMap<string, Date>,
+): T[] {
+  const unseen = pool.filter((e) => !lastSeen.has(problemKey(e)));
+  if (unseen.length > 0 || pool.length === 0) return unseen.length > 0 ? unseen : [...pool];
+  const oldest = Math.min(...pool.map((e) => lastSeen.get(problemKey(e))!.getTime()));
+  // Mismo día que el más antiguo: así hay variedad entre los igual de antiguos.
+  const DAY = 24 * 60 * 60 * 1000;
+  return pool.filter((e) => lastSeen.get(problemKey(e))!.getTime() < oldest + DAY);
+}
+
+/// Esquemas que solo repiten el enunciado en cajas (specs/036): no cuentan como dibujo que ayude.
+const SCHEMA_IMAGE_KINDS = new Set(["part_whole", "sharing", "repeated_quantity", "components"]);
+
+/// Trae un dibujo que ayuda a pensar: emojis, saltos en la recta, fracciones o una imagen del banco visual.
+export function hasHelpfulVisual(ex: { visual: unknown; image: unknown }): boolean {
+  if (ex.visual) return true;
+  const kind = (ex.image as { kind?: string } | null)?.kind;
+  return !!ex.image && !SCHEMA_IMAGE_KINDS.has(kind ?? "");
+}
+
+/// Trae un dibujo con emojis (specs/040): sumas y restas, saltos, grupos, bloques, porcentajes, fracciones o
+/// el pictograma de emojis. Las fracciones 3D y las imágenes PNG del banco no cuentan como emojis.
+export function hasEmojiVisual(ex: { visual: unknown; image: unknown }): boolean {
+  const kind = (ex.visual as { kind?: string } | null)?.kind;
+  if (kind && kind !== "fracciones3d") return true;
+  return (ex.image as { source?: string } | null)?.source === "emoji_pictograph";
+}

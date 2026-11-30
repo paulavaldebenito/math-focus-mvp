@@ -161,11 +161,7 @@ test.describe("Cómo funciona Eureka", () => {
       await pause(page, 1500);
       m.mark("inicio");
       await page.getByRole("button", { name: /Para la familia/ }).click();
-      await page.getByLabel("PIN (4 dígitos)").waitFor();
-      m.mark("pin");
-      await pause(page, 800);
-      await page.getByLabel("PIN (4 dígitos)").pressSequentially("2468", { delay: 200 });
-      await page.getByRole("button", { name: "Entrar" }).click();
+      m.mark("pin"); // el panel ya no pide PIN (2026-11-20); la marca queda para montar.py
       await page.getByRole("heading", { name: /La semana de/ }).waitFor();
       m.mark("semana");
       await pause(page, 3000);

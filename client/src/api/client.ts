@@ -1,4 +1,9 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4100";
+// En producción la web y la API comparten dominio (CloudFront sirve /api), así la cookie de sesión
+// es del mismo sitio: rutas relativas.
+const API_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? "" : "http://localhost:4100");
+
+/** Dirección completa de una ruta de la API (para enlaces que se abren en otra pestaña, p. ej. la vista previa de un correo). */
+export const apiHref = (path: string) => `${API_URL}${path}`;
 
 export class ApiError extends Error {
   status: number;
@@ -71,5 +76,6 @@ export const api = {
     request<T>(path, { method: "PUT", body: data ? JSON.stringify(data) : undefined }),
   patch: <T>(path: string, data?: unknown) =>
     request<T>(path, { method: "PATCH", body: data ? JSON.stringify(data) : undefined }),
-  delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
+  delete: <T>(path: string, data?: unknown) =>
+    request<T>(path, { method: "DELETE", body: data ? JSON.stringify(data) : undefined }),
 };

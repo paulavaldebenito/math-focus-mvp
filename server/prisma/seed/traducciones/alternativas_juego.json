@@ -1,0 +1,1127 @@
+{
+ "_que_es": "Versión corta de alternativas, solo para los juegos de respuesta (specs/027). Una entrada por alternativa del ejercicio base; se aplica también a sus variantes temáticas con el mismo texto. gameLabel/gameLabelEn null = usar label/labelEn. 'sinJuego': ejercicios que se responden siempre con botones.",
+ "maxCaracteres": 14,
+ "acortadas": [
+  {
+   "exerciseId": "cmtsx18t70096ftrhfwed0kkt",
+   "optionId": "opc4c4c56960f78ea3fc9f482",
+   "label": "Tienen lo mismo",
+   "gameLabel": "Lo mismo",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmtsx18t20093ftrht45iw6us",
+   "optionId": "opc000455064d21796b55ff8a",
+   "label": "Tienen lo mismo",
+   "gameLabel": "Lo mismo",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmtsx18th009cftrhlee0rrmr",
+   "optionId": "opc80b9b3370b7e93b9bdb7ec",
+   "label": "Hay igual",
+   "gameLabel": null,
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7i7u00716krhzih87rrg",
+   "optionId": "cmuli7i7v00726krhxwg0xvqq",
+   "label": "El de 9 cubos",
+   "gameLabel": null,
+   "gameLabelEn": "9 cubes"
+  },
+  {
+   "exerciseId": "cmuli7i7u00716krhzih87rrg",
+   "optionId": "cmuli7i7v00736krhcaj5fre5",
+   "label": "El de 4 cubos",
+   "gameLabel": null,
+   "gameLabelEn": "4 cubes"
+  },
+  {
+   "exerciseId": "cmuli7i7u00716krhzih87rrg",
+   "optionId": "cmuli7i7v00746krhewr8qxom",
+   "label": "El de 6 cubos",
+   "gameLabel": null,
+   "gameLabelEn": "6 cubes"
+  },
+  {
+   "exerciseId": "cmuli7i7u00716krhzih87rrg",
+   "optionId": "cmuli7i7v00756krhkcpsesyb",
+   "label": "Todos miden lo mismo",
+   "gameLabel": "Todos iguales",
+   "gameLabelEn": "All the same"
+  },
+  {
+   "exerciseId": "cmtsx18td0099ftrhn4c7jh3t",
+   "optionId": "opcf676f5bdc6c779eea241c9",
+   "label": "Leyeron lo mismo",
+   "gameLabel": "Lo mismo",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7i89007g6krhzpue8lvy",
+   "optionId": "cmuli7i8a007k6krhqfqnti56",
+   "label": "Todos miden lo mismo",
+   "gameLabel": "Todos iguales",
+   "gameLabelEn": "All the same"
+  },
+  {
+   "exerciseId": "cmuli7ia8009f6krht1amvnjx",
+   "optionId": "cmuli7iaa009j6krh8mz1lxuq",
+   "label": "Rojo y verde quedan empatados",
+   "gameLabel": "Rojo y verde",
+   "gameLabelEn": "Red and green"
+  },
+  {
+   "exerciseId": "cmuli7i7z00766krh5l0se450",
+   "optionId": "cmuli7i8000776krhtouudtr2",
+   "label": "La de 7 palitos",
+   "gameLabel": "7 palitos",
+   "gameLabelEn": "7 sticks"
+  },
+  {
+   "exerciseId": "cmuli7i7z00766krh5l0se450",
+   "optionId": "cmuli7i8000786krhkgess8hs",
+   "label": "La de 15 palitos",
+   "gameLabel": "15 palitos",
+   "gameLabelEn": "15 sticks"
+  },
+  {
+   "exerciseId": "cmuli7i7z00766krh5l0se450",
+   "optionId": "cmuli7i8000796krhva8zkype",
+   "label": "La de 12 palitos",
+   "gameLabel": "12 palitos",
+   "gameLabelEn": "12 sticks"
+  },
+  {
+   "exerciseId": "cmuli7i7z00766krh5l0se450",
+   "optionId": "cmuli7i80007a6krhq3uf0yx8",
+   "label": "Todas miden lo mismo",
+   "gameLabel": "Todas iguales",
+   "gameLabelEn": "All the same"
+  },
+  {
+   "exerciseId": "cmuli7i7k006r6krhko1pcxtu",
+   "optionId": "cmuli7i7l006u6krhmylp47f9",
+   "label": "Son iguales",
+   "gameLabel": null,
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7i7k006r6krhko1pcxtu",
+   "optionId": "cmuli7i7l006v6krhu18hn4ge",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmuli7i7b006h6krhxi27shor",
+   "optionId": "cmuli7i7c006i6krhtaf6ywea",
+   "label": "El de 8 clips",
+   "gameLabel": null,
+   "gameLabelEn": "8 clips"
+  },
+  {
+   "exerciseId": "cmuli7i7b006h6krhxi27shor",
+   "optionId": "cmuli7i7c006j6krh016b4vwv",
+   "label": "El de 5 clips",
+   "gameLabel": null,
+   "gameLabelEn": "5 clips"
+  },
+  {
+   "exerciseId": "cmuli7i7b006h6krhxi27shor",
+   "optionId": "cmuli7i7c006k6krhn5gacjup",
+   "label": "Miden lo mismo",
+   "gameLabel": null,
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7i7b006h6krhxi27shor",
+   "optionId": "cmuli7i7c006l6krhg4fnhgxp",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmuli7i7e006m6krhsp155eyy",
+   "optionId": "cmuli7i7f006p6krh5lidpwv0",
+   "label": "Miden lo mismo",
+   "gameLabel": null,
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7i7e006m6krhsp155eyy",
+   "optionId": "cmuli7i7f006q6krhhy0vczsy",
+   "label": "No se puede comparar",
+   "gameLabel": "No se comparan",
+   "gameLabelEn": "Can't compare"
+  },
+  {
+   "exerciseId": "cmuli7i96008b6krhnbvu0hdh",
+   "optionId": "cmuli7i97008e6krhvovqts09",
+   "label": "Hay igual cantidad",
+   "gameLabel": "Hay igual",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmvk0h8u4002dt7rhpidx9mel",
+   "optionId": "cmvk0h8u9002ht7rhz8i7o9cb",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvk0h8v9002it7rhp5kqjo38",
+   "optionId": "cmvk0h8ve002mt7rhd1usvyy7",
+   "label": "Miden lo mismo",
+   "gameLabel": null,
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7i9a008g6krhjubt4k8o",
+   "optionId": "cmuli7i9b008j6krhjpqe6nhw",
+   "label": "Hay igual cantidad",
+   "gameLabel": "Hay igual",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7il200ic6krhmu6c08n8",
+   "optionId": "cmuli7il300if6krhmizc52x1",
+   "label": "Hay la misma cantidad",
+   "gameLabel": "Hay igual",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7iij00fs6krhzrikt4rb",
+   "optionId": "cmuli7iij00ft6krhg5zo4wxu",
+   "label": "La puerta de la sala",
+   "gameLabel": "Puerta de sala",
+   "gameLabelEn": "Classroom door"
+  },
+  {
+   "exerciseId": "cmuli7iij00fs6krhzrikt4rb",
+   "optionId": "cmuli7iij00fu6krh16kee8g6",
+   "label": "Una moneda de $100",
+   "gameLabel": "Moneda de $100",
+   "gameLabelEn": "Coin"
+  },
+  {
+   "exerciseId": "cmuli7iij00fs6krhzrikt4rb",
+   "optionId": "cmuli7iij00fv6krhw0ymbyb9",
+   "label": "Un reloj de pared redondo",
+   "gameLabel": "Reloj redondo",
+   "gameLabelEn": "Round clock"
+  },
+  {
+   "exerciseId": "cmuli7iij00fs6krhzrikt4rb",
+   "optionId": "cmuli7iij00fw6krh4musyja0",
+   "label": "Un cartel de “ceda el paso”",
+   "gameLabel": "Ceda el paso",
+   "gameLabelEn": "Yield sign"
+  },
+  {
+   "exerciseId": "cmuli7iix00g76krhs1beaind",
+   "optionId": "cmuli7iiz00gb6krhjxx4tcq0",
+   "label": "Ninguno de los dos",
+   "gameLabel": "Ninguno",
+   "gameLabelEn": "Neither"
+  },
+  {
+   "exerciseId": "cmvpjr9cj000rggrhbt8gbt9o",
+   "optionId": "cmvpjr9cr000sggrhctjjyu30",
+   "label": "Las 12 y media",
+   "gameLabel": "12 y media",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvpjr9cj000rggrhbt8gbt9o",
+   "optionId": "cmvpjr9cr000tggrhi5j9dehs",
+   "label": "Las 12 en punto",
+   "gameLabel": "12 en punto",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvpjr9cj000rggrhbt8gbt9o",
+   "optionId": "cmvpjr9cr000uggrhiw1motaq",
+   "label": "La 1 y media",
+   "gameLabel": "1 y media",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvpjr9cj000rggrhbt8gbt9o",
+   "optionId": "cmvpjr9cr000vggrhitn7j5cc",
+   "label": "Las 3 en punto",
+   "gameLabel": "3 en punto",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvpjr9gx0011ggrh8vhudmm4",
+   "optionId": "cmvpjr9h80012ggrho3rd94pk",
+   "label": "La 1 en punto",
+   "gameLabel": "1 en punto",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvpjr9gx0011ggrh8vhudmm4",
+   "optionId": "cmvpjr9h80013ggrhzy1pxgr0",
+   "label": "La 1 y media",
+   "gameLabel": "1 y media",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvpjr9gx0011ggrh8vhudmm4",
+   "optionId": "cmvpjr9h80014ggrhy5z3ck3u",
+   "label": "Las 10 en punto",
+   "gameLabel": "10 en punto",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvpjr9gx0011ggrh8vhudmm4",
+   "optionId": "cmvpjr9h80015ggrh9duwlcn1",
+   "label": "Las 12 en punto",
+   "gameLabel": "12 en punto",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmuli7ivp00ti6krhsvsdlqxd",
+   "optionId": "cmuli7ivq00tm6krhnj50x3gi",
+   "label": "Prisma rectangular",
+   "gameLabel": "Paralelepípedo",
+   "gameLabelEn": "Prism"
+  },
+  {
+   "exerciseId": "cmuli7itw00rj6krhcdlsvvzu",
+   "optionId": "cmuli7itx00rk6krhkl6jk9d6",
+   "label": "Sumar 25",
+   "gameLabel": "+25",
+   "gameLabelEn": "+25"
+  },
+  {
+   "exerciseId": "cmuli7itw00rj6krhcdlsvvzu",
+   "optionId": "cmuli7itx00rl6krh5kw5il03",
+   "label": "Sumar 50",
+   "gameLabel": "+50",
+   "gameLabelEn": "+50"
+  },
+  {
+   "exerciseId": "cmuli7itw00rj6krhcdlsvvzu",
+   "optionId": "cmuli7itx00rm6krha265a552",
+   "label": "Restar 25",
+   "gameLabel": "−25",
+   "gameLabelEn": "−25"
+  },
+  {
+   "exerciseId": "cmuli7itw00rj6krhcdlsvvzu",
+   "optionId": "cmuli7itx00rn6krh1hgu7o4p",
+   "label": "Multiplicar por 2",
+   "gameLabel": "×2",
+   "gameLabelEn": "×2"
+  },
+  {
+   "exerciseId": "cmvjh3nk30030a6rhjudbd50m",
+   "optionId": "cmvjk844x000sp9rh4jec7rwi",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjh3nl60035a6rhdod0i2ba",
+   "optionId": "cmvjh3nlb0039a6rh86xkn5gk",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjh3nm9003aa6rhthaaoqaj",
+   "optionId": "cmvjh3nmd003da6rhs1vgfqod",
+   "label": "Comieron lo mismo",
+   "gameLabel": "Lo mismo",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmvjh3nm9003aa6rhthaaoqaj",
+   "optionId": "cmvjh3nmd003ea6rhmy5j4qpr",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjh3nv1004ea6rhvj2cgttf",
+   "optionId": "cmvjh3nv5004fa6rhenzota4x",
+   "label": "4 partes; cada una es 1/4",
+   "gameLabel": "4 partes: 1/4",
+   "gameLabelEn": "4 parts: 1/4"
+  },
+  {
+   "exerciseId": "cmvjh3nv1004ea6rhvj2cgttf",
+   "optionId": "cmvjh3nv5004ga6rhp3wqr494",
+   "label": "3 partes; cada una es 1/3",
+   "gameLabel": "3 partes: 1/3",
+   "gameLabelEn": "3 parts: 1/3"
+  },
+  {
+   "exerciseId": "cmvjh3nv1004ea6rhvj2cgttf",
+   "optionId": "cmvjh3nv5004ha6rhmcd5iyb7",
+   "label": "2 partes; cada una es 1/2",
+   "gameLabel": "2 partes: 1/2",
+   "gameLabelEn": "2 parts: 1/2"
+  },
+  {
+   "exerciseId": "cmvjh3nv1004ea6rhvj2cgttf",
+   "optionId": "cmvjh3nv5004ia6rhabe8ii8j",
+   "label": "4 partes; cada una es 4/1",
+   "gameLabel": "4 partes: 4/1",
+   "gameLabelEn": "4 parts: 4/1"
+  },
+  {
+   "exerciseId": "cmvjh3nx8004oa6rhmdxd78cb",
+   "optionId": "cmvjh3nxd004pa6rhzyeslhhw",
+   "label": "Nada: se comieron toda la pizza",
+   "gameLabel": "Nada",
+   "gameLabelEn": "Nothing"
+  },
+  {
+   "exerciseId": "cmvjh3n8q001ma6rh122wkz4m",
+   "optionId": "cmvjh3n8w001na6rhl9lzcv3p",
+   "label": "1/2, un medio",
+   "gameLabel": "un medio",
+   "gameLabelEn": "one half"
+  },
+  {
+   "exerciseId": "cmvjh3n8q001ma6rh122wkz4m",
+   "optionId": "cmvjh3n8w001oa6rhvztylw6x",
+   "label": "1/3, un tercio",
+   "gameLabel": "un tercio",
+   "gameLabelEn": "one third"
+  },
+  {
+   "exerciseId": "cmvjh3n8q001ma6rh122wkz4m",
+   "optionId": "cmvjh3n8w001pa6rhw0d7n4cs",
+   "label": "1/4, un cuarto",
+   "gameLabel": "un cuarto",
+   "gameLabelEn": "one fourth"
+  },
+  {
+   "exerciseId": "cmvjh3n8q001ma6rh122wkz4m",
+   "optionId": "cmvjh3n8w001qa6rhh28zv5nk",
+   "label": "2/2, dos medios",
+   "gameLabel": "dos medios",
+   "gameLabelEn": "two halves"
+  },
+  {
+   "exerciseId": "cmvjh3n9v001ra6rhwme0w9ky",
+   "optionId": "cmvjh3na0001sa6rhqt5grqe7",
+   "label": "1/4, un cuarto",
+   "gameLabel": "un cuarto",
+   "gameLabelEn": "one fourth"
+  },
+  {
+   "exerciseId": "cmvjh3n9v001ra6rhwme0w9ky",
+   "optionId": "cmvjh3na0001ta6rh4gq6tijk",
+   "label": "1/2, un medio",
+   "gameLabel": "un medio",
+   "gameLabelEn": "one half"
+  },
+  {
+   "exerciseId": "cmvjh3n9v001ra6rhwme0w9ky",
+   "optionId": "cmvjh3na0001ua6rhxa6llz2h",
+   "label": "4/4, cuatro cuartos",
+   "gameLabel": "cuatro cuartos",
+   "gameLabelEn": "four fourths"
+  },
+  {
+   "exerciseId": "cmvjh3n9v001ra6rhwme0w9ky",
+   "optionId": "cmvjh3na0001va6rh9rsr22gv",
+   "label": "1/3, un tercio",
+   "gameLabel": "un tercio",
+   "gameLabelEn": "one third"
+  },
+  {
+   "exerciseId": "cmuli7j3o011q6krh86szkaem",
+   "optionId": "cmuli7j3p011t6krhh2rocshu",
+   "label": "Comieron lo mismo",
+   "gameLabel": "Lo mismo",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7j3o011q6krh86szkaem",
+   "optionId": "cmuli7j3p011u6krhiww9x392",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjiu5iq001caqrho2vn8dym",
+   "optionId": "cmvjiu5iu001daqrhazrmn506",
+   "label": "1/6, un sexto",
+   "gameLabel": "un sexto",
+   "gameLabelEn": "one sixth"
+  },
+  {
+   "exerciseId": "cmvjiu5iq001caqrho2vn8dym",
+   "optionId": "cmvjiu5iu001eaqrh6ermpgzo",
+   "label": "1/5, un quinto",
+   "gameLabel": "un quinto",
+   "gameLabelEn": "one fifth"
+  },
+  {
+   "exerciseId": "cmvjiu5iq001caqrho2vn8dym",
+   "optionId": "cmvjiu5iu001faqrhdf0l1pn0",
+   "label": "6/6, seis sextos",
+   "gameLabel": "seis sextos",
+   "gameLabelEn": "six sixths"
+  },
+  {
+   "exerciseId": "cmvjiu5iq001caqrho2vn8dym",
+   "optionId": "cmvjiu5iu001gaqrh1w8zf6wz",
+   "label": "1/3, un tercio",
+   "gameLabel": "un tercio",
+   "gameLabelEn": "one third"
+  },
+  {
+   "exerciseId": "cmvjiu5pg0026aqrh45x4r3ky",
+   "optionId": "cmvjiu5pk002aaqrhfgr7j2qm",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjiu5qk002baqrhac96yqrb",
+   "optionId": "cmvjiu5qo002faqrhu5lewegw",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjiu5rm002gaqrhr250d5r1",
+   "optionId": "cmvjiu5rr002haqrhj1qfby36",
+   "label": "5 de 10 partes iguales",
+   "gameLabel": "5 de 10",
+   "gameLabelEn": "5 of 10"
+  },
+  {
+   "exerciseId": "cmvjiu5rm002gaqrhr250d5r1",
+   "optionId": "cmvjiu5rr002iaqrhxt32agb1",
+   "label": "1 de 10 partes iguales",
+   "gameLabel": "1 de 10",
+   "gameLabelEn": "1 of 10"
+  },
+  {
+   "exerciseId": "cmvjiu5rm002gaqrhr250d5r1",
+   "optionId": "cmvjiu5rr002jaqrhtrnhvzeu",
+   "label": "2 de 10 partes iguales",
+   "gameLabel": "2 de 10",
+   "gameLabelEn": "2 of 10"
+  },
+  {
+   "exerciseId": "cmvjiu5rm002gaqrhr250d5r1",
+   "optionId": "cmvjk8kvn001ap9rh2acrnltc",
+   "label": "5 de 5 partes iguales",
+   "gameLabel": "5 de 5",
+   "gameLabelEn": "5 of 5"
+  },
+  {
+   "exerciseId": "cmvjiu5z9003faqrhsql5z9n1",
+   "optionId": "cmvjiu5ze003gaqrhdp1w644h",
+   "label": "Pintaron lo mismo",
+   "gameLabel": "Lo mismo",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmvjiu5z9003faqrhsql5z9n1",
+   "optionId": "cmvjiu5ze003haqrhb3i0j84m",
+   "label": "Ana, porque 4 es más que 2",
+   "gameLabel": "Ana",
+   "gameLabelEn": "Ana"
+  },
+  {
+   "exerciseId": "cmvjiu5z9003faqrhsql5z9n1",
+   "optionId": "cmvjiu5ze003iaqrhvfvxkgcv",
+   "label": "Beto, porque sus partes son más grandes",
+   "gameLabel": "Beto",
+   "gameLabelEn": "Beto"
+  },
+  {
+   "exerciseId": "cmvjiu5z9003faqrhsql5z9n1",
+   "optionId": "cmvjiu5ze003jaqrh17kro6da",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjiu66b0049aqrhpu108muu",
+   "optionId": "cmvjiu66h004aaqrh5pl8q4vm",
+   "label": "Entre 0 y 1",
+   "gameLabel": null,
+   "gameLabelEn": "From 0 to 1"
+  },
+  {
+   "exerciseId": "cmvjiu66b0049aqrhpu108muu",
+   "optionId": "cmvjiu66h004baqrhhm9cmc20",
+   "label": "Entre 3 y 8",
+   "gameLabel": null,
+   "gameLabelEn": "From 3 to 8"
+  },
+  {
+   "exerciseId": "cmvjiu66b0049aqrhpu108muu",
+   "optionId": "cmvjiu66h004caqrhh4rnrkus",
+   "label": "Entre 1 y 2",
+   "gameLabel": null,
+   "gameLabelEn": "From 1 to 2"
+  },
+  {
+   "exerciseId": "cmuli7izj00x76krhh5d3h7iz",
+   "optionId": "cmuli7izk00x86krhdrgclxmx",
+   "label": "7.000 + 80 + 6",
+   "gameLabel": "7.000+80+6",
+   "gameLabelEn": "7,000+80+6"
+  },
+  {
+   "exerciseId": "cmuli7izj00x76krhh5d3h7iz",
+   "optionId": "cmuli7izk00x96krhtxf9ugl7",
+   "label": "7.000 + 800 + 6",
+   "gameLabel": "7.000+800+6",
+   "gameLabelEn": "7,000+800+6"
+  },
+  {
+   "exerciseId": "cmuli7izj00x76krhh5d3h7iz",
+   "optionId": "cmuli7izk00xa6krhc5bsr6h4",
+   "label": "700 + 80 + 6",
+   "gameLabel": "700+80+6",
+   "gameLabelEn": "700+80+6"
+  },
+  {
+   "exerciseId": "cmuli7izj00x76krhh5d3h7iz",
+   "optionId": "cmuli7izk00xb6krh7q3cxgsh",
+   "label": "7.000 + 8 + 6",
+   "gameLabel": "7.000+8+6",
+   "gameLabelEn": "7,000+8+6"
+  },
+  {
+   "exerciseId": "cmuli7jfi01e76krhpxeravyw",
+   "optionId": "cmuli7jfj01e86krh4r0tm24f",
+   "label": "4 unidades hacia abajo",
+   "gameLabel": "4 abajo",
+   "gameLabelEn": "4 down"
+  },
+  {
+   "exerciseId": "cmuli7jfi01e76krhpxeravyw",
+   "optionId": "cmuli7jfj01e96krh8vyh10c4",
+   "label": "4 unidades a la izquierda",
+   "gameLabel": "4 izquierda",
+   "gameLabelEn": "4 left"
+  },
+  {
+   "exerciseId": "cmuli7jfi01e76krhpxeravyw",
+   "optionId": "cmuli7jfj01ea6krhea8epi7e",
+   "label": "2 unidades hacia abajo",
+   "gameLabel": "2 abajo",
+   "gameLabelEn": "2 down"
+  },
+  {
+   "exerciseId": "cmuli7jfi01e76krhpxeravyw",
+   "optionId": "cmuli7jfj01eb6krhn0573s6c",
+   "label": "4 unidades hacia arriba",
+   "gameLabel": "4 arriba",
+   "gameLabelEn": "4 up"
+  },
+  {
+   "exerciseId": "cmuli7jcn01ay6krhbr7oz8t9",
+   "optionId": "cmuli7jcn01b26krhtnc20qeu",
+   "label": "No se pueden comparar",
+   "gameLabel": "No se comparan",
+   "gameLabelEn": "Can't compare"
+  },
+  {
+   "exerciseId": "cmuli7jcv01b86krh5nnstnr8",
+   "optionId": "cmuli7jcw01bb6krhh84s8j14",
+   "label": "Comieron lo mismo",
+   "gameLabel": "Lo mismo",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmuli7jcv01b86krh5nnstnr8",
+   "optionId": "cmuli7jcw01bc6krh4ukfi6k4",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmuli7jam01996krh7gne4n5s",
+   "optionId": "cmuli7jan019a6krh1jadf7i7",
+   "label": "59 resto 5",
+   "gameLabel": null,
+   "gameLabelEn": "59 R 5"
+  },
+  {
+   "exerciseId": "cmuli7jam01996krh7gne4n5s",
+   "optionId": "cmuli7jan019b6krhn65slh6p",
+   "label": "60 resto 5",
+   "gameLabel": null,
+   "gameLabelEn": "60 R 5"
+  },
+  {
+   "exerciseId": "cmuli7jam01996krh7gne4n5s",
+   "optionId": "cmuli7jan019c6krhhrfdahn5",
+   "label": "58 resto 11",
+   "gameLabel": null,
+   "gameLabelEn": "58 R 11"
+  },
+  {
+   "exerciseId": "cmuli7jam01996krh7gne4n5s",
+   "optionId": "cmuli7jan019d6krh4j36xdcf",
+   "label": "5 resto 59",
+   "gameLabel": null,
+   "gameLabelEn": "5 R 59"
+  },
+  {
+   "exerciseId": "cmuli7jaq019e6krh8wb418gj",
+   "optionId": "cmuli7jar019f6krh0268f4kl",
+   "label": "71 resto 3",
+   "gameLabel": null,
+   "gameLabelEn": "71 R 3"
+  },
+  {
+   "exerciseId": "cmuli7jaq019e6krh8wb418gj",
+   "optionId": "cmuli7jar019g6krhkk5vaqd3",
+   "label": "72 resto 3",
+   "gameLabel": null,
+   "gameLabelEn": "72 R 3"
+  },
+  {
+   "exerciseId": "cmuli7jaq019e6krh8wb418gj",
+   "optionId": "cmuli7jar019h6krhwxam4yon",
+   "label": "70 resto 10",
+   "gameLabel": null,
+   "gameLabelEn": "70 R 10"
+  },
+  {
+   "exerciseId": "cmuli7jaq019e6krh8wb418gj",
+   "optionId": "cmuli7jar019i6krh44owxi3t",
+   "label": "3 resto 71",
+   "gameLabel": null,
+   "gameLabelEn": "3 R 71"
+  },
+  {
+   "exerciseId": "cmuli7jc201aj6krhso1rzfyt",
+   "optionId": "cmuli7jc301an6krhbhnp34h1",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjj4ta70012icrh8uc9es0e",
+   "optionId": "cmvjj4tac0016icrhptgm1a14",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjj4tiy0021icrhogrnpcz0",
+   "optionId": "cmvjj4tj20025icrhxumxrizn",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjj4tk40026icrhfiqpeod4",
+   "optionId": "cmvjj4tk9002aicrhd57j6su0",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjj4tla002bicrh1mpp42hw",
+   "optionId": "cmvjj4tle002cicrhq0w7tb17",
+   "label": "Leyeron lo mismo",
+   "gameLabel": "Lo mismo",
+   "gameLabelEn": "The same"
+  },
+  {
+   "exerciseId": "cmvjj4tla002bicrh1mpp42hw",
+   "optionId": "cmvjj4tle002dicrhr4ysq9lw",
+   "label": "Tomás, porque 6 es mayor que 3",
+   "gameLabel": "Tomás",
+   "gameLabelEn": "Tomás"
+  },
+  {
+   "exerciseId": "cmvjj4tla002bicrh1mpp42hw",
+   "optionId": "cmvjj4tle002eicrhas9d9tm4",
+   "label": "Sofía, porque sus partes son más grandes",
+   "gameLabel": "Sofía",
+   "gameLabelEn": "Sofía"
+  },
+  {
+   "exerciseId": "cmvjj4tla002bicrh1mpp42hw",
+   "optionId": "cmvjj4tle002ficrhugdjx1p1",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjj4tnn002licrhv1xpfemj",
+   "optionId": "cmvjj4tnr002micrhcyze03p0",
+   "label": "4/6, 6/9 y 8/12",
+   "gameLabel": "4/6, 6/9, 8/12",
+   "gameLabelEn": "4/6, 6/9, 8/12"
+  },
+  {
+   "exerciseId": "cmvjj4tnn002licrhv1xpfemj",
+   "optionId": "cmvjj4tnr002nicrh23o5olur",
+   "label": "4/6, 6/8 y 8/10",
+   "gameLabel": "4/6, 6/8, 8/10",
+   "gameLabelEn": "4/6, 6/8, 8/10"
+  },
+  {
+   "exerciseId": "cmvjj4tnn002licrhv1xpfemj",
+   "optionId": "cmvjj4tnr002oicrh820zphwu",
+   "label": "2/6, 2/9 y 2/12",
+   "gameLabel": "2/6, 2/9, 2/12",
+   "gameLabelEn": "2/6, 2/9, 2/12"
+  },
+  {
+   "exerciseId": "cmvjj4tnn002licrhv1xpfemj",
+   "optionId": "cmvjj4tnr002picrhrv8ufcvc",
+   "label": "4/6, 6/9 y 8/9",
+   "gameLabel": "4/6, 6/9, 8/9",
+   "gameLabelEn": "4/6, 6/9, 8/9"
+  },
+  {
+   "exerciseId": "cmvjj4tup003ficrhtir4xvwj",
+   "optionId": "cmvjj4tuu003gicrhlzrvd8c7",
+   "label": "En el primero (3/4)",
+   "gameLabel": "El primero",
+   "gameLabelEn": "The first one"
+  },
+  {
+   "exerciseId": "cmvjj4tup003ficrhtir4xvwj",
+   "optionId": "cmvjj4tuu003hicrhx9vihqbf",
+   "label": "En el segundo, porque 5 es mayor que 3",
+   "gameLabel": "El segundo",
+   "gameLabelEn": "The second one"
+  },
+  {
+   "exerciseId": "cmvjj4tup003ficrhtir4xvwj",
+   "optionId": "cmvjj4tuu003iicrhtamr3qpp",
+   "label": "Es igual en los dos",
+   "gameLabel": "Es igual",
+   "gameLabelEn": "Same in both"
+  },
+  {
+   "exerciseId": "cmvjj4tup003ficrhtir4xvwj",
+   "optionId": "cmvjj4tuu003jicrhvfosl2ep",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmuli7jpp01oj6krh3kylcpke",
+   "optionId": "cmuli7jpq01ok6krhojer7nw6",
+   "label": "70°, 60° y 50°",
+   "gameLabel": "70° 60° 50°",
+   "gameLabelEn": "70° 60° 50°"
+  },
+  {
+   "exerciseId": "cmuli7jpp01oj6krh3kylcpke",
+   "optionId": "cmuli7jpq01ol6krhs1fiaooc",
+   "label": "70°, 60° y 60°",
+   "gameLabel": "70° 60° 60°",
+   "gameLabelEn": "70° 60° 60°"
+  },
+  {
+   "exerciseId": "cmuli7jpp01oj6krh3kylcpke",
+   "optionId": "cmuli7jpq01om6krhjr0l2tl2",
+   "label": "90°, 90° y 30°",
+   "gameLabel": "90° 90° 30°",
+   "gameLabelEn": "90° 90° 30°"
+  },
+  {
+   "exerciseId": "cmuli7jpp01oj6krh3kylcpke",
+   "optionId": "cmuli7jpq01on6krh5cyyj1ww",
+   "label": "100°, 100° y 100°",
+   "gameLabel": "100° 100° 100°",
+   "gameLabelEn": "100° 100° 100°"
+  },
+  {
+   "exerciseId": "cmvjjdwkp0027nirh5dc2nnl5",
+   "optionId": "cmvjjdwku002bnirhxsv3viwd",
+   "label": "No se puede saber",
+   "gameLabel": "No se sabe",
+   "gameLabelEn": null
+  },
+  {
+   "exerciseId": "cmvjjdwm2002cnirhhgkfadap",
+   "optionId": "cmvjjdwm7002dnirhiquqxova",
+   "label": "2 tazas y 1/2 taza",
+   "gameLabel": "2 y 1/2 tazas",
+   "gameLabelEn": "2 and 1/2 cups"
+  },
+  {
+   "exerciseId": "cmvjjdwm2002cnirhhgkfadap",
+   "optionId": "cmvjjdwm7002enirhl0jbr0jr",
+   "label": "5 tazas y 1/2 taza",
+   "gameLabel": "5 y 1/2 tazas",
+   "gameLabelEn": "5 and 1/2 cups"
+  },
+  {
+   "exerciseId": "cmvjjdwm2002cnirhhgkfadap",
+   "optionId": "cmvjjdwm7002fnirhrimoz5pw",
+   "label": "2 tazas y 1/5 de taza",
+   "gameLabel": "2 y 1/5 tazas",
+   "gameLabelEn": "2 and 1/5 cups"
+  },
+  {
+   "exerciseId": "cmvjjdwm2002cnirhhgkfadap",
+   "optionId": "cmvjjdwm7002gnirh1ph0gswf",
+   "label": "1 taza y 3/2 tazas",
+   "gameLabel": "1 y 3/2 tazas",
+   "gameLabelEn": "1 and 3/2 cups"
+  },
+  {
+   "exerciseId": "cmvjjdwqz002wnirh6gezc2uq",
+   "optionId": "cmvjjdwr5002xnirhmdw55dyr",
+   "label": "Entre 2 y 3",
+   "gameLabel": null,
+   "gameLabelEn": "From 2 to 3"
+  },
+  {
+   "exerciseId": "cmvjjdwqz002wnirh6gezc2uq",
+   "optionId": "cmvjjdwr5002ynirh27wnx6l3",
+   "label": "Entre 11 y 4",
+   "gameLabel": null,
+   "gameLabelEn": "From 11 to 4"
+  },
+  {
+   "exerciseId": "cmvjjdwqz002wnirh6gezc2uq",
+   "optionId": "cmvjjdwr5002znirhhpdxd2z8",
+   "label": "Entre 0 y 1",
+   "gameLabel": null,
+   "gameLabelEn": "From 0 to 1"
+  },
+  {
+   "exerciseId": "cmvjjdwqz002wnirh6gezc2uq",
+   "optionId": "cmvjjdwr50030nirhkzzr9nxy",
+   "label": "Entre 3 y 4",
+   "gameLabel": null,
+   "gameLabelEn": "From 3 to 4"
+  },
+  {
+   "exerciseId": "cmvjjdww2003gnirhf2m8e2s3",
+   "optionId": "cmvjjdww7003hnirhw4heyakr",
+   "label": "3 botellas y sobra 1/4 L",
+   "gameLabel": "3 y sobra 1/4",
+   "gameLabelEn": "3, 1/4 L left"
+  },
+  {
+   "exerciseId": "cmvjjdww2003gnirhf2m8e2s3",
+   "optionId": "cmvjjdww7003jnirhhdnuric9",
+   "label": "3 botellas y sobra 1/13 L",
+   "gameLabel": "3 y sobra 1/13",
+   "gameLabelEn": "3, 1/13 L left"
+  },
+  {
+   "exerciseId": "cmvjjdww2003gnirhf2m8e2s3",
+   "optionId": "cmvjjdww7003knirhcfbycwi4",
+   "label": "4 botellas y sobra 1/4 L",
+   "gameLabel": "4 y sobra 1/4",
+   "gameLabelEn": "4, 1/4 L left"
+  }
+ ],
+ "sinJuego": [
+  {
+   "exerciseId": "cmuli7i6t00616krhx8xfe1p0",
+   "prompt": "Julia dibujó el contorno de la tapa de una lata y el contorno de una cara de un dado. ¿Qué dos figuras 2D dibujó?",
+   "motivo": "Pares de figuras («Círculo y cuadrado»): no caben sin abreviar los nombres, que es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmuli7i8j007q6krhyslgwfo2",
+   "prompt": "Toby mide 6 huellas de largo, Rocky mide 4 huellas y Luna mide 9 huellas. ¿Quién es el más largo y quién el más corto?",
+   "motivo": "Respuesta doble (el más largo y el más corto): no se puede acortar sin perder una de las dos partes."
+  },
+  {
+   "exerciseId": "cmvpjq7fq000eggrh1c5f5m3r",
+   "prompt": "¿Cuál de estos objetos tiene forma de cilindro?",
+   "motivo": "«Un gorro de cumpleaños»: acortarlo a «Gorro» cambia el objeto (un gorro de lana no es un cono)."
+  },
+  {
+   "exerciseId": "cmvk0h4sq001mt7rhtsmdwpzh",
+   "prompt": "Patrón de sonidos: palmada, pisada, palmada, pisada, palmada, ... ¿Qué 2 sonidos siguen?",
+   "motivo": "Secuencias de 2 sonidos: no caben sin abreviar los sonidos."
+  },
+  {
+   "exerciseId": "cmvk0h4tu001rt7rh9ux77gaa",
+   "prompt": "Patrón de figuras: círculo, cuadrado, cuadrado, círculo, cuadrado, cuadrado, ... ¿Qué 2 figuras siguen?",
+   "motivo": "Secuencias de 2 figuras: no caben sin abreviar las figuras."
+  },
+  {
+   "exerciseId": "cmvk0h8we002nt7rh59f4pp7d",
+   "prompt": "Mateo midió su mesa con su cuaderno y le dio 5 cuadernos. Su hermana midió la misma mesa con un lápiz y le dio 9 lápices. ¿Por qué les dieron números distintos?",
+   "motivo": "Explicación de por qué dieron números distintos: el razonamiento es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmuli7idl00az6krhkz59pwlo",
+   "prompt": "Hay 52 huevos y se guardan en cartones de 10 huevos. ¿Cuántos cartones llenos se arman y cuántos huevos sobran?",
+   "motivo": "Respuesta doble (cartones y huevos sueltos): no cabe completa."
+  },
+  {
+   "exerciseId": "cmulib5b2000if4rh000qnge2",
+   "prompt": "Marta dibuja una figura con 3 lados y le agrega 1 lado más. De estas figuras, ¿cuál puede ser la que tiene ahora?",
+   "motivo": "«Un cuadrado o un rectángulo»: no cabe sin perder una de las dos figuras."
+  },
+  {
+   "exerciseId": "cmuli7ii900fi6krhx1posyh6",
+   "prompt": "¿En qué se parecen un cuadrado y un rectángulo?",
+   "motivo": "Comparación de propiedades: el razonamiento es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmuli7ink00l06krhmig612dj",
+   "prompt": "En una dulcería hay bolsas de 100 caramelos, paquetes de 10 y caramelos sueltos. Para tener 234 caramelos, ¿qué se necesita?",
+   "motivo": "Descomposición en bolsas, paquetes y sueltos: no cabe completa."
+  },
+  {
+   "exerciseId": "cmvjh3npj003pa6rhy1z8g15b",
+   "prompt": "Javier dice: «Si corto una pizza en 4 pedazos, cada pedazo es 1/4». ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmvjh3nsu0044a6rhd047pxly",
+   "prompt": "¿Cuál de estas situaciones muestra la fracción 3/4?",
+   "motivo": "Situaciones completas que describen la fracción: acortarlas pierde lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmvjh3nye004ta6rhdvn79rmw",
+   "prompt": "Daniela dice que en una barra dividida en 3 partes iguales, 3/3 es toda la barra. ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmuli7ivu00tn6krh8gcmky3b",
+   "prompt": "Un cubo y una caja de zapatos, ¿qué tienen en común?",
+   "motivo": "Propiedades comunes de cuerpos 3D: el razonamiento es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmuli7ivd00t36krh6waubzwb",
+   "prompt": "¿Qué figuras 2D forman la red de un cilindro?",
+   "motivo": "Red del cilindro (2 círculos y 1 rectángulo): no cabe completa."
+  },
+  {
+   "exerciseId": "cmuli7isb00pz6krh3wvwmc2h",
+   "prompt": "En la fracción 3/4, ¿qué indica el número 4?",
+   "motivo": "Significado del denominador: la frase es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmvjh3nc20021a6rhde12das8",
+   "prompt": "En la fracción 2/3, ¿qué indica el número 2?",
+   "motivo": "Significado del numerador: la frase es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmvjh3nhs002qa6rh0xk86iwp",
+   "prompt": "¿En qué situación se usa la fracción 1/2?",
+   "motivo": "Situaciones completas que describen la fracción: acortarlas pierde lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmuli7izv00xm6krh3klfxb4g",
+   "prompt": "Un estadio tiene capacidad para 7.508 personas. ¿Cómo se lee esa cantidad?",
+   "motivo": "Lectura de números en palabras: la palabra completa es la respuesta."
+  },
+  {
+   "exerciseId": "cmuli7j5v01456krhncxj9ueq",
+   "prompt": "Un artesano quiere hacer una placa con exactamente 2 líneas de simetría. ¿Qué forma le sirve?",
+   "motivo": "Figuras con condiciones («que no es cuadrado»): acortarlas pierde la condición."
+  },
+  {
+   "exerciseId": "cmvpjtd4r002cggrhlhc5mmk2",
+   "prompt": "Ana dice: «Si dos rectángulos tienen el mismo perímetro, también tienen la misma área». Prueba con un rectángulo de 2 cm por 6 cm y un cuadrado de 4 cm por 4 cm. ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmuli7izn00xc6krh6kidv98f",
+   "prompt": "Ordena de menor a mayor: 4.205, 4.025, 4.250, 4.052.",
+   "motivo": "Listas ordenadas de 4 números: no caben."
+  },
+  {
+   "exerciseId": "cmuli7j5h013q6krhiwdoq1gg",
+   "prompt": "¿Cuál de estas figuras no tiene ninguna línea de simetría?",
+   "motivo": "Figura con condiciones: acortarla pierde la condición."
+  },
+  {
+   "exerciseId": "cmuli7j78015k6krh2kso818u",
+   "prompt": "¿Cuál de estas parejas de rectángulos tiene la misma área?",
+   "motivo": "Parejas de rectángulos con medidas: no caben."
+  },
+  {
+   "exerciseId": "cmvjiu5w00030aqrh5fbhzs09",
+   "prompt": "Lucía dice que 1/8 es mayor que 1/5 porque 8 es mayor que 5. ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmvjiu61g003paqrhvf0qn62l",
+   "prompt": "¿En qué situación se usa la fracción 3/5?",
+   "motivo": "Situaciones completas que describen la fracción: acortarlas pierde lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmvjiu63z003zaqrh61ik9zk2",
+   "prompt": "Martina dice: «5/5 y 8/8 son lo mismo». ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmvpjtb8e001wggrhg5w52bxz",
+   "prompt": "Tomás dice: «Si doblo un rectángulo que no es cuadrado por su diagonal, las dos mitades calzan justo, así que la diagonal es una línea de simetría». ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmvpjtd250027ggrh8193evus",
+   "prompt": "Un rectángulo mide 3 cm de largo y 2 cm de ancho. Si el largo se duplica y el ancho queda igual, ¿qué pasa con su área?",
+   "motivo": "Cambio de área con sus valores: el razonamiento es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmuli7jd401bi6krhut58y5hl",
+   "prompt": "Luisa tiene 2/3 de una barra de chocolate y Mateo tiene 4/6 de otra barra igual. ¿Qué afirmación es correcta?",
+   "motivo": "Respuestas con justificación («porque…»): el razonamiento es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmuli7jf801dx6krh4ldjfq8c",
+   "prompt": "Los puntos A(5, 2) y B(5, 7) se marcan en el plano. ¿Qué afirmación es correcta?",
+   "motivo": "Afirmaciones sobre el plano cartesiano: la frase es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmvjj4tze003zicrhhpj9s65g",
+   "prompt": "Rocío dice: «Si a una fracción le sumo 1 arriba y 1 abajo, obtengo una equivalente». Prueba con 1/2. ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmvjj4tff001micrh28mn4nbd",
+   "prompt": "Mira las tres barras. ¿Qué fracciones del dibujo son equivalentes?",
+   "motivo": "Respuestas con justificación: el razonamiento es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmvjj4tr70030icrhg31txopx",
+   "prompt": "Pablo dice que 2/5 y 4/10 no son equivalentes porque tienen números distintos. ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmuli7j9b017u6krhcuf4h147",
+   "prompt": "¿Qué lista está ordenada de menor a mayor?",
+   "motivo": "Listas ordenadas de números de 6 cifras: no caben."
+  },
+  {
+   "exerciseId": "cmvjjdwed001inirhbryh92ad",
+   "prompt": "En el número mixto 3 2/5, ¿qué indica el 3?",
+   "motivo": "Significado de la parte entera: la frase es lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmvjjdwpp002rnirhq8a8o3j1",
+   "prompt": "¿Qué situación muestra el número mixto 1 3/4?",
+   "motivo": "Situaciones completas del número mixto: acortarlas pierde lo que se evalúa."
+  },
+  {
+   "exerciseId": "cmvjjdws80031nirh42zi7bc1",
+   "prompt": "Benjamín dice que 5/3 es menor que 1 porque es una fracción. ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  },
+  {
+   "exerciseId": "cmvjjdx110040nirhyje0jtts",
+   "prompt": "Diego dice: «Toda fracción impropia es mayor o igual que 1». ¿Tiene razón?",
+   "motivo": "«¿Tiene razón?» con justificación: el razonamiento es lo que se evalúa y acortarlo cambia la pregunta."
+  }
+ ]
+}

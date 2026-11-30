@@ -9,7 +9,7 @@ import { loadPlacementSkills } from "../assessment/placementData.js";
 import { getCurrentLevelForChild } from "../adaptive/levelLookup.js";
 import { PREREQUISITES } from "../domain/prerequisites.js";
 import { shuffle } from "../lib/shuffle.js";
-import { allowedThemeWhere, notAttemptedWhere, pickExercise } from "../exercises/select.js";
+import { allowedThemeWhere, hasEmojiVisual, hasHelpfulVisual, notAttemptedWhere, pickExercise } from "../exercises/select.js";
 
 /**
  * Evaluación de ubicación adaptativa (specs/020-ubicacion-adaptativa). Reemplaza al control de 3
@@ -34,20 +34,29 @@ async function sessionAnswers(sessionId: string): Promise<Answered[]> {
   });
 }
 
+/// El diagnóstico prefiere preguntas con emojis (specs/040) y, si no hay, con un dibujo que ayude (specs/038).
+function withVisualFirst<T extends { visual: unknown; image: unknown }>(list: T[]): T[] {
+  const emoji = list.filter(hasEmojiVisual);
+  if (emoji.length > 0) return emoji;
+  const visual = list.filter(hasHelpfulVisual);
+  return visual.length > 0 ? visual : list;
+}
+
 /**
- * Un ejercicio de la habilidad, de dificultad media si hay. No repite un problema base en la
+ * Un ejercicio de la habilidad, de dificultad media si hay. Prefiere los que traen dibujo (specs/038). No repite un problema base en la
  * evaluación; si ya no queda otro, acepta repetir la historia (nunca el mismo ejercicio) antes de
  * dejar la habilidad sin preguntar.
  */
 async function exerciseFor(child: Child, skillId: string, answered: Answered[]) {
   const ids = answered.map((a) => a.exerciseId);
   const baseKeys = answered.flatMap((a) => (a.exercise.baseKey ? [a.exercise.baseKey] : []));
-  const include = { options: { select: { id: true, label: true, labelEn: true } } }; // sin isCorrect
+  // Sin isCorrect. gameLabel: versión corta para responder con globos o laberinto (specs/034).
+  const include = { options: { select: { id: true, label: true, labelEn: true, gameLabel: true, gameLabelEn: true } } };
   const find = (extra: object) =>
     prisma.exercise.findMany({ where: { AND: [{ mathSkillId: skillId, retired: false }, allowedThemeWhere(child.interests), extra] }, include });
   const chosen =
-    pickExercise(await find({ AND: [notAttemptedWhere(ids, baseKeys), { difficultyLevel: PREFERRED_DIFFICULTY }] })) ??
-    pickExercise(await find(notAttemptedWhere(ids, baseKeys))) ??
+    pickExercise(withVisualFirst(await find({ AND: [notAttemptedWhere(ids, baseKeys), { difficultyLevel: PREFERRED_DIFFICULTY }] }))) ??
+    pickExercise(withVisualFirst(await find(notAttemptedWhere(ids, baseKeys)))) ??
     pickExercise(await find({ id: { notIn: ids } }));
   if (!chosen) return null;
   return {

@@ -1,7 +1,12 @@
+import { Button } from "../components/ui/Button.js";
+import { PauseEffectPanel } from "../components/PauseEffectPanel.js";
 import { useEffect, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
-import { PlanTeaser, SocialPanel, WeekPanel } from "../components/FamilyWeek.js";
+import { SocialPanel, WeekPanel } from "../components/FamilyWeek.js";
+import { FamilyAccessControl } from "../components/FamilyAccessControl.js";
+import { PlanPanel } from "../components/PlanPanel.js";
+import { FamilyEmailPanel } from "../components/FamilyEmailPanel.js";
 import { PlacementPanel } from "../components/PlacementPanel.js";
 import type { ProgressResponse } from "../api/types.js";
 import { t, useLang, type Lang } from "../lib/i18n.js";
@@ -9,6 +14,8 @@ import { playBack } from "../lib/sound.js";
 import { ERROR_LABELS } from "../lib/errorLabels.js";
 import { FeelingsPanel, HomeGamesPanel, TopicsPanel, WellbeingPanel } from "../components/FamilyInsights.js";
 import { ClassroomLink } from "../components/ClassroomLink.js";
+import { ConsentLock } from "../components/ConsentLock.js";
+import { EngineDecisionsPanel } from "../components/EngineDecisions.js";
 
 
 /**
@@ -56,9 +63,13 @@ interface Props {
   onLocked?: () => void;
   /** Lleva al niño a la evaluación de ubicación (specs/020). */
   onStartPlacement?: () => void;
+  /** El panel se ve sin PIN; los consentimientos solo con el espacio familia desbloqueado. */
+  familyUnlocked?: boolean;
+  /** Pide el PIN (para cambiar un consentimiento) y vuelve al panel. */
+  onRequestUnlock?: () => void;
 }
 
-export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacement }: Props) {
+export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacement, familyUnlocked = false, onRequestUnlock }: Props) {
   const { lang } = useLang();
   const [progress, setProgress] = useState<ProgressResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -90,7 +101,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         <p className="error-text" role="alert">
           {error}
         </p>
-        <button
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -99,7 +110,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
           }}
         >
           {t(lang, "progressBack")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -122,14 +133,20 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         {t(lang, "progressTitle")} {progress.child.displayName}
       </h1>
       <p className="hint-text">{t(lang, "progressNote")}</p>
+      <FamilyAccessControl lang={lang} unlocked={familyUnlocked} onRequestUnlock={onRequestUnlock} />
 
       {progress.week && <WeekPanel week={progress.week} name={progress.child.displayName} lang={lang} feelingsLocked={!paid} />}
 
       {progress.placement && <PlacementPanel placement={progress.placement} lang={lang} onStartPlacement={onStartPlacement} />}
 
+      {/* Avisos por correo (specs/031), en todos los planes. */}
+      <FamilyEmailPanel childId={childId} lang={lang} />
+
       {/* «Con los demás» está en todos los planes: una señal de posible acoso no puede quedar detrás de un pago. */}
       {progress.social && (
-        <SocialPanel childId={childId} social={progress.social} lang={lang} onChanged={() => setReload((n) => n + 1)} />
+        <ConsentLock unlocked={familyUnlocked} onRequestUnlock={onRequestUnlock} lang={lang}>
+          <SocialPanel childId={childId} social={progress.social} lang={lang} onChanged={() => setReload((n) => n + 1)} />
+        </ConsentLock>
       )}
 
       <div className="dash-stats">
@@ -153,6 +170,11 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         </div>
       </div>
 
+      {/* Transparencia del motor en todos los planes: la familia siempre puede saber por qué cambió su práctica. */}
+      {progress.decisions && <EngineDecisionsPanel decisions={progress.decisions} lang={lang} />}
+
+      <PauseEffectPanel childId={childId} lang={lang} />
+
       {paid && progress.feelings && <FeelingsPanel feelings={progress.feelings} lang={lang} />}
 
       {paid && progress.topics && <HomeGamesPanel childId={childId} topics={progress.topics} lang={lang} />}
@@ -161,9 +183,12 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
 
       {paid && progress.wellbeing && <WellbeingPanel wellbeing={progress.wellbeing} lang={lang} />}
 
-      <ClassroomLink childId={childId} lang={lang} />
+      <ConsentLock unlocked={familyUnlocked} onRequestUnlock={onRequestUnlock} lang={lang}>
+        <ClassroomLink childId={childId} lang={lang} />
+      </ConsentLock>
 
-      {!paid && <PlanTeaser lang={lang} />}
+      {/* Plan Familia (specs/033): estado, pago con Mercado Pago y códigos. */}
+      <PlanPanel lang={lang} unlocked={familyUnlocked} onRequestUnlock={onRequestUnlock} onChanged={() => setReload((n) => n + 1)} />
 
       {paid && errorEntries.length > 0 && (
         <div className="dash-errors">
@@ -197,7 +222,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         </div>
       )}
 
-      <button
+      <Button
         className="btn-secondary"
         type="button"
         onClick={() => {
@@ -206,7 +231,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         }}
       >
         {t(lang, "progressBack")}
-      </button>
+      </Button>
     </main>
   );
 }

@@ -2,17 +2,23 @@ import { Router } from "express";
 import { loadChildReview } from "../assessment/placementData.js";
 import { prisma } from "../db/prisma.js";
 import { requireAuth } from "../auth/session.js";
+import { requireFamilyUnlock } from "./family.js";
 import { getOwnedChild } from "./childAccess.js";
 import { getCurrentLevelForChild } from "../adaptive/levelLookup.js";
 import { buildWellbeingCross, localDay, skillsToReview } from "../domain/wellbeing.js";
 import { homeGameFor } from "../domain/homeGames.js";
 import { EMOTION_GUIDANCE, HARDEST_GUIDANCE, summarizeFeelings, topicProgress } from "../domain/feelings.js";
 import { SOCIAL_GUIDANCE, summarizeSocial } from "../domain/social.js";
+import { planFor } from "../billing/service.js";
 import { weeklySummary } from "../domain/weekly.js";
-import { requireFamilyUnlock } from "./family.js";
 
 export const progressRouter = Router({ mergeParams: true });
 
+/// Cuántas decisiones del motor ve la familia (las más recientes).
+const MAX_DECISIONS = 6;
+
+// Ver el panel familiar pide el PIN (decisión de producto 2026-11-30, reemplaza la del 2026-11-20):
+// progreso y emociones son datos sensibles y el niño usa la misma sesión.
 progressRouter.get("/", requireAuth, requireFamilyUnlock, async (req, res) => {
   const child = await getOwnedChild(String(req.params.childId), req.session.adultUserId!);
   if (!child) {
@@ -124,12 +130,32 @@ progressRouter.get("/", requireAuth, requireFamilyUnlock, async (req, res) => {
     socialEnabled: child.socialCheckInConsent,
     social: socialSummary,
   });
-  const adult = await prisma.adultUser.findUnique({ where: { id: req.session.adultUserId! }, select: { plan: true } });
+  // Plan efectivo (specs/033): concedido, pagado o por código.
+  const adultPlan = await planFor(prisma, req.session.adultUserId!);
   // Ubicación y repaso de bases de cursos anteriores (specs/020): la familia sí ve el curso de origen.
   const review = await loadChildReview(child.id, child.grade);
 
+  // Cómo se ajustó su práctica y por qué (specs/026): las últimas decisiones del motor tal como
+  // quedaron registradas (regla, motivo, nivel antes y después). El cliente las explica en lenguaje
+  // simple; el código de la regla se muestra igual, para que cada ajuste sea auditable.
+  const decisions = (
+    await prisma.adaptiveDecision.findMany({
+      where: { session: { childProfileId: child.id }, ruleCode: { not: "NO_RULE_TRIGGERED" } },
+      orderBy: { createdAt: "desc" },
+      take: MAX_DECISIONS,
+      select: {
+        createdAt: true,
+        ruleCode: true,
+        reason: true,
+        previousLevel: true,
+        newLevel: true,
+        session: { select: { mathSkill: { select: { name: true, nameEn: true } } } },
+      },
+    })
+  ).map(({ session, ...d }) => ({ ...d, skill: session.mathSkill }));
+
   res.status(200).json({
-    plan: adult?.plan ?? "gratis",
+    plan: adultPlan,
     week,
     placement: { placedAt: review.placedAt, review: review.nodes },
     social,
@@ -145,5 +171,6 @@ progressRouter.get("/", requireAuth, requireFamilyUnlock, async (req, res) => {
     skillsToReview: toReview,
     feelings,
     topics,
+    decisions,
   });
 });

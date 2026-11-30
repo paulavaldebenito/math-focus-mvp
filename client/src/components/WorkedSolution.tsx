@@ -1,4 +1,4 @@
-import type { WorkedStep, WrongStep } from "../api/types.js";
+import type { StepFigure, WorkedStep, WrongStep } from "../api/types.js";
 import { localize, t, type Lang } from "../lib/i18n.js";
 
 interface Props {
@@ -34,6 +34,7 @@ export function WorkedSolution({ lang, steps, wrongStep, open = true, whose = "y
           ) : (
             localize(lang, s.es, s.en)
           )}
+          {s.figure && <PartsFigure figure={s.figure} />}
         </li>
       ))}
     </ol>
@@ -51,5 +52,40 @@ export function WorkedSolution({ lang, steps, wrongStep, open = true, whose = "y
       <p className="worked-title">{t(lang, "workedTitle")}</p>
       {list}
     </section>
+  );
+}
+
+/**
+ * El mismo entero partido en distintas cantidades de partes iguales, con una parte marcada en cada
+ * uno (specs/026): se ve que mientras más partes, más chica es cada una. Decorativo: el paso ya lo
+ * dice en texto.
+ */
+export function PartsFigure({ figure }: { figure: StepFigure }) {
+  const W = 240;
+  const H = 120;
+  const cancha = figure.motivo !== "barra";
+  return (
+    <div className="parts-figure" aria-hidden="true">
+      {figure.dens.map((den) => (
+        <figure key={den} className="parts-figure-item">
+          <svg viewBox={`0 0 ${W} ${H}`}>
+            <rect x="1" y="1" width={W - 2} height={H - 2} rx="6" fill={cancha ? "#5DAE5A" : "#F4EEE2"} stroke={cancha ? "#3E8A3C" : "#134A63"} strokeWidth="2" />
+            <rect x="1" y="1" width={(W - 2) / den} height={H - 2} rx="6" fill="#F2B33D" opacity="0.9" />
+            {cancha && (
+              <g fill="none" stroke="#fff" strokeWidth="2" opacity="0.85">
+                <circle cx={W / 2} cy={H / 2} r="18" />
+                <rect x="1" y={H / 2 - 26} width="22" height="52" />
+                <rect x={W - 23} y={H / 2 - 26} width="22" height="52" />
+              </g>
+            )}
+            {Array.from({ length: den - 1 }, (_, k) => {
+              const x = 1 + ((W - 2) / den) * (k + 1);
+              return <line key={k} x1={x} y1="1" x2={x} y2={H - 1} stroke="#134A63" strokeWidth="3" strokeDasharray="7 5" />;
+            })}
+          </svg>
+          <figcaption>1/{den}</figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }

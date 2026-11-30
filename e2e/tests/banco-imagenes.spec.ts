@@ -26,6 +26,7 @@ interface Payload {
   promptEn: string | null;
   options: Array<{ id: string; label: string; labelEn: string | null }>;
   image: {
+    kind?: string;
     src: Record<Lang, string>;
     alt: Record<Lang, string>;
     legend?:
@@ -75,14 +76,21 @@ async function serveAssessmentWithFirst(page: Page, first: Payload) {
 }
 
 async function finishAssessment(page: Page) {
-  const done = page.getByRole("heading", { name: "¡Listo!" });
+  const done = page.getByRole("heading", { name: "¡Mapa descubierto!" });
   for (let i = 0; i < 20; i++) {
-    const option = page.locator(".option-btn:not([disabled])").first();
+    const option = page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
+    // Campamento de mitad de camino (specs/029): se sigue caminando.
+    const camp = page.getByRole("button", { name: "Seguir caminando" });
     const outcome = await Promise.race([
       done.waitFor({ state: "visible" }).then(() => "done" as const),
       option.waitFor({ state: "visible" }).then(() => "option" as const),
+      camp.waitFor({ state: "visible" }).then(() => "camp" as const),
     ]);
     if (outcome === "done") return;
+    if (outcome === "camp") {
+      await camp.click();
+      continue;
+    }
     await option.click({ timeout: 3000 }).catch(() => {});
   }
 }
@@ -127,7 +135,8 @@ async function checkExercise(page: Page, ex: Payload, lang: Lang, shot: string) 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(lang === "en" && ex.promptEn ? ex.promptEn : ex.prompt);
   for (const o of ex.options) {
     const label = lang === "en" && o.labelEn ? o.labelEn : o.label;
-    await expect(page.locator(".option-btn", { hasText: label }).first()).toBeVisible();
+    // Botones, globos o letreros del laberinto (specs/034): el diagnóstico alterna la forma de responder.
+    await expect(page.locator(".option-btn, .balloon, .maze-sign", { hasText: label }).first()).toBeVisible();
   }
   if (process.env.SHOTS) {
     await page.waitForTimeout(400);
@@ -167,12 +176,12 @@ async function reachAssessment(page: Page, grade: number) {
   await page.getByRole("button", { name: "¡Listo!" }).click();
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
-  await page.getByRole("heading", { name: "Vamos a conocernos" }).waitFor();
+  await page.getByRole("heading", { name: "¡Partimos con una prueba inicial!" }).waitFor();
   await page.getByRole("button", { name: "Empezar" }).click();
 }
 
 async function reachPractice(page: Page) {
-  await page.getByRole("heading", { name: "¡Listo!" }).waitFor();
+  await page.getByRole("heading", { name: "¡Mapa descubierto!" }).waitFor();
   await page.getByRole("button", { name: "Vamos a practicar" }).click();
   await page.getByRole("heading", { name: "Mapa de aprendizaje" }).waitFor();
   await page.locator(".skill-node:not([disabled])").first().click();
@@ -194,6 +203,10 @@ for (const grade of [1, 2, 3, 4, 5, 6]) {
     await finishAssessment(page);
 
     await reachPractice(page);
+    // Los esquemas que repiten el enunciado aparecen como ayuda, al pedir pista (specs/036).
+    if (["part_whole", "sharing", "repeated_quantity", "components"].includes(practice.image.kind ?? "")) {
+      await page.getByRole("button", { name: "Necesito una pista" }).click();
+    }
     await checkBothLanguages(page, practice, `g${grade}-practica`);
   });
 }

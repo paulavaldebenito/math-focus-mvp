@@ -138,7 +138,7 @@ describe("Evaluación de ubicación adaptativa (specs/020)", () => {
       step = (await res.json()) as Step;
     }
     expect(step.done).toBe(true);
-    expect(step.total).toBeLessThanOrEqual(15);
+    expect(step.total).toBeLessThanOrEqual(8);
     expect(asked).toContain("MA03 OA08"); // bajó hasta las tablas
     expect(step.reviewCount).toBeGreaterThanOrEqual(3);
 

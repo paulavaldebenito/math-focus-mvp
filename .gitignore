@@ -31,3 +31,10 @@ playwright-report/
 
 # Estado local de Claude Code
 .claude/scheduled_tasks.lock
+
+# Paquetes de despliegue (scripts/empaquetar-api.sh y scripts/construir-web.sh)
+.despliegue/
+server/prisma/demo/.retirados-por-demo.json
+
+# Resultados de corridas de Playwright
+e2e/test-results-*/

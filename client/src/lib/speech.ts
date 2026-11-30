@@ -35,42 +35,55 @@ function voicesFor(lang: Lang): SpeechSynthesisVoice[] {
   return voiceCache.filter((v) => v.lang.toLowerCase().startsWith(prefix));
 }
 
+// Voces neuronales/mejoradas suenan mucho más humanas que las básicas del
+// sistema; se prefieren siempre que el dispositivo las tenga.
+const NATURAL_HINTS = ["natural", "neural", "online", "premium", "enhanced", "mejorada", "google"];
+
+function voiceScore(v: SpeechSynthesisVoice, exactTag: string): number {
+  const name = v.name.toLowerCase();
+  let score = 0;
+  if (NATURAL_HINTS.some((h) => name.includes(h))) score += 4;
+  if (FEMALE_NAME_HINTS.some((h) => name.includes(h))) score += 2;
+  if (v.lang.toLowerCase().replace("_", "-") === exactTag) score += 1;
+  if (!v.localService) score += 1; // voces en la nube suelen ser las naturales
+  return score;
+}
+
 function pickVoice(lang: Lang): SpeechSynthesisVoice | undefined {
   const pool = voicesFor(lang);
   if (pool.length === 0) return undefined;
-
-  // Preferir la región exacta si existe (es-CL / en-US); si no, cualquier
-  // variante del idioma — mejor un acento distinto que silencio total.
   const exactTag = lang === "en" ? "en-us" : "es-cl";
-  const exact = pool.filter((v) => v.lang.toLowerCase() === exactTag);
-  const searchIn = exact.length > 0 ? exact : pool;
+  return [...pool].sort((a, b) => voiceScore(b, exactTag) - voiceScore(a, exactTag))[0];
+}
 
-  const female = searchIn.find((v) =>
-    FEMALE_NAME_HINTS.some((hint) => v.name.toLowerCase().includes(hint)),
-  );
-  return female ?? searchIn[0];
+/** Divide en frases cortas: con pausas naturales un niño pequeño sigue mejor. */
+export function splitSentences(text: string): string[] {
+  return text
+    .replace(/\s+/g, " ")
+    .split(/(?<=[.!?¿¡:;])\s+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 }
 
 let currentUtterance: SpeechSynthesisUtterance | null = null;
 
 function speakNow(text: string, lang: Lang) {
-  const utterance = new SpeechSynthesisUtterance(text);
   const voice = pickVoice(lang);
-  if (voice) {
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-  } else {
-    // Aunque ya se esperó a que cargaran las voces, sigue sin haber
-    // ninguna para este idioma — se deja un lang genérico y ampliamente
-    // soportado en vez de "es-CL"/"en-US" exactos.
-    utterance.lang = lang === "en" ? "en-US" : "es-ES";
+  for (const sentence of splitSentences(text)) {
+    const utterance = new SpeechSynthesisUtterance(sentence);
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      utterance.lang = lang === "en" ? "en-US" : "es-ES";
+    }
+    // Más pausado y cálido para niños de 1.º a 6.º básico.
+    utterance.rate = 0.85;
+    utterance.pitch = 1.1;
+    currentUtterance = utterance; // referencia persistente — evita que algunos navegadores la recolecten a mitad de la frase
+    window.speechSynthesis.speak(utterance);
   }
-  utterance.rate = 0.9;
-  utterance.pitch = 1.05;
-
-  currentUtterance = utterance; // referencia persistente — evita que algunos navegadores la recolecten a mitad de la frase
   window.speechSynthesis.resume();
-  window.speechSynthesis.speak(utterance);
 }
 
 function safeSpeak(text: string, lang: Lang) {

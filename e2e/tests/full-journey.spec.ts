@@ -23,7 +23,7 @@ if (process.env.PW_CHANNEL) test.use({ channel: process.env.PW_CHANNEL });
 // el click espere para siempre a que se habiliten, cuando en realidad van a
 // ser reemplazados por completo.
 function enabledOption(page: Page) {
-  return page.locator(".option-btn:not([disabled])").first();
+  return page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
 }
 
 // Evaluación de ubicación (InitialAssessmentScreen, specs/020): cada respuesta avanza directo a la
@@ -33,7 +33,13 @@ async function answerAssessmentUntil(page: Page, doneHeading: string, maxSteps: 
   for (let i = 0; i < maxSteps; i++) {
     if (await done.isVisible()) return;
     const option = enabledOption(page);
-    await Promise.race([done.waitFor({ state: "visible" }), option.waitFor({ state: "visible" })]);
+    // Campamento de mitad de camino (specs/029): se sigue caminando.
+    const camp = page.getByRole("button", { name: "Seguir caminando" });
+    await Promise.race([done.waitFor({ state: "visible" }), option.waitFor({ state: "visible" }), camp.waitFor({ state: "visible" })]);
+    if (await camp.isVisible()) {
+      await camp.click();
+      continue;
+    }
     if (await done.isVisible()) return;
     await option.click();
   }
@@ -112,9 +118,9 @@ test("registro, consentimiento, perfil, mascota, evaluación inicial, práctica 
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
   // Evaluación inicial breve.
-  await expect(page.getByRole("heading", { name: "Vamos a conocernos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¡Partimos con una prueba inicial!" })).toBeVisible();
   await page.getByRole("button", { name: "Empezar" }).click();
-  await answerAssessmentUntil(page, "¡Listo!", 20);
+  await answerAssessmentUntil(page, "¡Mapa descubierto!", 20);
   await page.getByRole("button", { name: "Vamos a practicar" }).click();
 
   // El mapa de habilidades reemplazó al botón directo de practicar: se elige
@@ -134,14 +140,17 @@ test("registro, consentimiento, perfil, mascota, evaluación inicial, práctica 
   await answerPracticeUntil(page, "¡Práctica terminada!", 20);
   await page.getByRole("button", { name: "Volver al inicio" }).click();
 
-  // Espacio familia (specs/018): botón discreto en el inicio, con PIN que el adulto crea con su contraseña.
+  // Espacio familia (specs/018): botón discreto en el inicio. Desde 2026-11-20 el panel se ve sin PIN;
+  // el PIN (que el adulto crea con su contraseña) solo se pide para cambiar un consentimiento.
   await page.getByRole("button", { name: /Para la familia/ }).click();
+  await expect(page.getByRole("heading", { name: /La semana de/ })).toBeVisible();
+  // La pregunta social semanal es opcional y es un consentimiento aparte: pide el PIN.
+  await page.getByRole("button", { name: "🔒 Ingresar PIN para cambiarla" }).first().click();
   await page.getByLabel("PIN (4 dígitos)").fill("2468");
   await page.getByLabel("Repite el PIN").fill("2468");
   await page.getByLabel("Contraseña de tu cuenta").fill(password);
   await page.getByRole("button", { name: "Crear PIN y entrar" }).click();
   await expect(page.getByRole("heading", { name: /La semana de/ })).toBeVisible();
-  // La pregunta social semanal es opcional: desde aquí se activa (consentimiento aparte).
   await page.getByRole("button", { name: "Activar las preguntas semanales" }).click();
   await expect(page.getByRole("button", { name: "Desactivar las preguntas semanales" })).toBeVisible();
   await expect(page.getByRole("button", { name: "🔒 Salir del espacio familia" })).toBeVisible();

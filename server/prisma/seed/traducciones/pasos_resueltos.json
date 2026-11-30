@@ -5634,5 +5634,137 @@
     "en": "The 5 sixths are forgotten. Answer: 12."
    }
   }
+ },
+ {
+  "key": "e12b0fbaa6b5",
+  "oa": "MA04 OA08",
+  "prompt": "En una carrera de postas, hasta ahora mi equipo lleva 1/4 de la pista y el otro equipo lleva 1/2. ¿Quién ha corrido más?",
+  "steps": [
+   {
+    "es": "Las dos fracciones son del mismo entero: se pueden comparar.",
+    "en": "Both fractions are of the same whole: they can be compared."
+   },
+   {
+    "es": "Más partes = partes más pequeñas. El entero partido en 4 da partes más chicas que partido en 2: 1/4 es menos que 1/2.",
+    "en": "More parts = smaller parts. The whole split into 4 gives smaller parts than split into 2: 1/4 is less than 1/2.",
+    "figure": {
+     "kind": "partes",
+     "dens": [
+      2,
+      4
+     ],
+     "motivo": "barra"
+    }
+   },
+   {
+    "es": "1/2 es más que 1/4. Respuesta: el otro equipo.",
+    "en": "1/2 is more than 1/4. Answer: the other team."
+   }
+  ],
+  "wrong": {
+   "Mi equipo": {
+    "step": 1,
+    "es": "4 es más que 2, así que 1/4 es más que 1/2. Respuesta: mi equipo.",
+    "en": "4 is more than 2, so 1/4 is more than 1/2. Answer: my team."
+   },
+   "Los dos igual": {
+    "step": 1,
+    "es": "Las dos tienen un 1 arriba, así que son iguales. Respuesta: los dos igual.",
+    "en": "Both have a 1 on top, so they are equal. Answer: both the same."
+   },
+   "No se puede saber": {
+    "step": 0,
+    "es": "Son fracciones distintas: no se pueden comparar. Respuesta: no se puede saber.",
+    "en": "They are different fractions: they can't be compared. Answer: you can't tell."
+   }
+  }
+ },
+ {
+  "key": "cmwewspe4000dm6rhpsrrkqhy",
+  "oa": "MA04 OA08",
+  "prompt": "Puedes girar el entero. Arrastra las dos piezas sobre él. ¿Cuál de las dos piezas cubre más del entero?",
+  "steps": [
+   {
+    "es": "Las dos piezas son del mismo entero.",
+    "en": "Both pieces are of the same whole."
+   },
+   {
+    "es": "1/2 cubre la mitad del entero; 1/4 cubre solo una de 4 partes iguales, que son más chicas.",
+    "en": "1/2 covers half of the whole; 1/4 covers just one of 4 equal parts, which are smaller.",
+    "figure": {
+     "kind": "partes",
+     "dens": [
+      2,
+      4
+     ],
+     "motivo": "barra"
+    }
+   },
+   {
+    "es": "1/2 cubre más del entero. Respuesta: 1/2.",
+    "en": "1/2 covers more of the whole. Answer: 1/2."
+   }
+  ],
+  "wrong": {
+   "1/4": {
+    "step": 1,
+    "es": "4 es más que 2, así que la pieza de 1/4 cubre más. Respuesta: 1/4.",
+    "en": "4 is more than 2, so the 1/4 piece covers more. Answer: 1/4."
+   },
+   "Ocupan lo mismo": {
+    "step": 1,
+    "es": "Las dos tienen un 1 arriba, así que cubren lo mismo. Respuesta: lo mismo.",
+    "en": "Both have a 1 on top, so they cover the same. Answer: the same."
+   },
+   "Depende de cómo se gire": {
+    "step": 0,
+    "es": "Al girar el entero, las piezas cambian de tamaño. Respuesta: depende.",
+    "en": "Turning the whole changes the pieces' size. Answer: it depends."
+   }
+  }
+ },
+ {
+  "key": "cmwewspfm000im6rhdeevkgk9",
+  "oa": "MA04 OA08",
+  "prompt": "En el partido, mi equipo tuvo la pelota 1/4 del tiempo y el otro equipo la tuvo 1/2. ¿Quién tuvo más rato la pelota?",
+  "steps": [
+   {
+    "es": "Las dos fracciones son del mismo entero: se pueden comparar.",
+    "en": "Both fractions are of the same whole: they can be compared."
+   },
+   {
+    "es": "Más partes = partes más pequeñas. El entero partido en 4 da partes más chicas que partido en 2: 1/4 es menos que 1/2.",
+    "en": "More parts = smaller parts. The whole split into 4 gives smaller parts than split into 2: 1/4 is less than 1/2.",
+    "figure": {
+     "kind": "partes",
+     "dens": [
+      2,
+      4
+     ],
+     "motivo": "cancha"
+    }
+   },
+   {
+    "es": "1/2 es más que 1/4. Respuesta: el otro equipo.",
+    "en": "1/2 is more than 1/4. Answer: the other team."
+   }
+  ],
+  "wrong": {
+   "Mi equipo": {
+    "step": 1,
+    "es": "4 es más que 2, así que 1/4 es más que 1/2. Respuesta: mi equipo.",
+    "en": "4 is more than 2, so 1/4 is more than 1/2. Answer: my team."
+   },
+   "Los dos igual": {
+    "step": 1,
+    "es": "Las dos tienen un 1 arriba, así que son iguales. Respuesta: los dos igual.",
+    "en": "Both have a 1 on top, so they are equal. Answer: both the same."
+   },
+   "No se puede saber": {
+    "step": 0,
+    "es": "Son fracciones distintas: no se pueden comparar. Respuesta: no se puede saber.",
+    "en": "They are different fractions: they can't be compared. Answer: you can't tell."
+   }
+  }
  }
 ]

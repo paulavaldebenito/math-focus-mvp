@@ -1,3 +1,4 @@
+import { Button } from "../components/ui/Button.js";
 import { useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { INTERESTS, MAX_INTERESTS, interestName } from "../lib/interests.js";
@@ -19,7 +20,11 @@ export function ChooseInterestScreen({ childId, initial = [], onDone }: Props) {
 
   function toggle(key: string) {
     setSelected((current) =>
-      current.includes(key) ? current.filter((k) => k !== key) : current.length < MAX_INTERESTS ? [...current, key] : current,
+      current.includes(key)
+        ? current.filter((k) => k !== key)
+        : current.length < MAX_INTERESTS
+          ? [...current, key]
+          : current,
     );
   }
 
@@ -38,7 +43,7 @@ export function ChooseInterestScreen({ childId, initial = [], onDone }: Props) {
   }
 
   return (
-    <main className="screen">
+    <main className="screen interest-screen">
       <h1>{t(lang, "chooseInterestTitle")}</h1>
       <p className="hint-text">
         {t(lang, "chooseInterestHint")} · {selected.length}/{MAX_INTERESTS}
@@ -47,7 +52,7 @@ export function ChooseInterestScreen({ childId, initial = [], onDone }: Props) {
         {INTERESTS.map((i) => {
           const isSelected = selected.includes(i.key);
           return (
-            <button
+            <Button
               key={i.key}
               type="button"
               className={`choice-card ${isSelected ? "selected" : ""}`}
@@ -61,11 +66,11 @@ export function ChooseInterestScreen({ childId, initial = [], onDone }: Props) {
             >
               <span className="emoji">{i.emoji}</span>
               {interestName(i, lang)}
-            </button>
+            </Button>
           );
         })}
       </div>
-      <button
+      <Button
         className="btn-primary"
         type="button"
         disabled={selected.length === 0 || submitting}
@@ -75,7 +80,7 @@ export function ChooseInterestScreen({ childId, initial = [], onDone }: Props) {
         }}
       >
         {t(lang, "chooseInterestContinue")}
-      </button>
+      </Button>
     </main>
   );
 }

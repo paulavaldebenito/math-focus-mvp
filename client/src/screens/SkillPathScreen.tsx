@@ -1,3 +1,4 @@
+import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import type { ReviewNode, SkillNode } from "../api/types.js";
@@ -8,7 +9,11 @@ import { shortSkillName } from "../lib/skillShortNames.js";
 interface Props {
   childId: string;
   /** Ambos nombres (no el ya localizado): la práctica sigue el idioma aunque se cambie después. */
-  onSelect: (skill: { id: string; name: string; nameEn: string | null }) => void;
+  onSelect: (skill: {
+    id: string;
+    name: string;
+    nameEn: string | null;
+  }) => void;
   onBack: () => void;
 }
 
@@ -16,8 +21,8 @@ interface Props {
 const AXIS_ICONS: Record<string, string> = {
   "Números y operaciones": "🔢",
   "Patrones y álgebra": "🔁",
-  "Geometría": "📐",
-  "Medición": "📏",
+  Geometría: "📐",
+  Medición: "📏",
   "Datos y probabilidades": "📊",
 };
 
@@ -53,7 +58,7 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
         <p className="error-text" role="alert">
           {t(lang, "mapLoadErr")}
         </p>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -62,7 +67,7 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
           }}
         >
           {t(lang, "retryButton")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -82,14 +87,25 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
   const reviewPending = review.some((r) => r.status !== "completed");
   const currentId = reviewPending
     ? review.find((r) => r.status === "available")?.id
-    : skills.find((s) => s.status === "available" && !s.afterReview)?.id ?? skills.find((s) => s.status === "available")?.id;
+    : (skills.find((s) => s.status === "available" && !s.afterReview)?.id ??
+      skills.find((s) => s.status === "available")?.id);
 
-  const node = (skill: { id: string; name: string; nameEn: string | null; status: SkillNode["status"] }, icon: string, side: "left" | "right", note?: string) => {
+  const node = (
+    skill: {
+      id: string;
+      name: string;
+      nameEn: string | null;
+      status: SkillNode["status"];
+    },
+    icon: string,
+    side: "left" | "right",
+    note?: string,
+  ) => {
     const clickable = skill.status !== "locked";
     const displayName = shortSkillName(lang, skill.name, skill.nameEn);
     return (
       <div className={`skill-node-row skill-node-${side}`}>
-        <button
+        <Button
           type="button"
           className={`skill-node skill-node-${skill.status}`}
           disabled={!clickable}
@@ -108,11 +124,15 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
               ⭐
             </span>
           )}
-        </button>
+        </Button>
         <div className="skill-node-label">
           <p>{displayName}</p>
-          {skill.id === currentId && <span className="skill-node-cta">{t(lang, "mapStartNode")}</span>}
-          {note && skill.id !== currentId && <span className="skill-node-after-review">{note}</span>}
+          {skill.id === currentId && (
+            <span className="skill-node-cta">{t(lang, "mapStartNode")}</span>
+          )}
+          {note && skill.id !== currentId && (
+            <span className="skill-node-after-review">{note}</span>
+          )}
         </div>
       </div>
     );
@@ -121,8 +141,8 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
   let lastAxis: string | null = null;
 
   return (
-    <main className="screen screen-wide">
-      <button
+    <main className="screen screen-wide map-screen">
+      <Button
         className="btn-secondary map-back"
         type="button"
         onClick={() => {
@@ -131,7 +151,7 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
         }}
       >
         ← {t(lang, "mapBack")}
-      </button>
+      </Button>
       <h1>{t(lang, "mapTitle")}</h1>
 
       {reviewPending && (
@@ -169,7 +189,9 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
                 skill,
                 AXIS_ICONS[skill.axis] ?? "✨",
                 i % 2 === 0 ? "left" : "right",
-                skill.afterReview && skill.status === "available" ? t(lang, "mapAfterReview") : undefined,
+                skill.afterReview && skill.status === "available"
+                  ? t(lang, "mapAfterReview")
+                  : undefined,
               )}
             </div>
           );

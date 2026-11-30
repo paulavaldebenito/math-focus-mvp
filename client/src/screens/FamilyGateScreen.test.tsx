@@ -42,4 +42,20 @@ describe("FamilyGateScreen (espacio familia con PIN, specs/018)", () => {
     render(<FamilyGateScreen onUnlocked={onUnlocked} onBack={vi.fn()} />);
     await vi.waitFor(() => expect(onUnlocked).toHaveBeenCalled());
   });
+  it('does not request an existing PIN when the status request fails', async () => {
+    mocks.getFamilyStatus.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ hasPin: false, unlocked: false, plan: 'gratis' });
+    render(<FamilyGateScreen onUnlocked={vi.fn()} onBack={vi.fn()} />);
+    await screen.findByRole('alert');
+    expect(screen.queryByRole('button', { name: 'Entrar' })).toBeNull();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Volver a comprobar' }));
+    expect(await screen.findByRole('button', { name: 'Crear PIN y entrar' })).toBeInTheDocument();
+  });
+  it('offers password-verified setup even from the existing PIN screen', async () => {
+    mocks.getFamilyStatus.mockResolvedValue({ hasPin: true, unlocked: false, plan: 'gratis' });
+    render(<FamilyGateScreen onUnlocked={vi.fn()} onBack={vi.fn()} />);
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Crear o cambiar PIN' }));
+    expect(screen.getByLabelText('Contraseña de tu cuenta')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Crear PIN y entrar' })).toBeDisabled();
+  });
+
 });

@@ -21,9 +21,21 @@ model AdultUser {
   /// la contraseña. NULL = aún no lo crea: el panel familiar lo pide antes de
   /// abrirse. Separa lo que ve el niño de lo que ve el adulto en la misma app.
   familyPinHash    String?
-  /// Plan de la familia: "familia" (panel completo) o "gratis" (resumen
-  /// básico). Piloto: todos en "familia" hasta habilitar el cobro.
-  plan             String          @default("familia")
+  /// Plan concedido a mano: "familia" (piloto, colegio) o "gratis". Desde specs/033 el plan
+  /// efectivo también sale de una suscripción pagada o de un código (ver domain/billing.ts). Las
+  /// familias creadas antes del cobro quedaron en "familia"; las nuevas parten en "gratis".
+  plan             String          @default("gratis")
+  /// Avisos por correo (specs/031). Apagados hasta que la familia los active en su panel.
+  /// notifyDailyProgress: el avance del día (solo los días que el niño practicó).
+  /// notifyInactivity: un aviso amable cuando el niño lleva 5 días sin practicar.
+  notifyDailyProgress Boolean       @default(false)
+  notifyInactivity    Boolean       @default(false)
+  /// notifyReview: recordatorio diario al celular para repasar, a REVIEW_HOUR de Chile, todos los días.
+  notifyReview        Boolean       @default(false)
+  /// Canal correo de esos avisos (specs/032). El canal celular son sus PushSubscription.
+  notifyByEmail       Boolean       @default(true)
+  /// Token del enlace «dejar de recibir» de cada correo (sin iniciar sesión).
+  notificationToken   String?       @unique
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
   consents         Consent[]
@@ -31,6 +43,81 @@ model AdultUser {
   reviewComments   ReviewComment[]
   staffMemberships SchoolStaff[]
   teacherNotes     TeacherNote[]
+  notifications    NotificationLog[]
+  pushSubscriptions PushSubscription[]
+  subscriptions    Subscription[]
+}
+
+/// Suscripción al plan Familia (specs/033). La paga un adulto, nunca el niño. "cancelada" mantiene el
+/// plan hasta currentPeriodEnd; después vuelve a "gratis" sin que haga falta otra acción.
+model Subscription {
+  id               String    @id @default(cuid())
+  adultUserId      String
+  adultUser        AdultUser @relation(fields: [adultUserId], references: [id])
+  /// "mensual" | "anual" | "codigo"
+  cycle            String
+  /// "pendiente" | "activa" | "cancelada"
+  status           String    @default("pendiente")
+  /// "mercadopago" | "simulado" | "codigo"
+  provider         String
+  /// Id de la suscripción en el medio de pago (preapproval de Mercado Pago).
+  providerRef      String?   @unique
+  amountClp        Int
+  /// Código promocional canjeado (en minúsculas). Un código se canjea una vez por familia.
+  promoCode        String?
+  currentPeriodEnd DateTime?
+  cancelledAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@unique([adultUserId, promoCode])
+  @@index([adultUserId])
+}
+
+/// Códigos promocionales (specs/033): días gratis del plan Familia, sin tarjeta. Se guardan en minúsculas.
+model PromoCode {
+  code           String    @id
+  freeDays       Int
+  active         Boolean   @default(true)
+  expiresAt      DateTime?
+  maxRedemptions Int?
+  createdAt      DateTime  @default(now())
+}
+
+/// Celular (o navegador) de la familia donde llegan los avisos (specs/032), con Web Push. Uno por
+/// dispositivo; se borra solo si el servicio de notificaciones dice que ya no existe.
+model PushSubscription {
+  id          String    @id @default(cuid())
+  adultUserId String
+  adultUser   AdultUser @relation(fields: [adultUserId], references: [id])
+  endpoint    String    @unique
+  p256dh      String
+  auth        String
+  createdAt   DateTime  @default(now())
+
+  @@index([adultUserId])
+}
+
+/// Registro de avisos enviados a la familia (specs/031). La clave única (niño, tipo, día) evita
+/// mandar dos veces lo mismo, aunque haya varias instancias del servidor revisando a la vez.
+model NotificationLog {
+  id             String       @id @default(cuid())
+  adultUserId    String
+  adultUser      AdultUser    @relation(fields: [adultUserId], references: [id])
+  childProfileId String
+  childProfile   ChildProfile @relation(fields: [childProfileId], references: [id])
+  /// "progreso_diario" | "sin_practicar"
+  kind           String
+  /// Día en Chile (AAAA-MM-DD) al que corresponde el aviso.
+  dayKey         String
+  /// "enviando" | "enviado" | "error"
+  status         String       @default("enviando")
+  provider       String
+  error          String?
+  createdAt      DateTime     @default(now())
+
+  @@unique([childProfileId, kind, dayKey])
+  @@index([adultUserId])
 }
 
 /// Consentimiento explícito de un adulto. Es obligatorio y precede a la
@@ -43,6 +130,9 @@ model Consent {
   grantedAt    DateTime      @default(now())
   revokedAt    DateTime?
   childProfile ChildProfile?
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([adultUserId])
 }
 
 /// Perfil del estudiante. Datos mínimos: sin diagnósticos ni datos de salud.
@@ -94,6 +184,11 @@ model ChildProfile {
   enrollments          ClassEnrollment[]
   placements           SkillPlacement[]
   teacherNotes         TeacherNote[]
+  scoreRecords         ScoreRecord[]
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([adultUserId])
+  notifications        NotificationLog[]
 }
 
 /// Patrón de error OBSERVABLE (nunca un diagnóstico clínico). Catálogo fijo,
@@ -216,6 +311,13 @@ model ExerciseOption {
   /// Lo escribe prisma/seed/traducciones/applyOptionFeedback.ts.
   feedback    String?
   feedbackEn  String?
+  /// Versión corta de `label` (≤ 14 caracteres) solo para los juegos de
+  /// respuesta — globos, laberinto (specs/027). Mismo significado y mismo
+  /// tipo de error que `label`. NULL = el juego usa `label`. La escribe
+  /// prisma/seed/traducciones/applyGameLabels.ts desde
+  /// alternativas_juego.json, nunca a mano.
+  gameLabel   String?
+  gameLabelEn String?
   /// Para una alternativa incorrecta: en qué paso de `Exercise.solution` se
   /// desvía y cómo queda ese paso hecho con el error, { step, es, en }
   /// (specs/015). Sirve para mostrarle al niño dónde se equivocó y para la
@@ -239,6 +341,9 @@ model Session {
   mathSkill         MathSkill?         @relation(fields: [mathSkillId], references: [id])
   /// "practica" (por defecto) o "ubicacion": la evaluación de ubicación adaptativa (specs/020).
   kind              String             @default("practica")
+  /// Escalera (specs/027): ejercicio en que se usó el comodín «Quitar 2» (uno por práctica). NULL = no
+  /// se usó. Sirve para limitarlo y para medir si se usa para adivinar.
+  lifelineExerciseId String?
   /// Ubicación: la pregunta servida que se espera responder. Se «reclama» de forma atómica al
   /// responder, así un doble envío no cuenta dos veces ni se puede responder otra pregunta.
   pendingExerciseId String?
@@ -248,8 +353,12 @@ model Session {
   pauseEvents       PauseEvent[]
   adaptiveDecisions AdaptiveDecision[]
   starEvents        StarEvent[]
+  scoreRecord       ScoreRecord?
   checkIns          WellbeingCheckIn[]
   reflection        SessionReflection?
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([childProfileId, startedAt])
 }
 
 /// Un intento de respuesta a un ejercicio dentro de una sesión.
@@ -279,8 +388,15 @@ model Attempt {
   /// Cantidad de pistas usadas en este intento — insumo directo del motor
   /// adaptativo (regla "uso repetido de pistas").
   hintsUsed        Int             @default(0)
+  /// Cómo respondió el niño (specs/027): botones | globos | laberinto |
+  /// escalera | ruleta. Solo para medir si los juegos ayudan; el motor
+  /// adaptativo no lo usa. Ver src/domain/answerModes.ts.
+  answerMode       String          @default("botones")
   createdAt        DateTime        @default(now())
   hints            Hint[]
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([sessionId, createdAt])
 }
 
 /// Pista mostrada durante un intento. Progresiva: `level` 1, 2, 3…
@@ -291,6 +407,9 @@ model Hint {
   level     Int
   text      String
   shownAt   DateTime @default(now())
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([attemptId])
 }
 
 /// Pausa activa ofrecida durante una sesión. Siempre opcional — `accepted`
@@ -307,6 +426,9 @@ model PauseEvent {
   /// "globo" o "saltos-estrella"). Nullable: pausas rechazadas o anteriores
   /// a este campo. Sirve para no repetir el mismo ejercicio en una sesión.
   exerciseKey String?
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([sessionId])
 }
 
 /// Autorreporte breve y OPCIONAL del niño al empezar una práctica, con 5
@@ -327,6 +449,10 @@ model WellbeingCheckIn {
   /// (ansiedad = 6 − mathFeeling). NULL = no respondió.
   mathFeeling    Int?
   createdAt      DateTime     @default(now())
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([childProfileId, createdAt])
+  @@index([sessionId])
 }
 
 /// Pregunta social semanal (specs/018): cómo le fue con los demás esta
@@ -364,6 +490,9 @@ model AdaptiveDecision {
   previousLevel Int
   newLevel      Int
   createdAt     DateTime @default(now())
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([sessionId])
 }
 
 /// Una estrella otorgada — siempre con un motivo trazable, nunca aleatorio
@@ -379,6 +508,10 @@ model StarEvent {
   session        Session?     @relation(fields: [sessionId], references: [id])
   reason         String
   createdAt      DateTime     @default(now())
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([childProfileId, createdAt])
+  @@index([sessionId])
 }
 
 /// Fotografía de progreso personal — nunca comparado con otros estudiantes.
@@ -391,6 +524,9 @@ model ProgressSnapshot {
   exercisesCompleted Int
   accuracyRate       Float
   createdAt          DateTime     @default(now())
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([childProfileId])
 }
 
 /// Nota de una revisora sobre un ejercicio, escrita desde el modo revisión
@@ -478,6 +614,8 @@ model SchoolStaff {
   classrooms  Classroom[]
 
   @@unique([schoolId, adultUserId])
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([adultUserId])
 }
 
 /// Curso de un colegio (p. ej. "3° B"), a cargo de una docente. Las familias
@@ -494,6 +632,10 @@ model Classroom {
   createdAt   DateTime          @default(now())
   enrollments ClassEnrollment[]
   notes       TeacherNote[]
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([schoolId])
+  @@index([teacherId])
 }
 
 /// Un niño en un curso. Unirse ES el consentimiento de la familia para
@@ -512,6 +654,8 @@ model ClassEnrollment {
   leftAt         DateTime?
 
   @@unique([classroomId, childProfileId])
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([childProfileId])
 }
 
 /// Nota privada de la docente sobre un estudiante (no la ve la familia).
@@ -525,6 +669,10 @@ model TeacherNote {
   author         AdultUser    @relation(fields: [authorId], references: [id])
   text           String
   createdAt      DateTime     @default(now())
+
+  // Índices de claves foráneas (specs/024): Postgres no los crea solo.
+  @@index([childProfileId])
+  @@index([classroomId])
 }
 
 /// Ubicación del niño en una habilidad (specs/020-ubicacion-adaptativa): qué domina y qué debe
@@ -546,4 +694,32 @@ model SkillPlacement {
   createdAt      DateTime     @default(now())
 
   @@unique([childProfileId, mathSkillId])
+}
+
+/// Sesión de login de un adulto (cookie `mathfocus.sid`), guardada por express-session vía
+/// PrismaSessionStore (src/auth/sessionStore.ts) para que sobreviva reinicios y despliegues
+/// (specs/021). `sess` es el objeto de sesión serializado; `expire`, cuándo vence la cookie.
+model HttpSession {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire])
+  @@map("http_session")
+}
+
+/// Puntaje de una práctica terminada (specs/035). La «tabla de campeones» es solo del propio niño:
+/// sus 5 mejores puntajes. Nunca se compara con otros niños ni se muestra fuera de su cuenta.
+model ScoreRecord {
+  id             String       @id @default(cuid())
+  childProfileId String
+  childProfile   ChildProfile @relation(fields: [childProfileId], references: [id], onDelete: Cascade)
+  sessionId      String       @unique
+  session        Session      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  points         Int
+  /// Nombre o apodo de campeón que escribió el niño al entrar a su tabla (máx. 12). NULL = no escribió.
+  name           String?      @db.VarChar(12)
+  createdAt      DateTime     @default(now())
+
+  @@index([childProfileId, points])
 }

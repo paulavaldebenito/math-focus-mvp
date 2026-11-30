@@ -1,0 +1,45 @@
+{
+  "_que_es": "Códigos promocionales del plan Familia (specs/033). Se cargan en cada despliegue (prisma/seed.ts). Para agregar uno, suma una entrada; para darlo de baja, pon \"activo\": false (no lo borres: así nadie más lo canjea). El código no distingue mayúsculas ni espacios.",
+  "codigos": [
+    {
+      "codigo": "aprendeconEureka",
+      "diasGratis": 30,
+      "maxCanjes": null,
+      "venceEl": null,
+      "activo": true,
+      "nota": "Código general del piloto (pedido de la dueña del producto, 2026-11-28)."
+    },
+    {
+      "codigo": "BEACERECEDA",
+      "diasGratis": 30,
+      "maxCanjes": null,
+      "venceEl": null,
+      "activo": true,
+      "nota": "Código de seguimiento «BEACERECEDA» (entregado por la dueña del producto, 2026-11-28)."
+    },
+    {
+      "codigo": "STEMUDD",
+      "diasGratis": 30,
+      "maxCanjes": null,
+      "venceEl": null,
+      "activo": true,
+      "nota": "Código de seguimiento «STEMUDD» (entregado por la dueña del producto, 2026-11-28)."
+    },
+    {
+      "codigo": "VALDEBENITO",
+      "diasGratis": 30,
+      "maxCanjes": null,
+      "venceEl": null,
+      "activo": true,
+      "nota": "Código de seguimiento «VALDEBENITO» (entregado por la dueña del producto, 2026-11-28)."
+    },
+    {
+      "codigo": "XIULING",
+      "diasGratis": 30,
+      "maxCanjes": null,
+      "venceEl": null,
+      "activo": true,
+      "nota": "Código de seguimiento «XIULING» (entregado por la dueña del producto, 2026-11-28)."
+    }
+  ]
+}

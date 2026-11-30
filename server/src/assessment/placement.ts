@@ -37,16 +37,25 @@ export interface PlacementState {
   evaluated: string[];
 }
 
-/// Tope de preguntas (unos 8–10 minutos): la 1ª pasada por su curso usa 6–8 y el resto baja por las
-/// cadenas que falló. Lo que no alcance a evaluarse lo detecta después la práctica diaria
+/// Tope de preguntas: 8, unos 5 minutos (decisión de la dueña del producto, 2026-11-28; antes 15). Para
+/// que alcance a bajar de curso, un acierto basta (ver `verdict`): la 1ª pasada por su curso usa 3–5
+/// preguntas si sabe. Lo que no alcance a evaluarse lo detecta después la práctica diaria
 /// (flagPrerequisitesFromPractice en placementData.ts).
-export const PLACEMENT_MAX_QUESTIONS = 15;
+export const PLACEMENT_MAX_QUESTIONS = 8;
 
 /**
- * Veredicto con las respuestas de una habilidad. 2 de 2 → domina; 0 de 2 → reforzar; 1 de 2 →
- * una tercera pregunta decide (2 de 3). Una sola respuesta nunca ubica al niño.
+ * Veredicto con las respuestas de una habilidad (specs/034, para que 8 preguntas alcancen):
+ * - un acierto a la primera → domina (si fue suerte, la práctica diaria lo corrige);
+ * - un error se confirma con otra pregunta: 2 errores → reforzar;
+ * - error y luego acierto → una tercera pregunta decide (2 de 3).
+ * - bajando por las bases de algo que ya falló (`descending`), un error basta: ya hay evidencia en
+ *   contra, y así 8 preguntas alcanzan para llegar, por ejemplo, de la división de 5° a las tablas.
+ * En su propio curso nunca se marca «reforzar» por un solo error o un toque equivocado.
  */
-export function verdict(answers: readonly boolean[]): PlacementStatus | null {
+export function verdict(answers: readonly boolean[], descending = false): PlacementStatus | null {
+  if (answers[0] === true) return "dominada";
+  // Bajando desde algo que ya falló hay evidencia en contra: un error basta (specs/034).
+  if (descending && answers[0] === false) return "reforzar";
   const right = answers.filter(Boolean).length;
   const wrong = answers.length - right;
   if (right >= 2) return "dominada";
@@ -132,7 +141,7 @@ export function computePlacement(
       passedThrough.add(id);
       continue;
     }
-    const status = verdict(answersBySkill.get(id) ?? []);
+    const status = verdict(answersBySkill.get(id) ?? [], true);
     if (status === null) return ask(id);
     settle(id, status);
     if (status === "reforzar") stack.push(...prereqsToProbe(id));

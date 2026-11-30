@@ -1,17 +1,31 @@
+import { Button } from "../components/ui/Button.js";
 import { useState, type FormEvent } from "react";
 import { useAuth } from "../context/useAuth.js";
 import { ApiError } from "../api/client.js";
 import { t, useLang } from "../lib/i18n.js";
 import type { Lang } from "../lib/i18n.js";
-import { playClick, playSelect, playWelcome, primeAudio } from "../lib/sound.js";
+import {
+  playClick,
+  playSelect,
+  playWelcome,
+  primeAudio,
+} from "../lib/sound.js";
 
-function errorMessage(err: unknown, mode: "login" | "register", lang: Lang): string {
+function errorMessage(
+  err: unknown,
+  mode: "login" | "register",
+  lang: Lang,
+): string {
   if (err instanceof ApiError) {
     const code = (err.body as { error?: string } | null)?.error;
-    if (code === "email_already_registered") return t(lang, "authErrEmailTaken");
-    if (code === "invalid_credentials") return t(lang, "authErrInvalidCredentials");
+    if (code === "email_already_registered")
+      return t(lang, "authErrEmailTaken");
+    if (code === "invalid_credentials")
+      return t(lang, "authErrInvalidCredentials");
     if (code === "invalid_payload") {
-      return mode === "register" ? t(lang, "authErrInvalidPayloadRegister") : t(lang, "authErrInvalidPayloadLogin");
+      return mode === "register"
+        ? t(lang, "authErrInvalidPayloadRegister")
+        : t(lang, "authErrInvalidPayloadLogin");
     }
   }
   return t(lang, "authErrGeneric");
@@ -48,34 +62,51 @@ export function AuthScreen() {
   }
 
   return (
-    <main className="screen">
+    <main className="screen auth-screen">
       {/* Marca Eureka: la ilustración ya trae el nombre; el <h1> queda para lectores de pantalla. */}
-      <img className="brand-hero" src="/brand/eureka-hero.jpg" alt="Eureka" />
-      <div className="choice-grid" role="group" aria-label={t(lang, "chooseLanguageLabel")}>
-        <button
+      <div className="auth-brand">
+        <span className="auth-eyebrow">Eureka Latam</span>
+        <p className="auth-motto">
+          {lang === "es"
+            ? "Aprender sin miedo, descubrir con alegría."
+            : "Learn without fear, discover with joy."}
+        </p>
+      </div>
+      <div
+        className="choice-grid language-segment"
+        role="group"
+        aria-label={t(lang, "chooseLanguageLabel")}
+      >
+        <Button
           type="button"
           className={`choice-card ${lang === "es" ? "selected" : ""}`}
+          aria-pressed={lang === "es"}
           onClick={() => {
             playSelect();
             setLang("es");
           }}
         >
-          <span className="emoji">🇪🇸</span>Español
-        </button>
-        <button
+          Español
+        </Button>
+        <Button
           type="button"
           className={`choice-card ${lang === "en" ? "selected" : ""}`}
+          aria-pressed={lang === "en"}
           onClick={() => {
             playSelect();
             setLang("en");
           }}
         >
-          <span className="emoji">🇬🇧</span>English
-        </button>
+          English
+        </Button>
       </div>
 
       <h1 className="visually-hidden">{t(lang, "authTitle")}</h1>
-      <h2>{mode === "login" ? t(lang, "authLoginTitle") : t(lang, "authRegisterTitle")}</h2>
+      <h2>
+        {mode === "login"
+          ? t(lang, "authLoginTitle")
+          : t(lang, "authRegisterTitle")}
+      </h2>
       <p className="hint-text">{t(lang, "authSubtitle")}</p>
 
       <form className="form" onSubmit={handleSubmit}>
@@ -96,13 +127,17 @@ export function AuthScreen() {
           <input
             id="password"
             type="password"
-            autoComplete={mode === "login" ? "current-password" : "new-password"}
+            autoComplete={
+              mode === "login" ? "current-password" : "new-password"
+            }
             required
             minLength={mode === "register" ? 8 : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          {mode === "register" && <span className="hint-text">{t(lang, "authPasswordHint")}</span>}
+          {mode === "register" && (
+            <span className="hint-text">{t(lang, "authPasswordHint")}</span>
+          )}
         </div>
 
         {error && (
@@ -111,12 +146,16 @@ export function AuthScreen() {
           </p>
         )}
 
-        <button className="btn-primary" type="submit" disabled={submitting}>
-          {submitting ? t(lang, "authSubmitting") : mode === "login" ? t(lang, "authLogin") : t(lang, "authRegister")}
-        </button>
+        <Button className="btn-primary" type="submit" disabled={submitting}>
+          {submitting
+            ? t(lang, "authSubmitting")
+            : mode === "login"
+              ? t(lang, "authLogin")
+              : t(lang, "authRegister")}
+        </Button>
       </form>
 
-      <button
+      <Button
         className="btn-secondary"
         type="button"
         onClick={() => {
@@ -125,8 +164,10 @@ export function AuthScreen() {
           setError(null);
         }}
       >
-        {mode === "login" ? t(lang, "authSwitchToRegister") : t(lang, "authSwitchToLogin")}
-      </button>
+        {mode === "login"
+          ? t(lang, "authSwitchToRegister")
+          : t(lang, "authSwitchToLogin")}
+      </Button>
     </main>
   );
 }

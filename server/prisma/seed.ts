@@ -3,6 +3,7 @@ import { prisma } from "../src/db/prisma.js";
 import { seedSkill } from "./seed/persist.js";
 import { buildBlocks } from "./seed/blocks.js";
 import { integrateImageBank } from "./integrar-banco-imagenes.js";
+import { applyPromoCodes } from "./seed/codigos/applyPromoCodes.js";
 
 // Catálogo fijo de patrones de error OBSERVABLES — nunca un diagnóstico.
 // Códigos y niveles inspirados en el modelo de matefriendly: nivel 1
@@ -45,6 +46,10 @@ async function main() {
   // Ilustraciones SVG por idioma y traducciones de alternativas (por id o,
   // en una BD recién sembrada, por contenido). Un caso sin correspondencia
   // única se informa y queda sin imagen — nunca con la de otro ejercicio.
+  // Códigos promocionales del plan Familia (specs/033).
+  const codes = await applyPromoCodes(prisma);
+  console.log(`Códigos promocionales: ${codes.created} nuevos, ${codes.updated} actualizados.`);
+
   const imageProblems = await integrateImageBank();
   if (imageProblems.length > 0) {
     console.warn(`Banco de imágenes: ${imageProblems.length} caso(s) sin vincular:\n${imageProblems.join("\n")}`);

@@ -47,3 +47,36 @@ describe("movimientos matemáticos por curso", () => {
     for (let i = 0; i < 20; i++) expect(randomMovement().grades).toBeUndefined();
   });
 });
+
+describe("pausas guiadas paso a paso (specs/039)", () => {
+  it("cada fase tiene su ícono y su indicación en español e inglés; duran hasta ~1 minuto", async () => {
+    const { BREATHING_EXERCISES } = await import("./pauses.js");
+    const guided = BREATHING_EXERCISES.filter((e) => e.stepIcons);
+    expect(guided.map((e) => e.key).sort()).toEqual(["abeja", "arbol-viento", "arcoiris", "gato-despierta", "mariposa", "semaforo"]);
+    for (const e of guided) {
+      expect(e.stepIcons, e.key).toHaveLength(e.phases.length);
+      expect(e.es.labels, e.key).toHaveLength(e.phases.length);
+      expect(e.en.labels, e.key).toHaveLength(e.phases.length);
+      const total = e.phases.reduce((a, b) => a + b, 0);
+      expect(total, e.key).toBeGreaterThanOrEqual(30);
+      expect(total, e.key).toBeLessThanOrEqual(65);
+    }
+  });
+});
+
+import { helpfulPauseKeys as _helpful, randomBreathing as _rb } from "./pauses.js";
+describe("pausas personalizadas", () => {
+  it("solo prefiere pausas medidas 2+ veces que subieron los aciertos", () => {
+    expect(
+      _helpful([
+        { key: "globo", measured: 3, lift: 0.3 },
+        { key: "abeja", measured: 1, lift: 0.9 },
+        { key: "estrella", measured: 4, lift: -0.1 },
+      ]),
+    ).toEqual(["globo"]);
+  });
+  it("con preferencia, la mayoría de las veces elige la pausa que le ayudó", () => {
+    expect(_rb([], () => 0.1, ["globo"]).key).toBe("globo");
+    expect(_rb([], () => 0.9, ["globo"]).key).not.toBe(undefined);
+  });
+});

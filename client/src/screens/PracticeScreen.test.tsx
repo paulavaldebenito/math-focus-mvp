@@ -21,12 +21,31 @@ const mocks = vi.hoisted(() => ({
   submitCheckIn: vi.fn(),
   getHomeSummary: vi.fn(),
   completeSession: vi.fn(),
+  getSessionScore: vi.fn(),
+  signSessionScore: vi.fn(),
 }));
 
 vi.mock("../api/endpoints.js", () => mocks);
 
 mocks.getHomeSummary.mockResolvedValue({ companion: "capi", totalStars: 0, starsToday: 0, streak: 0 });
 mocks.completeSession.mockResolvedValue({ id: "s1", starAwarded: true });
+const SCORE = { points: 1250, place: 1, inTable: true, newRecord: true, firstGame: false, canSign: true, name: null, pointsToTable: null };
+mocks.getSessionScore.mockResolvedValue({
+  ...SCORE,
+  table: [
+    { place: 1, points: 1250, name: null, mine: true },
+    { place: 2, points: 900, name: "SOFI", mine: false },
+  ],
+});
+mocks.signSessionScore.mockResolvedValue({
+  ...SCORE,
+  canSign: false,
+  name: "CAMPEONA",
+  table: [
+    { place: 1, points: 1250, name: "CAMPEONA", mine: true },
+    { place: 2, points: 900, name: "SOFI", mine: false },
+  ],
+});
 
 /** El check-in de caritas es lo primero de la sesión — se salta. */
 async function skipCheckIn(user: ReturnType<typeof userEvent.setup>, skipLabel = "Saltar") {
@@ -67,6 +86,25 @@ async function answerAndContinue(user: ReturnType<typeof userEvent.setup>, label
 }
 
 describe("PracticeScreen", () => {
+  it("el esquema que repite el enunciado no va con la pregunta: aparece al pedir pista (specs/036)", async () => {
+    const img = { es: "/exercise-images/x__part_whole.png", en: "/exercise-images/x__part_whole.png" };
+    mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
+    mocks.getNextExercise.mockResolvedValueOnce({
+      id: "exs",
+      prompt: "Hay 15 camisetas: 8 son rojas. ¿Cuántas son azules?",
+      procedureNote: "Resta las rojas del total.",
+      image: { kind: "part_whole", source: "banco_visual", src: img, alt: { es: "Esquema parte-todo", en: "Part-whole" }, size: { es: { width: 10, height: 6 }, en: { width: 10, height: 6 } } },
+      options: [{ id: "a", label: "7" }, { id: "b", label: "8" }],
+    });
+    render(<PracticeScreen childId="child-1" startingLevel={2} onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    await screen.findByText(/15 camisetas/);
+    expect(screen.queryByAltText("Esquema parte-todo")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Necesito una pista" }));
+    expect(await screen.findByAltText("Esquema parte-todo")).toBeInTheDocument();
+  });
+
   it("responde una pregunta, muestra feedback respetuoso y pasa a la siguiente", async () => {
     mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
     mocks.getNextExercise.mockResolvedValueOnce(ex1).mockResolvedValueOnce(ex2);
@@ -397,6 +435,18 @@ describe("PracticeScreen", () => {
     await screen.findByRole("heading", { name: "¡Práctica terminada!" });
     expect(screen.getByText("6/6")).toBeInTheDocument();
     expect(screen.getByText(/3 días seguidos/)).toBeInTheDocument();
+
+    // Premio de puntaje (specs/035): récord, tabla propia y firma del nombre de campeón.
+    expect(await screen.findByText("🏆 ¡Nuevo récord!")).toBeInTheDocument();
+    expect(mocks.getSessionScore).toHaveBeenCalledWith("s1");
+    expect(screen.getByText("SOFI")).toBeInTheDocument();
+    const input = screen.getByLabelText("Escribe tu nombre de campeón");
+    await user.type(input, "campeona");
+    expect(input).toHaveValue("CAMPEONA");
+    await user.click(screen.getByRole("button", { name: "Guardar en la tabla" }));
+    expect(mocks.signSessionScore).toHaveBeenCalledWith("s1", "CAMPEONA");
+    expect(await screen.findByText(/Quedó escrito, CAMPEONA/)).toBeInTheDocument();
+    expect(screen.queryByLabelText("Escribe tu nombre de campeón")).not.toBeInTheDocument();
   });
 
   it("si el error está clasificado, muestra un mensaje concreto de cómo mejorar en vez del genérico", async () => {
@@ -533,7 +583,7 @@ describe("PracticeScreen", () => {
     expect(screen.getByRole("button", { name: "Usó mal un dato del problema" })).toBeInTheDocument();
   });
 
-  it("diagnóstico correcto: confirma, revela la respuesta correcta y la estrategia", async () => {
+  it("detecta el error: guarda lo que piensa sin decir si acertó, y muestra la estrategia", async () => {
     mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
     mocks.getNextExercise.mockResolvedValueOnce(spotErrorExercise);
     mocks.submitSpotErrorAttempt.mockResolvedValue({
@@ -557,12 +607,13 @@ describe("PracticeScreen", () => {
       wrongOptionId: "opt-wrong-1",
       chosenCode: "E1_OP",
     });
-    expect(await screen.findByText("¡Exacto! Se confundió de operación.")).toBeInTheDocument();
+    expect(await screen.findByText("¡Gracias por contar lo que piensas! Guardamos tu idea: «Se confundió de operación».")).toBeInTheDocument();
+    expect(screen.queryByText(/Exacto|Buen intento/)).not.toBeInTheDocument();
     expect(screen.getByText("La respuesta correcta era: 4")).toBeInTheDocument();
     expect(screen.getByText(/Cuenta de 6 en 6/)).toBeInTheDocument();
   });
 
-  it("diagnóstico equivocado: corrige sin culpar, y también revela la respuesta correcta", async () => {
+  it("detecta el error: si eligió otra idea, tampoco se marca como incorrecta", async () => {
     mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
     mocks.getNextExercise.mockResolvedValueOnce(spotErrorExercise);
     mocks.submitSpotErrorAttempt.mockResolvedValue({
@@ -581,7 +632,9 @@ describe("PracticeScreen", () => {
 
     await user.click(screen.getByRole("button", { name: "Tuvo un error de cálculo" }));
 
-    expect(await screen.findByText("Buen intento, pero fue otra cosa. Se confundió de operación.")).toBeInTheDocument();
+    expect(await screen.findByText("¡Gracias por contar lo que piensas! Guardamos tu idea: «Tuvo un error de cálculo».")).toBeInTheDocument();
+    expect(screen.queryByText(/Buen intento|Exacto/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Tuvo un error de cálculo" })).not.toHaveClass("incorrect");
     expect(screen.getByText("La respuesta correcta era: 4")).toBeInTheDocument();
   });
 
@@ -601,6 +654,7 @@ describe("PracticeScreen", () => {
       kind: "movimiento",
       accepted: true,
       exerciseKey: expect.any(String),
+      durationMs: expect.any(Number),
     });
     expect(await screen.findByText("¡Ganaste una estrella por cuidarte! ⭐")).toBeInTheDocument();
     // La pregunta ya está debajo, sin bloquear el flujo por la celebración.
@@ -783,5 +837,44 @@ describe("PracticeScreen — ilustración SVG y alternativas bilingües", () => 
     expect(screen.getByRole("button", { name: /Paso 2/ })).toHaveClass("correct");
     expect(screen.getByText(/Lo correcto era/).parentElement).toHaveTextContent("2/4 + 1/4 = 3/4");
     expect(screen.getByText(/Aquí se equivocó tu amigo/)).toBeInTheDocument();
+  });
+});
+
+describe("PracticeScreen — escalera y ruleta del inicio", () => {
+  it("la escalera aparece debajo de las alternativas y la ruleta no es una opción de respuesta", async () => {
+    mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
+    mocks.getNextExercise.mockResolvedValueOnce(ex1);
+    render(<PracticeScreen childId="child-1" startingLevel={2} onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    await screen.findByText("¿Cuánto es 6 + 7?");
+
+    expect(screen.queryByRole("button", { name: /Ruleta/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Escalera/ }));
+    await screen.findByText(/0\/6/);
+    const form = document.querySelector(".practice-answer .form");
+    const climb = document.querySelector(".practice-answer > .climb");
+    expect(climb).not.toBeNull();
+    expect(form?.nextElementSibling).toBe(climb);
+    expect(document.querySelector(".practice-header .climb")).toBeNull();
+  });
+
+  it("la historia elegida en el inicio se pide al servidor y se mantiene en la siguiente pregunta", async () => {
+    mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
+    mocks.getNextExercise
+      .mockResolvedValueOnce({ ...ex1, theme: "dinosaurios" })
+      .mockResolvedValueOnce({ ...ex2, theme: "dinosaurios" });
+    mocks.submitAttempt.mockResolvedValue({ isCorrect: true, action: { type: "NO_CHANGE", ruleCode: "NO_RULE_TRIGGERED", reason: "x" }, level: 2 });
+
+    render(<PracticeScreen childId="child-1" startingLevel={2} storyTheme="dinosaurios" onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    await screen.findByText("¿Cuánto es 6 + 7?");
+    expect(mocks.getNextExercise).toHaveBeenCalledWith("child-1", "s1", "dinosaurios");
+
+    await user.click(screen.getByRole("button", { name: "13" }));
+    await user.click(await screen.findByRole("button", { name: "Continuar" }));
+    await screen.findByText("¿Cuánto es 8 + 5?");
+    expect(mocks.getNextExercise).toHaveBeenLastCalledWith("child-1", "s1", "dinosaurios");
   });
 });

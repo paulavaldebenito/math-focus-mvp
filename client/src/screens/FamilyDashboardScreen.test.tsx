@@ -3,7 +3,16 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FamilyDashboardScreen } from "./FamilyDashboardScreen.js";
 
-const mocks = vi.hoisted(() => ({ getProgress: vi.fn(), playHomeGame: vi.fn(), childEnrollment: vi.fn().mockResolvedValue(null) }));
+const mocks = vi.hoisted(() => ({
+  getProgress: vi.fn(),
+  playHomeGame: vi.fn(),
+  childEnrollment: vi.fn().mockResolvedValue(null),
+  // Avisos por correo (specs/031): sin preferencias, el panel no se muestra.
+  getNotificationPrefs: vi.fn().mockRejectedValue(new Error("sin avisos")),
+  updateNotificationPrefs: vi.fn(),
+  // Plan Familia (specs/033): sin estado de cobro, el panel de plan no se muestra.
+  getBilling: vi.fn().mockRejectedValue(new Error("sin cobro")),
+}));
 vi.mock("../api/endpoints.js", () => mocks);
 
 describe("FamilyDashboardScreen", () => {
@@ -302,8 +311,12 @@ describe("FamilyDashboardScreen", () => {
 
     it("en el plan gratis muestra aprendizaje, «Con los demás» (una señal de acoso no va detrás de un pago) y el Plan Familia, sin emociones", async () => {
       mocks.getProgress.mockResolvedValue(progress("gratis"));
+      mocks.getBilling.mockResolvedValueOnce({ plan: "gratis", subscription: null, prices: { mensual: 10000, anual: 96000 }, provider: "simulado" });
       render(<FamilyDashboardScreen childId="c1" onBack={vi.fn()} />);
-      expect(await screen.findByRole("heading", { name: "⭐ Plan Familia" })).toBeInTheDocument();
+      await screen.findByRole("radio", { name: /Mensual/ });
+      expect(screen.getByRole("heading", { name: "⭐ Plan Familia" })).toBeInTheDocument();
+      // Con sus precios (specs/033).
+      expect(screen.getByText("$10.000")).toBeInTheDocument();
       expect(screen.getByText("📚 Aprendizaje")).toBeInTheDocument();
       expect(screen.queryByText("💛 Cómo se siente")).not.toBeInTheDocument();
       expect(screen.getByRole("heading", { level: 2, name: "🤝 Con los demás" })).toBeInTheDocument();

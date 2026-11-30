@@ -1,20 +1,42 @@
+import { AnswerOption } from "../components/AnswerOption.js";
+import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
+import { helpfulPauseKeys } from "../lib/pauses.js";
 import * as endpoints from "../api/endpoints.js";
 import type { CheckInInput } from "../api/endpoints.js";
-import type { AttemptResult, NextExercisePublic } from "../api/types.js";
-import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
+import type { AttemptResult, HomeSummary, NextExercisePublic } from "../api/types.js";
+import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
+import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
+import { ExerciseImage } from "../components/ExerciseImage.js";
+import { isSchemaImage } from "../lib/schemaImages.js";
 import { BreathingPause } from "../components/BreathingPause.js";
+import { ChampionBoard } from "../components/ChampionBoard.js";
 import { MovementPause } from "../components/MovementPause.js";
 import { MoodCheckIn } from "../components/MoodCheckIn.js";
-import { BrickCompanionAvatar, type CompanionMood } from "../components/BrickCompanionAvatar.js";
+import {
+  BrickCompanionAvatar,
+  type CompanionMood,
+} from "../components/BrickCompanionAvatar.js";
 import { Confetti } from "../components/Confetti.js";
 import { MascotMoment } from "../components/MascotMoment.js";
 import { SessionReflection } from "../components/SessionReflection.js";
+import { SessionRewards } from "../components/SessionRewards.js";
 import { SocialCheckIn } from "../components/SocialCheckIn.js";
 import { WorkedSolution } from "../components/WorkedSolution.js";
+import { BalloonAnswer } from "../components/games/BalloonAnswer.js";
+import { MazeAnswer } from "../components/games/MazeAnswer.js";
+import { ClimbProgress } from "../components/games/ClimbProgress.js";
+import { fitsGame } from "../lib/answerMode.js";
+import { isFractions3D } from "../api/types.js";
+import { exerciseSceneFor, sceneFor } from "../lib/gameScenes.js";
+import { exerciseEmoji } from "../lib/exerciseEmoji.js";
 import type { ReflectionQuestion } from "../api/types.js";
 import { wrongFeedbackText } from "../lib/feedback.js";
-import { companionByKey, companionName, type Companion } from "../lib/companions.js";
+import {
+  companionByKey,
+  companionName,
+  type Companion,
+} from "../lib/companions.js";
 import { interestByKey } from "../lib/interests.js";
 import { cancelSpeech, speak, speechSupported } from "../lib/speech.js";
 import {
@@ -55,6 +77,8 @@ interface Props {
   skillNameEn?: string | null;
   /** Curso del niño (1-6): las pausas de movimiento repasan contenidos de su nivel. */
   grade?: number;
+  /** Historia elegida en la ruleta del inicio; "neutro" representa «Sorpresa». */
+  storyTheme?: string | null;
   onSessionComplete: () => void;
 }
 
@@ -72,17 +96,50 @@ type Phase =
   | "done"
   | "error";
 
-
 /**
  * Feedback de una ronda "detecta el error": a diferencia de wrongFeedbackText
  * (que le habla al niño sobre SU error), acá se confirma o corrige su
  * diagnóstico sobre una respuesta ajena — siempre en base a `correctCode`,
  * revelado recién en la respuesta del servidor (nunca antes de diagnosticar).
  */
-function spotErrorFeedbackText(lang: Lang, isCorrect: boolean, correctCode: string): string {
-  const chip = DIAGNOSIS_CHIPS[lang][correctCode] ?? correctCode;
-  const prefix = t(lang, isCorrect ? "spotErrorCorrectPrefix" : "spotErrorWrongPrefix");
-  return `${prefix} ${chip}.`;
+function spotErrorFeedbackText(lang: Lang, chosenCode: string): string {
+  // Nunca dice si acertó: solo le devuelve lo que pensó y le agradece.
+  const chip = DIAGNOSIS_CHIPS[lang][chosenCode] ?? chosenCode;
+  return `${t(lang, "spotErrorThanks")} «${chip}».`;
+}
+
+/** Formas de responder que el niño puede elegir (specs/027). "botones" = Normal. */
+const ANSWER_MODES = [
+  "botones",
+  "globos",
+  "escalera",
+  "laberinto",
+] as const;
+type AnswerMode = (typeof ANSWER_MODES)[number];
+const MODE_LABEL: Record<
+  AnswerMode,
+  | "answerModeNormal"
+  | "answerModeBalloons"
+  | "answerModeClimb"
+  | "answerModeMaze"
+> = {
+  botones: "answerModeNormal",
+  globos: "answerModeBalloons",
+  escalera: "answerModeClimb",
+  laberinto: "answerModeMaze",
+};
+const CLIMB_THINK_MS = 900;
+
+/**
+ * Colores del escenario de la historia (specs/027), como variables CSS para `.game-scene`. Si la ruleta
+ * cayó en «Sorpresa» (historia neutra), se pasa sin intereses para usar el escenario neutro.
+ */
+function sceneStyle(theme: string | null): React.CSSProperties {
+  const scene = exerciseSceneFor(theme);
+  return {
+    "--scene-sky-top": scene.sky[0],
+    "--scene-sky-bottom": scene.sky[1],
+  } as React.CSSProperties;
 }
 
 export function PracticeScreen({
@@ -92,6 +149,7 @@ export function PracticeScreen({
   skillName,
   skillNameEn,
   grade,
+  storyTheme,
   onSessionComplete,
 }: Props) {
   const { lang } = useLang();
@@ -101,17 +159,31 @@ export function PracticeScreen({
   // Ejercicios de pausa (respiración o movimiento) ya hechos en esta sesión:
   // la siguiente pausa elige otro, nunca repite el mismo.
   const [usedPauseKeys, setUsedPauseKeys] = useState<string[]>([]);
+  // Pausas que a este niño le ayudaron a acertar más (pause-insights): se ofrecen más seguido.
+  const [preferredPauses, setPreferredPauses] = useState<string[]>([]);
+  // Cuándo empezó la pausa en curso, para guardar cuánto duró.
+  const pauseStartedAt = useRef<number | null>(null);
   const checkInDueRef = useRef(false);
   // Pregunta lúdica del cierre que tocó en esta sesión (rota entre sesiones).
-  const [reflectionQuestion, setReflectionQuestion] = useState<ReflectionQuestion>("weather");
+  const [reflectionQuestion, setReflectionQuestion] =
+    useState<ReflectionQuestion>("weather");
   const [exercise, setExercise] = useState<NextExercisePublic | null>(null);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [result, setResult] = useState<AttemptResult | null>(null);
+  // Cómo cambió su práctica con esta respuesta (motor adaptativo, specs/026): se le cuenta al niño
+  // con cariño, sin números de rendimiento.
+  const [levelMove, setLevelMove] = useState<"up" | "down" | "review" | null>(
+    null,
+  );
   const [hintsUsed, setHintsUsed] = useState(0);
   const [showHint, setShowHint] = useState(false);
   const [answeredCount, setAnsweredCount] = useState(0);
   const [level, setLevel] = useState(startingLevel);
   const [starsThisSession, setStarsThisSession] = useState(0);
+  const [scoreReady, setScoreReady] = useState(false);
+  // Resumen confirmado después del cierre: permite celebrar solo los hitos nuevos.
+  const [completedSummary, setCompletedSummary] = useState<HomeSummary | null>(null);
+  const startingSummaryRef = useRef<HomeSummary | null>(null);
   // Para el reporte de fin de sesión (pulido "estilo Duolingo"): cuántas de
   // las QUESTIONS_PER_SESSION fueron correctas, y la racha de días que ya
   // traía el niño al empezar (se lee una sola vez, no cambia durante la
@@ -129,7 +201,9 @@ export function PracticeScreen({
   const [childInterests, setChildInterests] = useState<string[]>([]);
   // Por qué se está ofreciendo la pausa actual: decide el texto mostrado en
   // la fase "pause-offer" (nunca crea fases nuevas, solo cambia el copy).
-  const [pauseFlavor, setPauseFlavor] = useState<"fatigue" | "checkpoint">("fatigue");
+  const [pauseFlavor, setPauseFlavor] = useState<"fatigue" | "checkpoint">(
+    "fatigue",
+  );
   // Aciertos seguidos EN ESTA SESIÓN — puramente presentacional (combo/racha
   // visible al niño). Nunca se persiste ni influye en el motor adaptativo:
   // esa sigue siendo la única fuente de verdad para nivel y pausas.
@@ -141,9 +215,38 @@ export function PracticeScreen({
   // null = no se muestra; el texto cambia según cuál de los dos motivos fue.
   // Puramente visual: se cierra sola (ver MascotMoment) y nunca cambia nivel
   // ni estrellas por sí mismo — la estrella ya se otorgó antes de mostrarlo.
-  const [mascotMoment, setMascotMoment] = useState<"streak" | "pause" | null>(null);
+  const [mascotMoment, setMascotMoment] = useState<"streak" | "pause" | null>(
+    null,
+  );
   const [feedbackVariant, setFeedbackVariant] = useState("");
   const questionShownAt = useRef<number>(Date.now());
+  // Cómo prefiere responder. Se recuerda en este navegador por niño; la práctica funciona igual sin guardarlo.
+  const answerModeKey = `eureka.answerMode.${childId}`;
+  const [answerMode, setAnswerMode] = useState<AnswerMode>(() => {
+    try {
+      const saved = localStorage.getItem(answerModeKey);
+      return (ANSWER_MODES as readonly string[]).includes(saved ?? "")
+        ? (saved as AnswerMode)
+        : "botones";
+    } catch {
+      return "botones";
+    }
+  });
+  // Cómo se está respondiendo la pregunta en pantalla (si no cabe en un globo, se ve con botones):
+  // es lo que se guarda en el intento.
+  const shownModeRef = useRef<AnswerMode>("botones");
+  // Escalera: comodín «Mitad» (una vez por práctica), alternativas ocultas y la elegida en suspenso.
+  const [fiftyUsed, setFiftyUsed] = useState(false);
+  const [hiddenOptionIds, setHiddenOptionIds] = useState<string[]>([]);
+  const [thinkingId, setThinkingId] = useState<string | null>(null);
+  // Escalera: un resultado por pregunta respondida (la mascota sube con cada respuesta; los aciertos
+  // ganan estrella en su escalón). La cima es terminar la práctica, nunca acertar todo.
+  const [climbResults, setClimbResults] = useState<boolean[]>([]);
+  // Guardias síncronas contra el doble toque y el doble envío (el estado cambia recién al renderizar).
+  const tapLockRef = useRef(false);
+  const answeringRef = useRef(false);
+  // La historia llegó desde la ruleta del inicio: se mantiene el escenario durante toda la sesión.
+  const spunRef = useRef(false);
   const sessionStarted = useRef(false);
   const sessionCompleted = useRef(false);
   // Guarda cómo reintentar la última acción que falló, para que la pantalla
@@ -155,6 +258,7 @@ export function PracticeScreen({
     endpoints
       .getHomeSummary(childId)
       .then((summary) => {
+        startingSummaryRef.current = summary;
         setCompanion(companionByKey(summary.companion));
         setMascotName(summary.mascotName);
         setChildInterests(summary.interests ?? []);
@@ -167,15 +271,27 @@ export function PracticeScreen({
 
     endpoints
       .startSession(childId, mathSkillId)
-      .then(({ sessionId: id, currentLevel, checkInDue, reflectionQuestion: rq }) => {
-        setSessionId(id);
-        if (rq) setReflectionQuestion(rq);
-        // Las preguntas de ánimo van solo en la primera práctica del día.
-        checkInDueRef.current = checkInDue === true;
-        setLevel(currentLevel);
-        return endpoints.getNextExercise(childId, id);
-      })
+      .then(
+        ({
+          sessionId: id,
+          currentLevel,
+          checkInDue,
+          reflectionQuestion: rq,
+        }) => {
+          setSessionId(id);
+          if (rq) setReflectionQuestion(rq);
+          // Las preguntas de ánimo van solo en la primera práctica del día.
+          checkInDueRef.current = checkInDue === true;
+          setLevel(currentLevel);
+          return endpoints.getNextExercise(
+            childId,
+            id,
+            storyTheme === null ? "neutro" : storyTheme,
+          );
+        },
+      )
       .then((ex) => {
+        spunRef.current = storyTheme !== undefined;
         setExercise(ex);
         setPhase(checkInDueRef.current ? "check-in" : "pre-pause-offer");
         questionShownAt.current = Date.now();
@@ -210,26 +326,62 @@ export function PracticeScreen({
     sessionCompleted.current = true;
     setStarsThisSession((s) => s + 1);
     playComplete();
-    void endpoints.completeSession(sessionId).catch(() => {
-      // El cierre de sesión nunca bloquea la vuelta al inicio, aunque falle.
-    });
+    void endpoints
+      .completeSession(sessionId)
+      // El puntaje y los hitos se consultan recién con la práctica cerrada en el servidor.
+      .then(async () => {
+        setScoreReady(true);
+        try {
+          setCompletedSummary(await endpoints.getHomeSummary(childId));
+        } catch {
+          // La celebración adicional es informativa: el cierre y el puntaje siguen disponibles.
+        }
+      })
+      .catch(() => {
+        // El cierre de sesión nunca bloquea la vuelta al inicio, aunque falle.
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, sessionId]);
 
+  function showExercise(ex: NextExercisePublic, fromWheel: boolean) {
+    spunRef.current = fromWheel;
+    tapLockRef.current = false;
+    answeringRef.current = false;
+    setHiddenOptionIds([]);
+    setThinkingId(null);
+    setExercise(ex);
+    setSelectedOptionId(null);
+    setHintsUsed(0);
+    setShowHint(false);
+    setMood("idle");
+    setMascotMoment(null);
+    setPhase("question");
+    // El tiempo de respuesta empieza recién aquí, nunca durante el giro.
+    questionShownAt.current = Date.now();
+  }
+
   async function loadNextExercise(currentSessionId: string) {
     try {
-      const ex = await endpoints.getNextExercise(childId, currentSessionId);
-      setExercise(ex);
-      setSelectedOptionId(null);
-      setHintsUsed(0);
-      setShowHint(false);
-      setMood("idle");
-      setMascotMoment(null);
-      setPhase("question");
-      questionShownAt.current = Date.now();
+      showExercise(
+        await endpoints.getNextExercise(
+          childId,
+          currentSessionId,
+          storyTheme === null ? "neutro" : storyTheme,
+        ),
+        storyTheme !== undefined,
+      );
     } catch {
       retryActionRef.current = () => void loadNextExercise(currentSessionId);
       setPhase("error");
+    }
+  }
+
+  function chooseAnswerMode(mode: AnswerMode) {
+    setAnswerMode(mode);
+    try {
+      localStorage.setItem(answerModeKey, mode);
+    } catch {
+      // Sin almacenamiento (ventana privada): la elección vale solo para esta práctica.
     }
   }
 
@@ -258,11 +410,16 @@ export function PracticeScreen({
     setCorrectThisSession((c) => c + 1);
   }
 
-  async function handleAnswer(optionId: string) {
+  // `tappedAt`: en la escalera la respuesta se revela después de un breve suspenso, pero el tiempo de
+  // respuesta es el del toque (specs/027).
+  async function handleAnswer(optionId: string, tappedAt?: number) {
     if (!exercise || exercise.mode === "spot_error" || !sessionId) return;
+    if (answeringRef.current) return;
+    answeringRef.current = true;
+    const tapTime = tappedAt ?? Date.now();
     setSelectedOptionId(optionId);
     setMascotMoment(null);
-    const responseTimeMs = Date.now() - questionShownAt.current;
+    const responseTimeMs = tapTime - questionShownAt.current;
 
     try {
       const res = await endpoints.submitAttempt(sessionId, {
@@ -270,17 +427,29 @@ export function PracticeScreen({
         selectedOptionId: optionId,
         responseTimeMs,
         hintsUsed,
+        answerMode: shownModeRef.current,
       });
       setResult(res);
       if (res.action.type === "RAISE_LEVEL") playLevelUp();
+      setLevelMove(
+        res.level > level
+          ? "up"
+          : res.level < level
+            ? "down"
+            : res.action.type === "LOWER_LEVEL" && (res.reviewAdded ?? 0) > 0
+              ? "review"
+              : null,
+      );
       setLevel(res.level);
+      setThinkingId(null);
+      setClimbResults((r) => [...r, res.isCorrect]);
       setPhase("feedback");
       if (res.isCorrect) {
         const variants = FEEDBACK_CORRECT_VARIANTS[lang];
         setFeedbackVariant(
           res.feedback
             ? localize(lang, res.feedback, res.feedbackEn)
-            : variants[Math.floor(Math.random() * variants.length)]!,
+            : (variants[Math.floor(Math.random() * variants.length)] ?? variants[0] ?? ""),
         );
         applyCorrectEffects(res);
       } else {
@@ -290,13 +459,17 @@ export function PracticeScreen({
         setMood("encourage");
       }
     } catch {
-      retryActionRef.current = () => void handleAnswer(optionId);
+      answeringRef.current = false;
+      // El reintento usa el mismo momento del toque: el tiempo no suma la pantalla de error.
+      retryActionRef.current = () => void handleAnswer(optionId, tapTime);
       setPhase("error");
     }
   }
 
   async function handleSpotErrorAnswer(chosenCode: string) {
     if (!exercise || exercise.mode !== "spot_error" || !sessionId) return;
+    if (answeringRef.current) return;
+    answeringRef.current = true;
     setSelectedOptionId(chosenCode);
     setMascotMoment(null);
 
@@ -307,17 +480,16 @@ export function PracticeScreen({
         chosenCode,
       });
       setResult(res);
+      setLevelMove(null);
       setLevel(res.level);
       setPhase("feedback");
-      setFeedbackVariant(spotErrorFeedbackText(lang, res.isCorrect, res.correctCode!));
-      if (res.isCorrect) {
-        applyCorrectEffects(res);
-      } else {
-        setStreak(0);
-        playRetry();
-        setMood("encourage");
-      }
+      setFeedbackVariant(spotErrorFeedbackText(lang, chosenCode));
+      // Ronda de reflexión: no se califica, no corta la racha y siempre suma
+      // su estrella por pensar (el servidor la otorga igual).
+      setStarsThisSession((n) => n + 1);
+      setMood("happy");
     } catch {
+      answeringRef.current = false;
       retryActionRef.current = () => void handleSpotErrorAnswer(chosenCode);
       setPhase("error");
     }
@@ -325,16 +497,25 @@ export function PracticeScreen({
 
   async function handleFindStepAnswer(line: number) {
     if (!exercise || exercise.mode !== "find_step" || !sessionId) return;
+    if (answeringRef.current) return;
+    answeringRef.current = true;
     setSelectedOptionId(String(line));
     setMascotMoment(null);
     try {
-      const res = await endpoints.submitFindStepAttempt(sessionId, { exerciseId: exercise.id, wrongOptionId: exercise.wrongOptionId, chosenLine: line });
+      const res = await endpoints.submitFindStepAttempt(sessionId, {
+        exerciseId: exercise.id,
+        wrongOptionId: exercise.wrongOptionId,
+        chosenLine: line,
+      });
       setResult(res);
+      setLevelMove(null);
       setLevel(res.level);
       setPhase("feedback");
       // Sin el feedback de la alternativa: está escrito para quien la eligió
       // ("revisa qué operación hiciste") y aquí el error es del amigo.
-      setFeedbackVariant(t(lang, res.isCorrect ? "findStepCorrect" : "findStepWrong"));
+      setFeedbackVariant(
+        t(lang, res.isCorrect ? "findStepCorrect" : "findStepWrong"),
+      );
       if (res.isCorrect) {
         applyCorrectEffects(res);
       } else {
@@ -343,6 +524,7 @@ export function PracticeScreen({
         setMood("encourage");
       }
     } catch {
+      answeringRef.current = false;
       retryActionRef.current = () => void handleFindStepAnswer(line);
       setPhase("error");
     }
@@ -378,11 +560,45 @@ export function PracticeScreen({
     await loadNextExercise(sessionId);
   }
 
-  async function recordPauseEvent(kind: "respiracion" | "movimiento", accepted: boolean, exerciseKey?: string) {
-    if (exerciseKey) setUsedPauseKeys((keys) => (keys.includes(exerciseKey) ? keys : [...keys, exerciseKey]));
+  useEffect(() => {
+    let alive = true;
+    // La personalización nunca bloquea: si falla (o el servidor aún no la tiene), se elige al azar como antes.
+    Promise.resolve()
+      .then(() => endpoints.getPauseInsights?.(childId))
+      .then((r) => {
+        if (alive && r?.items) setPreferredPauses(helpfulPauseKeys(r.items));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [childId]);
+
+  useEffect(() => {
+    if (phase === "pre-pause-breathing" || phase === "pre-pause-movement" || phase === "pause-breathing" || phase === "pause-movement")
+      pauseStartedAt.current = Date.now();
+  }, [phase]);
+
+  async function recordPauseEvent(
+    kind: "respiracion" | "movimiento",
+    accepted: boolean,
+    exerciseKey?: string,
+  ) {
+    if (exerciseKey)
+      setUsedPauseKeys((keys) =>
+        keys.includes(exerciseKey) ? keys : [...keys, exerciseKey],
+      );
     if (!sessionId) return;
     try {
-      await endpoints.submitPauseEvent(sessionId, { kind, accepted, ...(exerciseKey && { exerciseKey }) });
+      const durationMs =
+        accepted && pauseStartedAt.current ? Math.max(1, Date.now() - pauseStartedAt.current) : undefined;
+      pauseStartedAt.current = null;
+      await endpoints.submitPauseEvent(sessionId, {
+        kind,
+        accepted,
+        ...(exerciseKey && { exerciseKey }),
+        ...(durationMs && { durationMs }),
+      });
       if (accepted) {
         setStarsThisSession((s) => s + 1);
         playStar();
@@ -397,7 +613,10 @@ export function PracticeScreen({
     await proceedToNextOrDone(answeredCount);
   }
 
-  async function handlePauseDone(kind: "respiracion" | "movimiento", exerciseKey: string) {
+  async function handlePauseDone(
+    kind: "respiracion" | "movimiento",
+    exerciseKey: string,
+  ) {
     await recordPauseEvent(kind, true, exerciseKey);
     await proceedToNextOrDone(answeredCount);
     // Se marca DESPUÉS de avanzar (nunca antes): loadNextExercise limpia
@@ -406,10 +625,15 @@ export function PracticeScreen({
     setMascotMoment("pause");
   }
 
-  async function handleSkipPrePause() {
-    await recordPauseEvent("respiracion", false);
+  // La historia ya se eligió en el inicio; aquí el niño comienza directamente la primera pregunta.
+  function startFirstQuestion() {
     setPhase("question");
     questionShownAt.current = Date.now();
+  }
+
+  async function handleSkipPrePause() {
+    await recordPauseEvent("respiracion", false);
+    startFirstQuestion();
   }
 
   async function handleCheckInDone(answer: CheckInInput | null) {
@@ -425,10 +649,12 @@ export function PracticeScreen({
     setPhase("pre-pause-offer");
   }
 
-  async function handlePrePauseDone(kind: "respiracion" | "movimiento", exerciseKey: string) {
+  async function handlePrePauseDone(
+    kind: "respiracion" | "movimiento",
+    exerciseKey: string,
+  ) {
     await recordPauseEvent(kind, true, exerciseKey);
-    setPhase("question");
-    questionShownAt.current = Date.now();
+    startFirstQuestion();
     setMascotMoment("pause");
   }
 
@@ -446,7 +672,7 @@ export function PracticeScreen({
         <p className="error-text" role="alert">
           {t(lang, "genericError")}
         </p>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -455,7 +681,7 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "retryButton")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -464,7 +690,10 @@ export function PracticeScreen({
     return (
       <main className="screen">
         <BrickCompanionAvatar companion={companion} />
-        <MoodCheckIn lang={lang} onDone={(answer) => void handleCheckInDone(answer)} />
+        <MoodCheckIn
+          lang={lang}
+          onDone={(answer) => void handleCheckInDone(answer)}
+        />
       </main>
     );
   }
@@ -477,7 +706,7 @@ export function PracticeScreen({
           <h1>{t(lang, "prePauseTitle")}</h1>
           <p>{t(lang, "prePauseQuestion")}</p>
         </div>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -486,8 +715,8 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseAccept")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -496,8 +725,8 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseMovementOption")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -506,7 +735,7 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "prePauseSkip")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -514,7 +743,13 @@ export function PracticeScreen({
   if (phase === "pre-pause-breathing") {
     return (
       <main className="screen">
-        <BreathingPause lang={lang} companion={companion} exclude={usedPauseKeys} onDone={(key) => void handlePrePauseDone("respiracion", key)} />
+        <BreathingPause
+          lang={lang}
+          companion={companion}
+          exclude={usedPauseKeys}
+          prefer={preferredPauses}
+          onDone={(key) => void handlePrePauseDone("respiracion", key)}
+        />
       </main>
     );
   }
@@ -522,7 +757,14 @@ export function PracticeScreen({
   if (phase === "pre-pause-movement") {
     return (
       <main className="screen">
-        <MovementPause lang={lang} companion={companion} grade={grade} exclude={usedPauseKeys} onDone={(key) => void handlePrePauseDone("movimiento", key)} />
+        <MovementPause
+          lang={lang}
+          companion={companion}
+          grade={grade}
+          exclude={usedPauseKeys}
+          prefer={preferredPauses}
+          onDone={(key) => void handlePrePauseDone("movimiento", key)}
+        />
       </main>
     );
   }
@@ -535,13 +777,21 @@ export function PracticeScreen({
     const isCheckpoint = pauseFlavor === "checkpoint";
     return (
       <main className="screen">
-        <BrickCompanionAvatar companion={companion} mood={isCheckpoint ? "happy" : "idle"} size={isCheckpoint ? "lg" : "sm"} />
+        <BrickCompanionAvatar
+          companion={companion}
+          mood={isCheckpoint ? "happy" : "idle"}
+          size={isCheckpoint ? "lg" : "sm"}
+        />
         <div className="pause-card">
           <h1>{t(lang, isCheckpoint ? "checkpointTitle" : "pauseTitle")}</h1>
-          <p>{t(lang, isCheckpoint ? "checkpointQuestion" : "pauseQuestion")}</p>
-          {isCheckpoint && <p className="mascot-cheer">{t(lang, "checkpointMascotCheer")}</p>}
+          <p>
+            {t(lang, isCheckpoint ? "checkpointQuestion" : "pauseQuestion")}
+          </p>
+          {isCheckpoint && (
+            <p className="mascot-cheer">{t(lang, "checkpointMascotCheer")}</p>
+          )}
         </div>
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -550,8 +800,8 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseAccept")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -560,8 +810,8 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseMovementOption")}
-        </button>
-        <button
+        </Button>
+        <Button
           className="btn-secondary"
           type="button"
           onClick={() => {
@@ -570,7 +820,7 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "pauseDecline")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -578,7 +828,13 @@ export function PracticeScreen({
   if (phase === "pause-breathing") {
     return (
       <main className="screen">
-        <BreathingPause lang={lang} companion={companion} exclude={usedPauseKeys} onDone={(key) => void handlePauseDone("respiracion", key)} />
+        <BreathingPause
+          lang={lang}
+          companion={companion}
+          exclude={usedPauseKeys}
+          prefer={preferredPauses}
+          onDone={(key) => void handlePauseDone("respiracion", key)}
+        />
       </main>
     );
   }
@@ -586,7 +842,14 @@ export function PracticeScreen({
   if (phase === "pause-movement") {
     return (
       <main className="screen">
-        <MovementPause lang={lang} companion={companion} grade={grade} exclude={usedPauseKeys} onDone={(key) => void handlePauseDone("movimiento", key)} />
+        <MovementPause
+          lang={lang}
+          companion={companion}
+          grade={grade}
+          exclude={usedPauseKeys}
+          prefer={preferredPauses}
+          onDone={(key) => void handlePauseDone("movimiento", key)}
+        />
       </main>
     );
   }
@@ -598,6 +861,15 @@ export function PracticeScreen({
         <BrickCompanionAvatar companion={companion} mood="happy" />
         <h1>{t(lang, "sessionDoneTitle")}</h1>
         <p>{t(lang, "sessionDoneBody")}</p>
+        {answerMode === "escalera" && climbResults.length > 0 && (
+          <ClimbProgress
+            steps={QUESTIONS_PER_SESSION}
+            results={climbResults}
+            scene={sceneFor(null, childInterests)}
+            walkerEmoji={companion.emoji}
+            lang={lang}
+          />
+        )}
         <div className="stat-row">
           <div className="stat">
             <span className="value">★ {starsThisSession}</span>
@@ -610,24 +882,40 @@ export function PracticeScreen({
             <span className="label">{t(lang, "sessionCorrectCount")}</span>
           </div>
         </div>
+        {completedSummary && (
+          <SessionRewards
+            lang={lang}
+            summary={completedSummary}
+            startingSummary={startingSummaryRef.current}
+            companion={companion}
+            mascotName={mascotName}
+          />
+        )}
+        {scoreReady && sessionId && <ChampionBoard sessionId={sessionId} lang={lang} />}
         {dayStreak > 0 && (
           <span className="streak-pill">
-            🔥 {dayStreak} {t(lang, dayStreak === 1 ? "streakDay" : "streakDays")}
+            🔥 {dayStreak}{" "}
+            {t(lang, dayStreak === 1 ? "streakDay" : "streakDays")}
           </span>
         )}
         <p className="hint-text">
-          {t(lang, "sessionDoneHabitatPrefix")} {companionName(companion, lang, mascotName)}.
+          {t(lang, "sessionDoneHabitatPrefix")}{" "}
+          {companionName(companion, lang, mascotName)}.
         </p>
         {sessionId && (
           <SessionReflection
             lang={lang}
             question={reflectionQuestion}
-            onSubmit={(input) => endpoints.submitReflection(sessionId, input).finally(() => setReflectionDone(true))}
+            onSubmit={(input) =>
+              endpoints
+                .submitReflection(sessionId, input)
+                .finally(() => setReflectionDone(true))
+            }
           />
         )}
         {/* Pregunta social de la semana (specs/018): después de la reflexión, una vez por semana y solo con consentimiento. */}
         {reflectionDone && <SocialCheckIn childId={childId} lang={lang} />}
-        <button
+        <Button
           className="btn-primary"
           type="button"
           onClick={() => {
@@ -636,7 +924,7 @@ export function PracticeScreen({
           }}
         >
           {t(lang, "backHome")}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -649,80 +937,201 @@ export function PracticeScreen({
   // todo cae a su apariencia neutra de siempre.
   const interest = interestByKey(childInterests[0]);
   const accentStyle = interest
-    ? ({ "--interest-color": interest.color, "--interest-accent": interest.color } as React.CSSProperties)
+    ? ({
+        "--interest-color": interest.color,
+        "--interest-accent": interest.color,
+      } as React.CSSProperties)
     : undefined;
 
+  // Cómo se ve esta pregunta: el juego elegido si la pregunta cabe en él; si no, botones (sin aviso).
+  // Las rondas «detecta el error» y «¿en qué paso?» tienen su propia mecánica.
+  const solving = exercise.mode === undefined || exercise.mode === "solve";
+  const gameView: AnswerMode =
+    !solving
+      ? "botones"
+      : answerMode === "escalera"
+        ? isFractions3D(exercise.visual)
+          ? "botones"
+          : "escalera"
+        : (answerMode === "globos" || answerMode === "laberinto") &&
+            fitsGame(exercise, lang, answerMode)
+          ? answerMode
+          : "botones";
+  const answered = thinkingId !== null || selectedOptionId !== null;
+  shownModeRef.current = gameView;
+  const scene = exerciseSceneFor(exercise.theme ?? null);
+  const exerciseIcon = exerciseEmoji(exercise.visual);
+
   return (
-    <main className="screen">
+    <main
+      className="screen practice-screen exercise-screen"
+      aria-busy={phase === "question" && answered}
+    >
       {mascotMoment && (
         <MascotMoment
           companion={companion}
-          message={t(lang, mascotMoment === "pause" ? "pauseCelebrationMessage" : "mascotStreakMessage")}
+          message={t(
+            lang,
+            mascotMoment === "pause"
+              ? "pauseCelebrationMessage"
+              : "mascotStreakMessage",
+          )}
           onDone={() => setMascotMoment(null)}
         />
       )}
-      <BrickCompanionAvatar companion={companion} mood={phase === "feedback" ? mood : "idle"} />
+      {/* Encabezado compacto (specs/028): mascota, tema, nivel y avance en una franja, para que la pregunta
+          y sus alternativas quepan en la primera pantalla en celular, tablet y computador. */}
+      <header className="practice-header">
+        <BrickCompanionAvatar
+          companion={companion}
+          mood={phase === "feedback" ? mood : "idle"}
+          size="sm"
+        />
+        <div className="practice-header-info">
+          {skillName && (
+            <p className="skill-name-chip">
+              {shortSkillName(lang, skillName, skillNameEn)}
+            </p>
+          )}
+          <p className="hint-text practice-level">
+            {t(lang, "level")} {level}
+          </p>
+        </div>
 
-      {skillName && <p className="skill-name-chip">{shortSkillName(lang, skillName, skillNameEn)}</p>}
-      <p className="hint-text">
-        {t(lang, "level")} {level}
-      </p>
+        <div className="quest-path" aria-hidden="true" style={accentStyle}>
+          {Array.from({ length: QUESTIONS_PER_SESSION }, (_, i) => (
+            <span
+              key={i}
+              className={`quest-step${i < answeredCount ? " done" : ""}${i === answeredCount ? " current" : ""}`}
+            >
+              {interest ? interest.emoji : "⭐"}
+            </span>
+          ))}
+        </div>
+      </header>
 
-      <div className="quest-path" aria-hidden="true" style={accentStyle}>
-        {Array.from({ length: QUESTIONS_PER_SESSION }, (_, i) => (
-          <span
-            key={i}
-            className={`quest-step${i < answeredCount ? " done" : ""}${i === answeredCount ? " current" : ""}`}
-          >
-            {interest ? interest.emoji : "⭐"}
-          </span>
-        ))}
-      </div>
+      {/* Se elige antes de responder o al ver la respuesta (vale para la siguiente). Nunca durante el
+          giro ni después del toque: así una pregunta no cambia de forma a medias (specs/027). */}
+      {((phase === "question" && !answered) || phase === "feedback") && (
+        <div
+          className="answer-mode-toggle"
+          role="group"
+          aria-label={t(lang, "answerModeLabel")}
+        >
+          {ANSWER_MODES.map((m) => (
+            <Button
+              key={m}
+              type="button"
+              aria-pressed={answerMode === m}
+              onClick={() => {
+                playClick();
+                chooseAnswerMode(m);
+              }}
+            >
+              {t(lang, MODE_LABEL[m])}
+            </Button>
+          ))}
+        </div>
+      )}
 
       {(phase === "question" || phase === "feedback") && (
-        <div className="focus-frame" key={exercise.id} style={accentStyle}>
+        <div
+          className={`focus-frame practice-frame${spunRef.current || gameView !== "botones" ? " game-scene" : ""}`}
+          key={exercise.id}
+          style={
+            spunRef.current
+              ? {
+                  ...accentStyle,
+                  ...sceneStyle(exercise.theme ?? null),
+                }
+              : gameView !== "botones"
+                ? {
+                    ...accentStyle,
+                    ...sceneStyle(exercise.theme ?? null),
+                  }
+                : accentStyle
+          }
+        >
           <span className="fc-bl" aria-hidden="true" />
           <span className="fc-br" aria-hidden="true" />
 
-          <ExerciseIllustration image={exercise.image} visual={exercise.visual} interest={interest} options={"options" in exercise ? exercise.options : undefined} />
+          {/* En pantallas anchas, la pregunta va a la izquierda y las respuestas a la derecha. */}
+          <div className="practice-question">
+            {exercise.mode === "spot_error" && (
+              <p className="spot-error-lead">{t(lang, "spotErrorLead")}</p>
+            )}
+            {exercise.mode === "find_step" && (
+              <p className="spot-error-lead">{t(lang, "findStepLead")}</p>
+            )}
 
-          {exercise.mode === "spot_error" && <p className="spot-error-lead">{t(lang, "spotErrorLead")}</p>}
-          {exercise.mode === "find_step" && <p className="spot-error-lead">{t(lang, "findStepLead")}</p>}
+            <ExerciseQuestion prompt={exercise.prompt} promptEn={exercise.promptEn}
+              challenge={{ current: Math.min(answeredCount + 1, QUESTIONS_PER_SESSION), total: QUESTIONS_PER_SESSION }}
+              image={isSchemaImage(exercise.image) ? null : exercise.image}
+              visual={exercise.visual}
+              options={"options" in exercise ? exercise.options : undefined}
+            />
 
-          <h1>{localize(lang, exercise.prompt, exercise.promptEn)}</h1>
+            {exercise.mode === "spot_error" && (
+              <>
+                <p className="spot-error-answer">
+                  💬{" "}
+                  {localize(
+                    lang,
+                    exercise.characterAnswerLabel,
+                    exercise.characterAnswerLabelEn,
+                  )}
+                </p>
+                <p className="hint-text">{t(lang, "spotErrorAsk")}</p>
+              </>
+            )}
+            {exercise.mode === "find_step" && (
+              <p className="hint-text">{t(lang, "findStepAsk")}</p>
+            )}
 
-          {exercise.mode === "spot_error" && (
-            <>
-              <p className="spot-error-answer">
-                💬 {localize(lang, exercise.characterAnswerLabel, exercise.characterAnswerLabelEn)}
-              </p>
-              <p className="hint-text">{t(lang, "spotErrorAsk")}</p>
-            </>
-          )}
-          {exercise.mode === "find_step" && <p className="hint-text">{t(lang, "findStepAsk")}</p>}
+            {phase === "question" && speechSupported && (
+              <Button
+                className="btn-listen"
+                type="button"
+                onClick={() =>
+                  speak(
+                    exerciseQuestionText(lang, exercise),
+                    lang,
+                  )
+                }
+              >
+                {t(lang, "listenAgain")}
+              </Button>
+            )}
+          </div>
 
-          {phase === "question" && speechSupported && (
-            <button
-              className="btn-listen"
-              type="button"
-              onClick={() => speak(localize(lang, exercise.prompt, exercise.promptEn), lang)}
+          <div className="practice-answer">
+            <div
+              className={`form${
+                // Alternativas cortas (números, fracciones, palabras sueltas): 2 columnas también en
+                // celular, así caben todas en la primera pantalla (specs/028).
+                "options" in exercise && exercise.options.every((o) => localize(lang, o.label, o.labelEn).length <= 12)
+                  ? " short-options"
+                  : ""
+              }`}
             >
-              {t(lang, "listenAgain")}
-            </button>
-          )}
-
-          <div className="form">
-            {exercise.mode === "find_step"
-              ? exercise.lines.map((line, i) => {
+              {exercise.mode === "find_step" ? (
+                exercise.lines.map((line, i) => {
                   let cls = "option-btn find-step-line";
-                  if (phase === "feedback" && result?.correctLine === i) cls += " correct";
-                  else if (phase === "feedback" && String(i) === selectedOptionId) cls += " incorrect";
+                  if (phase === "feedback" && result?.correctLine === i)
+                    cls += " correct";
+                  else if (
+                    phase === "feedback" &&
+                    String(i) === selectedOptionId
+                  )
+                    cls += " incorrect";
                   return (
-                    <button
+                    <AnswerOption
                       key={i}
                       className={cls}
+                      selected={String(i) === selectedOptionId}
+                      pending={phase === "question" && String(i) === selectedOptionId}
                       type="button"
-                      disabled={phase === "feedback"}
+                      disabled={phase === "feedback" || selectedOptionId !== null}
                       onClick={() => {
                         playClick();
                         void handleFindStepAnswer(i);
@@ -732,138 +1141,297 @@ export function PracticeScreen({
                         {t(lang, "findStepStep")} {i + 1}
                       </span>{" "}
                       {localize(lang, line.es, line.en)}
-                    </button>
+                    </AnswerOption>
                   );
                 })
-              : exercise.mode === "spot_error"
-              ? exercise.explanationOptions.map((code) => {
+              ) : exercise.mode === "spot_error" ? (
+                exercise.explanationOptions.map((code) => {
                   let cls = "option-btn";
                   if (phase === "feedback" && code === selectedOptionId) {
-                    cls += result?.isCorrect ? " correct" : " incorrect";
+                    cls += " chosen-thought";
                   }
                   return (
-                    <button
+                    <AnswerOption
                       key={code}
                       className={cls}
+                      selected={code === selectedOptionId}
+                      pending={phase === "question" && code === selectedOptionId}
                       type="button"
-                      disabled={phase === "feedback"}
+                      disabled={phase === "feedback" || selectedOptionId !== null}
                       onClick={() => {
                         playClick();
                         void handleSpotErrorAnswer(code);
                       }}
                     >
                       {DIAGNOSIS_CHIPS[lang][code] ?? code}
-                    </button>
+                    </AnswerOption>
                   );
                 })
-              : exercise.options.map((opt) => {
+              ) : gameView === "globos" ? (
+                <BalloonAnswer
+                  options={exercise.options.filter(
+                    (o) => !hiddenOptionIds.includes(o.id),
+                  )}
+                  lang={lang}
+                  phase={phase === "feedback" ? "feedback" : "question"}
+                  selectedOptionId={selectedOptionId}
+                  isCorrect={result?.isCorrect}
+                  scene={scene}
+                  exerciseEmoji={exerciseIcon}
+                  onAnswer={(id) => {
+                    playClick();
+                    void handleAnswer(id);
+                  }}
+                />
+              ) : gameView === "laberinto" ? (
+                <MazeAnswer
+                  options={exercise.options.filter(
+                    (o) => !hiddenOptionIds.includes(o.id),
+                  )}
+                  lang={lang}
+                  phase={phase === "feedback" ? "feedback" : "question"}
+                  selectedOptionId={selectedOptionId}
+                  isCorrect={result?.isCorrect}
+                  scene={scene}
+                  walkerEmoji={companion.emoji}
+                  onAnswer={(id) => {
+                    playClick();
+                    void handleAnswer(id);
+                  }}
+                />
+              ) : (
+                exercise.options.map((opt) => {
                   let cls = "option-btn";
+                  if (gameView === "escalera") cls += " climb-option";
                   if (phase === "feedback" && opt.id === selectedOptionId) {
                     cls += result?.isCorrect ? " correct" : " incorrect";
                   }
+                  if (thinkingId === opt.id) cls += " thinking";
+                  const hidden = hiddenOptionIds.includes(opt.id);
                   return (
-                    <button
+                    <AnswerOption
                       key={opt.id}
-                      className={cls}
+                      className={cls + (hidden ? " gone" : "")}
+                      selected={opt.id === selectedOptionId}
+                      pending={phase === "question" && opt.id === selectedOptionId}
                       type="button"
-                      disabled={phase === "feedback"}
+                      disabled={phase === "feedback" || answered || hidden}
+                      aria-hidden={hidden || undefined}
                       onClick={() => {
+                        if (tapLockRef.current) return;
+                        tapLockRef.current = true;
                         playClick();
-                        void handleAnswer(opt.id);
+                        if (gameView !== "escalera") {
+                          void handleAnswer(opt.id);
+                          return;
+                        }
+                        // Escalera: un segundo de suspenso antes de revelar; el tiempo es el del toque.
+                        const tappedAt = Date.now();
+                        setThinkingId(opt.id);
+                        const reduce = window.matchMedia?.(
+                          "(prefers-reduced-motion: reduce)",
+                        ).matches;
+                        window.setTimeout(
+                          () => void handleAnswer(opt.id, tappedAt),
+                          reduce ? 0 : CLIMB_THINK_MS,
+                        );
                       }}
                     >
                       {localize(lang, opt.label, opt.labelEn)}
-                    </button>
+                      {thinkingId === opt.id && (
+                        <span className="climb-think" aria-hidden="true">
+                          {companion.emoji}💭
+                        </span>
+                      )}
+                    </AnswerOption>
                   );
-                })}
-          </div>
-
-          {phase === "feedback" && exercise.mode === "spot_error" && (
-            <p className="hint-text">
-              {t(lang, "spotErrorRevealPrefix")}: {localize(lang, exercise.correctAnswerLabel, exercise.correctAnswerLabelEn)}
-            </p>
-          )}
-
-          {phase === "question" && !showHint && exercise.mode !== "find_step" && (
-            <button
-              className="btn-secondary"
-              type="button"
-              onClick={() => {
-                setShowHint(true);
-                setHintsUsed((h) => h + 1);
-                playHint();
-              }}
-            >
-              {t(lang, "needHint")}
-            </button>
-          )}
-          {phase === "question" && showHint && "procedureNote" in exercise && exercise.procedureNote && (
-            <p className="hint-text">
-              {t(lang, "hintLabel")}: {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
-            </p>
-          )}
-
-          {phase === "feedback" && result && (
-            <div className={`feedback-card ${result.isCorrect ? "correct" : "retry"}`} aria-live="polite">
-              <span className="icon" aria-hidden="true">{result.isCorrect ? "✓" : "💡"}</span>
-              <span>{feedbackVariant}</span>
+                })
+              )}
             </div>
-          )}
-          {/* Al fallar, siempre se muestra el "cómo se hace" — antes solo
+
+            {gameView === "escalera" && (
+              <ClimbProgress
+                steps={QUESTIONS_PER_SESSION}
+                results={climbResults}
+                scene={scene}
+                walkerEmoji={companion.emoji}
+                lang={lang}
+              />
+            )}
+
+            {phase === "question" &&
+              gameView === "escalera" &&
+              !fiftyUsed &&
+              "options" in exercise &&
+              exercise.options.length > 2 && (
+                <Button
+                  className="btn-secondary climb-lifeline"
+                  type="button"
+                  disabled={answered}
+                  onClick={() => {
+                    if (!sessionId) return;
+                    playHint();
+                    void endpoints
+                      .fiftyFifty(sessionId, exercise.id)
+                      .then((r) => {
+                        // Solo se gasta (y cuenta como pista para el motor) si de verdad se quitaron.
+                        setFiftyUsed(true);
+                        setHintsUsed((h) => h + 1);
+                        setHiddenOptionIds(r.hideOptionIds);
+                      })
+                      .catch(() => {
+                        // Si falla, la pregunta sigue con sus alternativas completas y el comodín sin usar.
+                      });
+                  }}
+                >
+                  <span aria-hidden="true">✂️ </span>
+                  {t(lang, "fiftyFifty")}
+                </Button>
+              )}
+            {phase === "question" && hiddenOptionIds.length > 0 && (
+              <p className="hint-text">{t(lang, "fiftyFiftyUsed")}</p>
+            )}
+
+            {phase === "feedback" && exercise.mode === "spot_error" && (
+              <p className="hint-text">
+                {t(lang, "spotErrorRevealPrefix")}:{" "}
+                {localize(
+                  lang,
+                  exercise.correctAnswerLabel,
+                  exercise.correctAnswerLabelEn,
+                )}
+              </p>
+            )}
+
+            {phase === "question" &&
+              !showHint &&
+              !answered &&
+              exercise.mode !== "find_step" && (
+                <Button
+                  className="btn-secondary"
+                  type="button"
+                  onClick={() => {
+                    setShowHint(true);
+                    setHintsUsed((h) => h + 1);
+                    playHint();
+                  }}
+                >
+                  {t(lang, "needHint")}
+                </Button>
+              )}
+            {phase === "question" &&
+              showHint &&
+              "procedureNote" in exercise &&
+              exercise.procedureNote && (
+                <p className="hint-text">
+                  {t(lang, "hintLabel")}:{" "}
+                  {localize(
+                    lang,
+                    exercise.procedureNote,
+                    exercise.procedureNoteEn,
+                  )}
+                </p>
+              )}
+
+            {/* Esquema que repite el enunciado (specs/036): no va con la pregunta; aparece como ayuda
+              al pedir pista o al equivocarse. */}
+            {isSchemaImage(exercise.image) &&
+              ((phase === "question" && showHint) || (phase === "feedback" && result && !result.isCorrect)) && (
+                <div className="schema-help">
+                  <ExerciseImage image={exercise.image} options={"options" in exercise ? exercise.options : undefined} />
+                </div>
+              )}
+            {phase === "feedback" && result && (
+              <div
+                className={`feedback-card ${exercise.mode === "spot_error" ? "thought" : result.isCorrect ? "correct" : "retry"}`}
+                aria-live="polite"
+              >
+                <span className="icon" aria-hidden="true">
+                  {exercise.mode === "spot_error" ? "💭" : result.isCorrect ? "✓" : "💡"}
+                </span>
+                <span>{feedbackVariant}</span>
+              </div>
+            )}
+            {/* Al fallar, siempre se muestra el "cómo se hace" — antes solo
               aparecía si el niño pedía pista ANTES de responder, dejando sin
               ninguna guía a quien no la pidió. Ayuda a mejorar en el momento,
               no reemplaza la pista proactiva (que sigue disponible arriba).
               En una ronda "detecta el error" se muestra siempre, haya
               acertado el diagnóstico o no — ver cómo se resuelve el
               problema real siempre suma, incluso si ya identificó el error. */}
-          {phase === "feedback" &&
-            result &&
-            (!result.isCorrect || exercise.mode === "spot_error") &&
-            "procedureNote" in exercise &&
-            exercise.procedureNote &&
-            !result.solution && (
-              <p className="hint-text strategy-note">
-                {t(lang, "strategyLabel")}: {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
-              </p>
-            )}
-          {/* Desarrollo paso a paso (specs/015): tras un error, abierto y con el
+            {phase === "feedback" &&
+              result &&
+              (!result.isCorrect || exercise.mode === "spot_error") &&
+              "procedureNote" in exercise &&
+              exercise.procedureNote &&
+              !result.solution && (
+                <p className="hint-text strategy-note">
+                  {t(lang, "strategyLabel")}:{" "}
+                  {localize(
+                    lang,
+                    exercise.procedureNote,
+                    exercise.procedureNoteEn,
+                  )}
+                </p>
+              )}
+            {/* Desarrollo paso a paso (specs/015): tras un error, abierto y con el
               paso donde se desvió marcado; tras un acierto, desplegable. En
               "encuentra el paso equivocado" se marca el paso del amigo. */}
-          {phase === "feedback" && result?.solution && (
-            <WorkedSolution
-              lang={lang}
-              steps={result.solution}
-              wrongStep={
-                exercise.mode === "find_step" && result.correctLine !== undefined
-                  ? { step: result.correctLine, ...exercise.lines[result.correctLine]! }
-                  : result.wrongStep
-              }
-              open={!result.isCorrect || exercise.mode === "find_step"}
-              whose={exercise.mode === "find_step" ? "friend" : "you"}
-            />
-          )}
-          {phase === "feedback" && result?.isCorrect && streak >= 2 && (
-            <span className="streak-badge">
-              🔥 {streak} {t(lang, "comboStreakLabel")}
-            </span>
-          )}
-          {phase === "feedback" && result?.bonusStarAwarded && (
-            <span className="bonus-star-badge">🌟 {t(lang, "bonusStarLabel")}</span>
-          )}
+            {phase === "feedback" && result?.solution && (
+              <WorkedSolution
+                lang={lang}
+                steps={result.solution}
+                wrongStep={
+                  exercise.mode === "find_step" &&
+                  result.correctLine !== undefined
+                    ? {
+                        step: result.correctLine,
+                        es: exercise.lines[result.correctLine]?.es ?? "",
+                        en: exercise.lines[result.correctLine]?.en ?? null,
+                      }
+                    : result.wrongStep
+                }
+                open={!result.isCorrect || exercise.mode === "find_step"}
+                whose={exercise.mode === "find_step" ? "friend" : "you"}
+              />
+            )}
+            {phase === "feedback" && levelMove && (
+              <p className={`level-move level-move-${levelMove}`} role="status">
+                {levelMove === "up"
+                  ? t(lang, "levelMoveUp").replace("{n}", String(level))
+                  : t(
+                      lang,
+                      levelMove === "down"
+                        ? "levelMoveDown"
+                        : "levelMoveReview",
+                    )}
+              </p>
+            )}
+            {phase === "feedback" && result?.isCorrect && exercise.mode !== "spot_error" && streak >= 2 && (
+              <span className="streak-badge">
+                🔥 {streak} {t(lang, "comboStreakLabel")}
+              </span>
+            )}
+            {phase === "feedback" && result?.bonusStarAwarded && (
+              <span className="bonus-star-badge">
+                🌟 {t(lang, "bonusStarLabel")}
+              </span>
+            )}
+            {/* «Continuar» junto a la respuesta: en pantallas anchas queda a la vista, sin bajar. */}
+            {phase === "feedback" && (
+              <Button
+                className="btn-primary practice-continue"
+                type="button"
+                onClick={() => {
+                  playClick();
+                  void handleContinueAfterFeedback();
+                }}
+              >
+                {t(lang, "continueBtn")}
+              </Button>
+            )}
+          </div>
         </div>
-      )}
-
-      {phase === "feedback" && (
-        <button
-          className="btn-primary"
-          type="button"
-          onClick={() => {
-            playClick();
-            void handleContinueAfterFeedback();
-          }}
-        >
-          {t(lang, "continueBtn")}
-        </button>
       )}
     </main>
   );

@@ -2,20 +2,21 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HomeScreen } from "./HomeScreen.js";
+import { shouldOfferStoryWheel } from "../lib/storyWheelOffer.js";
 
 const mocks = vi.hoisted(() => ({ getHomeSummary: vi.fn(), logout: vi.fn() }));
 vi.mock("../api/endpoints.js", () => ({ getHomeSummary: mocks.getHomeSummary }));
 vi.mock("../context/useAuth.js", () => ({ useAuth: () => ({ logout: mocks.logout }) }));
 
 describe("HomeScreen", () => {
-  it("muestra el compañero, la racha y las estrellas del resumen real", async () => {
+  it("muestra el compañero, la racha y el progreso del resumen real", async () => {
     mocks.getHomeSummary.mockResolvedValue({ companion: "buho", totalStars: 12, starsToday: 3, streak: 4, rank: 2, starsIntoRank: 2, starsToNextRank: 8 });
 
     render(<HomeScreen childId="child-1" displayName="Ana" onOpenMap={vi.fn()} onViewProgress={vi.fn()} onChangeInterests={vi.fn()} onChangeMascotName={vi.fn()} />);
 
-    expect(await screen.findByText("3")).toBeInTheDocument();
-    expect(screen.getByText("12")).toBeInTheDocument();
-    expect(screen.getByText(/4/)).toBeInTheDocument();
+    expect(await screen.findByRole("progressbar", { name: "Progreso de la misión diaria" })).toHaveAttribute("aria-valuenow", "3");
+    expect(screen.getByText("×3")).toBeInTheDocument();
+    expect(screen.getByText(/4 días seguidos/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Búho" })).toBeInTheDocument();
   });
 
@@ -25,7 +26,7 @@ describe("HomeScreen", () => {
     render(<HomeScreen childId="child-2" displayName="Beto" onOpenMap={vi.fn()} onViewProgress={vi.fn()} onChangeInterests={vi.fn()} onChangeMascotName={vi.fn()} />);
 
     await screen.findByRole("heading", { name: "Capi" });
-    expect(screen.queryByText(/días seguidos/)).not.toBeInTheDocument();
+    expect(screen.queryByText((text) => /^\d+\s+días seguidos$/.test(text))).not.toBeInTheDocument();
   });
 
   it("el botón «Cambiar mis intereses» avisa al padre", async () => {
@@ -104,5 +105,23 @@ describe("HomeScreen", () => {
 
     expect(await screen.findByText(/Rango 3/)).toBeInTheDocument();
     expect(screen.getByText(/6/)).toBeInTheDocument();
+  });
+
+  it("la ruleta del inicio aparece solo en algunas visitas", () => {
+    expect(shouldOfferStoryWheel(() => 0.49)).toBe(true);
+    expect(shouldOfferStoryWheel(() => 0.5)).toBe(false);
+    expect(shouldOfferStoryWheel(() => 0.99)).toBe(false);
+  });
+
+  it("cuando aparece, la ruleta es una sección del inicio y no una opción de respuesta", async () => {
+    const random = vi.spyOn(Math, "random").mockReturnValue(0);
+    try {
+      mocks.getHomeSummary.mockResolvedValue({ companion: "capi", totalStars: 0, starsToday: 0, streak: 0, rank: 1, starsIntoRank: 0, starsToNextRank: 10, interests: ["futbol"] });
+      render(<HomeScreen childId="child-wheel" displayName="Ana" onOpenMap={vi.fn()} onStartStory={vi.fn()} onViewProgress={vi.fn()} onChangeInterests={vi.fn()} onChangeMascotName={vi.fn()} />);
+      expect(await screen.findByRole("button", { name: "Girar" })).toBeInTheDocument();
+      expect(document.querySelector(".home-story-wheel")).not.toBeNull();
+    } finally {
+      random.mockRestore();
+    }
   });
 });

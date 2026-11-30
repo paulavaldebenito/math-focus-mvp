@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allowedThemeWhere, notAttemptedWhere, pickExercise, THEMED_SHARE } from "../select.js";
+import { allowedThemeWhere, notAttemptedWhere, pickExercise, THEMED_SHARE, preferUnseen } from "../select.js";
 
 const neutral = (id: string) => ({ id, theme: null as string | null });
 const themed = (id: string, theme: string) => ({ id, theme: theme as string | null });
@@ -81,5 +81,53 @@ describe("pickExercise", () => {
     }
     expect(themedCount / n).toBeGreaterThan(0.66);
     expect(themedCount / n).toBeLessThan(0.74);
+  });
+});
+
+describe("preferUnseen (sin repetir entre días, specs/031)", () => {
+  const ex = (id: string, baseKey: string | null = null) => ({ id, baseKey });
+  const day = (n: number) => new Date(2026, 10, n, 12);
+
+  it("prefiere los problemas que el niño nunca vio", () => {
+    const pool = [ex("a"), ex("b"), ex("c")];
+    expect(preferUnseen(pool, new Map([["a", day(1)]])).map((e) => e.id)).toEqual(["b", "c"]);
+  });
+
+  it("otra historia del mismo problema cuenta como vista", () => {
+    const pool = [ex("futbol-1", "p1"), ex("neutro-2", "p2")];
+    expect(preferUnseen(pool, new Map([["p1", day(1)]])).map((e) => e.id)).toEqual(["neutro-2"]);
+  });
+
+  it("si ya vio todos, deja solo los vistos hace más tiempo (nunca el de ayer)", () => {
+    const pool = [ex("a"), ex("b"), ex("c")];
+    const seen = new Map([["a", day(20)], ["b", day(3)], ["c", day(26)]]);
+    expect(preferUnseen(pool, seen).map((e) => e.id)).toEqual(["b"]);
+  });
+
+  it("con un pool vacío devuelve vacío", () => {
+    expect(preferUnseen([], new Map())).toEqual([]);
+  });
+});
+
+describe("hasHelpfulVisual: el diagnóstico prefiere preguntas con dibujo (specs/038)", () => {
+  it("emojis, saltos o imagen del banco cuentan; los esquemas que repiten el enunciado no", async () => {
+    const { hasHelpfulVisual } = await import("../select.js");
+    expect(hasHelpfulVisual({ visual: { kind: "takeaway", total: 5, removed: 2 }, image: null })).toBe(true);
+    expect(hasHelpfulVisual({ visual: { kind: "saltos" }, image: null })).toBe(true);
+    expect(hasHelpfulVisual({ visual: null, image: { kind: "pictograph" } })).toBe(true);
+    expect(hasHelpfulVisual({ visual: null, image: { kind: "clocks" } })).toBe(true);
+    expect(hasHelpfulVisual({ visual: null, image: { kind: "part_whole" } })).toBe(false);
+    expect(hasHelpfulVisual({ visual: null, image: null })).toBe(false);
+  });
+});
+
+describe("hasEmojiVisual: emojis antes que imágenes PNG en el diagnóstico (specs/040)", () => {
+  it("cuentan los dibujos con emojis; las PNG y las fracciones 3D no", async () => {
+    const { hasEmojiVisual } = await import("../select.js");
+    expect(hasEmojiVisual({ visual: { kind: "grupos" }, image: { kind: "sharing" } })).toBe(true);
+    expect(hasEmojiVisual({ visual: { kind: "bloques" }, image: null })).toBe(true);
+    expect(hasEmojiVisual({ visual: null, image: { kind: "pictograph", source: "emoji_pictograph" } })).toBe(true);
+    expect(hasEmojiVisual({ visual: null, image: { kind: "fractions", source: "banco_visual" } })).toBe(false);
+    expect(hasEmojiVisual({ visual: { kind: "fracciones3d" }, image: null })).toBe(false);
   });
 });

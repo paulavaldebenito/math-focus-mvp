@@ -1,8 +1,9 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { BreathingExercise } from "../lib/pauses.js";
 import { randomBreathing } from "../lib/pauses.js";
 import type { Lang } from "../lib/i18n.js";
 import { BrickCompanionAvatar } from "./BrickCompanionAvatar.js";
+import { BreathPacer, PauseFrame } from "./PauseFrame.js";
 import type { Companion } from "../lib/companions.js";
 
 const STAR_PATH =
@@ -70,14 +71,27 @@ interface Props {
   onDone: (exerciseKey: string) => void;
   /** Claves ya usadas en esta sesión — se elige otro ejercicio. */
   exclude?: readonly string[];
+  /** Pausas que a este niño le ayudaron (se ofrecen más seguido). */
+  prefer?: readonly string[];
 }
 
-export function BreathingPause({ lang, companion, onDone, exclude = [] }: Props) {
+export function BreathingPause({ lang, companion, onDone, exclude = [], prefer = [] }: Props) {
   // Solo al montar: la pausa en curso no cambia aunque el padre re-renderice.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const exercise: BreathingExercise = useMemo(() => randomBreathing(exclude), []);
+  const exercise: BreathingExercise = useMemo(() => randomBreathing(exclude, Math.random, prefer), []);
   const totalSec = useMemo(() => exercise.phases.reduce((s, p) => s + p, 0), [exercise]);
   const copy = exercise[lang] ?? exercise.es;
+  // Guiado paso a paso (specs/039): la indicación cambia sola en cada fase.
+  const [step, setStep] = useState(0);
+  const guided = !!exercise.stepIcons;
+  const [breaths, setBreaths] = useState(0);
+  const goal = 5;
+
+  useEffect(() => {
+    if (!guided || step >= exercise.phases.length - 1) return;
+    const timer = setTimeout(() => setStep((s) => s + 1), exercise.phases[step]! * 1000);
+    return () => clearTimeout(timer);
+  }, [guided, step, exercise.phases]);
 
   useEffect(() => {
     const timer = setTimeout(() => onDone(exercise.key), totalSec * 1000);
@@ -87,9 +101,7 @@ export function BreathingPause({ lang, companion, onDone, exclude = [] }: Props)
   return (
     <div className="pause-body">
       <BrickCompanionAvatar companion={companion} mood="idle" />
-      <h2>
-        {exercise.icon} {copy.title}
-      </h2>
+      <PauseFrame kind="breathing" lang={lang} title={copy.title} icon={exercise.icon} totalSec={totalSec}>
       <div className="pause-visual-wrap">
         {exercise.visual === "star" && <StarBreath totalSec={totalSec} />}
         {exercise.visual === "swap" && exercise.emojiPair && (
@@ -99,8 +111,28 @@ export function BreathingPause({ lang, companion, onDone, exclude = [] }: Props)
         {exercise.visual === "hand" && <HandBreath totalSec={totalSec} />}
         {exercise.visual === "wave" && <WaveBreath totalSec={totalSec} />}
         {exercise.visual === "companion" && <CircleBreath totalSec={totalSec} icon={exercise.icon} />}
-        <p className="pause-label">{copy.labels.join(" · ")}</p>
+        {guided ? (
+          <>
+            <div className="cue-breath" aria-hidden="true">
+              <span className="cue-icon" key={step}>
+                {exercise.stepIcons![step]}
+              </span>
+            </div>
+            <p className="pause-label cue-label" aria-live="polite">
+              {copy.labels[step]}
+            </p>
+            <div className="cue-progress" aria-hidden="true">
+              {exercise.phases.map((_, i) => (
+                <span key={i} className={i <= step ? "done" : undefined} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <p className="pause-label">{copy.labels.join(" · ")}</p>
+        )}
       </div>
+      <BreathPacer lang={lang} count={breaths} goal={goal} onTap={() => setBreaths((b) => Math.min(goal, b + 1))} />
+      </PauseFrame>
     </div>
   );
 }

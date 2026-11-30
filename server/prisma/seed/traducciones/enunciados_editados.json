@@ -3673,5 +3673,2191 @@
    "old": "What is 2 × 9?",
    "new": "What is 9 × 2?"
   }
+ },
+ {
+  "exerciseId": "cmuli7i5b004r6krhnzsnk7cx",
+  "grade": 1,
+  "prompt": {
+   "old": "El patrón crece de 4 en 4: 3, 7, 11, ... ¿Cuáles son los dos números que siguen?",
+   "new": "El patrón crece de 4 en 4 (suma 4 cada vez): 3, 7, 11, ... ¿Cuáles son los dos números que siguen?"
+  },
+  "promptEn": {
+   "old": "The pattern grows by 4s: 3, 7, 11, ... Which are the next two numbers?",
+   "new": "The pattern grows by 4s (add 4 each time): 3, 7, 11, ... Which are the next two numbers?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tts017x4crh1rjcmswl",
+  "grade": 1,
+  "prompt": {
+   "old": "Una ranita salta por las hojas de un estanque y el patrón crece de 4 en 4: 3, 7, 11, ... ¿Cuáles son los dos números que siguen?",
+   "new": "Una ranita salta por las hojas de un estanque y el patrón crece de 4 en 4 (suma 4 cada vez): 3, 7, 11, ... ¿Cuáles son los dos números que siguen?"
+  },
+  "promptEn": {
+   "old": "A little frog jumps across the lily pads of a pond and the pattern grows by 4s: 3, 7, 11, ... What are the next two numbers?",
+   "new": "A little frog jumps across the lily pads of a pond and the pattern grows by 4s (add 4 each time): 3, 7, 11, ... What are the next two numbers?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2txe01bo4crh6c4q4l2s",
+  "grade": 1,
+  "prompt": {
+   "old": "La cantidad de galletas de cada bandeja crece de 4 en 4: 3, 7, 11, ... ¿Cuáles son los dos números que siguen?",
+   "new": "La cantidad de galletas de cada bandeja crece de 4 en 4 (suma 4 cada vez): 3, 7, 11, ... ¿Cuáles son los dos números que siguen?"
+  },
+  "promptEn": {
+   "old": "The number of cookies on each tray grows by 4s: 3, 7, 11, ... What are the next two numbers?",
+   "new": "The number of cookies on each tray grows by 4s (add 4 each time): 3, 7, 11, ... What are the next two numbers?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2twf01au4crhho141252",
+  "grade": 1,
+  "prompt": {
+   "old": "Las luces de una pista de aterrizaje se numeran de 4 en 4: 3, 7, 11, ... ¿Cuáles son los dos números que siguen?",
+   "new": "Las luces de una pista de aterrizaje se numeran de 4 en 4 (suma 4 cada vez): 3, 7, 11, ... ¿Cuáles son los dos números que siguen?"
+  },
+  "promptEn": {
+   "old": "The lights of a landing strip are numbered by 4s: 3, 7, 11, ... Which are the next two numbers?",
+   "new": "The lights of a landing strip are numbered by 4s (add 4 each time): 3, 7, 11, ... Which are the next two numbers?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tvc019q4crho0hh0gry",
+  "grade": 1,
+  "prompt": {
+   "old": "Los puntos de bonus de un juego crecen de 4 en 4: 3, 7, 11, ... ¿Cuáles son los dos números que siguen?",
+   "new": "Los puntos de bonus de un juego crecen de 4 en 4 (suma 4 cada vez): 3, 7, 11, ... ¿Cuáles son los dos números que siguen?"
+  },
+  "promptEn": {
+   "old": "The bonus points of a game grow by 4s: 3, 7, 11, ... Which are the next two numbers?",
+   "new": "The bonus points of a game grow by 4s (add 4 each time): 3, 7, 11, ... Which are the next two numbers?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7hz2000e6krhdnkuki9c",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta de 5 en 5: 5, 10, 15, 20, ... ¿Qué número sigue?",
+   "new": "Cuenta de 5 en 5 (suma 5 cada vez): 5, 10, 15, 20, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "Count by 5s: 5, 10, 15, 20, ... Which number comes next?",
+   "new": "Count by 5s (add 5 each time): 5, 10, 15, 20, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tgd00u64crhw3shjbqr",
+  "grade": 1,
+  "prompt": {
+   "old": "Beto cuenta los peces de una pecera de 5 en 5: 5, 10, 15, 20, ... ¿Qué número sigue?",
+   "new": "Beto cuenta los peces de una pecera de 5 en 5 (suma 5 cada vez): 5, 10, 15, 20, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "Beto counts the fish in a tank by 5s: 5, 10, 15, 20, ... What number comes next?",
+   "new": "Beto counts the fish in a tank by 5s (add 5 each time): 5, 10, 15, 20, ... What number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2thu00vu4crhao27upw9",
+  "grade": 1,
+  "prompt": {
+   "old": "En un juego, tus puntos suben de 5 en 5: 5, 10, 15, 20, ... ¿Qué número sigue?",
+   "new": "En un juego, tus puntos suben de 5 en 5 (suma 5 cada vez): 5, 10, 15, 20, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "In a game, your points go up by 5s: 5, 10, 15, 20, ... Which number comes next?",
+   "new": "In a game, your points go up by 5s (add 5 each time): 5, 10, 15, 20, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7hzh000o6krhz4tw1g90",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta de 1 en 1: 47, 48, 49, ... ¿Qué número sigue?",
+   "new": "Cuenta de 1 en 1 (suma 1 cada vez): 47, 48, 49, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "Count by 1s: 47, 48, 49, ... Which number comes next?",
+   "new": "Count by 1s (add 1 each time): 47, 48, 49, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tgm00ug4crhlv2mkn98",
+  "grade": 1,
+  "prompt": {
+   "old": "Un guardaparques cuenta los pájaros de un humedal de 1 en 1: 47, 48, 49, ... ¿Qué número sigue?",
+   "new": "Un guardaparques cuenta los pájaros de un humedal de 1 en 1 (suma 1 cada vez): 47, 48, 49, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A park ranger counts the birds in a wetland by 1s: 47, 48, 49, ... What number comes next?",
+   "new": "A park ranger counts the birds in a wetland by 1s (add 1 each time): 47, 48, 49, ... What number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7i0600186krhe4akv9gy",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta de 2 en 2: 64, 66, __, 70. ¿Qué número falta?",
+   "new": "Cuenta de 2 en 2 (suma 2 cada vez): 64, 66, __, 70. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "Count by 2s: 64, 66, __, 70. Which number is missing?",
+   "new": "Count by 2s (add 2 each time): 64, 66, __, 70. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2th100uv4crhl4yipvkt",
+  "grade": 1,
+  "prompt": {
+   "old": "Un niño cuenta las orejas de los perros de un refugio de 2 en 2: 64, 66, __, 70. ¿Qué número falta?",
+   "new": "Un niño cuenta las orejas de los perros de un refugio de 2 en 2 (suma 2 cada vez): 64, 66, __, 70. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "A boy counts the ears of the dogs in a shelter by 2s: 64, 66, __, 70. What number is missing?",
+   "new": "A boy counts the ears of the dogs in a shelter by 2s (add 2 each time): 64, 66, __, 70. What number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulib53d0008f4rh411kl72e",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila cuenta de 5 en 5 hacia atrás desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?",
+   "new": "Camila cuenta de 5 en 5 hacia atrás (resta 5 cada vez) desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "Camila counts back by 5s from 50: 50, 45, 40, ___, 30. Which number is missing?",
+   "new": "Camila counts back by 5s (subtract 5 each time) from 50: 50, 45, 40, ___, 30. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2thd00va4crhmv54jdxz",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila cuenta las gallinas de 5 en 5 hacia atrás desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?",
+   "new": "Camila cuenta las gallinas de 5 en 5 hacia atrás (resta 5 cada vez) desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "Camila counts the hens by 5s going backward from 50: 50, 45, 40, ___, 30. What number is missing?",
+   "new": "Camila counts the hens by 5s going backward (subtract 5 each time) from 50: 50, 45, 40, ___, 30. What number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tjv00y24crhqmdnmvq1",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila saca galletas del frasco de 5 en 5, empezando desde 50. Va diciendo cuántas quedan: 50, 45, 40, ___, 30. ¿Qué número falta?",
+   "new": "Camila saca galletas del frasco de 5 en 5 (resta 5 cada vez), empezando desde 50. Va diciendo cuántas quedan: 50, 45, 40, ___, 30. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "Camila takes cookies out of the jar 5 at a time, starting from 50. She says how many are left: 50, 45, 40, ___, 30. Which number is missing?",
+   "new": "Camila takes cookies out of the jar 5 at a time (subtract 5 each time), starting from 50. She says how many are left: 50, 45, 40, ___, 30. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tkp00z14crhxvqye9yg",
+  "grade": 1,
+  "prompt": {
+   "old": "En el taller de natación, Camila cuenta de 5 en 5 hacia atrás desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?",
+   "new": "En el taller de natación, Camila cuenta de 5 en 5 hacia atrás (resta 5 cada vez) desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "In swimming class, Camila counts back by 5s from 50: 50, 45, 40, ___, 30. What number is missing?",
+   "new": "In swimming class, Camila counts back by 5s (subtract 5 each time) from 50: 50, 45, 40, ___, 30. What number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tj100x34crh39x7inq7",
+  "grade": 1,
+  "prompt": {
+   "old": "En la cuenta regresiva de un cohete, Camila cuenta de 5 en 5 hacia atrás desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?",
+   "new": "En la cuenta regresiva de un cohete, Camila cuenta de 5 en 5 hacia atrás (resta 5 cada vez) desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "In a rocket countdown, Camila counts back by 5s from 50: 50, 45, 40, ___, 30. Which number is missing?",
+   "new": "In a rocket countdown, Camila counts back by 5s (subtract 5 each time) from 50: 50, 45, 40, ___, 30. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tg500tw4crh5m58sg6u",
+  "grade": 1,
+  "prompt": {
+   "old": "Un entrenador cuenta de 5 en 5 hacia atrás desde 50 para medir la práctica: 50, 45, 40, ___, 30. ¿Qué número falta?",
+   "new": "Un entrenador cuenta de 5 en 5 hacia atrás (resta 5 cada vez) desde 50 para medir la práctica: 50, 45, 40, ___, 30. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "A coach counts back by 5s from 50 to time the practice: 50, 45, 40, ___, 30. Which number is missing?",
+   "new": "A coach counts back by 5s (subtract 5 each time) from 50 to time the practice: 50, 45, 40, ___, 30. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2thp00vp4crh943x00rj",
+  "grade": 1,
+  "prompt": {
+   "old": "Antes de empezar el concierto, Camila hace una cuenta regresiva de 5 en 5 desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?",
+   "new": "Antes de empezar el concierto, Camila hace una cuenta regresiva de 5 en 5 (resta 5 cada vez) desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "Before the concert starts, Camila does a countdown by 5s from 50: 50, 45, 40, ___, 30. Which number is missing?",
+   "new": "Before the concert starts, Camila does a countdown by 5s (subtract 5 each time) from 50: 50, 45, 40, ___, 30. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2til00wo4crhumhe29hi",
+  "grade": 1,
+  "prompt": {
+   "old": "Una cuenta regresiva del juego baja de 5 en 5 desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?",
+   "new": "Una cuenta regresiva del juego baja de 5 en 5 (resta 5 cada vez) desde 50: 50, 45, 40, ___, 30. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "A countdown in the game goes down by 5s from 50: 50, 45, 40, ___, 30. Which number is missing?",
+   "new": "A countdown in the game goes down by 5s (subtract 5 each time) from 50: 50, 45, 40, ___, 30. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7hyq00096krhia6k9xp6",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta de 2 en 2: 2, 4, 6, 8, ... ¿Qué número sigue?",
+   "new": "Cuenta de 2 en 2 (suma 2 cada vez): 2, 4, 6, 8, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "Count by 2s: 2, 4, 6, 8, ... Which number comes next?",
+   "new": "Count by 2s (add 2 each time): 2, 4, 6, 8, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tg900u14crhpkbru7dr",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta las orejas de los conejos de 2 en 2: 2, 4, 6, 8, ... ¿Qué número sigue?",
+   "new": "Cuenta las orejas de los conejos de 2 en 2 (suma 2 cada vez): 2, 4, 6, 8, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "Count the rabbits' ears by 2s: 2, 4, 6, 8, ... What number comes next?",
+   "new": "Count the rabbits' ears by 2s (add 2 each time): 2, 4, 6, 8, ... What number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tk100y74crh7fh6rgw1",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuentas las conchitas de 2 en 2: 2, 4, 6, 8, ... ¿Qué número sigue?",
+   "new": "Cuentas las conchitas de 2 en 2 (suma 2 cada vez): 2, 4, 6, 8, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "You count the shells by 2s: 2, 4, 6, 8, ... Which number comes next?",
+   "new": "You count the shells by 2s (add 2 each time): 2, 4, 6, 8, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7hz9000j6krh3pxeif9p",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta de 10 en 10: 10, 20, 30, ... ¿Qué número sigue?",
+   "new": "Cuenta de 10 en 10 (suma 10 cada vez): 10, 20, 30, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "Count by 10s: 10, 20, 30, ... Which number comes next?",
+   "new": "Count by 10s (add 10 each time): 10, 20, 30, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tgh00ub4crh5xz28fgt",
+  "grade": 1,
+  "prompt": {
+   "old": "Una pastora cuenta sus ovejas de 10 en 10: 10, 20, 30, ... ¿Qué número sigue?",
+   "new": "Una pastora cuenta sus ovejas de 10 en 10 (suma 10 cada vez): 10, 20, 30, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A shepherd counts her sheep by 10s: 10, 20, 30, ... What number comes next?",
+   "new": "A shepherd counts her sheep by 10s (add 10 each time): 10, 20, 30, ... What number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tk500yc4crhxw6oiijk",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuentas los pasos de un sendero de 10 en 10: 10, 20, 30, ... ¿Qué número sigue?",
+   "new": "Cuentas los pasos de un sendero de 10 en 10 (suma 10 cada vez): 10, 20, 30, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "You count the steps of a trail by 10s: 10, 20, 30, ... Which number comes next?",
+   "new": "You count the steps of a trail by 10s (add 10 each time): 10, 20, 30, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2thz00vz4crhb9o2dg4u",
+  "grade": 1,
+  "prompt": {
+   "old": "En un juego, tus puntos suben de 10 en 10: 10, 20, 30, ... ¿Qué número sigue?",
+   "new": "En un juego, tus puntos suben de 10 en 10 (suma 10 cada vez): 10, 20, 30, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "In a game, your points go up by 10s: 10, 20, 30, ... Which number comes next?",
+   "new": "In a game, your points go up by 10s (add 10 each time): 10, 20, 30, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmun91ez90008twrhm991gj86",
+  "grade": 1,
+  "prompt": {
+   "old": "Párate en el número 5 y da 3 saltos hacia adelante. ¿En qué número quedaste?",
+   "new": "Estás en el 5. Das 3 saltos hacia adelante. Cada salto es de 1. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 5. Da 3 saltos hacia adelante (cada salto suma 1). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "Stand on number 5 and take 3 jumps forward. Which number did you land on?",
+   "new": "You are on 5. You take 3 jumps forward. Each jump moves 1. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 5. Take 3 jumps forward (each jump adds 1). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 5,
+   "legs": [
+    {
+     "step": 1,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91ezm000dtwrhi45zj6hk",
+  "grade": 1,
+  "prompt": {
+   "old": "Párate en el número 12 y da 4 saltos hacia atrás. ¿En qué número quedaste?",
+   "new": "Estás en el 12. Das 4 saltos hacia atrás. Cada salto es de 1. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 12. Da 4 saltos hacia atrás (cada salto resta 1). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "Stand on number 12 and take 4 jumps backward. Which number did you land on?",
+   "new": "You are on 12. You take 4 jumps back. Each jump moves 1. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 12. Take 4 jumps back (each jump subtracts 1). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 12,
+   "legs": [
+    {
+     "step": 1,
+     "count": 4,
+     "back": true
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91f01000ntwrh9u7fij35",
+  "grade": 1,
+  "prompt": {
+   "old": "Estabas parado en el número 20 y diste saltos hacia atrás, de a uno, hasta quedar en el número 6. ¿Cuántos saltos hacia atrás diste?",
+   "new": "Estás en el 20. Saltas hacia atrás hasta llegar al 6. Cada salto es de 1. ¿Cuántos saltos diste?",
+   "alsoFrom": [
+    "Estás en el número 20. Saltas hacia atrás de 1 en 1 (cada salto resta 1). Llegas al 6. ¿Cuántos saltos diste?"
+   ]
+  },
+  "promptEn": {
+   "old": "You were standing on number 20 and took jumps backward, one at a time, until you landed on number 6. How many jumps backward did you take?",
+   "new": "You are on 20. You jump back until you reach 6. Each jump moves 1. How many jumps did you take?",
+   "alsoFrom": [
+    "You are on number 20. You jump back by 1s (each jump subtracts 1). You land on 6. How many jumps did you take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 20,
+   "legs": [
+    {
+     "step": 1,
+     "count": null,
+     "back": true
+    }
+   ],
+   "end": 6
+  }
+ },
+ {
+  "exerciseId": "cmun91fie000stwrhur5o2cgj",
+  "grade": 1,
+  "prompt": {
+   "old": "Empiezas en el número 0 y das saltos de 2 en 2. Después de dar 4 saltos, ¿en qué número quedaste?",
+   "new": "Estás en el 0. Das 4 saltos hacia adelante. Cada salto es de 2. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 4 saltos de 2 en 2 (cada salto suma 2). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You start at number 0 and take jumps of 2. After taking 4 jumps, which number did you land on?",
+   "new": "You are on 0. You take 4 jumps forward. Each jump moves 2. Which number do you land on?",
+   "alsoFrom": [
+    "You are on 0. You take 4 jumps by 2s (each jump adds 2). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 2,
+     "count": 4,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91fil000xtwrhdjb0rs7s",
+  "grade": 1,
+  "prompt": {
+   "old": "Estás en el número 5 y saltas de 5 en 5 tres veces más. ¿En qué número terminas?",
+   "new": "Estás en el 5. Das 3 saltos hacia adelante. Cada salto es de 5. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 5. Das 3 saltos hacia adelante, de 5 en 5 (cada salto suma 5). ¿En qué número terminas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are at number 5 and take 3 more jumps of 5. Which number do you end on?",
+   "new": "You are on 5. You take 3 jumps forward. Each jump moves 5. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 5. You take 3 jumps forward by 5s (each jump adds 5). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 5,
+   "legs": [
+    {
+     "step": 5,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91fip0012twrhni8us3mo",
+  "grade": 1,
+  "prompt": {
+   "old": "Un sapito está en el número 20 y da saltos de 2 en 2 hacia atrás. Después de 5 saltos, ¿en qué número quedó?",
+   "new": "Un sapito está en el 20. Da 5 saltos hacia atrás. Cada salto es de 2. ¿En qué número queda?",
+   "alsoFrom": [
+    "Un sapito está en el número 20. Da 5 saltos hacia atrás, de 2 en 2 (cada salto resta 2). ¿En qué número queda?"
+   ]
+  },
+  "promptEn": {
+   "old": "A little frog is at number 20 and takes jumps of 2 backward. After 5 jumps, which number is it on?",
+   "new": "A little frog is on 20. It takes 5 jumps back. Each jump moves 2. Which number does it land on?",
+   "alsoFrom": [
+    "A little frog is on number 20. It takes 5 jumps back by 2s (each jump subtracts 2). Which number is it on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🐸",
+   "start": 20,
+   "legs": [
+    {
+     "step": 2,
+     "count": 5,
+     "back": true
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91fiw0017twrhb8llesdj",
+  "grade": 1,
+  "prompt": {
+   "old": "Estás parado en el número 30 y das saltos de 10 en 10 hacia adelante. ¿Cuántos saltos necesitas dar para llegar al número 80?",
+   "new": "Estás en el 30. Saltas hacia adelante hasta llegar al 80. Cada salto es de 10. ¿Cuántos saltos das?",
+   "alsoFrom": [
+    "Estás en el número 30. Saltas hacia adelante de 10 en 10 (cada salto suma 10). ¿Cuántos saltos necesitas para llegar al 80?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are standing on number 30 and take jumps of 10 forward. How many jumps do you need to reach number 80?",
+   "new": "You are on 30. You jump forward until you reach 80. Each jump moves 10. How many jumps do you take?",
+   "alsoFrom": [
+    "You are on number 30. You jump forward by 10s (each jump adds 10). How many jumps do you need to reach 80?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 30,
+   "legs": [
+    {
+     "step": 10,
+     "count": null,
+     "back": false
+    }
+   ],
+   "end": 80
+  }
+ },
+ {
+  "exerciseId": "cmuli7i0200136krh244rz5hs",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta de 5 en 5: 35, 40, __, 50. ¿Qué número falta?",
+   "new": "Cuenta de 5 en 5 (suma 5 cada vez): 35, 40, __, 50. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "Count by 5s: 35, 40, __, 50. Which number is missing?",
+   "new": "Count by 5s (add 5 each time): 35, 40, __, 50. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tgv00uq4crhejlrnzfd",
+  "grade": 1,
+  "prompt": {
+   "old": "Un cuidador cuenta los peces de 5 en 5: 35, 40, __, 50. ¿Qué número falta?",
+   "new": "Un cuidador cuenta los peces de 5 en 5 (suma 5 cada vez): 35, 40, __, 50. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "A keeper counts the fish by 5s: 35, 40, __, 50. What number is missing?",
+   "new": "A keeper counts the fish by 5s (add 5 each time): 35, 40, __, 50. What number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tk800yh4crhrldn6o5l",
+  "grade": 1,
+  "prompt": {
+   "old": "Los troncos de un sendero están marcados de 5 en 5: 35, 40, __, 50. ¿Qué número falta?",
+   "new": "Los troncos de un sendero están marcados de 5 en 5 (suma 5 cada vez): 35, 40, __, 50. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "The logs along a trail are marked by 5s: 35, 40, __, 50. Which number is missing?",
+   "new": "The logs along a trail are marked by 5s (add 5 each time): 35, 40, __, 50. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ti800w94crh3ffy956x",
+  "grade": 1,
+  "prompt": {
+   "old": "Tu puntaje sube de 5 en 5: 35, 40, __, 50. ¿Qué número falta?",
+   "new": "Tu puntaje sube de 5 en 5 (suma 5 cada vez): 35, 40, __, 50. ¿Qué número falta?"
+  },
+  "promptEn": {
+   "old": "Your score goes up by 5s: 35, 40, __, 50. Which number is missing?",
+   "new": "Your score goes up by 5s (add 5 each time): 35, 40, __, 50. Which number is missing?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7hzm000t6krhcemg6wul",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta de 2 en 2 hacia atrás: 20, 18, 16, ... ¿Qué número sigue?",
+   "new": "Cuenta de 2 en 2 hacia atrás (resta 2 cada vez): 20, 18, 16, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "Count back by 2s: 20, 18, 16, ... Which number comes next?",
+   "new": "Count back by 2s (subtract 2 each time): 20, 18, 16, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tja00xd4crhub5mxah3",
+  "grade": 1,
+  "prompt": {
+   "old": "Un cohete despega con una cuenta regresiva de 2 en 2: 20, 18, 16, ... ¿Qué número sigue?",
+   "new": "Un cohete despega con una cuenta regresiva de 2 en 2 (resta 2 cada vez): 20, 18, 16, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A rocket lifts off with a countdown by 2s: 20, 18, 16, ... Which number comes next?",
+   "new": "A rocket lifts off with a countdown by 2s (subtract 2 each time): 20, 18, 16, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ti400w44crh2ris1ndc",
+  "grade": 1,
+  "prompt": {
+   "old": "La barra de energía de un personaje baja de 2 en 2: 20, 18, 16, ... ¿Qué número sigue?",
+   "new": "La barra de energía de un personaje baja de 2 en 2 (resta 2 cada vez): 20, 18, 16, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A character's energy bar goes down by 2s: 20, 18, 16, ... Which number comes next?",
+   "new": "A character's energy bar goes down by 2s (subtract 2 each time): 20, 18, 16, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7hzu000y6krhwiqfp5mv",
+  "grade": 1,
+  "prompt": {
+   "old": "Cuenta de 10 en 10 hacia atrás: 90, 80, 70, ... ¿Qué número sigue?",
+   "new": "Cuenta de 10 en 10 hacia atrás (resta 10 cada vez): 90, 80, 70, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "Count back by 10s: 90, 80, 70, ... Which number comes next?",
+   "new": "Count back by 10s (subtract 10 each time): 90, 80, 70, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tgr00ul4crhst9qxelw",
+  "grade": 1,
+  "prompt": {
+   "old": "Una pastora cuenta las ovejas que quedan en el cerro de 10 en 10 hacia atrás: 90, 80, 70, ... ¿Qué número sigue?",
+   "new": "Una pastora cuenta las ovejas que quedan en el cerro de 10 en 10 hacia atrás (resta 10 cada vez): 90, 80, 70, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A shepherd counts the sheep left on the hill by 10s going backward: 90, 80, 70, ... What number comes next?",
+   "new": "A shepherd counts the sheep left on the hill by 10s going backward (subtract 10 each time): 90, 80, 70, ... What number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tj600x84crhmv0y0eqr",
+  "grade": 1,
+  "prompt": {
+   "old": "En la cuenta regresiva de un cohete se cuenta de 10 en 10 hacia atrás: 90, 80, 70, ... ¿Qué número sigue?",
+   "new": "En la cuenta regresiva de un cohete se cuenta de 10 en 10 hacia atrás (resta 10 cada vez): 90, 80, 70, ... ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "In a rocket countdown you count back by 10s: 90, 80, 70, ... Which number comes next?",
+   "new": "In a rocket countdown you count back by 10s (subtract 10 each time): 90, 80, 70, ... Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7i0h001i6krhe6hyi78p",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 bolsas con 10 caramelos cada una. Cuenta los caramelos de 10 en 10. ¿Cuántos caramelos hay en total?",
+   "new": "Hay 3 bolsas con 10 caramelos cada una. Cuenta los caramelos de 10 en 10 (suma 10 cada vez). ¿Cuántos caramelos hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 bags with 10 candies each. Count the candies by 10s. How many candies are there in total?",
+   "new": "There are 3 bags with 10 candies each. Count the candies by 10s (add 10 each time). How many candies are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2th900v54crhxpktnw6t",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 sacos con 10 zanahorias cada uno. Cuenta las zanahorias de 10 en 10. ¿Cuántas zanahorias hay en total?",
+   "new": "Hay 3 sacos con 10 zanahorias cada uno. Cuenta las zanahorias de 10 en 10 (suma 10 cada vez). ¿Cuántas zanahorias hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 sacks with 10 carrots each. Count the carrots by 10s. How many carrots are there in total?",
+   "new": "There are 3 sacks with 10 carrots each. Count the carrots by 10s (add 10 each time). How many carrots are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tjr00xx4crhvx47i04k",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 cajas con 10 galletas cada una. Cuenta las galletas de 10 en 10. ¿Cuántas galletas hay en total?",
+   "new": "Hay 3 cajas con 10 galletas cada una. Cuenta las galletas de 10 en 10 (suma 10 cada vez). ¿Cuántas galletas hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 boxes with 10 cookies each. Count the cookies by 10s. How many cookies are there in total?",
+   "new": "There are 3 boxes with 10 cookies each. Count the cookies by 10s (add 10 each time). How many cookies are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tkl00yw4crhld3hodj9",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 bolsas con 10 pelotas de tenis de mesa cada una. Cuenta las pelotas de 10 en 10. ¿Cuántas pelotas hay en total?",
+   "new": "Hay 3 bolsas con 10 pelotas de tenis de mesa cada una. Cuenta las pelotas de 10 en 10 (suma 10 cada vez). ¿Cuántas pelotas hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 bags with 10 table tennis balls each. Count the balls by 10s. How many balls are there in total?",
+   "new": "There are 3 bags with 10 table tennis balls each. Count the balls by 10s (add 10 each time). How many balls are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tjj00xn4crhwyiik1t6",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 nidos con 10 huevos cada uno. Cuenta los huevos de 10 en 10. ¿Cuántos huevos hay en total?",
+   "new": "Hay 3 nidos con 10 huevos cada uno. Cuenta los huevos de 10 en 10 (suma 10 cada vez). ¿Cuántos huevos hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 nests with 10 eggs each. Count the eggs by 10s. How many eggs are there in total?",
+   "new": "There are 3 nests with 10 eggs each. Count the eggs by 10s (add 10 each time). How many eggs are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tiv00wy4crhzvx2chhi",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 cajas con 10 cohetes de juguete cada una. Cuenta los cohetes de 10 en 10. ¿Cuántos cohetes hay en total?",
+   "new": "Hay 3 cajas con 10 cohetes de juguete cada una. Cuenta los cohetes de 10 en 10 (suma 10 cada vez). ¿Cuántos cohetes hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 boxes with 10 toy rockets each. Count the rockets by 10s. How many rockets are there in total?",
+   "new": "There are 3 boxes with 10 toy rockets each. Count the rockets by 10s (add 10 each time). How many rockets are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tg000tr4crhokxm9vyu",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 mallas con 10 balones cada una. Cuenta los balones de 10 en 10. ¿Cuántos balones hay en total?",
+   "new": "Hay 3 mallas con 10 balones cada una. Cuenta los balones de 10 en 10 (suma 10 cada vez). ¿Cuántos balones hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 net bags with 10 balls each. Count the balls by 10s. How many balls are there in total?",
+   "new": "There are 3 net bags with 10 balls each. Count the balls by 10s (add 10 each time). How many balls are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2thl00vk4crh88qlj6zn",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 cajas con 10 maracas cada una. Cuenta las maracas de 10 en 10. ¿Cuántas maracas hay en total?",
+   "new": "Hay 3 cajas con 10 maracas cada una. Cuenta las maracas de 10 en 10 (suma 10 cada vez). ¿Cuántas maracas hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 boxes with 10 maracas each. Count the maracas by 10s. How many maracas are there in total?",
+   "new": "There are 3 boxes with 10 maracas each. Count the maracas by 10s (add 10 each time). How many maracas are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tkd00ym4crh6tlaytfv",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 bolsas con 10 semillas cada una. Cuenta las semillas de 10 en 10. ¿Cuántas semillas hay en total?",
+   "new": "Hay 3 bolsas con 10 semillas cada una. Cuenta las semillas de 10 en 10 (suma 10 cada vez). ¿Cuántas semillas hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 bags with 10 seeds each. Count the seeds by 10s. How many seeds are there in total?",
+   "new": "There are 3 bags with 10 seeds each. Count the seeds by 10s (add 10 each time). How many seeds are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tky00zb4crh36hag2an",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 cajas con 10 autitos cada una. Cuenta los autitos de 10 en 10. ¿Cuántos autitos hay en total?",
+   "new": "Hay 3 cajas con 10 autitos cada una. Cuenta los autitos de 10 en 10 (suma 10 cada vez). ¿Cuántos autitos hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 boxes with 10 toy cars in each one. Count the cars by 10s. How many cars are there in all?",
+   "new": "There are 3 boxes with 10 toy cars in each one. Count the cars by 10s (add 10 each time). How many cars are there in all?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2tih00wj4crhfautfewk",
+  "grade": 1,
+  "prompt": {
+   "old": "Hay 3 bolsas con 10 monedas del juego cada una. Cuenta las monedas de 10 en 10. ¿Cuántas monedas hay en total?",
+   "new": "Hay 3 bolsas con 10 monedas del juego cada una. Cuenta las monedas de 10 en 10 (suma 10 cada vez). ¿Cuántas monedas hay en total?"
+  },
+  "promptEn": {
+   "old": "There are 3 bags with 10 game coins each. Count the coins by 10s. How many coins are there in total?",
+   "new": "There are 3 bags with 10 game coins each. Count the coins by 10s (add 10 each time). How many coins are there in total?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ign00dy6krha21t5tou",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara cuenta de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara cuenta de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+  },
+  "promptEn": {
+   "old": "Sara counts by 10s starting at 30: 30, 40, 50… Which number does she say right before reaching 90?",
+   "new": "Sara counts by 10s (add 10 each time) starting at 30: 30, 40, 50… Which number does she say right before reaching 90?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v8j02l14crh1ia2bjmh",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara cuenta los pollitos de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara cuenta los pollitos de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+  },
+  "promptEn": {
+   "old": "Sara counts the chicks by 10s starting at 30: 30, 40, 50… What number does she say right before reaching 90?",
+   "new": "Sara counts the chicks by 10s (add 10 each time) starting at 30: 30, 40, 50… What number does she say right before reaching 90?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2vbr02os4crh3gpxcevr",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara cuenta sus saltos de cuerda de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara salta la cuerda y cuenta de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes del 90?",
+   "alsoFrom": [
+    "Sara cuenta sus saltos de cuerda de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+   ]
+  },
+  "promptEn": {
+   "old": "Sara counts her jump rope skips by 10s starting at 30: 30, 40, 50… What number does she say right before reaching 90?",
+   "new": "Sara jumps rope and counts by 10s from 30: 30, 40, 50… Which number does she say right before 90?",
+   "alsoFrom": [
+    "Sara counts her jump rope skips by 10s (add 10 each time) starting at 30: 30, 40, 50… What number does she say right before reaching 90?"
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmulu2va302mu4crhwvyb0y45",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara cuenta los huevos de un criadero de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara cuenta los huevos de un criadero de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+  },
+  "promptEn": {
+   "old": "Sara counts the eggs in a nursery by 10s starting at 30: 30, 40, 50… Which number does she say right before reaching 90?",
+   "new": "Sara counts the eggs in a nursery by 10s (add 10 each time) starting at 30: 30, 40, 50… Which number does she say right before reaching 90?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v9r02mf4crh4cv6grra",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara programa un robot para que cuente de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara programa un robot para que cuente de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+  },
+  "promptEn": {
+   "old": "Sara programs a robot to count by 10s starting at 30: 30, 40, 50… Which number does it say right before reaching 90?",
+   "new": "Sara programs a robot to count by 10s (add 10 each time) starting at 30: 30, 40, 50… Which number does it say right before reaching 90?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v7b02jn4crhp7yv8jpx",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara camina por la cancha y cuenta sus pasos de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara camina por la cancha y cuenta sus pasos de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+  },
+  "promptEn": {
+   "old": "Sara walks along the field and counts her steps by 10s from 30: 30, 40, 50… What number does she say just before reaching 90?",
+   "new": "Sara walks along the field and counts her steps by 10s (add 10 each time) from 30: 30, 40, 50… What number does she say just before reaching 90?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v8w02lg4crhl5zfmyds",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara marca el ritmo del ensayo contando de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara marca el ritmo del ensayo contando de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+  },
+  "promptEn": {
+   "old": "Sara sets the rhythm of rehearsal by counting by 10s from 30: 30, 40, 50… Which number does she say right before reaching 90?",
+   "new": "Sara sets the rhythm of rehearsal by counting by 10s (add 10 each time) from 30: 30, 40, 50… Which number does she say right before reaching 90?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2vbg02od4crhfxg93qpu",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara cuenta los árboles de un sendero de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara cuenta los árboles de un sendero de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+  },
+  "promptEn": {
+   "old": "Sara counts the trees along a trail by 10s from 30: 30, 40, 50… Which number does she say right before reaching 90?",
+   "new": "Sara counts the trees along a trail by 10s (add 10 each time) from 30: 30, 40, 50… Which number does she say right before reaching 90?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2vc302p74crh5k5pzs4s",
+  "grade": 2,
+  "prompt": {
+   "old": "Sara cuenta los autos de un estacionamiento de 10 en 10 desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?",
+   "new": "Sara cuenta los autos de un estacionamiento de 10 en 10 (suma 10 cada vez) desde el 30: 30, 40, 50… ¿Qué número dice justo antes de llegar al 90?"
+  },
+  "promptEn": {
+   "old": "Sara counts the cars in a parking lot by 10s starting at 30: 30, 40, 50… What number does she say just before reaching 90?",
+   "new": "Sara counts the cars in a parking lot by 10s (add 10 each time) starting at 30: 30, 40, 50… What number does she say just before reaching 90?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ih100ed6krh5yxsy73y",
+  "grade": 2,
+  "prompt": {
+   "old": "Los peldaños de una escalera están numerados de 2 en 2: el peldaño 1 tiene el 2, el peldaño 2 tiene el 4, el peldaño 3 tiene el 6. ¿Qué número tiene el peldaño 9?",
+   "new": "Los peldaños de una escalera están numerados de 2 en 2 (suma 2 cada vez): el peldaño 1 tiene el 2, el peldaño 2 tiene el 4, el peldaño 3 tiene el 6. ¿Qué número tiene el peldaño 9?"
+  },
+  "promptEn": {
+   "old": "The steps of a staircase are numbered by 2s: step 1 has 2, step 2 has 4, step 3 has 6. Which number does step 9 have?",
+   "new": "The steps of a staircase are numbered by 2s (add 2 each time): step 1 has 2, step 2 has 4, step 3 has 6. Which number does step 9 have?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v8s02lb4crhpbnmamfy",
+  "grade": 2,
+  "prompt": {
+   "old": "Una ardilla sube por una escalera con peldaños numerados de 2 en 2: el peldaño 1 tiene el 2, el peldaño 2 tiene el 4, el peldaño 3 tiene el 6. ¿Qué número tiene el peldaño 9?",
+   "new": "Una ardilla sube por una escalera con peldaños numerados de 2 en 2 (suma 2 cada vez): el peldaño 1 tiene el 2, el peldaño 2 tiene el 4, el peldaño 3 tiene el 6. ¿Qué número tiene el peldaño 9?"
+  },
+  "promptEn": {
+   "old": "A squirrel climbs a ladder with steps numbered by 2s: step 1 has the 2, step 2 has the 4, step 3 has the 6. What number is on step 9?",
+   "new": "A squirrel climbs a ladder with steps numbered by 2s (add 2 each time): step 1 has the 2, step 2 has the 4, step 3 has the 6. What number is on step 9?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2vbv02ox4crhsx8txq7g",
+  "grade": 2,
+  "prompt": {
+   "old": "Las gradas del gimnasio están numeradas de 2 en 2: la grada 1 tiene el 2, la grada 2 tiene el 4, la grada 3 tiene el 6. ¿Qué número tiene la grada 9?",
+   "new": "Las gradas del gimnasio están numeradas de 2 en 2 (suma 2 cada vez): la grada 1 tiene el 2, la grada 2 tiene el 4, la grada 3 tiene el 6. ¿Qué número tiene la grada 9?"
+  },
+  "promptEn": {
+   "old": "The gym bleachers are numbered by 2s: row 1 has the 2, row 2 has the 4, row 3 has the 6. What number does row 9 have?",
+   "new": "The gym bleachers are numbered by 2s (add 2 each time): row 1 has the 2, row 2 has the 4, row 3 has the 6. What number does row 9 have?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2va702mz4crhfo2g7fur",
+  "grade": 2,
+  "prompt": {
+   "old": "Los escalones que suben al museo de dinosaurios están numerados de 2 en 2: el escalón 1 tiene el 2, el escalón 2 tiene el 4, el escalón 3 tiene el 6. ¿Qué número tiene el escalón 9?",
+   "new": "Los escalones que suben al museo de dinosaurios están numerados de 2 en 2 (suma 2 cada vez): el escalón 1 tiene el 2, el escalón 2 tiene el 4, el escalón 3 tiene el 6. ¿Qué número tiene el escalón 9?"
+  },
+  "promptEn": {
+   "old": "The steps up to the dinosaur museum are numbered by 2s: step 1 has the 2, step 2 has the 4, step 3 has the 6. What number does step 9 have?",
+   "new": "The steps up to the dinosaur museum are numbered by 2s (add 2 each time): step 1 has the 2, step 2 has the 4, step 3 has the 6. What number does step 9 have?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v9v02mk4crhfca0ocze",
+  "grade": 2,
+  "prompt": {
+   "old": "Los peldaños de la escalera de una torre de lanzamiento están numerados de 2 en 2: el peldaño 1 tiene el 2, el peldaño 2 tiene el 4, el peldaño 3 tiene el 6. ¿Qué número tiene el peldaño 9?",
+   "new": "Los peldaños de la escalera de una torre de lanzamiento están numerados de 2 en 2 (suma 2 cada vez): el peldaño 1 tiene el 2, el peldaño 2 tiene el 4, el peldaño 3 tiene el 6. ¿Qué número tiene el peldaño 9?"
+  },
+  "promptEn": {
+   "old": "The steps of a launch tower staircase are numbered by 2s: step 1 has 2, step 2 has 4, step 3 has 6. Which number does step 9 have?",
+   "new": "The steps of a launch tower staircase are numbered by 2s (add 2 each time): step 1 has 2, step 2 has 4, step 3 has 6. Which number does step 9 have?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v7302jd4crh3w60u5ot",
+  "grade": 2,
+  "prompt": {
+   "old": "Las filas de las graderías están numeradas de 2 en 2: la fila 1 tiene el 2, la fila 2 tiene el 4, la fila 3 tiene el 6. ¿Qué número tiene la fila 9?",
+   "new": "Las filas de las graderías están numeradas de 2 en 2 (suma 2 cada vez): la fila 1 tiene el 2, la fila 2 tiene el 4, la fila 3 tiene el 6. ¿Qué número tiene la fila 9?"
+  },
+  "promptEn": {
+   "old": "The rows of the stands are numbered by 2s: row 1 has the number 2, row 2 has the number 4, row 3 has the number 6. What number does row 9 have?",
+   "new": "The rows of the stands are numbered by 2s (add 2 each time): row 1 has the number 2, row 2 has the number 4, row 3 has the number 6. What number does row 9 have?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v9002ll4crhuakruv8a",
+  "grade": 2,
+  "prompt": {
+   "old": "Las teclas de un piano de juguete están numeradas de 2 en 2: la tecla 1 tiene el 2, la tecla 2 tiene el 4, la tecla 3 tiene el 6. ¿Qué número tiene la tecla 9?",
+   "new": "Las teclas de un piano de juguete están numeradas de 2 en 2 (suma 2 cada vez): la tecla 1 tiene el 2, la tecla 2 tiene el 4, la tecla 3 tiene el 6. ¿Qué número tiene la tecla 9?"
+  },
+  "promptEn": {
+   "old": "The keys of a toy piano are numbered by 2s: key 1 has 2, key 2 has 4, key 3 has 6. Which number does key 9 have?",
+   "new": "The keys of a toy piano are numbered by 2s (add 2 each time): key 1 has 2, key 2 has 4, key 3 has 6. Which number does key 9 have?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2vbo02on4crhurztugqh",
+  "grade": 2,
+  "prompt": {
+   "old": "Los peldaños de un sendero del cerro están numerados de 2 en 2: el peldaño 1 tiene el 2, el peldaño 2 tiene el 4, el peldaño 3 tiene el 6. ¿Qué número tiene el peldaño 9?",
+   "new": "Los peldaños de un sendero del cerro están numerados de 2 en 2 (suma 2 cada vez): el peldaño 1 tiene el 2, el peldaño 2 tiene el 4, el peldaño 3 tiene el 6. ¿Qué número tiene el peldaño 9?"
+  },
+  "promptEn": {
+   "old": "The steps of a hill trail are numbered by 2s: step 1 has the 2, step 2 has the 4, step 3 has the 6. Which number does step 9 have?",
+   "new": "The steps of a hill trail are numbered by 2s (add 2 each time): step 1 has the 2, step 2 has the 4, step 3 has the 6. Which number does step 9 have?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2vcd02ph4crhh4bl02zz",
+  "grade": 2,
+  "prompt": {
+   "old": "Las paradas de un tren están numeradas de 2 en 2: la parada 1 tiene el 2, la parada 2 tiene el 4, la parada 3 tiene el 6. ¿Qué número tiene la parada 9?",
+   "new": "Las paradas de un tren están numeradas de 2 en 2 (suma 2 cada vez): la parada 1 tiene el 2, la parada 2 tiene el 4, la parada 3 tiene el 6. ¿Qué número tiene la parada 9?"
+  },
+  "promptEn": {
+   "old": "The stops of a train are numbered by 2s: stop 1 has the 2, stop 2 has the 4, stop 3 has the 6. What number does stop 9 have?",
+   "new": "The stops of a train are numbered by 2s (add 2 each time): stop 1 has the 2, stop 2 has the 4, stop 3 has the 6. What number does stop 9 have?"
+  }
+ },
+ {
+  "exerciseId": "cmun91g7o001ctwrh6rs762hu",
+  "grade": 2,
+  "prompt": {
+   "old": "Estás parado en el número 46 y das 8 saltos hacia adelante, de uno en uno. ¿En qué número quedaste?",
+   "new": "Estás en el 46. Das 8 saltos hacia adelante. Cada salto es de 1. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 46. Das 8 saltos hacia adelante, de 1 en 1 (cada salto suma 1). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are standing on number 46 and take 8 jumps forward, one at a time. Which number did you land on?",
+   "new": "You are on 46. You take 8 jumps forward. Each jump moves 1. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 46. You take 8 jumps forward by 1s (each jump adds 1). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 46,
+   "legs": [
+    {
+     "step": 1,
+     "count": 8,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91g7u001htwrhtqzx83ac",
+  "grade": 2,
+  "prompt": {
+   "old": "Estás parado en el número 72 y das 15 saltos hacia atrás, de uno en uno. ¿En qué número quedaste?",
+   "new": "Estás en el 72. Das 15 saltos hacia atrás. Cada salto es de 1. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 72. Das 15 saltos hacia atrás, de 1 en 1 (cada salto resta 1). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are standing on number 72 and take 15 jumps backward, one at a time. Which number did you land on?",
+   "new": "You are on 72. You take 15 jumps back. Each jump moves 1. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 72. You take 15 jumps back by 1s (each jump subtracts 1). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 72,
+   "legs": [
+    {
+     "step": 1,
+     "count": 15,
+     "back": true
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91g84001rtwrhlxzy8ntz",
+  "grade": 2,
+  "prompt": {
+   "old": "Estabas parado en el número 90 y diste saltos hacia atrás, de a uno, hasta quedar en el número 63. ¿Cuántos saltos hacia atrás diste?",
+   "new": "Estás en el 90. Saltas hacia atrás hasta llegar al 63. Cada salto es de 1. ¿Cuántos saltos diste?",
+   "alsoFrom": [
+    "Estás en el número 90. Saltas hacia atrás de 1 en 1 (cada salto resta 1). Llegas al 63. ¿Cuántos saltos diste?"
+   ]
+  },
+  "promptEn": {
+   "old": "You were standing on number 90 and took jumps backward, one at a time, until you landed on number 63. How many jumps backward did you take?",
+   "new": "You are on 90. You jump back until you reach 63. Each jump moves 1. How many jumps did you take?",
+   "alsoFrom": [
+    "You are on number 90. You jump back by 1s (each jump subtracts 1). You land on 63. How many jumps did you take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 90,
+   "legs": [
+    {
+     "step": 1,
+     "count": null,
+     "back": true
+    }
+   ],
+   "end": 63
+  }
+ },
+ {
+  "exerciseId": "cmun91g89001wtwrhm9xoaqnx",
+  "grade": 2,
+  "prompt": {
+   "old": "Estás parado en el número 34 y das 5 saltos hacia adelante, de 10 en 10. ¿En qué número quedaste?",
+   "new": "Estás en el 34. Das 5 saltos hacia adelante. Cada salto es de 10. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 34. Das 5 saltos hacia adelante, de 10 en 10 (cada salto suma 10). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are standing on number 34 and take 5 jumps forward, by 10s. Which number did you land on?",
+   "new": "You are on 34. You take 5 jumps forward. Each jump moves 10. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 34. You take 5 jumps forward by 10s (each jump adds 10). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 34,
+   "legs": [
+    {
+     "step": 10,
+     "count": 5,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91g8g0021twrhf9349ldk",
+  "grade": 2,
+  "prompt": {
+   "old": "Estás parado en el número 95 y das 6 saltos hacia atrás, de 5 en 5. ¿En qué número quedaste?",
+   "new": "Estás en el 95. Das 6 saltos hacia atrás. Cada salto es de 5. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el número 95. Das 6 saltos hacia atrás, de 5 en 5 (cada salto resta 5). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are standing on number 95 and take 6 jumps backward, by 5s. Which number did you land on?",
+   "new": "You are on 95. You take 6 jumps back. Each jump moves 5. Which number do you land on?",
+   "alsoFrom": [
+    "You are on number 95. You take 6 jumps back by 5s (each jump subtracts 5). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 95,
+   "legs": [
+    {
+     "step": 5,
+     "count": 6,
+     "back": true
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91g8k0026twrhhc0z7eku",
+  "grade": 2,
+  "prompt": {
+   "old": "Estás parado en el número 50. Primero das 20 saltos hacia adelante, de uno en uno, y después das 8 saltos hacia atrás, de uno en uno. ¿En qué número terminaste?",
+   "new": "Estás en el 50. Cada salto es de 1. Primero das 20 saltos hacia adelante. Después das 8 saltos hacia atrás. ¿En qué número terminas?",
+   "alsoFrom": [
+    "Estás en el número 50. Primero das 20 saltos hacia adelante (cada salto suma 1). Después das 8 saltos hacia atrás (cada salto resta 1). ¿En qué número terminas?",
+    "Estás en el 50. Primero das 20 saltos hacia adelante. Después das 8 saltos hacia atrás. Cada salto es de 1. ¿En qué número terminas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are standing on number 50. First you take 20 jumps forward, one at a time, and then 8 jumps backward, one at a time. Which number did you end on?",
+   "new": "You are on 50. Each jump moves 1. First you take 20 jumps forward. Then you take 8 jumps back. Which number do you end on?",
+   "alsoFrom": [
+    "You are on number 50. First you take 20 jumps forward (each jump adds 1). Then you take 8 jumps back (each jump subtracts 1). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 50,
+   "legs": [
+    {
+     "step": 1,
+     "count": 20,
+     "back": false
+    },
+    {
+     "step": 1,
+     "count": 8,
+     "back": true
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91ghf002btwrhz89mi61d",
+  "grade": 2,
+  "prompt": {
+   "old": "Si saltas de 2 en 2 y das 6 saltos partiendo del 0, ¿en qué número quedas?",
+   "new": "Estás en el 0. Das 6 saltos hacia adelante. Cada salto es de 2. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 6 saltos de 2 en 2 (cada salto suma 2). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "If you jump by 2s and take 6 jumps starting from 0, which number do you land on?",
+   "new": "You are on 0. You take 6 jumps forward. Each jump moves 2. Which number do you land on?",
+   "alsoFrom": [
+    "You are on 0. You take 6 jumps by 2s (each jump adds 2). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 2,
+     "count": 6,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91ghm002gtwrhutqvlmxg",
+  "grade": 2,
+  "prompt": {
+   "old": "Saltas de 5 en 5 y das 4 saltos partiendo del 0. ¿En qué número terminas?",
+   "new": "Estás en el 0. Das 4 saltos hacia adelante. Cada salto es de 5. ¿En qué número terminas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 4 saltos de 5 en 5 (cada salto suma 5). ¿En qué número terminas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You jump by 5s and take 4 jumps starting from 0. Which number do you end on?",
+   "new": "You are on 0. You take 4 jumps forward. Each jump moves 5. Which number do you end on?",
+   "alsoFrom": [
+    "You are on 0. You take 4 jumps by 5s (each jump adds 5). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 5,
+     "count": 4,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91ghu002ltwrhxp7xu2au",
+  "grade": 2,
+  "prompt": {
+   "old": "Un canguro salta de 10 en 10 desde el número 0. Si da 7 saltos, ¿en qué número queda?",
+   "new": "Un canguro está en el 0. Da 7 saltos hacia adelante. Cada salto es de 10. ¿En qué número queda?",
+   "alsoFrom": [
+    "Un canguro está en el 0. Salta de 10 en 10 (cada salto suma 10). Si da 7 saltos, ¿en qué número queda?"
+   ]
+  },
+  "promptEn": {
+   "old": "A kangaroo jumps by 10s starting from number 0. If it takes 7 jumps, which number is it on?",
+   "new": "A kangaroo is on 0. It takes 7 jumps forward. Each jump moves 10. Which number does it land on?",
+   "alsoFrom": [
+    "A kangaroo is on 0. It jumps by 10s (each jump adds 10). If it takes 7 jumps, which number is it on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦘",
+   "start": 0,
+   "legs": [
+    {
+     "step": 10,
+     "count": 7,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91gi2002qtwrhf17avt9g",
+  "grade": 2,
+  "prompt": {
+   "old": "Un grillo da saltos de 5 en 5 desde el número 0 y llega justo al número 45. ¿Cuántos saltos dio?",
+   "new": "Un grillo está en el 0. Salta hacia adelante hasta llegar justo al 45. Cada salto es de 5. ¿Cuántos saltos dio?",
+   "alsoFrom": [
+    "Un grillo está en el 0. Salta de 5 en 5 (cada salto suma 5). Llega justo al 45. ¿Cuántos saltos dio?"
+   ]
+  },
+  "promptEn": {
+   "old": "A cricket jumps by 5s from number 0 and lands exactly on number 45. How many jumps did it take?",
+   "new": "A cricket is on 0. It jumps forward until it lands exactly on 45. Each jump moves 5. How many jumps did it take?",
+   "alsoFrom": [
+    "A cricket is on 0. It jumps by 5s (each jump adds 5). It lands exactly on 45. How many jumps did it take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦗",
+   "start": 0,
+   "legs": [
+    {
+     "step": 5,
+     "count": null,
+     "back": false
+    }
+   ],
+   "end": 45
+  }
+ },
+ {
+  "exerciseId": "cmun91gib002vtwrhfdltsltg",
+  "grade": 2,
+  "prompt": {
+   "old": "Un canguro bebé da saltos de 2 en 2 metros. Si da 8 saltos, ¿cuántos metros recorrió en total?",
+   "new": "Un canguro bebé parte en el 0. Da 8 saltos hacia adelante. En cada salto avanza 2 metros. ¿Cuántos metros avanza en total?",
+   "alsoFrom": [
+    "Un canguro bebé salta de 2 en 2 metros (avanza 2 metros en cada salto). Si da 8 saltos, ¿cuántos metros recorre en total?",
+    "Un canguro bebé da 8 saltos. En cada salto avanza 2 metros. ¿Cuántos metros avanza en total?"
+   ]
+  },
+  "promptEn": {
+   "old": "A baby kangaroo jumps in leaps of 2 meters. If it takes 8 jumps, how many meters did it travel in total?",
+   "new": "A baby kangaroo starts at 0. It takes 8 jumps forward. Each jump moves it 2 meters. How many meters does it move in total?",
+   "alsoFrom": [
+    "A baby kangaroo jumps 2 meters at a time (it moves 2 meters with each jump). If it takes 8 jumps, how many meters does it travel in total?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦘",
+   "start": 0,
+   "legs": [
+    {
+     "step": 2,
+     "count": 8,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91gir0030twrh69750n4o",
+  "grade": 2,
+  "prompt": {
+   "old": "Martina da saltos de 5 en 5 empezando en el 0. Después de dar 6 saltos, retrocede 3 saltos más, de 1 en 1. ¿En qué número quedó?",
+   "new": "Martina está en el 0. Primero da 6 saltos hacia adelante. Cada salto es de 5. Después da 3 saltos hacia atrás. Cada salto es de 1. ¿En qué número queda?",
+   "alsoFrom": [
+    "Martina está en el 0. Da 6 saltos de 5 en 5 (cada salto suma 5). Después da 3 saltos hacia atrás, de 1 en 1 (cada salto resta 1). ¿En qué número queda?",
+    "Martina está en el 0. Primero da 6 saltos hacia adelante, y cada salto es de 5. Después da 3 saltos hacia atrás, y cada salto es de 1. ¿En qué número queda?"
+   ]
+  },
+  "promptEn": {
+   "old": "Martina takes jumps of 5, starting at 0. After taking 6 jumps, she steps back 3 more times, one at a time. Which number is she on?",
+   "new": "Martina is on 0. First she takes 6 jumps forward. Each jump moves 5. Then she takes 3 jumps back. Each jump moves 1. Which number does she land on?",
+   "alsoFrom": [
+    "Martina is on 0. She takes 6 jumps by 5s (each jump adds 5). Then she takes 3 jumps back by 1s (each jump subtracts 1). Which number is she on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "👧",
+   "start": 0,
+   "legs": [
+    {
+     "step": 5,
+     "count": 6,
+     "back": false
+    },
+    {
+     "step": 1,
+     "count": 3,
+     "back": true
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91goy0035twrh3sur6zvj",
+  "grade": 2,
+  "prompt": {
+   "old": "Salta de 3 en 3 partiendo del número 0 y da 4 saltos. ¿En qué número quedaste?",
+   "new": "Estás en el 0. Das 4 saltos hacia adelante. Cada salto es de 3. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 4 saltos de 3 en 3 (cada salto suma 3). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "Jump by 3s starting at number 0 and take 4 jumps. Which number did you land on?",
+   "new": "You are on 0. You take 4 jumps forward. Each jump moves 3. Which number do you land on?",
+   "alsoFrom": [
+    "You are on 0. You take 4 jumps by 3s (each jump adds 3). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 3,
+     "count": 4,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91gp3003atwrhbpqz045i",
+  "grade": 2,
+  "prompt": {
+   "old": "Estás parado en el número 6 y sigues saltando de 3 en 3 hacia adelante. Si das 5 saltos más, ¿en qué número terminas?",
+   "new": "Estás en el 6. Das 5 saltos hacia adelante. Cada salto es de 3. ¿En qué número terminas?",
+   "alsoFrom": [
+    "Estás en el número 6. Das 5 saltos hacia adelante, de 3 en 3 (cada salto suma 3). ¿En qué número terminas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are standing on number 6 and keep jumping forward by 3s. If you take 5 more jumps, which number do you end on?",
+   "new": "You are on 6. You take 5 jumps forward. Each jump moves 3. Which number do you end on?",
+   "alsoFrom": [
+    "You are on number 6. You take 5 jumps forward by 3s (each jump adds 3). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 6,
+   "legs": [
+    {
+     "step": 3,
+     "count": 5,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91gp9003ftwrhfutiealq",
+  "grade": 2,
+  "prompt": {
+   "old": "Cuentas hacia atrás de 3 en 3 empezando en el número 21. Si das 4 saltos hacia atrás, ¿en qué número terminas?",
+   "new": "Estás en el 21. Das 4 saltos hacia atrás. Cada salto es de 3. ¿En qué número terminas?",
+   "alsoFrom": [
+    "Estás en el número 21. Das 4 saltos hacia atrás, de 3 en 3 (cada salto resta 3). ¿En qué número terminas?"
+   ]
+  },
+  "promptEn": {
+   "old": "You count back by 3s starting at number 21. If you take 4 jumps backward, which number do you end on?",
+   "new": "You are on 21. You take 4 jumps back. Each jump moves 3. Which number do you end on?",
+   "alsoFrom": [
+    "You are on number 21. You take 4 jumps back by 3s (each jump subtracts 3). Which number do you end on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 21,
+   "legs": [
+    {
+     "step": 3,
+     "count": 4,
+     "back": true
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91gpd003ktwrhmqvmf5w9",
+  "grade": 2,
+  "prompt": {
+   "old": "Un canguro da saltos de 4 en 4 partiendo del número 2. Si da 3 saltos hacia adelante, ¿en qué número queda?",
+   "new": "Un canguro está en el 2. Da 3 saltos hacia adelante. Cada salto es de 4. ¿En qué número queda?",
+   "alsoFrom": [
+    "Un canguro está en el número 2. Da 3 saltos hacia adelante, de 4 en 4 (cada salto suma 4). ¿En qué número queda?"
+   ]
+  },
+  "promptEn": {
+   "old": "A kangaroo takes jumps of 4, starting from number 2. If it takes 3 jumps forward, which number does it land on?",
+   "new": "A kangaroo is on 2. It takes 3 jumps forward. Each jump moves 4. Which number does it land on?",
+   "alsoFrom": [
+    "A kangaroo is on number 2. It takes 3 jumps forward by 4s (each jump adds 4). Which number does it land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦘",
+   "start": 2,
+   "legs": [
+    {
+     "step": 4,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmuli7ih600ei6krh622eijcb",
+  "grade": 2,
+  "prompt": {
+   "old": "Tomás cuenta de 5 en 5 hacia atrás desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?",
+   "new": "Tomás cuenta de 5 en 5 hacia atrás (resta 5 cada vez) desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?"
+  },
+  "promptEn": {
+   "old": "Tomás counts back by 5s from 50: 50, 45, 40… Which number does he say when he has said 6 numbers in total?",
+   "new": "Tomás counts back by 5s (subtract 5 each time) from 50: 50, 45, 40… Which number does he say when he has said 6 numbers in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2vbz02p24crhumvsp3ua",
+  "grade": 2,
+  "prompt": {
+   "old": "Tomás cuenta los metros que le faltan en la piscina de 5 en 5 hacia atrás desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?",
+   "new": "Tomás cuenta los metros que le faltan en la piscina de 5 en 5 hacia atrás (resta 5 cada vez) desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?"
+  },
+  "promptEn": {
+   "old": "Tomás counts the meters left in the pool by 5s backwards from 50: 50, 45, 40… What number does he say when he has said 6 numbers in total?",
+   "new": "Tomás counts the meters left in the pool by 5s backwards (subtract 5 each time) from 50: 50, 45, 40… What number does he say when he has said 6 numbers in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v9z02mp4crh4vvo4hi5",
+  "grade": 2,
+  "prompt": {
+   "old": "En una cuenta regresiva de cohete, Tomás cuenta de 5 en 5 hacia atrás desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?",
+   "new": "En una cuenta regresiva de cohete, Tomás cuenta de 5 en 5 hacia atrás (resta 5 cada vez) desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?"
+  },
+  "promptEn": {
+   "old": "In a rocket countdown, Tomás counts back by 5s from 50: 50, 45, 40… Which number does he say when he has said 6 numbers in total?",
+   "new": "In a rocket countdown, Tomás counts back by 5s (subtract 5 each time) from 50: 50, 45, 40… Which number does he say when he has said 6 numbers in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v7702ji4crhj5ar9atj",
+  "grade": 2,
+  "prompt": {
+   "old": "Tomás cuenta los segundos del cronómetro de 5 en 5 hacia atrás desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?",
+   "new": "Tomás cuenta los segundos del cronómetro de 5 en 5 hacia atrás (resta 5 cada vez) desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?"
+  },
+  "promptEn": {
+   "old": "Tomás counts the stopwatch seconds backward by 5s from 50: 50, 45, 40… What number does he say when he has said 6 numbers in total?",
+   "new": "Tomás counts the stopwatch seconds backward by 5s (subtract 5 each time) from 50: 50, 45, 40… What number does he say when he has said 6 numbers in total?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v9402lq4crhovyja4nj",
+  "grade": 2,
+  "prompt": {
+   "old": "Antes del concierto, Tomás hace una cuenta regresiva de 5 en 5 desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?",
+   "new": "Antes del concierto, Tomás hace una cuenta regresiva de 5 en 5 (resta 5 cada vez) desde 50: 50, 45, 40… ¿Qué número dice cuando ha dicho 6 números en total?"
+  },
+  "promptEn": {
+   "old": "Before the concert, Tomás does a countdown by 5s from 50: 50, 45, 40… Which number does he say when he has said 6 numbers in total?",
+   "new": "Before the concert, Tomás does a countdown by 5s (subtract 5 each time) from 50: 50, 45, 40… Which number does he say when he has said 6 numbers in total?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7iga00do6krhvb9c88mm",
+  "grade": 2,
+  "prompt": {
+   "old": "Un patrón empieza en 3 y sube de 2 en 2: 3, 5, 7… ¿Qué número es el quinto de la lista?",
+   "new": "Un patrón empieza en 3 y sube de 2 en 2 (suma 2 cada vez): 3, 5, 7… ¿Qué número es el quinto de la lista?"
+  },
+  "promptEn": {
+   "old": "A pattern starts at 3 and goes up by 2: 3, 5, 7… Which number is the fifth in the list?",
+   "new": "A pattern starts at 3 and goes up by 2 (add 2 each time): 3, 5, 7… Which number is the fifth in the list?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v8902kr4crhrihrksf3",
+  "grade": 2,
+  "prompt": {
+   "old": "Un conejo salta por piedras numeradas. Empieza en 3 y sube de 2 en 2: 3, 5, 7… ¿Qué número tiene la quinta piedra de su camino?",
+   "new": "Un conejo salta por piedras numeradas. Empieza en 3 y sube de 2 en 2 (suma 2 cada vez): 3, 5, 7… ¿Qué número tiene la quinta piedra de su camino?"
+  },
+  "promptEn": {
+   "old": "A rabbit hops along numbered stones. It starts at 3 and goes up by 2s: 3, 5, 7… What number is on the fifth stone of its path?",
+   "new": "A rabbit hops along numbered stones. It starts at 3 and goes up by 2s (add 2 each time): 3, 5, 7… What number is on the fifth stone of its path?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2v7g02js4crhbm3orwtm",
+  "grade": 2,
+  "prompt": {
+   "old": "Los dorsales de una fila de jugadores empiezan en 3 y suben de 2 en 2: 3, 5, 7… ¿Qué número es el quinto de la lista?",
+   "new": "Los dorsales de una fila de jugadores empiezan en 3 y suben de 2 en 2 (suma 2 cada vez): 3, 5, 7… ¿Qué número es el quinto de la lista?"
+  },
+  "promptEn": {
+   "old": "The jersey numbers of a row of players start at 3 and go up by 2s: 3, 5, 7… What is the fifth number on the list?",
+   "new": "The jersey numbers of a row of players start at 3 and go up by 2s (add 2 each time): 3, 5, 7… What is the fifth number on the list?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2vb502o34crhdjg90ufr",
+  "grade": 2,
+  "prompt": {
+   "old": "Una enredadera empieza con 3 hojas y sube de 2 en 2: 3, 5, 7… ¿Qué número es el quinto de la lista?",
+   "new": "Una enredadera empieza con 3 hojas y sube de 2 en 2 (suma 2 cada vez): 3, 5, 7… ¿Qué número es el quinto de la lista?"
+  },
+  "promptEn": {
+   "old": "A vine starts with 3 leaves and grows by 2s: 3, 5, 7… Which number is the fifth in the list?",
+   "new": "A vine starts with 3 leaves and grows by 2s (add 2 each time): 3, 5, 7… Which number is the fifth in the list?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ium00sd6krhmu0x0mv3",
+  "grade": 3,
+  "prompt": {
+   "old": "Un patrón empieza en 50 y baja de 5 en 5: 50, 45, 40, … ¿Cuál es el sexto número del patrón?",
+   "new": "Un patrón empieza en 50 y baja de 5 en 5 (resta 5 cada vez): 50, 45, 40, … ¿Cuál es el sexto número del patrón?"
+  },
+  "promptEn": {
+   "old": "A pattern starts at 50 and goes down by 5 each time: 50, 45, 40, … What is the sixth number in the pattern?",
+   "new": "A pattern starts at 50 and goes down by 5 each time: 50, 45, 40, … What is the sixth number in the pattern?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ws0043h4crhlpmaldhx",
+  "grade": 3,
+  "prompt": {
+   "old": "Una llama baja por un sendero con marcas numeradas. Empieza en 50 y baja de 5 en 5: 50, 45, 40, … ¿Qué número tiene la sexta marca?",
+   "new": "Una llama baja por un sendero con marcas numeradas. Empieza en 50 y baja de 5 en 5 (resta 5 cada vez): 50, 45, 40, … ¿Qué número tiene la sexta marca?"
+  },
+  "promptEn": {
+   "old": "A llama goes down a path with numbered markers. It starts at 50 and goes down by 5s: 50, 45, 40, … What number is on the sixth marker?",
+   "new": "A llama goes down a path with numbered markers. It starts at 50 and goes down by 5s (subtract 5 each time): 50, 45, 40, … What number is on the sixth marker?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wtm04554crhkx0sx2ur",
+  "grade": 3,
+  "prompt": {
+   "old": "Un frasco empieza con 50 galletas y baja de 5 en 5 cada día: 50, 45, 40, … ¿Cuántas galletas hay el sexto día?",
+   "new": "Un frasco tiene 50 galletas el primer día. Las galletas bajan de 5 en 5 (resta 5 cada día): 50, 45, 40, … ¿Cuántas galletas hay el sexto día?"
+  },
+  "promptEn": {
+   "old": "A jar starts with 50 cookies and goes down by 5s each day: 50, 45, 40, … How many cookies are in the jar on the sixth day?",
+   "new": "A jar has 50 cookies on the first day. The cookies go down by 5s (subtract 5 each day): 50, 45, 40, … How many cookies are in the jar on the sixth day?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wsv044g4crhbrxex5ka",
+  "grade": 3,
+  "prompt": {
+   "old": "La cuenta regresiva de un cohete empieza en 50 y baja de 5 en 5: 50, 45, 40, … ¿Cuál es el sexto número de la cuenta?",
+   "new": "La cuenta regresiva de un cohete empieza en 50 y baja de 5 en 5 (resta 5 cada vez): 50, 45, 40, … ¿Cuál es el sexto número de la cuenta?"
+  },
+  "promptEn": {
+   "old": "A rocket countdown starts at 50 and goes down by 5s: 50, 45, 40, … What is the sixth number of the countdown?",
+   "new": "A rocket countdown starts at 50 and goes down by 5s (subtract 5 each time): 50, 45, 40, … What is the sixth number of the countdown?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wro04324crhp7xt8yk5",
+  "grade": 3,
+  "prompt": {
+   "old": "La cuenta regresiva de un entrenamiento empieza en 50 y baja de 5 en 5: 50, 45, 40, … ¿Cuál es el sexto número de la cuenta?",
+   "new": "La cuenta regresiva de un entrenamiento empieza en 50 y baja de 5 en 5 (resta 5 cada vez): 50, 45, 40, … ¿Cuál es el sexto número de la cuenta?"
+  },
+  "promptEn": {
+   "old": "A practice countdown starts at 50 and goes down by 5s: 50, 45, 40, … What is the sixth number of the countdown?",
+   "new": "A practice countdown starts at 50 and goes down by 5s (subtract 5 each time): 50, 45, 40, … What is the sixth number of the countdown?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2ws5043m4crhn8nfjzig",
+  "grade": 3,
+  "prompt": {
+   "old": "Antes de subir al escenario, el coro hace una cuenta regresiva que empieza en 50 y baja de 5 en 5: 50, 45, 40, … ¿Cuál es el sexto número de la cuenta?",
+   "new": "Antes de subir al escenario, el coro hace una cuenta regresiva que empieza en 50 y baja de 5 en 5 (resta 5 cada vez): 50, 45, 40, … ¿Cuál es el sexto número de la cuenta?"
+  },
+  "promptEn": {
+   "old": "Before going on stage, the choir does a countdown that starts at 50 and goes down by 5 each time: 50, 45, 40, … What is the sixth number of the countdown?",
+   "new": "Before going on stage, the choir does a countdown that starts at 50 and goes down by 5 each time: 50, 45, 40, … What is the sixth number of the countdown?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wut04694crh9zszkfvu",
+  "grade": 3,
+  "prompt": {
+   "old": "En una bolsa hay 50 semillas y se plantan de 5 en 5: 50, 45, 40, … ¿Cuál es el sexto número del patrón?",
+   "new": "En una bolsa hay 50 semillas y se plantan de 5 en 5 (resta 5 cada vez): 50, 45, 40, … ¿Cuál es el sexto número del patrón?"
+  },
+  "promptEn": {
+   "old": "A bag has 50 seeds and they are planted 5 at a time: 50, 45, 40, … What is the sixth number in the pattern?",
+   "new": "A bag has 50 seeds and they are planted 5 at a time (subtract 5 each time): 50, 45, 40, … What is the sixth number in the pattern?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2wsf043w4crh2yjejn0t",
+  "grade": 3,
+  "prompt": {
+   "old": "Las vidas de un personaje bajan de 5 en 5 empezando en 50: 50, 45, 40, … ¿Cuál es el sexto número de la lista?",
+   "new": "Las vidas de un personaje bajan de 5 en 5 (resta 5 cada vez) empezando en 50: 50, 45, 40, … ¿Cuál es el sexto número de la lista?"
+  },
+  "promptEn": {
+   "old": "A character's lives go down by 5 starting at 50: 50, 45, 40, … What is the sixth number in the list?",
+   "new": "A character's lives go down by 5 (subtract 5 each time) starting at 50: 50, 45, 40, … What is the sixth number in the list?"
+  }
+ },
+ {
+  "exerciseId": "cmun91hab003ptwrhq31a5vu7",
+  "grade": 3,
+  "prompt": {
+   "old": "Si saltas de 4 en 4 y das 5 saltos partiendo del 0, ¿en qué número quedas?",
+   "new": "Estás en el 0. Das 5 saltos hacia adelante. Cada salto es de 4. ¿En qué número quedas?",
+   "alsoFrom": [
+    "Estás en el 0. Das 5 saltos de 4 en 4 (cada salto suma 4). ¿En qué número quedas?"
+   ]
+  },
+  "promptEn": {
+   "old": "If you jump by 4s and take 5 jumps starting from 0, which number do you land on?",
+   "new": "You are on 0. You take 5 jumps forward. Each jump moves 4. Which number do you land on?",
+   "alsoFrom": [
+    "You are on 0. You take 5 jumps by 4s (each jump adds 4). Which number do you land on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 0,
+   "legs": [
+    {
+     "step": 4,
+     "count": 5,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91hag003utwrhy0kxm3u6",
+  "grade": 3,
+  "prompt": {
+   "old": "Un canguro da saltos de 6 en 6 desde el número 0. Si da 5 saltos, ¿en qué número queda?",
+   "new": "Un canguro está en el 0. Da 5 saltos hacia adelante. Cada salto es de 6. ¿En qué número queda?",
+   "alsoFrom": [
+    "Un canguro está en el 0. Da 5 saltos de 6 en 6 (cada salto suma 6). ¿En qué número queda?"
+   ]
+  },
+  "promptEn": {
+   "old": "A kangaroo takes jumps of 6 from number 0. If it takes 5 jumps, which number is it on?",
+   "new": "A kangaroo is on 0. It takes 5 jumps forward. Each jump moves 6. Which number does it land on?",
+   "alsoFrom": [
+    "A kangaroo is on 0. It takes 5 jumps by 6s (each jump adds 6). Which number is it on?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦘",
+   "start": 0,
+   "legs": [
+    {
+     "step": 6,
+     "count": 5,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmun91hal003ztwrh33hswigd",
+  "grade": 3,
+  "prompt": {
+   "old": "Un grillo salta de 8 en 8 desde el número 0 y llega justo al número 56. ¿Cuántos saltos dio?",
+   "new": "Un grillo está en el 0. Salta hacia adelante hasta llegar justo al 56. Cada salto es de 8. ¿Cuántos saltos dio?",
+   "alsoFrom": [
+    "Un grillo está en el 0. Salta de 8 en 8 (cada salto suma 8). Llega justo al 56. ¿Cuántos saltos dio?"
+   ]
+  },
+  "promptEn": {
+   "old": "A cricket jumps by 8s from number 0 and lands exactly on number 56. How many jumps did it take?",
+   "new": "A cricket is on 0. It jumps forward until it lands exactly on 56. Each jump moves 8. How many jumps did it take?",
+   "alsoFrom": [
+    "A cricket is on 0. It jumps by 8s (each jump adds 8). It lands exactly on 56. How many jumps did it take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🦗",
+   "start": 0,
+   "legs": [
+    {
+     "step": 8,
+     "count": null,
+     "back": false
+    }
+   ],
+   "end": 56
+  }
+ },
+ {
+  "exerciseId": "cmun91hdq0044twrhn3699xyz",
+  "grade": 3,
+  "prompt": {
+   "old": "Estás en el número 24 y das saltos hacia atrás de 4 en 4 hasta llegar al 0. ¿Cuántos saltos diste?",
+   "new": "Estás en el 24. Saltas hacia atrás hasta llegar al 0. Cada salto es de 4. ¿Cuántos saltos diste?",
+   "alsoFrom": [
+    "Estás en el número 24. Saltas hacia atrás de 4 en 4 (cada salto resta 4) hasta llegar al 0. ¿Cuántos saltos diste?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are at number 24 and take jumps backward of 4 until you reach 0. How many jumps did you take?",
+   "new": "You are on 24. You jump back until you reach 0. Each jump moves 4. How many jumps did you take?",
+   "alsoFrom": [
+    "You are on number 24. You jump back by 4s (each jump subtracts 4) until you reach 0. How many jumps did you take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 24,
+   "legs": [
+    {
+     "step": 4,
+     "count": null,
+     "back": true
+    }
+   ],
+   "end": 0
+  }
+ },
+ {
+  "exerciseId": "cmun91hdw0049twrhppdewl73",
+  "grade": 3,
+  "prompt": {
+   "old": "Estás en el número 45 y das saltos hacia atrás de 5 en 5 hasta llegar al 0. ¿Cuántos saltos diste?",
+   "new": "Estás en el 45. Saltas hacia atrás hasta llegar al 0. Cada salto es de 5. ¿Cuántos saltos diste?",
+   "alsoFrom": [
+    "Estás en el número 45. Saltas hacia atrás de 5 en 5 (cada salto resta 5) hasta llegar al 0. ¿Cuántos saltos diste?"
+   ]
+  },
+  "promptEn": {
+   "old": "You are at number 45 and take jumps backward of 5 until you reach 0. How many jumps did you take?",
+   "new": "You are on 45. You jump back until you reach 0. Each jump moves 5. How many jumps did you take?",
+   "alsoFrom": [
+    "You are on number 45. You jump back by 5s (each jump subtracts 5) until you reach 0. How many jumps did you take?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 45,
+   "legs": [
+    {
+     "step": 5,
+     "count": null,
+     "back": true
+    }
+   ],
+   "end": 0
+  }
+ },
+ {
+  "exerciseId": "cmun91he1004etwrh28sznaef",
+  "grade": 3,
+  "prompt": {
+   "old": "Un sapo está en el número 63 y quiere llegar al 0 dando saltos hacia atrás, todos del mismo tamaño. Si da exactamente 9 saltos, ¿de cuánto en cuánto salta?",
+   "new": "Un sapo está en el 63. Da 9 saltos hacia atrás, todos del mismo tamaño, y llega justo al 0. ¿De cuánto es cada salto?",
+   "alsoFrom": [
+    "Un sapo está en el número 63. Quiere llegar al 0 con saltos hacia atrás, todos del mismo tamaño. Da justo 9 saltos. ¿De cuánto en cuánto salta?"
+   ]
+  },
+  "promptEn": {
+   "old": "A frog is at number 63 and wants to reach 0 by taking jumps backward, all the same size. If it takes exactly 9 jumps, how big is each jump?",
+   "new": "A frog is on 63. It takes 9 jumps back, all the same size, and lands exactly on 0. How big is each jump?",
+   "alsoFrom": [
+    "A frog is on number 63. It wants to reach 0 with jumps back, all the same size. It takes exactly 9 jumps. How big is each jump?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🐸",
+   "start": 63,
+   "legs": [
+    {
+     "step": null,
+     "count": 9,
+     "back": true
+    }
+   ],
+   "end": 0
+  }
+ },
+ {
+  "exerciseId": "cmun91hlu004jtwrhqg46cboi",
+  "grade": 3,
+  "prompt": {
+   "old": "Un niño salta de 3 en 3 empezando en el número 2: 2, 5, 8, 11, … Si sigue el mismo patrón, ¿qué número sigue?",
+   "new": "Un niño salta de 3 en 3, empezando en el 2: 2, 5, 8, 11… ¿Qué número sigue?",
+   "alsoFrom": [
+    "Un niño salta de 3 en 3 (cada salto suma 3), empezando en el número 2: 2, 5, 8, 11, … ¿Qué número sigue?"
+   ]
+  },
+  "promptEn": {
+   "old": "A boy jumps by 3s starting at number 2: 2, 5, 8, 11, … If he keeps the same pattern, which number comes next?",
+   "new": "A boy jumps by 3s, starting at 2: 2, 5, 8, 11… Which number comes next?",
+   "alsoFrom": [
+    "A boy jumps by 3s (each jump adds 3), starting at number 2: 2, 5, 8, 11, … Which number comes next?"
+   ]
+  }
+ },
+ {
+  "exerciseId": "cmun91hm0004otwrhnpvjxq4z",
+  "grade": 3,
+  "prompt": {
+   "old": "Una rana da saltos hacia atrás, siempre del mismo tamaño, y va marcando los números 50, 43, 36, 29, … Si sigue el mismo patrón, ¿qué número sigue?",
+   "new": "Una rana salta hacia atrás. Todos sus saltos son del mismo tamaño. Cae en los números 50, 43, 36, 29, … ¿En qué número cae después?"
+  },
+  "promptEn": {
+   "old": "A frog takes jumps backward, always the same size, landing on the numbers 50, 43, 36, 29, … If it keeps the same pattern, which number comes next?",
+   "new": "A frog jumps back. All its jumps are the same size. It lands on 50, 43, 36, 29, … Which number does it land on next?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7ize00x26krh50ovtlz7",
+  "grade": 4,
+  "prompt": {
+   "old": "Cuentas de 100 en 100: 2.300, 2.400, 2.500… ¿Qué número sigue?",
+   "new": "Cuentas de 100 en 100 (suma 100 cada vez): 2.300, 2.400, 2.500… ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "You count by 100s: 2,300, 2,400, 2,500… Which number comes next?",
+   "new": "You count by 100s (add 100 each time): 2,300, 2,400, 2,500… Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xf104pz4crh0m50d7zm",
+  "grade": 4,
+  "prompt": {
+   "old": "Un guardaparques cuenta las aves de un humedal de 100 en 100: 2.300, 2.400, 2.500… ¿Qué número sigue?",
+   "new": "Un guardaparques cuenta las aves de un humedal de 100 en 100 (suma 100 cada vez): 2.300, 2.400, 2.500… ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A park ranger counts the birds in a wetland by 100s: 2,300, 2,400, 2,500… What number comes next?",
+   "new": "A park ranger counts the birds in a wetland by 100s (add 100 each time): 2,300, 2,400, 2,500… What number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xgv04rn4crhph8gehr0",
+  "grade": 4,
+  "prompt": {
+   "old": "Una panadería cuenta sus ventas de 100 en 100: 2.300, 2.400, 2.500… ¿Qué número sigue?",
+   "new": "Una panadería cuenta sus ventas de 100 en 100 (suma 100 cada vez): 2.300, 2.400, 2.500… ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A bakery counts its sales by 100s: 2,300, 2,400, 2,500… Which number comes next?",
+   "new": "A bakery counts its sales by 100s (add 100 each time): 2,300, 2,400, 2,500… Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xhg04sc4crhiqvt99po",
+  "grade": 4,
+  "prompt": {
+   "old": "En la olimpiada del colegio cuentas los puntos de 100 en 100: 2.300, 2.400, 2.500… ¿Qué número sigue?",
+   "new": "En la olimpiada del colegio cuentas los puntos de 100 en 100 (suma 100 cada vez): 2.300, 2.400, 2.500… ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "At the school games you count the points by 100s: 2,300, 2,400, 2,500… What number comes next?",
+   "new": "At the school games you count the points by 100s (add 100 each time): 2,300, 2,400, 2,500… What number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xfv04qy4crhlh55wein",
+  "grade": 4,
+  "prompt": {
+   "old": "En un juego de misiones espaciales sumas puntos de 100 en 100: 2.300, 2.400, 2.500… ¿Qué número sigue?",
+   "new": "En un juego de misiones espaciales sumas puntos de 100 en 100 (100 cada vez): 2.300, 2.400, 2.500… ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "In a space mission game you add points by 100s: 2,300, 2,400, 2,500… Which number comes next?",
+   "new": "In a space mission game you add points by 100s (100 each time): 2,300, 2,400, 2,500… Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xeg04pa4crhpxr1ukmc",
+  "grade": 4,
+  "prompt": {
+   "old": "Un club cuenta sus socios de 100 en 100 mes a mes: 2.300, 2.400, 2.500… ¿Qué número sigue?",
+   "new": "Un club cuenta sus socios mes a mes. Los socios suben de 100 en 100 (suma 100 cada mes): 2.300, 2.400, 2.500… ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A club counts its members by 100s month by month: 2,300, 2,400, 2,500… What number comes next?",
+   "new": "A club counts its members month by month. The members go up by 100s (add 100 each month): 2,300, 2,400, 2,500… What number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xh304rx4crhzwlj5gd9",
+  "grade": 4,
+  "prompt": {
+   "old": "Un vivero cuenta sus plantas de 100 en 100: 2.300, 2.400, 2.500… ¿Qué número sigue?",
+   "new": "Un vivero cuenta sus plantas de 100 en 100 (suma 100 cada vez): 2.300, 2.400, 2.500… ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "A nursery counts its plants by 100s: 2,300, 2,400, 2,500… Which number comes next?",
+   "new": "A nursery counts its plants by 100s (add 100 each time): 2,300, 2,400, 2,500… Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmulu2xfn04qo4crh6bbbd63m",
+  "grade": 4,
+  "prompt": {
+   "old": "Las monedas de un nivel suben de 100 en 100: 2.300, 2.400, 2.500… ¿Qué número sigue?",
+   "new": "Las monedas de un nivel suben de 100 en 100 (suma 100 cada vez): 2.300, 2.400, 2.500… ¿Qué número sigue?"
+  },
+  "promptEn": {
+   "old": "The coins in a level go up by 100s: 2,300, 2,400, 2,500… Which number comes next?",
+   "new": "The coins in a level go up by 100s (add 100 each time): 2,300, 2,400, 2,500… Which number comes next?"
+  }
+ },
+ {
+  "exerciseId": "cmuli7izs00xh6krhmqeidxn2",
+  "grade": 4,
+  "prompt": {
+   "old": "En una recta numérica partes en 2.000 y avanzas 3 saltos de 1.000. ¿En qué número llegas?",
+   "new": "En una recta numérica partes en el 2.000. Das 3 saltos hacia adelante. Cada salto es de 1.000. ¿A qué número llegas?",
+   "alsoFrom": [
+    "En una recta numérica partes en el 2.000. Das 3 saltos hacia adelante, de 1.000 en 1.000 (cada salto suma 1.000). ¿A qué número llegas?"
+   ]
+  },
+  "promptEn": {
+   "old": "On a number line you start at 2,000 and take 3 jumps of 1,000. Which number do you reach?",
+   "new": "On a number line you start at 2,000. You take 3 jumps forward. Each jump moves 1,000. Which number do you reach?",
+   "alsoFrom": [
+    "On a number line you start at 2,000. You take 3 jumps forward by 1,000s (each jump adds 1,000). Which number do you reach?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🧒",
+   "start": 2000,
+   "legs": [
+    {
+     "step": 1000,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmulu2xg104r34crhbxg5a72a",
+  "grade": 4,
+  "prompt": {
+   "old": "Una nave de juguete parte en el 2.000 de una recta numérica y avanza 3 saltos de 1.000. ¿En qué número llega?",
+   "new": "Una nave de juguete parte en el 2.000 de una recta numérica. Da 3 saltos hacia adelante. Cada salto es de 1.000. ¿A qué número llega?",
+   "alsoFrom": [
+    "Una nave de juguete parte en el 2.000 de una recta numérica. Da 3 saltos hacia adelante, de 1.000 en 1.000 (cada salto suma 1.000). ¿A qué número llega?"
+   ]
+  },
+  "promptEn": {
+   "old": "A toy spaceship starts at 2,000 on a number line and takes 3 jumps of 1,000. Which number does it reach?",
+   "new": "A toy spaceship starts at 2,000 on a number line. It takes 3 jumps forward. Each jump moves 1,000. Which number does it reach?",
+   "alsoFrom": [
+    "A toy spaceship starts at 2,000 on a number line. It takes 3 jumps forward by 1,000s (each jump adds 1,000). Which number does it reach?"
+   ]
+  },
+  "visual": {
+   "kind": "saltos",
+   "emoji": "🚀",
+   "start": 2000,
+   "legs": [
+    {
+     "step": 1000,
+     "count": 3,
+     "back": false
+    }
+   ],
+   "end": null
+  }
+ },
+ {
+  "exerciseId": "cmulu2xjy04uk4crhgm89bvms",
+  "grade": 4,
+  "prompt": {
+   "old": "Un personaje recorre 157 metros en cada mapa. ¿Cuántos metros recorre en 6 mapas?",
+   "new": "Un personaje recorre 157 metros en cada mapa. ¿Cuántos metros recorre en 6 mapas?"
+  },
+  "promptEn": {
+   "old": "A character travels 157 meters on each map. How many meters does he travel on 6 maps?",
+   "new": "A character travels 157 meters on each map. How many meters does he travel on 6 maps?"
+  },
+  "options": [
+   {
+    "optionId": "cmulu2xjz04ul4crhsleylas6",
+    "label": {
+     "old": "942 km",
+     "new": "942 metros"
+    }
+   },
+   {
+    "optionId": "cmulu2xjz04um4crh04759d69",
+    "label": {
+     "old": "602 km",
+     "new": "602 metros"
+    }
+   },
+   {
+    "optionId": "cmulu2xjz04un4crhnhiv6ga2",
+    "label": {
+     "old": "163 km",
+     "new": "163 metros"
+    }
+   },
+   {
+    "optionId": "cmulu2xjz04uo4crh5nrve8w6",
+    "label": {
+     "old": "952 km",
+     "new": "952 metros"
+    }
+   }
+  ]
+ },
+ {
+  "exerciseId": "cmulu2xol04za4crh62w5ykub",
+  "grade": 4,
+  "prompt": {
+   "old": "Un mapa de 78 unidades de largo se divide en 6 zonas iguales. ¿Cuántas unidades mide cada zona?",
+   "new": "Un mapa de 78 unidades de largo se divide en 6 zonas iguales. ¿Cuántas unidades mide cada zona?"
+  },
+  "promptEn": {
+   "old": "A 78-unit long map is divided into 6 equal zones. How many units long is each zone?",
+   "new": "A 78-unit long map is divided into 6 equal zones. How many units long is each zone?"
+  },
+  "options": [
+   {
+    "optionId": "cmulu2xom04zb4crhllpuso99",
+    "label": {
+     "old": "13 cm",
+     "new": "13 unidades"
+    }
+   },
+   {
+    "optionId": "cmulu2xom04zc4crhsnacgdn7",
+    "label": {
+     "old": "84 cm",
+     "new": "84 unidades"
+    }
+   },
+   {
+    "optionId": "cmulu2xom04zd4crhymjclluh",
+    "label": {
+     "old": "12 cm",
+     "new": "12 unidades"
+    }
+   },
+   {
+    "optionId": "cmulu2xom04ze4crhm0kfa8bc",
+    "label": {
+     "old": "14 cm",
+     "new": "14 unidades"
+    }
+   }
+  ]
  }
 ]

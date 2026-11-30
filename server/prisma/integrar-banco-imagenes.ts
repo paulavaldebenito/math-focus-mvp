@@ -10,6 +10,7 @@
  * el curso de la carpeta coincide con el de la habilidad, y que los SVG de
  * ambos idiomas existen en client/public. Sale con código 1 si algo falla.
  */
+import { applyEmojiVisuals } from "./seed/emojis/applyEmojiVisuals.js";
 import "dotenv/config";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -19,6 +20,7 @@ import { linkImages, type ExerciseImage } from "./seed/imagenes/linkImages.js";
 import { applyOptionTranslations, loadOptionTranslations } from "./seed/traducciones/applyOptionTranslations.js";
 import { applyClassroomEnglish } from "./seed/traducciones/applyClassroomEnglish.js";
 import { applyOptionFeedback } from "./seed/traducciones/applyOptionFeedback.js";
+import { applyGameLabels } from "./seed/traducciones/applyGameLabels.js";
 import { applyWorkedSteps } from "./seed/traducciones/applyWorkedSteps.js";
 import { linkBancoVisual, loadBancoVisual } from "./seed/imagenes/bancoVisual.js";
 import { applyPromptEdits } from "./seed/traducciones/applyPromptEdits.js";
@@ -28,6 +30,9 @@ import { applyImageRemovals } from "./seed/imagenes/applyImageRemovals.js";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const PUBLIC_DIR = fileURLToPath(new URL("../../client/public", import.meta.url));
+// En el paquete de despliegue de la API (specs/025) no viajan las imágenes del cliente (van a S3)
+// ni las specs: ahí se omiten la verificación de archivos y el reporte. En el repo corre todo.
+const EN_EL_REPO = existsSync(PUBLIC_DIR);
 
 export async function integrateImageBank(): Promise<string[]> {
   const problems: string[] = [];
@@ -37,6 +42,12 @@ export async function integrateImageBank(): Promise<string[]> {
   const pe = await applyPromptEdits(prisma);
   console.log(`Enunciados editados: ${pe.written} textos escritos en esta corrida (${pe.already} ya estaban al día).`);
   problems.push(...pe.problems);
+
+  // Dibujos con emojis para operar (specs/040): después de los enunciados editados, porque solo dibujan
+  // sobre el enunciado exacto con que se comprobaron.
+  const em = await applyEmojiVisuals(prisma);
+  console.log(`Dibujos con emojis: ${em.written} escritos en esta corrida (${em.already} ya estaban, ${em.skipped} con otro dibujo).`);
+  problems.push(...em.problems);
 
   // Correcciones de la revisión pedagógica (tipo de error, distractores
   // reemplazados, alternativas agregadas, pistas y niveles): temprano, como
@@ -87,6 +98,13 @@ export async function integrateImageBank(): Promise<string[]> {
   console.log(`Feedback por alternativa: ${fb.written} escritos en esta corrida (${fb.already} ya estaban al día).`);
   problems.push(...fb.problems);
 
+  // Versión corta de alternativas para los juegos de respuesta (specs/027).
+  const gl = await applyGameLabels(prisma);
+  console.log(
+    `Versión de juego: ${gl.written} escritas en esta corrida (${gl.already} ya estaban al día; ${gl.variants} en variantes temáticas).`,
+  );
+  problems.push(...gl.problems);
+
   // Desarrollo paso a paso y paso equivocado de cada alternativa (specs/015).
   const ws = await applyWorkedSteps(prisma);
   console.log(`Desarrollo paso a paso: ${ws.exercises} ejercicios, ${ws.written} escrituras en esta corrida.`);
@@ -121,8 +139,12 @@ export async function integrateImageBank(): Promise<string[]> {
 
   // Las 4.222 rutas del paquete (PNG + SVG) existen en client/public.
   const packagePaths = bancoVisual.entries.flatMap((e) => (e.svgSrc ? [e.src, e.svgSrc] : [e.src]));
-  const missingFiles = packagePaths.filter((p) => !existsSync(PUBLIC_DIR + p));
-  console.log(`Rutas del banco visual verificadas: ${packagePaths.length - missingFiles.length}/${packagePaths.length}`);
+  const missingFiles = EN_EL_REPO ? packagePaths.filter((p) => !existsSync(PUBLIC_DIR + p)) : [];
+  if (EN_EL_REPO) {
+    console.log(`Rutas del banco visual verificadas: ${packagePaths.length - missingFiles.length}/${packagePaths.length}`);
+  } else {
+    console.log("Sin client/public (paquete de despliegue): no se verifican los archivos de imagen.");
+  }
   for (const p of missingFiles) problems.push(`falta el archivo ${p}`);
 
   // Toda imagen vinculada: ruta del curso correcto, archivo presente y alt en ambos idiomas.
@@ -147,18 +169,20 @@ export async function integrateImageBank(): Promise<string[]> {
       const expectedPrefix =
         image.source === "banco_visual" ? `/exercise-images/${grade}b__${ex.id}__` : `/banco-imagenes/${grade}_basico/${lang}/`;
       if (!src.startsWith(expectedPrefix)) problems.push(`${ex.id}: ruta ${lang} no calza con el curso (${src})`);
-      if (!existsSync(PUBLIC_DIR + src)) problems.push(`${ex.id}: falta el archivo ${src}`);
+      if (EN_EL_REPO && !existsSync(PUBLIC_DIR + src)) problems.push(`${ex.id}: falta el archivo ${src}`);
       if (!image.alt[lang]) problems.push(`${ex.id}: falta el texto alternativo ${lang}`);
     }
   }
   console.log(`Ejercicios con imagen en la BD: ${linked.length} (${fromBancoVisual} del banco visual)`, perGrade);
 
-  const reportDir = fileURLToPath(new URL("../../specs/010-banco-visual-completo", import.meta.url));
-  mkdirSync(reportDir, { recursive: true });
-  writeFileSync(
-    `${reportDir}/reporte_integracion.json`,
-    JSON.stringify({ ...bv, rutasVerificadas: packagePaths.length - missingFiles.length, rutasTotales: packagePaths.length, conImagen: linked.length, porCurso: perGrade }, null, 1) + "\n",
-  );
+  if (EN_EL_REPO) {
+    const reportDir = fileURLToPath(new URL("../../specs/010-banco-visual-completo", import.meta.url));
+    mkdirSync(reportDir, { recursive: true });
+    writeFileSync(
+      `${reportDir}/reporte_integracion.json`,
+      JSON.stringify({ ...bv, rutasVerificadas: packagePaths.length - missingFiles.length, rutasTotales: packagePaths.length, conImagen: linked.length, porCurso: perGrade }, null, 1) + "\n",
+    );
+  }
   for (const o of missing) problems.push(`${o.id}: labelEn "${o.labelEn}" no quedó en la BD`);
 
   return problems;

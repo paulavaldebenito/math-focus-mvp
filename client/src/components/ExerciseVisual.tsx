@@ -1,6 +1,6 @@
+import { IllustratedObject } from "./IllustratedObject.js";
 import type { ReactNode } from "react";
-import type { ExerciseVisualDescriptor } from "../api/types.js";
-import type { Interest } from "../lib/interests.js";
+import type { CountingVisual } from "../lib/countingVisual.js";
 
 const DEFAULT_EMOJI = "🔵";
 /** Sobre este umbral, un objeto por unidad deja de ser legible (2° básico
@@ -19,13 +19,7 @@ function popDelay(i: number): string {
 }
 
 interface Props {
-  visual: ExerciseVisualDescriptor;
-  /** Interés elegido por el niño (el primero de hasta 3) — si el ejercicio
-   * no trae un emoji propio (contenido neutro, `DEFAULT_EMOJI`), se usa el
-   * suyo en su lugar para que hasta las preguntas sin tema se sientan
-   * elegidas por él. Nunca reemplaza un emoji que el contenido sí definió a
-   * propósito (p. ej. uno ya temático por `theme`). */
-  interest?: Interest;
+  visual: CountingVisual;
 }
 
 /**
@@ -34,7 +28,19 @@ interface Props {
  * marca esa cantidad como tachada — descompuesta en su propia decena/unidad
  * para que lo tachado nunca cruce una columna (coherente con "sin reserva").
  */
-function renderQuantity(n: number, removed: number, emoji: string, keyPrefix: string): ReactNode {
+function renderQuantity(n: number, removed: number, emoji: string, keyPrefix: string, tenFrames = false): ReactNode {
+  if (tenFrames) {
+    const tens = Math.floor(n / 10);
+    const ones = n % 10;
+    const removedTens = Math.floor(removed / 10);
+    const removedOnes = removed % 10;
+    return <>
+      {Array.from({ length: tens }, (_, i) => <span key={`${keyPrefix}-frame-${i}`} className="counting-ten-frame">
+        {Array.from({ length: 10 }, (_, j) => <span key={j} className={`pictorial-icon ${i >= tens - removedTens ? 'removed' : ''}`}><IllustratedObject emoji={emoji} /></span>)}
+      </span>)}
+      {Array.from({ length: ones }, (_, i) => <span key={`${keyPrefix}-unit-${i}`} className={`pictorial-icon ${i >= ones - removedOnes ? 'removed' : ''}`}><IllustratedObject emoji={emoji} /></span>)}
+    </>;
+  }
   if (n > BLOCK_THRESHOLD) {
     const tens = Math.floor(n / 10);
     const ones = n % 10;
@@ -57,7 +63,7 @@ function renderQuantity(n: number, removed: number, emoji: string, keyPrefix: st
             className={`pictorial-icon ${i >= ones - removedOnes ? "removed" : ""}`}
             style={{ animationDelay: popDelay(tens + i) }}
           >
-            {emoji}
+            <IllustratedObject emoji={emoji} />
           </span>
         ))}
       </>
@@ -70,7 +76,7 @@ function renderQuantity(n: number, removed: number, emoji: string, keyPrefix: st
       className={`pictorial-icon ${i >= n - removed ? "removed" : ""}`}
       style={{ animationDelay: popDelay(i) }}
     >
-      {emoji}
+      <IllustratedObject emoji={emoji} />
     </span>
   ));
 }
@@ -82,19 +88,16 @@ function renderQuantity(n: number, removed: number, emoji: string, keyPrefix: st
  * (aria-hidden): el enunciado en texto y la narración por voz siguen siendo
  * el contenido accesible principal.
  */
-export function ExerciseVisual({ visual, interest }: Props) {
-  // Contenido neutro (sin tema propio) queda con DEFAULT_EMOJI a propósito
-  // en el banco — ahí es donde se personaliza con el interés del niño. Un
-  // emoji ya temático (p. ej. 🐟 en un ejercicio de "animales") nunca se
-  // reemplaza: fue elegido a mano para calzar con ese enunciado.
-  const emoji = (!visual.emoji || visual.emoji === DEFAULT_EMOJI ? interest?.emoji : visual.emoji) ?? DEFAULT_EMOJI;
+export function ExerciseVisual({ visual }: Props) {
+  // El objeto pertenece al enunciado: ni los intereses ni el juego lo sustituyen.
+  const emoji = visual.emoji ?? DEFAULT_EMOJI;
 
   if (visual.kind === "combine") {
     return (
       <div className="pictorial-row" aria-hidden="true">
-        {renderQuantity(visual.a, 0, emoji, "a")}
+        <span className="pictorial-group">{renderQuantity(visual.a, 0, visual.groupEmojis?.a ?? emoji, "a", visual.tenFrames)}</span>
         <span className="pictorial-op">+</span>
-        {renderQuantity(visual.b, 0, emoji, "b")}
+        <span className="pictorial-group">{renderQuantity(visual.b, 0, visual.groupEmojis?.b ?? emoji, "b", visual.tenFrames)}</span>
         <span className="pictorial-eq">= ?</span>
       </div>
     );
@@ -103,7 +106,7 @@ export function ExerciseVisual({ visual, interest }: Props) {
   if (visual.kind === "takeaway") {
     return (
       <div className="pictorial-row" aria-hidden="true">
-        {renderQuantity(visual.total, visual.removed, emoji, "t")}
+        {renderQuantity(visual.total, visual.removed, emoji, "t", visual.tenFrames)}
         <span className="pictorial-eq">= ?</span>
       </div>
     );
@@ -111,9 +114,9 @@ export function ExerciseVisual({ visual, interest }: Props) {
 
   return (
     <div className="pictorial-row" aria-hidden="true">
-      {renderQuantity(visual.a, 0, emoji, "a")}
+      <span className="pictorial-group">{renderQuantity(visual.a, 0, emoji, "a")}</span>
       <span className="pictorial-op">vs</span>
-      {renderQuantity(visual.b, 0, emoji, "b")}
+      <span className="pictorial-group">{renderQuantity(visual.b, 0, emoji, "b")}</span>
     </div>
   );
 }

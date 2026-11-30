@@ -7,10 +7,13 @@
 export interface BreathingExercise {
   key: string;
   icon: string;
-  visual: "star" | "swap" | "circle" | "hand" | "wave" | "companion";
-  /** Segundos por fase (inhalar/sostener/exhalar…), suman 20-30s. */
+  visual: "star" | "swap" | "circle" | "hand" | "wave" | "companion" | "cue";
+  /** Segundos por fase (inhalar/sostener/exhalar…), suman 20-30s (los guiados por pasos, hasta ~1 min). */
   phases: number[];
   emojiPair?: [string, string];
+  /** Guiado paso a paso (specs/039): un ícono por fase; se muestra la indicación de esa fase, una a la vez
+   * (labels[i] va con phases[i]). Sin esto, las indicaciones se muestran todas juntas. */
+  stepIcons?: string[];
   es: { title: string; labels: string[] };
   en: { title: string; labels: string[] };
 }
@@ -49,13 +52,186 @@ export const BREATHING_EXERCISES: BreathingExercise[] = [
     es: { title: "Respiración de globo", labels: ["inhala inflando la panza como un globo", "aguanta un poquito", "bota el aire lento"] },
     en: { title: "Balloon breathing", labels: ["breathe in, filling your tummy like a balloon", "hold a little", "let the air out slowly"] },
   },
+  // Abeja guiada paso a paso (specs/039): 3 veces, con una respiración normal entre cada una.
   {
     key: "abeja",
     icon: "🐝",
-    visual: "circle",
-    phases: [4, 8],
-    es: { title: "Respiración de abeja", labels: ["inhala por la nariz, exhala zumbando mmm"] },
-    en: { title: "Bee breathing", labels: ["breathe in through your nose, hum mmm as you breathe out"] },
+    visual: "cue",
+    phases: [4, 6, 4, 4, 6, 4, 4, 6],
+    stepIcons: ["🌬️", "🐝", "😌", "🌬️", "🐝", "😌", "🌬️", "🐝"],
+    es: {
+      title: "La abeja",
+      labels: [
+        "Toma aire suavemente",
+        "Suelta el aire haciendo un «mmm» bajito, como una abejita",
+        "Respira normal",
+        "Toma aire suavemente",
+        "Suelta el aire haciendo «mmm» bajito",
+        "Respira normal",
+        "Una vez más: toma aire suavemente",
+        "Y suéltalo con un «mmm» bajito",
+      ],
+    },
+    en: {
+      title: "The bee",
+      labels: [
+        "Breathe in gently",
+        "Let the air out with a soft “mmm”, like a little bee",
+        "Breathe normally",
+        "Breathe in gently",
+        "Let the air out with a soft “mmm”",
+        "Breathe normally",
+        "One more time: breathe in gently",
+        "And let it out with a soft “mmm”",
+      ],
+    },
+  },
+  // Ejercicios sumados por la dueña del producto (specs/039, 2026-11-28). Escritos para el aula («marchen»);
+  // aquí le hablan a un solo niño («marcha») y la app va cambiando la indicación sola.
+  {
+    key: "semaforo",
+    icon: "🚦",
+    visual: "cue",
+    phases: [10, 10, 10, 10, 10, 10],
+    stepIcons: ["🟢", "🟡", "🔴", "🟢", "🟡", "🔴"],
+    es: {
+      title: "El semáforo",
+      labels: [
+        "¡Verde! Marcha en tu lugar",
+        "¡Amarillo! Marcha en cámara lenta",
+        "¡Rojo! Quédate quieto y suelta el aire despacito",
+        "¡Verde! Marcha en tu lugar",
+        "¡Amarillo! Marcha en cámara lenta",
+        "¡Rojo! Quieto, y suelta el aire despacito",
+      ],
+    },
+    en: {
+      title: "The traffic light",
+      labels: [
+        "Green! March in place",
+        "Yellow! March in slow motion",
+        "Red! Freeze and slowly let your breath out",
+        "Green! March in place",
+        "Yellow! March in slow motion",
+        "Red! Freeze, and slowly let your breath out",
+      ],
+    },
+  },
+  {
+    key: "gato-despierta",
+    icon: "🐱",
+    visual: "cue",
+    phases: [6, 7, 6, 7, 6, 7],
+    stepIcons: ["🙆", "😌", "🙆", "😌", "🙆", "😌"],
+    es: {
+      title: "El gato que despierta",
+      labels: [
+        "Eres un gatito que acaba de despertar: toma aire suave mientras estiras los brazos hacia arriba",
+        "Suelta el aire mientras bajas los brazos y descansas los hombros",
+        "Otra vez: toma aire y estira los brazos hacia arriba",
+        "Suelta el aire y baja los brazos",
+        "La última: estírate hacia arriba tomando aire",
+        "Suelta el aire y descansa los hombros",
+      ],
+    },
+    en: {
+      title: "The waking cat",
+      labels: [
+        "You're a kitten that just woke up: breathe in gently as you stretch your arms up",
+        "Breathe out as you lower your arms and relax your shoulders",
+        "Again: breathe in and stretch your arms up",
+        "Breathe out and lower your arms",
+        "Last one: stretch up as you breathe in",
+        "Breathe out and relax your shoulders",
+      ],
+    },
+  },
+  {
+    key: "arbol-viento",
+    icon: "🌳",
+    visual: "cue",
+    phases: [8, 8, 8, 8, 8],
+    stepIcons: ["🌳", "🍃", "🌬️", "🍃", "🌳"],
+    es: {
+      title: "El árbol al viento",
+      labels: [
+        "Pon los pies firmes en el suelo. Tus brazos son ramas",
+        "El viento mueve tus ramas suave hacia un lado",
+        "Y ahora hacia el otro lado. Respira a tu ritmo",
+        "Sigue meciendo las ramas, suave, de un lado a otro",
+        "El viento se calma. Deja los brazos quietos",
+      ],
+    },
+    en: {
+      title: "The tree in the wind",
+      labels: [
+        "Plant your feet firmly on the floor. Your arms are branches",
+        "The wind gently moves your branches to one side",
+        "And now to the other side. Breathe at your own pace",
+        "Keep swaying your branches gently from side to side",
+        "The wind calms down. Let your arms rest",
+      ],
+    },
+  },
+  {
+    key: "mariposa",
+    icon: "🦋",
+    visual: "cue",
+    phases: [6, 5, 7, 5, 7, 5, 7],
+    stepIcons: ["🦋", "🌬️", "🌸", "🌬️", "🌸", "🌬️", "🌸"],
+    es: {
+      title: "La respiración de mariposa",
+      labels: [
+        "Dobla los codos y acerca las manos al pecho",
+        "Toma aire suave por la nariz y abre los brazos como alas",
+        "Suelta el aire y vuelve a juntar las manos frente al pecho, despacio, como una mariposa que se posa en una flor",
+        "Toma aire y abre tus alas",
+        "Suelta el aire y junta las manos, despacio",
+        "Una vez más: toma aire y abre las alas",
+        "Suéltalo y posa tu mariposa en la flor",
+      ],
+    },
+    en: {
+      title: "Butterfly breathing",
+      labels: [
+        "Bend your elbows and bring your hands to your chest",
+        "Breathe in gently through your nose and open your arms like wings",
+        "Breathe out and bring your hands back together in front of your chest, slowly, like a butterfly landing on a flower",
+        "Breathe in and open your wings",
+        "Breathe out and bring your hands together, slowly",
+        "One more time: breathe in and open your wings",
+        "Breathe out and let your butterfly land on the flower",
+      ],
+    },
+  },
+  {
+    key: "arcoiris",
+    icon: "🌈",
+    visual: "cue",
+    phases: [6, 7, 6, 7, 6, 7],
+    stepIcons: ["☝️", "🌈", "☝️", "🌈", "☝️", "🌈"],
+    es: {
+      title: "El arcoíris",
+      labels: [
+        "Dibuja un arco en el aire con el dedo: toma aire mientras el dedo sube",
+        "Suelta el aire mientras el dedo baja",
+        "Ahora con la otra mano: toma aire mientras sube",
+        "Suelta el aire mientras baja",
+        "Otra vez con la primera mano: toma aire mientras sube",
+        "Suelta el aire mientras baja",
+      ],
+    },
+    en: {
+      title: "The rainbow",
+      labels: [
+        "Draw an arc in the air with your finger: breathe in as your finger goes up",
+        "Breathe out as your finger comes down",
+        "Now with your other hand: breathe in as it goes up",
+        "Breathe out as it comes down",
+        "Again with your first hand: breathe in as it goes up",
+        "Breathe out as it comes down",
+      ],
+    },
   },
 ];
 
@@ -139,8 +315,19 @@ export const MOVEMENT_EXERCISES: MovementExercise[] = [
 /// hechos en esta sesión), para que no se repita el mismo. Si ya se usaron
 /// todos, vuelve a elegir entre el catálogo completo — nunca deja al niño
 /// sin pausa.
-function pickFresh<T extends { key: string }>(items: readonly T[], exclude: readonly string[], rng: () => number): T {
+function pickFresh<T extends { key: string }>(
+  items: readonly T[],
+  exclude: readonly string[],
+  rng: () => number,
+  prefer: readonly string[] = [],
+): T {
   const fresh = items.filter((e) => !exclude.includes(e.key));
+  // Personalización: 6 de cada 10 veces, una pausa que a este niño le ayudó a acertar más
+  // (pause-insights); el resto, variedad para que la experiencia no se repita.
+  if (prefer.length > 0) {
+    const liked = fresh.filter((e) => prefer.includes(e.key));
+    if (liked.length > 0 && rng() < 0.6) return liked[Math.floor(rng() * liked.length)]!;
+  }
   const pool = fresh.length > 0 ? fresh : items;
   return pool[Math.floor(rng() * pool.length)]!;
 }
@@ -157,10 +344,10 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "jump",
     grades: [1],
     icon: "🔢",
-    es: "Da 10 saltitos contando en voz alta del 1 al 10, y después cuenta hacia atrás del 10 al 1 agachándote poco a poco",
-    en: "Do 10 little jumps counting out loud from 1 to 10, then count back from 10 to 1 while crouching down little by little",
-    seatedEs: "Aplaude contando del 1 al 10 y después cuenta hacia atrás del 10 al 1 bajando las manos",
-    seatedEn: "Clap counting from 1 to 10, then count back from 10 to 1 while lowering your hands",
+    es: "Da 11 saltitos contando en voz alta del 1 al 11, y después cuenta hacia atrás del 11 al 1 agachándote poco a poco",
+    en: "Do 11 little jumps counting out loud from 1 to 11, then count back from 11 to 1 while crouching down little by little",
+    seatedEs: "Aplaude contando del 1 al 11 y después cuenta hacia atrás del 11 al 1 bajando las manos",
+    seatedEn: "Clap counting from 1 to 11, then count back from 11 to 1 while lowering your hands",
   },
   {
     key: "dedos-que-suman",
@@ -334,8 +521,12 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
   },
 ];
 
-export function randomBreathing(exclude: readonly string[] = [], rng: () => number = Math.random): BreathingExercise {
-  return pickFresh(BREATHING_EXERCISES, exclude, rng);
+export function randomBreathing(
+  exclude: readonly string[] = [],
+  rng: () => number = Math.random,
+  prefer: readonly string[] = [],
+): BreathingExercise {
+  return pickFresh(BREATHING_EXERCISES, exclude, rng, prefer);
 }
 
 /// Con curso: primero un movimiento matemático de ese curso que no se haya
@@ -346,12 +537,18 @@ export function randomMovement(
   exclude: readonly string[] = [],
   rng: () => number = Math.random,
   grade?: number,
+  prefer: readonly string[] = [],
 ): MovementExercise {
-  if (grade === undefined) return pickFresh(MOVEMENT_EXERCISES, exclude, rng);
+  if (grade === undefined) return pickFresh(MOVEMENT_EXERCISES, exclude, rng, prefer);
   const forGrade = MATH_MOVEMENT_EXERCISES.filter((e) => e.grades?.includes(grade));
   const freshMath = forGrade.filter((e) => !exclude.includes(e.key));
-  if (freshMath.length > 0) return pickFresh(freshMath, [], rng);
+  if (freshMath.length > 0) return pickFresh(freshMath, [], rng, prefer);
   const freshGeneric = MOVEMENT_EXERCISES.filter((e) => !exclude.includes(e.key));
   if (freshGeneric.length > 0) return pickFresh(freshGeneric, [], rng);
   return pickFresh(forGrade.length > 0 ? forGrade : MOVEMENT_EXERCISES, [], rng);
+}
+
+/** Pausas que le ayudaron a este niño: medidas al menos 2 veces y con más aciertos después que antes. */
+export function helpfulPauseKeys(items: readonly { key: string; measured: number; lift: number | null }[]): string[] {
+  return items.filter((i) => i.measured >= 2 && (i.lift ?? 0) > 0).map((i) => i.key);
 }

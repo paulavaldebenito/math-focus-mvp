@@ -106,7 +106,7 @@ describe("InitialAssessmentScreen", () => {
     await screen.findByRole("heading", { name: "Antes de empezar" });
     await user.click(screen.getByRole("button", { name: "Empezar ahora" }));
 
-    await screen.findByRole("heading", { name: "Vamos a conocernos" });
+    await screen.findByRole("heading", { name: "¡Partimos con una prueba inicial!" });
   });
 
   it("«Todavía no lo sé» envía la respuesta sin elegir alternativa", async () => {
@@ -120,5 +120,78 @@ describe("InitialAssessmentScreen", () => {
     await user.click(await screen.findByRole("button", { name: "🤔 Todavía no lo sé" }));
     expect(mocks.answerPlacement).toHaveBeenCalledWith("child-1", "s1", expect.objectContaining({ exerciseId: "ex1", dontKnow: true }));
     await screen.findByText("¿Cuánto es 20 − 20?");
+    // «Todavía no lo sé» se celebra: decirlo también ayuda a medir (specs/029).
+    expect(screen.getByText("¡Bien dicho! Decir «todavía no» también nos ayuda.")).toBeInTheDocument();
+  });
+});
+
+describe("InitialAssessmentScreen como expedición (specs/029)", () => {
+  it("cada respuesta es un paso con ánimo, sin decir nunca si estuvo bien o mal", async () => {
+    mocks.answerPlacement.mockReset();
+    mocks.startPlacement.mockResolvedValue(firstStep);
+    mocks.answerPlacement.mockResolvedValueOnce(secondStep);
+    render(<InitialAssessmentScreen childId="child-1" onDone={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipBreathingOffer(user);
+    await user.click(await screen.findByRole("button", { name: "Empezar" }));
+    await user.click(await screen.findByRole("button", { name: "12" })); // incorrecta
+    await screen.findByText("¿Cuánto es 20 − 20?");
+    expect(screen.getByRole("img", { name: "1 / 15" })).toBeInTheDocument();
+    expect(screen.getByText("¡Otra huella!")).toBeInTheDocument();
+    expect(screen.queryByText(/correct|incorrect|bien hecho|te equivocaste/i)).toBeNull();
+  });
+
+  it("a mitad del camino ofrece el campamento, y seguir vuelve a la misma pregunta", async () => {
+    mocks.answerPlacement.mockReset();
+    mocks.startPlacement.mockResolvedValue({ ...firstStep, answered: 4, maxQuestions: 10 });
+    mocks.answerPlacement.mockResolvedValueOnce({ ...secondStep, answered: 5, maxQuestions: 10 });
+    render(<InitialAssessmentScreen childId="child-1" onDone={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipBreathingOffer(user);
+    await user.click(await screen.findByRole("button", { name: "Empezar" }));
+    await user.click(await screen.findByRole("button", { name: "13" }));
+    await screen.findByRole("heading", { name: "¡Llegaste al campamento!" });
+    await user.click(screen.getByRole("button", { name: "Seguir caminando" }));
+    await screen.findByText("¿Cuánto es 20 − 20?");
+  });
+
+  it("al final muestra el mapa descubierto y la insignia, sin puntaje", async () => {
+    mocks.answerPlacement.mockReset();
+    mocks.startPlacement.mockResolvedValue(firstStep);
+    mocks.answerPlacement.mockResolvedValueOnce(result);
+    render(<InitialAssessmentScreen childId="child-1" onDone={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipBreathingOffer(user);
+    await user.click(await screen.findByRole("button", { name: "Empezar" }));
+    await user.click(await screen.findByRole("button", { name: "13" }));
+    await screen.findByRole("heading", { name: "¡Mapa descubierto!" });
+    expect(screen.getByText("Ganaste la insignia de explorador")).toBeInTheDocument();
+    expect(screen.getByText(/Diste 2 pasos hasta/)).toBeInTheDocument();
+    expect(screen.queryByText(/2\/2|correctas/)).toBeNull();
+  });
+
+  it("las formas de responder se alternan solas: globos, laberinto y botones (specs/034)", async () => {
+    const ex = (n: number) => ({ id: `e${n}`, prompt: `Pregunta ${n}`, options: [{ id: `o${n}a`, label: String(n) }, { id: `o${n}b`, label: String(n + 10) }] });
+    mocks.answerPlacement.mockReset();
+    mocks.startPlacement.mockResolvedValue({ sessionId: "s1", done: false, exercise: ex(1), answered: 0, maxQuestions: 8 });
+    mocks.answerPlacement
+      .mockResolvedValueOnce({ done: false, exercise: ex(2), answered: 1, maxQuestions: 8 })
+      .mockResolvedValueOnce({ done: false, exercise: ex(3), answered: 2, maxQuestions: 8 });
+    const { container } = render(<InitialAssessmentScreen childId="child-1" onDone={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipBreathingOffer(user);
+    await user.click(await screen.findByRole("button", { name: "Empezar" }));
+    await screen.findByText("Pregunta 1");
+    expect(container.querySelector(".balloon-field")).not.toBeNull();
+    await user.click(screen.getByRole("button", { name: /^1$/ }));
+    await screen.findByText("Pregunta 2");
+    expect(container.querySelector(".maze-field")).not.toBeNull();
+    await user.click(screen.getByRole("button", { name: /^2$/ }));
+    await screen.findByText("Pregunta 3");
+    expect(container.querySelector(".balloon-field, .maze-field")).toBeNull();
+    expect(container.querySelectorAll(".option-btn")).toHaveLength(2);
+    // «Todavía no lo sé» siempre está, y nunca se muestra si acertó.
+    expect(screen.getByRole("button", { name: "🤔 Todavía no lo sé" })).toBeInTheDocument();
+    expect(container.querySelector(".correct, .incorrect, .balloon-chosen")).toBeNull();
   });
 });

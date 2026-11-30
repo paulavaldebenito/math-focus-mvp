@@ -67,8 +67,9 @@ export function ExerciseImage({ image, options }: Props) {
         ref={openRef}
         type="button"
         className="exercise-image-open"
-        // Ancho tal que el alto nunca pase de media pantalla, sin deformar.
-        style={{ maxWidth: `min(100%, ${MAX_HEIGHT_VH}vh * ${(width / height).toFixed(4)})` }}
+        // Ancho tal que el alto nunca pase del tope, sin deformar. El tope es media pantalla, y cada
+        // pantalla lo puede bajar con --img-max-h (la práctica en celular, para ver las alternativas).
+        style={{ maxWidth: `min(100%, calc(var(--img-max-h, ${MAX_HEIGHT_VH}vh) * ${(width / height).toFixed(4)}))` }}
         onClick={() => setEnlarged(true)}
       >
         <img src={image.src[lang]} alt={image.alt[lang]} width={width} height={height} />

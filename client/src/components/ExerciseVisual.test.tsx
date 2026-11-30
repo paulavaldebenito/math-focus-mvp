@@ -1,27 +1,31 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ExerciseVisual } from "./ExerciseVisual.js";
-import { interestByKey } from "../lib/interests.js";
+import fish from "../assets/illustrated-fish.png";
 
 describe("ExerciseVisual", () => {
-  it("contenido neutro (emoji por defecto) se personaliza con el interés del niño", () => {
-    const espacio = interestByKey("espacio")!;
-    render(<ExerciseVisual visual={{ kind: "combine", a: 2, b: 1, emoji: "🔵" }} interest={espacio} />);
-
-    expect(screen.getAllByText("🚀")).toHaveLength(3);
-    expect(screen.queryByText("🔵")).not.toBeInTheDocument();
+  it("conserva 14 manzanas ilustradas y marca las 6 retiradas", () => {
+    const { container } = render(<ExerciseVisual visual={{ kind: "takeaway", total: 14, removed: 6, emoji: "🍎" }} />);
+    expect(container.querySelectorAll(".illustrated-object")).toHaveLength(14);
+    expect(container.querySelectorAll(".pictorial-icon.removed .illustrated-object")).toHaveLength(6);
   });
-
-  it("un emoji ya temático por el contenido (no el por defecto) nunca se reemplaza", () => {
-    const espacio = interestByKey("espacio")!;
-    render(<ExerciseVisual visual={{ kind: "combine", a: 2, b: 1, emoji: "🐟" }} interest={espacio} />);
-
-    expect(screen.getAllByText("🐟")).toHaveLength(3);
+  it("conserva los dos peces y el pez adicional del enunciado", () => {
+    const { container } = render(<ExerciseVisual visual={{ kind: "combine", a: 2, b: 1, emoji: "🐟" }} />);
+    const images = Array.from(container.querySelectorAll("img"));
+    expect(images.map(image => image.getAttribute("src"))).toEqual([fish, fish, fish]);
+    const groups = container.querySelectorAll(".pictorial-group");
+    expect(groups[0]?.querySelectorAll("img")).toHaveLength(2);
+    expect(groups[1]?.querySelectorAll("img")).toHaveLength(1);
     expect(screen.queryByText("🚀")).not.toBeInTheDocument();
   });
 
-  it("sin interés elegido, el contenido neutro cae de vuelta al emoji por defecto de siempre", () => {
-    render(<ExerciseVisual visual={{ kind: "combine", a: 1, b: 1, emoji: "🔵" }} />);
+  it("un contenido neutro conserva el círculo neutro, sin tomar un objeto de otro tema", () => {
+    render(<ExerciseVisual visual={{ kind: "combine", a: 2, b: 1, emoji: "🔵" }} />);
+    expect(screen.getAllByText("🔵")).toHaveLength(3);
+  });
+
+  it("sin emoji definido, usa el círculo neutro", () => {
+    render(<ExerciseVisual visual={{ kind: "combine", a: 1, b: 1 }} />);
     expect(screen.getAllByText("🔵")).toHaveLength(2);
   });
 

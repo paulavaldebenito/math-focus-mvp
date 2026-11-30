@@ -71,8 +71,10 @@ export function getSkillPath(childId: string) {
   return api.get<SkillPathResult>(`/api/children/${childId}/skill-path`);
 }
 
-export function getNextExercise(childId: string, sessionId: string) {
-  return api.get<NextExercisePublic>(`/api/children/${childId}/next-exercise?sessionId=${sessionId}`);
+/** `theme`: historia pedida por la ruleta (un interés del niño o "neutro"), specs/027. */
+export function getNextExercise(childId: string, sessionId: string, theme?: string) {
+  const themeParam = theme ? `&theme=${encodeURIComponent(theme)}` : "";
+  return api.get<NextExercisePublic>(`/api/children/${childId}/next-exercise?sessionId=${sessionId}${themeParam}`);
 }
 
 export interface SubmitAttemptInput {
@@ -80,6 +82,13 @@ export interface SubmitAttemptInput {
   selectedOptionId: string;
   responseTimeMs?: number;
   hintsUsed?: number;
+  /** Cómo respondió (specs/027): solo para medir, el motor no lo usa. */
+  answerMode?: "botones" | "globos" | "laberinto" | "escalera" | "ruleta";
+}
+
+/** Comodín «Mitad» de la escalera (specs/027): ids de las alternativas incorrectas que se ocultan. */
+export function fiftyFifty(sessionId: string, exerciseId: string) {
+  return api.post<{ hideOptionIds: string[] }>(`/api/sessions/${sessionId}/fifty-fifty`, { exerciseId });
 }
 
 export function submitAttempt(sessionId: string, input: SubmitAttemptInput) {
@@ -122,6 +131,28 @@ export function submitPauseEvent(sessionId: string, input: PauseEventInput) {
   return api.post<{ id: string; accepted: boolean }>(`/api/sessions/${sessionId}/pause-events`, input);
 }
 
+export interface PauseInsightItem {
+  key: string;
+  kind: string;
+  taken: number;
+  measured: number;
+  before: number | null;
+  after: number | null;
+  lift: number | null;
+  improved: number;
+}
+export interface PauseInsights {
+  offered: number;
+  accepted: number;
+  overall: { measured: number; before: number | null; after: number | null; lift: number | null; improved: number };
+  items: PauseInsightItem[];
+}
+
+/** Métrica de éxito de las pausas: aciertos en las respuestas siguientes vs las anteriores. */
+export function getPauseInsights(childId: string) {
+  return api.get<PauseInsights>(`/api/children/${childId}/pause-insights`);
+}
+
 export function getProgress(childId: string) {
   return api.get<ProgressResponse>(`/api/children/${childId}/progress`);
 }
@@ -148,6 +179,27 @@ export function playHomeGame(childId: string, mathSkillId: string) {
 
 export function completeSession(sessionId: string) {
   return api.post<{ id: string; starAwarded: boolean }>(`/api/sessions/${sessionId}/complete`);
+}
+
+/// Premio de puntaje al terminar la práctica (specs/035): su tabla de campeones (solo propia).
+export interface SessionScore {
+  points: number;
+  place: number;
+  inTable: boolean;
+  newRecord: boolean;
+  firstGame: boolean;
+  canSign: boolean;
+  name: string | null;
+  pointsToTable: number | null;
+  table: Array<{ place: number; points: number; name: string | null; mine: boolean }>;
+}
+
+export function getSessionScore(sessionId: string) {
+  return api.post<SessionScore>(`/api/sessions/${sessionId}/score`);
+}
+
+export function signSessionScore(sessionId: string, name: string) {
+  return api.post<SessionScore>(`/api/sessions/${sessionId}/score/name`, { name });
 }
 
 export function getHomeSummary(childId: string) {
@@ -252,4 +304,84 @@ export function submitSocialCheckIn(childId: string, answer: { recess?: number; 
 
 export function setSocialConsent(childId: string, enabled: boolean, deleteAnswers = false) {
   return api.put<{ enabled: boolean }>(`/api/children/${childId}/social-consent`, deleteAnswers ? { enabled, deleteAnswers } : { enabled });
+}
+
+/** Avisos por correo a la familia (specs/031). */
+export interface NotificationPrefs {
+  email: string;
+  notifyDailyProgress: boolean;
+  notifyInactivity: boolean;
+  /** Recordatorio diario de repaso al celular (17:00 de Chile). Ausente en servidores antiguos. */
+  notifyReview?: boolean;
+  /** "resend" = se envían de verdad; "archivo" o "desactivado" = todavía no salen correos. */
+  provider?: string;
+  /** Avisos también por correo (specs/032). */
+  notifyByEmail?: boolean;
+  /** Celulares de la familia que reciben avisos. */
+  pushDevices?: number;
+  /** Clave pública para suscribir el celular; null = avisos al celular no configurados en el servidor. */
+  pushPublicKey?: string | null;
+}
+export function getNotificationPrefs() {
+  return api.get<NotificationPrefs>("/api/family/notifications");
+}
+export function updateNotificationPrefs(prefs: Partial<Pick<NotificationPrefs, "notifyDailyProgress" | "notifyInactivity" | "notifyReview" | "notifyByEmail">>) {
+  return api.patch<NotificationPrefs>("/api/family/notifications", prefs);
+}
+export function subscribePush(subscription: PushSubscriptionJSON) {
+  return api.post<NotificationPrefs>("/api/family/notifications/push", subscription);
+}
+export function unsubscribePush(endpoint: string) {
+  return api.delete<NotificationPrefs>("/api/family/notifications/push", { endpoint });
+}
+export function testPush() {
+  return api.post<{ delivered: number }>("/api/family/notifications/push/test");
+}
+
+/** Cobro del plan Familia (specs/033). */
+export interface BillingStatus {
+  plan: "familia" | "gratis";
+  subscription: { cycle: "mensual" | "anual" | "codigo"; status: "activa" | "cancelada"; currentPeriodEnd: string; provider: string } | null;
+  prices: { mensual: number; anual: number };
+  /** "mercadopago" | "simulado" (pruebas, sin dinero) | "desactivado" (pagos todavía no habilitados). */
+  provider: string;
+}
+export function getBilling() {
+  return api.get<BillingStatus>("/api/family/billing");
+}
+export function startCheckout(cycle: "mensual" | "anual") {
+  return api.post<{ url: string }>("/api/family/billing/checkout", { cycle });
+}
+export function redeemCode(code: string) {
+  return api.post<BillingStatus>("/api/family/billing/code", { code });
+}
+export function cancelSubscription() {
+  return api.post<BillingStatus>("/api/family/billing/cancel");
+}
+
+// ---- Panel Eureka (specs/037): métricas de uso, solo cuentas de administración ----
+
+export interface AdminMetrics {
+  today: string;
+  summary: {
+    families: number;
+    children: number;
+    diagnosticsDone: number;
+    childrenPracticed: number;
+    active7: number;
+    active30: number;
+    returned: number;
+    inactive: number;
+    practices: number;
+    answers: number;
+    accuracy: number | null;
+    avgPracticeDays: number | null;
+  };
+  daily: Array<{ day: string; activeChildren: number; practices: number; answers: number; accuracy: number | null }>;
+  codes: Array<{ code: string | null; families: number; children: number; practicing: number; active7: number; practices: number; lastPractice: string | null }>;
+  answerModes: Array<{ mode: string; answers: number; accuracy: number | null }>;
+}
+
+export function getAdminMetrics(days: number) {
+  return api.get<AdminMetrics>(`/api/admin/metrics?dias=${days}`);
 }

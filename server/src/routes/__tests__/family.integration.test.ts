@@ -53,8 +53,11 @@ describe("Espacio familia con PIN y pregunta social semanal (specs/018)", () => 
     await new Promise<void>((resolve) => server.close(() => resolve()));
   });
 
-  it("sin PIN, el panel familiar no se abre y pide crearlo", async () => {
-    const res = await call(`/api/children/${childId}/progress`);
+  it("sin PIN, el panel familiar no se ve y cambiar un consentimiento pide crearlo", async () => {
+    const panel = await call(`/api/children/${childId}/progress`);
+    expect(panel.status).toBe(403);
+    expect(await panel.json()).toEqual({ error: "family_pin_required" });
+    const res = await call(`/api/children/${childId}/social-consent`, "PUT", { enabled: true });
     expect(res.status).toBe(403);
     expect(await res.json()).toEqual({ error: "family_pin_required" });
   });
@@ -64,13 +67,15 @@ describe("Espacio familia con PIN y pregunta social semanal (specs/018)", () => 
     expect((await call("/api/family/pin", "PUT", { pin: "12a4", password })).status).toBe(400);
     expect((await call("/api/family/pin", "PUT", { pin: "2468", password })).status).toBe(204);
     const status = (await (await call("/api/family/status")).json()) as { hasPin: boolean; unlocked: boolean; plan: string };
-    expect(status).toEqual({ hasPin: true, unlocked: true, plan: "familia" });
+    // Desde specs/033 una familia nueva parte en el plan gratis (el Familia se paga o se activa con un código).
+    expect(status).toEqual({ hasPin: true, unlocked: true, plan: "gratis" });
     expect((await call(`/api/children/${childId}/progress`)).status).toBe(200);
   });
 
-  it("al cerrar el espacio vuelve a pedir el PIN; un PIN equivocado no abre y avisa cuántos intentos quedan", async () => {
+  it("al cerrar el espacio, el panel y los consentimientos vuelven a pedir el PIN; un PIN equivocado no abre", async () => {
     await call("/api/family/lock", "POST", {});
     expect(await (await call(`/api/children/${childId}/progress`)).json()).toEqual({ error: "family_locked" });
+    expect(await (await call(`/api/children/${childId}/social-consent`, "PUT", { enabled: true })).json()).toEqual({ error: "family_locked" });
     const wrong = await call("/api/family/unlock", "POST", { pin: "0000" });
     expect(wrong.status).toBe(401);
     expect(await wrong.json()).toEqual({ error: "wrong_pin", attemptsLeft: 4 });
