@@ -1,3 +1,4 @@
+import { IllustratedObject } from "./IllustratedObject.js";
 import type { ReactNode } from "react";
 import type { EmojiModelVisual } from "../api/types.js";
 import type { Lang } from "../lib/i18n.js";
@@ -15,7 +16,7 @@ function Quantity({ n, emoji, loose = false }: { n: number; emoji: string; loose
   const items: ReactNode[] = [];
   const tens = n > 20 && !loose ? Math.floor(n / 10) : 0;
   for (let i = 0; i < tens; i++) items.push(<span key={`t${i}`} className="em-ten">🔟</span>);
-  for (let i = 0; i < n - tens * 10; i++) items.push(<span key={`u${i}`}>{emoji}</span>);
+  for (let i = 0; i < n - tens * 10; i++) items.push(<span key={`u${i}`}><IllustratedObject emoji={emoji} /></span>);
   return <span className={`em-qty${loose ? " loose" : ""}`}>{items}</span>;
 }
 
@@ -64,9 +65,9 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
       if (visual.unknown === "total") {
         return (
           <div className="em-model" role="img" aria-label={`${visual.groups} × ${visual.each} = ?`}>
-            {Array.from({ length: visual.groups! }, (_, i) => (
+            {Array.from({ length: (visual.groups ?? 0) }, (_, i) => (
               <span key={i} className="em-group">
-                <Quantity n={visual.each!} emoji={e} />
+                <Quantity n={(visual.each ?? 0)} emoji={e} />
               </span>
             ))}
             <span className="em-op">=</span>
@@ -79,13 +80,13 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
         return (
           <div className="em-model em-col" role="img" aria-label={`${visual.total} ÷ ${visual.groups} = ?`}>
             <span className="em-pile">
-              <Quantity n={visual.total!} emoji={e} loose />
+              <Quantity n={(visual.total ?? 0)} emoji={e} loose />
             </span>
             <span className="em-arrow" aria-hidden="true">
               ⬇️
             </span>
             <span className="em-row">
-              {Array.from({ length: visual.groups! }, (_, i) => (
+              {Array.from({ length: (visual.groups ?? 0) }, (_, i) => (
                 <span key={i} className="em-slot">
                   <span>{visual.container}</span>
                   <Ask />
@@ -99,14 +100,14 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
       return (
         <div className="em-model em-col" role="img" aria-label={`${visual.total} ÷ ${visual.each} = ?`}>
           <span className="em-pile">
-            <Quantity n={visual.total!} emoji={e} loose />
+            <Quantity n={(visual.total ?? 0)} emoji={e} loose />
           </span>
           <span className="em-arrow" aria-hidden="true">
             ⬇️
           </span>
           <span className="em-row">
             <span className="em-group">
-              <Quantity n={visual.each!} emoji={e} />
+              <Quantity n={(visual.each ?? 0)} emoji={e} />
             </span>
             <span className="em-op">×</span>
             <Ask />
@@ -197,7 +198,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
             const cells: string[] = [];
             const colors = ["🟧", "🟦", "🟪"];
             bar.parts.forEach((k, j) => {
-              for (let c = 0; c < k; c++) cells.push(colors[j % colors.length]!);
+              for (let c = 0; c < k; c++) cells.push((colors[j % colors.length] ?? "⬜"));
             });
             while (cells.length < bar.den) cells.push("⬜");
             return (

@@ -6,7 +6,6 @@ import eurekaLogo from "./assets/eureka-logo.png";
 import { AuthProvider } from "./context/AuthContext.js";
 import { useAuth } from "./context/useAuth.js";
 import { AuthScreen } from "./screens/AuthScreen.js";
-import { AdminScreen } from "./screens/AdminScreen.js";
 import { ConsentScreen } from "./screens/ConsentScreen.js";
 import { CreateChildScreen } from "./screens/CreateChildScreen.js";
 import { ChooseCompanionScreen } from "./screens/ChooseCompanionScreen.js";
@@ -96,7 +95,6 @@ type Stage =
   | "edit-interests"
   | "edit-mascot"
   | "assessment"
-  | "family-pin"
   | "map"
   | "practice"
   | "home"
@@ -128,8 +126,6 @@ function ChildFlow({
     name: string;
     nameEn: string | null;
   } | null>(null);
-  // Historia elegida por la ruleta del inicio; undefined = práctica normal desde el mapa.
-  const [storyTheme, setStoryTheme] = useState<string | null | undefined>(undefined);
   // Valores actuales para precargar la pantalla de editar la mascota — se
   // completan con los datos frescos que ya tiene Inicio al abrir la edición
   // (el `child` de arriba se lee una sola vez y puede estar desactualizado).
@@ -205,7 +201,6 @@ function ChildFlow({
         childId={child.id}
         onSelect={(skill) => {
           setSelectedSkill(skill);
-          setStoryTheme(undefined);
           setStage("practice");
         }}
         onBack={() => setStage("home")}
@@ -222,31 +217,25 @@ function ChildFlow({
         skillName={selectedSkill?.name}
         skillNameEn={selectedSkill?.nameEn}
         grade={child.grade}
-        storyTheme={storyTheme}
         onSessionComplete={() => setStage("home")}
       />
     );
   }
 
-  if (stage === "family-pin") {
-    return (
-      <FamilyGateScreen
-        onUnlocked={() => {
-          setFamilyUnlocked(true);
-          setStage("dashboard");
-        }}
-        onBack={() => setStage("dashboard")}
-      />
-    );
-  }
-
   if (stage === "dashboard") {
-    // El panel se ve sin PIN; el PIN protege los cambios de consentimiento.
+    // Espacio familia (specs/018): primero el PIN; si el panel responde que se bloqueó (pasaron los
+    // 30 minutos), vuelve a pedirlo.
+    if (!familyUnlocked) {
+      return (
+        <FamilyGateScreen
+          onUnlocked={() => setFamilyUnlocked(true)}
+          onBack={() => setStage("home")}
+        />
+      );
+    }
     return (
       <FamilyDashboardScreen
         childId={child.id}
-        familyUnlocked={familyUnlocked}
-        onRequestUnlock={() => setStage("family-pin")}
         onLocked={() => setFamilyUnlocked(false)}
         onStartPlacement={() => {
           // La hace el niño: se cierra el espacio familia antes de pasarle el dispositivo.
@@ -267,15 +256,7 @@ function ChildFlow({
     <HomeScreen
       childId={child.id}
       displayName={child.displayName}
-      onOpenMap={() => {
-        setStoryTheme(undefined);
-        setStage("map");
-      }}
-      onStartStory={(theme) => {
-        setSelectedSkill(null);
-        setStoryTheme(theme);
-        setStage("practice");
-      }}
+      onOpenMap={() => setStage("map")}
       onViewProgress={() => setStage("dashboard")}
       onChangeInterests={() => setStage("edit-interests")}
       onChangeMascotName={(companion, mascotName, mascotNames) => {
@@ -364,7 +345,6 @@ function AppShell() {
   const [reviewing, setReviewing] = useState(false);
   const [inSchool, setInSchool] = useState(false);
   const [becameStaff, setBecameStaff] = useState(false);
-  const [inAdmin, setInAdmin] = useState(false);
 
   if (loading) {
     return (
@@ -403,18 +383,10 @@ function AppShell() {
     </Button>
   );
 
-  if (inAdmin) return <AdminScreen onExit={() => setInAdmin(false)} />;
-  const adminEntry = adult.isAdmin && !reviewing && !inSchool && (
-    <Button className="review-entry" type="button" onClick={() => setInAdmin(true)}>
-      📊 Panel Eureka
-    </Button>
-  );
-
   return (
     <>
-      {(reviewEntry || schoolEntry || adminEntry) && (
+      {(reviewEntry || schoolEntry) && (
         <div className="app-entries">
-          {adminEntry}
           {reviewEntry}
           {schoolEntry}
         </div>
@@ -445,6 +417,16 @@ function AppShell() {
 export default function App() {
   return (
     <LangProvider>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossOrigin="anonymous"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap"
+      />
       <AuthProvider>
         <TopNav />
         <AppShell />

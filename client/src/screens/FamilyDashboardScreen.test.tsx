@@ -313,7 +313,8 @@ describe("FamilyDashboardScreen", () => {
       mocks.getProgress.mockResolvedValue(progress("gratis"));
       mocks.getBilling.mockResolvedValueOnce({ plan: "gratis", subscription: null, prices: { mensual: 10000, anual: 96000 }, provider: "simulado" });
       render(<FamilyDashboardScreen childId="c1" onBack={vi.fn()} />);
-      expect(await screen.findByRole("heading", { name: "⭐ Plan Familia" })).toBeInTheDocument();
+      await screen.findByRole("radio", { name: /Mensual/ });
+      expect(screen.getByRole("heading", { name: "⭐ Plan Familia" })).toBeInTheDocument();
       // Con sus precios (specs/033).
       expect(screen.getByText("$10.000")).toBeInTheDocument();
       expect(screen.getByText("📚 Aprendizaje")).toBeInTheDocument();

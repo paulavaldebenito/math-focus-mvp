@@ -2,12 +2,6 @@
 :root {
   --font-app: "Nunito", "Trebuchet MS", sans-serif;
   --font-display: "Fredoka", "Trebuchet MS", sans-serif;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.15rem;
-  --text-read: clamp(1.15rem, 1rem + 0.8vw, 1.3rem);
-  --text-h2: 1.3rem;
-  --text-h1: clamp(1.4rem, 1.15rem + 1.2vw, 1.75rem);
   --ground: oklch(0.985 0.012 85);
   --surface: oklch(1 0 0);
   --border: oklch(0.9 0.02 85);

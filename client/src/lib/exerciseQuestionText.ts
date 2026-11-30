@@ -1,0 +1,34 @@
+import type { ComponentProps } from 'react';
+import type { ExerciseIllustration } from '../components/ExerciseIllustration.js';
+import { localize, type Lang } from './i18n.js';
+
+type Question = {
+  prompt: string;
+  promptEn?: string | null;
+  image?: ComponentProps<typeof ExerciseIllustration>['image'];
+};
+
+// Reviewed wording only: remove duplicated emoji rows without changing data.
+const birdQuestions: Record<string, Record<Lang, string>> = {
+  cmulu2ug701up4crhhdg948oe: {
+    es: 'Cada dibujo vale 1 ave. Hay 5 gaviotas, 8 patos y 4 cisnes. ¿Cuántos patos más que gaviotas hay?',
+    en: 'Each picture stands for 1 bird. There are 5 seagulls, 8 ducks and 4 swans. How many more ducks than seagulls are there?',
+  },
+  cmulu2ugb01uu4crh8s3dqiuu: {
+    es: 'Cada dibujo vale 1 ave. Hay 5 gaviotas, 8 patos y 4 cisnes. ¿Cuántas aves hay en total?',
+    en: 'Each picture stands for 1 bird. There are 5 seagulls, 8 ducks and 4 swans. How many birds are there in total?',
+  },
+};
+
+/** The heading and read-aloud use exactly the same reviewed question. */
+export function exerciseQuestionText(lang: Lang, question: Question): string {
+  const image = question.image;
+  if (image && 'src' in image) {
+    for (const [id, text] of Object.entries(birdQuestions)) {
+      if ((['es', 'en'] as const).every(language => image.src[language] === `/banco-imagenes/1_basico/${language}/${id}.svg`)) {
+        return text[lang];
+      }
+    }
+  }
+  return localize(lang, question.prompt, question.promptEn);
+}

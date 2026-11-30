@@ -22,8 +22,6 @@ function errorMessage(
       return t(lang, "authErrEmailTaken");
     if (code === "invalid_credentials")
       return t(lang, "authErrInvalidCredentials");
-    if (code === "too_many_attempts")
-      return t(lang, "authErrTooManyAttempts");
     if (code === "invalid_payload") {
       return mode === "register"
         ? t(lang, "authErrInvalidPayloadRegister")

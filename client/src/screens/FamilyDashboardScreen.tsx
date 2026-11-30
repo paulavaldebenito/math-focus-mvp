@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
 import { SocialPanel, WeekPanel } from "../components/FamilyWeek.js";
+import { FamilyAccessControl } from "../components/FamilyAccessControl.js";
 import { PlanPanel } from "../components/PlanPanel.js";
 import { FamilyEmailPanel } from "../components/FamilyEmailPanel.js";
 import { PlacementPanel } from "../components/PlacementPanel.js";
@@ -131,6 +132,7 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
         {t(lang, "progressTitle")} {progress.child.displayName}
       </h1>
       <p className="hint-text">{t(lang, "progressNote")}</p>
+      <FamilyAccessControl lang={lang} unlocked={familyUnlocked} onRequestUnlock={onRequestUnlock} />
 
       {progress.week && <WeekPanel week={progress.week} name={progress.child.displayName} lang={lang} feelingsLocked={!paid} />}
 

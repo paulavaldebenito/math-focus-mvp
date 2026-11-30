@@ -1,0 +1,279 @@
+
+/* Pictograms need an explicit width: inline-size containment otherwise lets
+   a flex parent shrink the figure down to the narrow legend's intrinsic width. */
+.emoji-pictograph {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--illustration-surface);
+  padding: var(--space-4);
+}
+.emoji-pictograph-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+.emoji-pictograph-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.emoji-pictograph-label {
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.emoji-pictograph-icons {
+  display: grid;
+  grid-template-columns: repeat(var(--pictograph-columns), minmax(0, 1fr));
+  width: 100%;
+  padding: 0;
+  border: 0;
+  gap: 0;
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.emoji-pictograph-icons .pictorial-icon {
+  min-width: 0;
+  width: 100%;
+  font-size: inherit;
+  text-align: center;
+}
+.emoji-pictograph-key {
+  width: 100%;
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.pictorial-icon-half .illustrated-object {
+  clip-path: inset(0 50% 0 0);
+}
+.illustrated-object {
+  display: block;
+  width: 100%;
+  max-width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.pictorial-icon:has(.illustrated-object),
+.em-qty > span:has(.illustrated-object) {
+  display: inline-flex;
+  width: 36px;
+  height: 40px;
+  flex: 0 0 36px;
+  align-items: center;
+}
+
+/* Keep operands together: wrapping individual icons mixes the two quantities. */
+.counting-ten-frame {
+  display: grid;
+  grid-template-columns: repeat(5, 20px);
+  grid-template-rows: repeat(2, 24px);
+  gap: 2px;
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+.counting-ten-frame .pictorial-icon:has(.illustrated-object) {
+  width: 20px;
+  height: 24px;
+  min-width: 0;
+}
+.counting-ten-frame .illustrated-object {
+  width: 20px;
+  height: 24px;
+}
+.pictorial-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1 1 0;
+}
+@media (max-width: 600px) {
+  .pictorial-row:has(.pictorial-group) {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .pictorial-group {
+    flex: none;
+    width: 100%;
+  }
+}
+
+:root {
+  --chart-category-green: oklch(0.58 0.14 145);
+  --chart-category-blue: oklch(0.52 0.14 245);
+  --chart-category-orange: oklch(0.7 0.15 55);
+  --chart-category-red: oklch(0.58 0.2 25);
+  --chart-unit-height: 24px;
+  --chart-axis-width: 24px;
+}
+.reviewed-bar-chart {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 36rem;
+  min-width: 0;
+  margin: var(--space-3) auto;
+  padding: var(--space-4);
+  border-radius: 8px;
+  background: var(--illustration-surface);
+  color: var(--ink);
+}
+.reviewed-bar-chart-plot {
+  display: grid;
+  grid-template-columns: var(--chart-axis-width) minmax(0, 1fr);
+  padding-top: var(--space-6);
+}
+.reviewed-bar-chart-axis,
+.reviewed-bar-chart-grid {
+  position: relative;
+  height: calc(var(--chart-intervals) * var(--chart-unit-height));
+}
+.reviewed-bar-chart-axis > span {
+  position: absolute;
+  right: var(--space-2);
+  transform: translateY(50%);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.reviewed-bar-chart-grid {
+  border-left: 1px solid var(--ink-soft);
+  border-bottom: 1px solid var(--ink-soft);
+  background: repeating-linear-gradient(to top, var(--border) 0 1px, transparent 1px var(--chart-unit-height));
+}
+.reviewed-bar-chart-bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--chart-columns), minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+}
+.reviewed-bar-chart-bar {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 72px;
+  border-radius: 4px 4px 0 0;
+  background: var(--brand);
+}
+.reviewed-bar-chart-bar--second { background: var(--secondary); }
+.reviewed-bar-chart-bar--third { background: var(--coral); }
+.reviewed-bar-chart-bar--green { background: var(--chart-category-green); }
+.reviewed-bar-chart-bar--blue { background: var(--chart-category-blue); }
+.reviewed-bar-chart-bar--orange { background: var(--chart-category-orange); }
+.reviewed-bar-chart-bar--red { background: var(--chart-category-red); }
+.reviewed-bar-chart-value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: var(--space-1);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.reviewed-bar-chart-labels {
+  display: grid;
+  grid-template-columns: repeat(var(--chart-columns), minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-left: var(--chart-axis-width);
+  padding: var(--space-3) var(--space-3) 0;
+}
+.reviewed-bar-chart-labels > span {
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.reviewed-grouped-bar-chart {
+  padding: var(--space-2);
+}
+.reviewed-grouped-bar-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.reviewed-grouped-bar-chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reviewed-grouped-bar-chart-legend i {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border-radius: 3px;
+}
+.reviewed-grouped-bar-chart-group {
+  display: grid;
+  grid-template-columns: repeat(var(--chart-series), minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-1);
+  height: 100%;
+  min-width: 0;
+}
+.reviewed-grouped-bar-chart-group .reviewed-bar-chart-bar {
+  max-width: 40px;
+}
+.reviewed-grouped-bar-chart .reviewed-bar-chart-bars,
+.reviewed-grouped-bar-chart .reviewed-bar-chart-labels {
+  gap: var(--space-3);
+  padding-left: 0;
+  padding-right: 0;
+}
+.reviewed-grouped-bar-chart .reviewed-bar-chart-labels > span {
+  font-size: 0.8125rem;
+}
+
+/* Reviewed fraction parts: equal parts, shaded ones in brand teal. */
+.reviewed-fraction { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin: 0; padding: 1rem; }
+.reviewed-fraction-figure { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-width: 0; }
+.reviewed-fraction-circle { width: min(11rem, 60vw); height: auto; }
+.reviewed-fraction-circle .fraction-part { fill: #fff8ee; stroke: #1f4e5f; stroke-width: 1.4; }
+.reviewed-fraction-circle .fraction-part.shaded { fill: #2bb3a3; }
+.reviewed-fraction-bar { display: flex; width: min(18rem, 78vw); height: 3.5rem; border: 2px solid #1f4e5f; border-radius: .75rem; overflow: hidden; background: #fff8ee; }
+.reviewed-fraction-bar .fraction-part { flex: 1 1 0; border-inline-start: 2px solid #1f4e5f; }
+.reviewed-fraction-bar .fraction-part:first-child { border-inline-start: 0; }
+.reviewed-fraction-bar .fraction-part.shaded { background: #2bb3a3; }
+.reviewed-fraction-label { font-weight: 700; color: #1f4e5f; }
+
+/* Reviewed pie charts */
+.reviewed-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem; margin: 0; padding: 1rem; }
+.reviewed-pie-plot { width: min(12rem, 60vw); height: auto; }
+.reviewed-pie-sector { stroke: #fff; stroke-width: 1.2; }
+.reviewed-pie-sector--first { fill: var(--chart-category-first, #1f6f7a); background: var(--chart-category-first, #1f6f7a); }
+.reviewed-pie-sector--second { fill: var(--chart-category-second, #f08a5d); background: var(--chart-category-second, #f08a5d); }
+.reviewed-pie-sector--third { fill: var(--chart-category-third, #e9b949); background: var(--chart-category-third, #e9b949); }
+.reviewed-pie-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-weight: 700; color: #1f4e5f; }
+.reviewed-pie-legend li { display: flex; align-items: center; gap: .5rem; overflow-wrap: anywhere; }
+.reviewed-pie-legend strong { margin-inline-start: .25rem; }
+.reviewed-pie-swatch { width: 1rem; height: 1rem; border-radius: .3rem; flex: none; }
+
+/* Reviewed digital clocks: the bank's literal time on a clear screen. */
+.reviewed-clock { display: flex; justify-content: center; margin: 0; padding: 1rem; }
+.reviewed-clock-body { background: var(--chart-category-first, #1f6f7a); border-radius: 1.25rem; padding: 0.75rem; box-shadow: 0 6px 0 rgb(0 0 0 / 0.15); }
+.reviewed-clock-screen { display: block; min-width: 9rem; padding: 0.5rem 1.25rem; border-radius: 0.75rem; background: #fffaf0; color: #16323a; font-family: 'Fredoka', system-ui, sans-serif; font-size: clamp(2.5rem, 12vw, 3.5rem); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; line-height: 1.1; }

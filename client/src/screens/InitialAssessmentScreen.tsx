@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import { ApiError } from "../api/client.js";
 import type { ExercisePublic, InitialAssessmentResult, PlacementStep } from "../api/types.js";
-import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
+import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
+import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
 import { isSchemaImage } from "../lib/schemaImages.js";
 import { BrickCompanionAvatar } from "../components/BrickCompanionAvatar.js";
 import { BreathingPause } from "../components/BreathingPause.js";
@@ -296,7 +297,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         applyStep(step);
         // Ánimo que no evalúa: cualquier respuesta es un paso. «Todavía no lo sé» se celebra aparte.
         const cheers = t(lang, "assessmentCheers").split("|");
-        setCheer(answer.dontKnow ? t(lang, "assessmentCheerDontKnow") : cheers[step.answered % cheers.length]!);
+        setCheer(answer.dontKnow ? t(lang, "assessmentCheerDontKnow") : (cheers[step.answered % cheers.length] ?? cheers[0] ?? ""));
         if (!campOffered.current && step.maxQuestions >= CAMP_MIN_QUESTIONS && step.answered >= Math.ceil(step.maxQuestions / 2)) {
           campOffered.current = true;
           setStage("camp");
@@ -338,7 +339,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
   // cambia qué ejercicio llega, eso lo decide el servidor.
   const interest = interestByKey(childInterests[0]);
   // Rotación de formas de responder (specs/034): globos → laberinto → botones. Si no cabe, botones.
-  const rotation = (["globos", "laberinto", "botones"] as const)[progress.answered % 3]!;
+  const rotation = (["globos", "laberinto", "botones"] as const)[progress.answered % 3] ?? "botones";
   const answerView = rotation !== "botones" && fitsGame(current, lang, rotation) ? rotation : "botones";
   const accentStyle = interest
     ? ({ "--interest-color": interest.color, "--interest-accent": interest.color } as React.CSSProperties)
@@ -362,9 +363,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         <span className="fc-bl" aria-hidden="true" />
         <span className="fc-br" aria-hidden="true" />
 
-        <ExerciseIllustration image={isSchemaImage(current.image) ? null : current.image} visual={current.visual} options={current.options} />
-
-        <h1>{localize(lang, current.prompt, current.promptEn)}</h1>
+        <ExerciseQuestion prompt={current.prompt} promptEn={current.promptEn} image={isSchemaImage(current.image) ? null : current.image} visual={current.visual} options={current.options} />
 
         {speechSupported && (
           <Button
@@ -372,7 +371,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
             type="button"
             onClick={() => {
               playClick();
-              speak(localize(lang, current.prompt, current.promptEn), lang);
+              speak(exerciseQuestionText(lang, current), lang);
             }}
           >
             {t(lang, "listenAgain")}

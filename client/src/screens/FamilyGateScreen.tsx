@@ -13,6 +13,9 @@ import { playBack, playConfirm } from "../lib/sound.js";
 const COPY = {
   es: {
     title: "👪 Espacio familia",
+    statusError: "No pudimos comprobar si ya tienes un PIN.",
+    retry: "Volver a comprobar",
+    setup: "Crear o cambiar PIN",
     createIntro:
       "Crea un PIN de 4 dígitos. Así tu hijo o hija practica con tranquilidad, y su progreso, cómo se siente y las señales para conversar quedan en un espacio solo para la familia. Elige un PIN que no sea fácil de adivinar (no uses 1234 ni tu año de nacimiento).",
     pin: "PIN (4 dígitos)",
@@ -35,6 +38,9 @@ const COPY = {
   },
   en: {
     title: "👪 Family area",
+    statusError: "We could not check whether you already have a PIN.",
+    retry: "Check again",
+    setup: "Create or change PIN",
     createIntro:
       "Create a 4-digit PIN. That way your child can practice calmly, and their progress, how they feel and the signals to talk about stay in a family-only area. Pick a PIN that isn't easy to guess (don't use 1234 or your birth year).",
     pin: "PIN (4 digits)",
@@ -62,7 +68,7 @@ interface Props {
   onBack: () => void;
 }
 
-type Mode = "loading" | "create" | "enter" | "reset";
+type Mode = "loading" | "status-error" | "create" | "enter" | "reset";
 
 export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
   const { lang } = useLang();
@@ -73,6 +79,7 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [statusRetry, setStatusRetry] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -83,12 +90,12 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
         if (s.unlocked) onUnlocked();
         else setMode(s.hasPin ? "enter" : "create");
       })
-      .catch(() => !cancelled && setMode("enter"));
+      .catch(() => !cancelled && setMode("status-error"));
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [statusRetry]);
 
   const onlyDigits = (v: string) => v.replace(/\D/g, "").slice(0, 4);
 
@@ -166,6 +173,15 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
     );
   }
 
+  if (mode === "status-error") return (
+    <main className="screen">
+      <h1>{c.title}</h1><p role="alert">{c.statusError}</p>
+      <Button className="btn-primary" onClick={() => { setMode("loading"); setStatusRetry(n => n + 1); }}>{c.retry}</Button>
+      <Button className="btn-secondary" onClick={() => setMode("reset")}>{c.setup}</Button>
+      {backButton}
+    </main>
+  );
+
   const pinInput = (
     label: string,
     value: string,
@@ -217,6 +233,7 @@ export function FamilyGateScreen({ onUnlocked, onBack }: Props) {
         >
           {c.forgot}
         </Button>
+        <Button className="btn-secondary" disabled={busy} onClick={() => { setError(null); setPin(""); setMode("reset"); }}>{c.setup}</Button>
         {backButton}
       </main>
     );

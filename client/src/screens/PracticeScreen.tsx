@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as endpoints from "../api/endpoints.js";
 import type { CheckInInput } from "../api/endpoints.js";
 import type { AttemptResult, HomeSummary, NextExercisePublic } from "../api/types.js";
-import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
+import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
+import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
 import { ExerciseImage } from "../components/ExerciseImage.js";
 import { isSchemaImage } from "../lib/schemaImages.js";
 import { BreathingPause } from "../components/BreathingPause.js";
@@ -450,7 +451,7 @@ export function PracticeScreen({
         setFeedbackVariant(
           res.feedback
             ? localize(lang, res.feedback, res.feedbackEn)
-            : variants[Math.floor(Math.random() * variants.length)]!,
+            : (variants[Math.floor(Math.random() * variants.length)] ?? variants[0] ?? ""),
         );
         applyCorrectEffects(res);
       } else {
@@ -485,7 +486,7 @@ export function PracticeScreen({
       setLevel(res.level);
       setPhase("feedback");
       setFeedbackVariant(
-        spotErrorFeedbackText(lang, res.isCorrect, res.correctCode!),
+        spotErrorFeedbackText(lang, res.isCorrect, res.correctCode ?? chosenCode),
       );
       if (res.isCorrect) {
         applyCorrectEffects(res);
@@ -1036,12 +1037,6 @@ export function PracticeScreen({
 
           {/* En pantallas anchas, la pregunta va a la izquierda y las respuestas a la derecha. */}
           <div className="practice-question">
-            <ExerciseIllustration
-              image={isSchemaImage(exercise.image) ? null : exercise.image}
-              visual={exercise.visual}
-              options={"options" in exercise ? exercise.options : undefined}
-            />
-
             {exercise.mode === "spot_error" && (
               <p className="spot-error-lead">{t(lang, "spotErrorLead")}</p>
             )}
@@ -1049,7 +1044,11 @@ export function PracticeScreen({
               <p className="spot-error-lead">{t(lang, "findStepLead")}</p>
             )}
 
-            <h1>{localize(lang, exercise.prompt, exercise.promptEn)}</h1>
+            <ExerciseQuestion prompt={exercise.prompt} promptEn={exercise.promptEn}
+              image={isSchemaImage(exercise.image) ? null : exercise.image}
+              visual={exercise.visual}
+              options={"options" in exercise ? exercise.options : undefined}
+            />
 
             {exercise.mode === "spot_error" && (
               <>
@@ -1074,7 +1073,7 @@ export function PracticeScreen({
                 type="button"
                 onClick={() =>
                   speak(
-                    localize(lang, exercise.prompt, exercise.promptEn),
+                    exerciseQuestionText(lang, exercise),
                     lang,
                   )
                 }
@@ -1366,7 +1365,8 @@ export function PracticeScreen({
                   result.correctLine !== undefined
                     ? {
                         step: result.correctLine,
-                        ...exercise.lines[result.correctLine]!,
+                        es: exercise.lines[result.correctLine]?.es ?? "",
+                        en: exercise.lines[result.correctLine]?.en ?? null,
                       }
                     : result.wrongStep
                 }

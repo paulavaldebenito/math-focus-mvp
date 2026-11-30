@@ -991,3 +991,17 @@ p {
     animation: none;
   }
 }
+
+/* All answer modes remain visible; number answers keep one reading direction. */
+.answer-mode-toggle {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.answer-mode-toggle button {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.practice-answer .form.short-options:not(:has(.balloon-field)):not(:has(.maze-field)) {
+  display: flex;
+  flex-direction: column;
+}

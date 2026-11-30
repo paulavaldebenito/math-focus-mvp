@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ExerciseVisual } from "./ExerciseVisual.js";
+import fish from "../assets/illustrated-fish.png";
 
 describe("ExerciseVisual", () => {
-  it("usa exactamente el emoji definido por el enunciado", () => {
-    render(<ExerciseVisual visual={{ kind: "combine", a: 2, b: 1, emoji: "🐟" }} />);
-    expect(screen.getAllByText("🐟")).toHaveLength(3);
+  it("conserva 14 manzanas ilustradas y marca las 6 retiradas", () => {
+    const { container } = render(<ExerciseVisual visual={{ kind: "takeaway", total: 14, removed: 6, emoji: "🍎" }} />);
+    expect(container.querySelectorAll(".illustrated-object")).toHaveLength(14);
+    expect(container.querySelectorAll(".pictorial-icon.removed .illustrated-object")).toHaveLength(6);
+  });
+  it("conserva los dos peces y el pez adicional del enunciado", () => {
+    const { container } = render(<ExerciseVisual visual={{ kind: "combine", a: 2, b: 1, emoji: "🐟" }} />);
+    const images = Array.from(container.querySelectorAll("img"));
+    expect(images.map(image => image.getAttribute("src"))).toEqual([fish, fish, fish]);
+    const groups = container.querySelectorAll(".pictorial-group");
+    expect(groups[0]?.querySelectorAll("img")).toHaveLength(2);
+    expect(groups[1]?.querySelectorAll("img")).toHaveLength(1);
     expect(screen.queryByText("🚀")).not.toBeInTheDocument();
   });
 

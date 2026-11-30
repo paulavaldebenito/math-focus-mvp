@@ -1,3 +1,5 @@
+import { reviewedIllustration } from "../lib/reviewedIllustrations.js";
+import "../drawings.css";
 import type { EmojiPictographPublic, ExerciseImagePublic, ExerciseOptionPublic, ExerciseVisualDescriptor, EmojiModelVisual, Fractions3DVisual, JumpsVisual } from "../api/types.js";
 import { isEmojiModel, isEmojiPictograph, isFractions3D, isJumpsVisual } from "../api/types.js";
 import { EmojiModel } from "./EmojiModel.js";
@@ -7,6 +9,16 @@ import { Fractions3D } from "./Fractions3D.js";
 import { EmojiPictograph } from "./EmojiPictograph.js";
 import { ExerciseImage } from "./ExerciseImage.js";
 import { ExerciseVisual } from "./ExerciseVisual.js";
+import { reviewedBarChart } from "../lib/reviewedBarCharts.js";
+import { ReviewedBarChart } from "./ReviewedBarChart.js";
+import { reviewedGroupedBarChart } from "../lib/reviewedGroupedBarCharts.js";
+import { ReviewedGroupedBarChart } from "./ReviewedGroupedBarChart.js";
+import { reviewedFractionParts } from "../lib/reviewedFractionParts.js";
+import { ReviewedFractionParts } from "./ReviewedFractionParts.js";
+import { reviewedPieChart } from "../lib/reviewedPieCharts.js";
+import { ReviewedPieChart } from "./ReviewedPieChart.js";
+import { reviewedClock } from "../lib/reviewedClocks.js";
+import { ReviewedClock } from "./ReviewedClock.js";
 
 interface Props {
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
@@ -22,11 +34,35 @@ interface Props {
  */
 export function ExerciseIllustration({ image, visual, options }: Props) {
   const { lang } = useLang();
+  const clock = image && !isEmojiPictograph(image) ? reviewedClock(image.src) : null;
+  if (clock) return <ReviewedClock clock={clock} lang={lang} />;
+  const pie = image && !isEmojiPictograph(image) ? reviewedPieChart(image.src) : null;
+  if (pie) return <ReviewedPieChart chart={pie} lang={lang} />;
+  const fraction = image && !isEmojiPictograph(image) ? reviewedFractionParts(image.src) : null;
+  if (fraction) return <ReviewedFractionParts fraction={fraction} lang={lang} />;
+  const groupedChart = image && !isEmojiPictograph(image) ? reviewedGroupedBarChart(image.src) : null;
+  if (groupedChart) return <ReviewedGroupedBarChart chart={groupedChart} lang={lang} />;
+  const chart = image && !isEmojiPictograph(image) ? reviewedBarChart(image.src) : null;
+  if (chart) return <ReviewedBarChart chart={chart} lang={lang} />;
   // Los dibujos con emojis para operar (specs/040) van antes que una imagen del banco: se pidió
   // expresamente que las preguntas tuvieran emojis (no imágenes PNG/JPG).
   if (isEmojiModel(visual)) return <EmojiModel visual={visual} lang={lang} />;
   if (image && isEmojiPictograph(image)) return <EmojiPictograph image={image} />;
-  if (image) return <ExerciseImage image={image} options={options} />;
+  const reviewed = image ? reviewedIllustration(image.src) : null;
+  // An exact reviewed mixed-object drawing must not become one generic API object.
+  if (reviewed && reviewed.kind !== "pictograph" && (reviewed.tenFrames || (reviewed.kind === "combine" && reviewed.groupEmojis))) {
+    return <ExerciseVisual visual={reviewed} />;
+  }
+  // A concrete descriptor already provides the exercise's object and quantities.
+  // Prefer it to a static counting picture; never infer counts or symbols from prose.
+  if (visual && !isJumpsVisual(visual) && !isFractions3D(visual) && visual.emoji?.trim()) {
+    return <ExerciseVisual visual={visual} />;
+  }
+  if (image) {
+    if (reviewed?.kind === "pictograph") return <EmojiPictograph image={reviewed} />;
+    if (reviewed) return <ExerciseVisual visual={reviewed} />;
+    return <ExerciseImage image={image} options={options} />;
+  }
   if (isJumpsVisual(visual)) return <JumpsTrack visual={visual} lang={lang} />;
   if (isFractions3D(visual)) return <Fractions3D whole={visual.whole} pieces={visual.pieces} lang={lang} />;
   if (visual) return <ExerciseVisual visual={visual} />;

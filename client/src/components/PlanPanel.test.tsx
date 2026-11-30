@@ -10,13 +10,13 @@ vi.mock("../api/endpoints.js", () => mocks);
 const free = { plan: "gratis", subscription: null, prices: { mensual: 10000, anual: 96000 }, provider: "simulado" };
 
 describe("PlanPanel (specs/033)", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => vi.resetAllMocks());
 
   it("muestra los precios: mensual $10.000 y anual $96.000 con el ahorro del 20 %", async () => {
     mocks.getBilling.mockResolvedValue(free);
     render(<PlanPanel lang="es" unlocked />);
     expect(await screen.findByText("$10.000")).toBeInTheDocument();
-    expect(screen.getByText("$96.000")).toBeInTheDocument();
+    expect(screen.getAllByText("$96.000")[0]).toBeInTheDocument();
     expect(screen.getByText(/Ahorras 20 %: equivale a \$8.000 al mes/)).toBeInTheDocument();
     expect(screen.getByText(/Eureka nunca ve los datos de tu tarjeta/)).toBeInTheDocument();
   });
@@ -27,7 +27,9 @@ describe("PlanPanel (specs/033)", () => {
     render(<PlanPanel lang="es" unlocked={false} onRequestUnlock={onRequestUnlock} />);
     await screen.findByText("$10.000");
     expect(screen.queryByRole("button", { name: "Pagar con Mercado Pago" })).toBeNull();
-    await userEvent.setup().click(screen.getAllByRole("button", { name: /Ingresar PIN para continuar/ })[0]!);
+    const unlockButton = screen.getAllByRole("button", { name: /Ingresar PIN para continuar/ })[0];
+    if (!unlockButton) throw new Error("Missing adult authorization control");
+    await userEvent.setup().click(unlockButton);
     expect(onRequestUnlock).toHaveBeenCalled();
   });
 
@@ -73,6 +75,63 @@ describe("PlanPanel (specs/033)", () => {
     render(<PlanPanel lang="es" unlocked />);
     expect(await screen.findByText("Plan anual")).toBeInTheDocument();
     await userEvent.setup().click(screen.getByRole("button", { name: "Cancelar la renovación" }));
+    expect(mocks.cancelSubscription).not.toHaveBeenCalled();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Confirmar cancelación" }));
     expect(await screen.findByText(/Cancelaste la renovación/)).toBeInTheDocument();
   });
+  it("retries loading billing after a service failure", async () => {
+    mocks.getBilling.mockRejectedValueOnce(new Error('network')).mockResolvedValueOnce(free);
+    render(<PlanPanel lang="es" unlocked />);
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Volver a intentar' }));
+    expect(await screen.findByRole('radio', { name: /Mensual/ })).toBeInTheDocument();
+    expect(mocks.getBilling).toHaveBeenCalledTimes(2);
+  });
+  it("never exposes payment when adult authorization is absent, even without an unlock callback", async () => {
+    mocks.getBilling.mockResolvedValue(free);
+    render(<PlanPanel lang="es" unlocked={false} />);
+    await screen.findByRole('radio', { name: /Mensual/ });
+    expect(screen.queryByRole('button', { name: 'Pagar con Mercado Pago' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Activar código' })).toBeNull();
+    expect(mocks.startCheckout).not.toHaveBeenCalled();
+  });
+  it("does not submit duplicate checkout while an earlier request is pending", async () => {
+    mocks.getBilling.mockResolvedValue(free);
+    mocks.startCheckout.mockReturnValue(new Promise(() => {}));
+    render(<PlanPanel lang="es" unlocked />);
+    const user = userEvent.setup();
+    await user.dblClick(await screen.findByRole('button', { name: 'Pagar con Mercado Pago' }));
+    expect(mocks.startCheckout).toHaveBeenCalledTimes(1);
+    expect(mocks.startCheckout).toHaveBeenCalledWith('anual');
+    expect(screen.getByRole('radio', { name: /Mensual/ })).toBeDisabled();
+  });
+  it("can recover from a checkout failure without marking the plan active", async () => {
+    mocks.getBilling.mockResolvedValue(free);
+    mocks.startCheckout.mockRejectedValue(new ApiError(503, {}));
+    render(<PlanPanel lang="es" unlocked />);
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Pagar con Mercado Pago' }));
+    await screen.findByRole('alert');
+    expect(screen.getByRole('button', { name: 'Pagar con Mercado Pago' })).toBeEnabled();
+    expect(screen.getByRole('radio', { name: /Anual/ })).toBeInTheDocument();
+  });
+  it("keeps the subscription unchanged when cancellation fails and permits retry", async () => {
+    mocks.getBilling.mockResolvedValue({ ...free, plan: 'familia', subscription: { cycle: 'anual', status: 'activa', currentPeriodEnd: '2027-11-28T12:00:00Z', provider: 'mercadopago' } });
+    mocks.cancelSubscription.mockRejectedValueOnce(new ApiError(503, {})).mockResolvedValueOnce({ ...free, plan: 'familia', subscription: { cycle: 'anual', status: 'cancelada', currentPeriodEnd: '2027-11-28T12:00:00Z', provider: 'mercadopago' } });
+    render(<PlanPanel lang="es" unlocked />);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'Cancelar la renovación' }));
+    await user.click(screen.getByRole('button', { name: 'Confirmar cancelación' }));
+    await screen.findByRole('alert');
+    expect(screen.getByText('Plan anual')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Confirmar cancelación' }));
+    await screen.findByText(/Cancelaste la renovación/);
+    expect(mocks.cancelSubscription).toHaveBeenCalledTimes(2);
+  });
+  it("keeps payments unavailable when the provider is disabled", async () => {
+    mocks.getBilling.mockResolvedValue({ ...free, provider: 'desactivado' });
+    render(<PlanPanel lang="es" unlocked />);
+    await screen.findByRole('radio', { name: /Mensual/ });
+    expect(screen.queryByRole('button', { name: 'Pagar con Mercado Pago' })).toBeNull();
+    expect(mocks.startCheckout).not.toHaveBeenCalled();
+  });
+
 });

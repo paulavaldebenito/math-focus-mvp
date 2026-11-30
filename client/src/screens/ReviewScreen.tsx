@@ -9,7 +9,8 @@ import type {
   ReviewPendingComment,
   ReviewSkill,
 } from "../api/types.js";
-import { ExerciseIllustration } from "../components/ExerciseIllustration.js";
+import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
+import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
 import { WorkedSolution } from "../components/WorkedSolution.js";
 import { speak, speechSupported } from "../lib/speech.js";
 import {
@@ -413,18 +414,18 @@ function ReviewExerciseView({
       <div className="focus-frame">
         <span className="fc-bl" aria-hidden="true" />
         <span className="fc-br" aria-hidden="true" />
-        <ExerciseIllustration
+        <ExerciseQuestion prompt={exercise.prompt} promptEn={exercise.promptEn}
           image={exercise.image}
           visual={exercise.visual}
           options={options}
         />
-        <h1>{localize(lang, exercise.prompt, exercise.promptEn)}</h1>
+
         {!answered && speechSupported && (
           <Button
             className="btn-listen"
             type="button"
             onClick={() =>
-              speak(localize(lang, exercise.prompt, exercise.promptEn), lang)
+              speak(exerciseQuestionText(lang, exercise), lang)
             }
           >
             {t(lang, "listenAgain")}
