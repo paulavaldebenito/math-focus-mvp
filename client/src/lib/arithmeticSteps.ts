@@ -49,7 +49,7 @@ function multiplySteps(a: number, b: number, repeat: boolean): WorkedStep[] {
   const steps: WorkedStep[] = [];
   const add = (es: string, en: string) => steps.push({ es, en });
   const p = a * b;
-  if (repeat && b >= 2 && b <= 10) {
+  if ((repeat || a <= 10) && b >= 2 && b <= 10) {
     const sum = Array(b).fill(a).join(' + ');
     add(`${b} grupos de ${a}: ${sum} = ${p}.`, `${b} groups of ${a}: ${sum} = ${p}.`);
   } else {
@@ -74,6 +74,10 @@ function divideSteps(a: number, b: number): WorkedStep[] {
   const r = a - q * b;
   const steps: WorkedStep[] = [];
   const add = (es: string, en: string) => steps.push({ es, en });
+  if (q >= 1 && q <= 10) {
+    const counts = Array.from({ length: q }, (_, i) => (i + 1) * b).join(', ');
+    add(`Forma grupos de ${b} y cuenta: ${counts}. Son ${q} grupos.`, `Make groups of ${b} and count: ${counts}. That is ${q} groups.`);
+  }
   add(`Busca cuántas veces cabe ${b} en ${a}: ${b} × ${q} = ${q * b}.`, `Find how many times ${b} fits in ${a}: ${b} × ${q} = ${q * b}.`);
   if (r > 0) {
     add(`Sobran ${a} − ${q * b} = ${r}, que es menos que ${b}.`, `${a} − ${q * b} = ${r} is left over, less than ${b}.`);

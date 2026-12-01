@@ -43,4 +43,10 @@ describe('exact worked arithmetic', () => {
   it('no divide por cero', () => {
     expect(arithmeticSteps({kind:'bloques',terms:[5,0],op:'÷'})).toEqual([]);
   });
+  it('45 ÷ 9 se cuenta de 9 en 9 hasta 5 grupos', () => {
+    expect(arithmeticSteps({kind:'bloques',terms:[45,9],op:'÷'})[0].es).toBe('Forma grupos de 9 y cuenta: 9, 18, 27, 36, 45. Son 5 grupos.');
+  });
+  it('4 × 7 sin historia también se lee como 4 grupos de 7 = 28', () => {
+    expect(arithmeticSteps({kind:'bloques',terms:[7,4],op:'×'})[0].es).toBe('4 grupos de 7: 7 + 7 + 7 + 7 = 28.');
+  });
 });
