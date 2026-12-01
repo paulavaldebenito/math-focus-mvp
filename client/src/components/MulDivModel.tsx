@@ -1,5 +1,6 @@
 import { BaseTenPiece } from "./BaseTenPiece.js";
 import { IllustratedObject } from "./IllustratedObject.js";
+import { BaseTenBlocks } from "./BaseTenBlocks.js";
 import type { MulDivStory } from "../api/types.js";
 import type { Lang } from "../lib/i18n.js";
 
@@ -18,7 +19,7 @@ const Thing = ({ object }: { object?: string }) => (object ? <span className="md
 export function mulDivFits(op: string, a: number, b: number): boolean {
   if (![a, b].every((n) => Number.isSafeInteger(n) && n > 0)) return false;
   if (op === "×") return b <= 10 && (a <= 10 || (a <= 999 && String(a).length > 1));
-  if (op === "÷") return a <= 100 && b >= 2 && b <= 10;
+  if (op === "÷") return a <= 999 && b >= 2 && b <= 10;
   return false;
 }
 
@@ -65,9 +66,20 @@ export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: num
         <div className="md-rods">{Array.from({ length: b }, (_, i) => <span key={i} className="md-card"><Thing object={story.object} /><span>$?</span></span>)}</div>
       </>);
     }
-    // Repartir a en b partes iguales: el montón y b lugares vacíos.
+    // Más de 100 no se cuenta suelto: el total va en bloques de centenas, decenas y unidades.
+    const total = a > 100
+      ? <BaseTenBlocks n={a} lang={lang} />
+      : <div className="md-pile">{Array.from({ length: a }, (_, i) => <Thing key={i} object={story.object} />)}</div>;
+    if (story.mode === "groupsOf") {
+      // Agrupar de a b: el total y un grupo de muestra con b lugares.
+      return frame(<>
+        {total}
+        <div className="md-group dashed">{Array.from({ length: b }, (_, i) => <Dot key={i} empty />)}</div>
+      </>);
+    }
+    // Repartir a en b partes iguales: el total y b lugares vacíos.
     return frame(<>
-      <div className="md-pile">{Array.from({ length: a }, (_, i) => <Thing key={i} object={story.object} />)}</div>
+      {total}
       <div className="md-rods">{Array.from({ length: b }, (_, i) => <span key={i} className="md-group dashed md-slot">?</span>)}</div>
     </>);
   }

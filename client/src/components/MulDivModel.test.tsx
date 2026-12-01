@@ -27,7 +27,12 @@ describe('dibujos de multiplicar y dividir coherentes con el enunciado', () => {
     expect(container.querySelectorAll('.md-pile .md-obj')).toHaveLength(84);
     expect(container.querySelectorAll('.md-slot')).toHaveLength(4);
   });
+  it('245 en cajas de 6: bloques y una caja de muestra de 6 lugares', () => {
+    const { container } = render(<MulDivModel op="÷" a={245} b={6} story={{ mode: 'groupsOf', label: L('245 en grupos de 6') }} lang="es" />);
+    expect(container.querySelectorAll('.md-dot.empty')).toHaveLength(6);
+    expect(container.querySelectorAll('.md-pile')).toHaveLength(0);
+  });
   it('números que no se pueden contar usan el dibujo de bloques', () => {
-    expect(mulDivFits('÷', 245, 6)).toBe(false);
+    expect(mulDivFits('÷', 1245, 6)).toBe(false);
   });
 });

@@ -194,7 +194,7 @@ export type EmojiModelVisual =
 
 /** Historia revisada de un ejercicio de multiplicar o dividir, escrita a mano en dibujos_emoji.json: dice qué se dibuja para que calce con el enunciado. */
 export interface MulDivStory {
-  mode: "plain" | "price" | "groups" | "length" | "lengthShare" | "share" | "priceShare";
+  mode: "plain" | "price" | "groups" | "length" | "lengthShare" | "share" | "priceShare" | "groupsOf";
   label: Record<"es" | "en", string>;
   object?: string;
 }

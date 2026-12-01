@@ -4234,7 +4234,14 @@
     120,
     3
    ],
-   "op": "×"
+   "op": "×",
+   "story": {
+    "mode": "plain",
+    "label": {
+     "es": "120 × 3: separa 120 por partes",
+     "en": "120 × 3: split 120 into parts"
+    }
+   }
   }
  },
  {
@@ -4248,7 +4255,14 @@
     212,
     3
    ],
-   "op": "×"
+   "op": "×",
+   "story": {
+    "mode": "plain",
+    "label": {
+     "es": "212 × 3: separa 212 por partes",
+     "en": "212 × 3: split 212 into parts"
+    }
+   }
   }
  },
  {
@@ -4262,7 +4276,14 @@
     234,
     3
    ],
-   "op": "×"
+   "op": "×",
+   "story": {
+    "mode": "plain",
+    "label": {
+     "es": "234 × 3: separa 234 por partes",
+     "en": "234 × 3: split 234 into parts"
+    }
+   }
   }
  },
  {
@@ -4277,7 +4298,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4292,7 +4320,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4307,7 +4342,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4322,7 +4364,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4337,7 +4386,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4352,7 +4408,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4367,7 +4430,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4382,7 +4452,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4397,7 +4474,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 mapas de 157 metros = ?",
+     "en": "6 maps of 157 meters = ?"
+    }
+   }
   }
  },
  {
@@ -4412,7 +4496,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4427,7 +4518,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4442,7 +4540,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4457,7 +4562,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4472,7 +4584,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4487,7 +4606,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces 120 = ?",
+     "en": "3 times 120 = ?"
+    }
+   }
   }
  },
  {
@@ -4502,7 +4628,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces 212 = ?",
+     "en": "3 times 212 = ?"
+    }
+   }
   }
  },
  {
@@ -4517,7 +4650,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces 234 = ?",
+     "en": "3 times 234 = ?"
+    }
+   }
   }
  },
  {
@@ -4532,7 +4672,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4547,7 +4694,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces 120 = ?",
+     "en": "3 times 120 = ?"
+    }
+   }
   }
  },
  {
@@ -4562,7 +4716,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4577,7 +4738,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4592,7 +4760,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4607,7 +4782,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4622,7 +4804,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -5089,7 +5278,14 @@
     156,
     3
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 156 en 3 partes iguales.",
+     "en": "Share 156 into 3 equal parts."
+    }
+   }
   }
  },
  {
@@ -5103,7 +5299,14 @@
     248,
     4
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 248 en 4 partes iguales.",
+     "en": "Share 248 into 4 equal parts."
+    }
+   }
   }
  },
  {
@@ -5117,7 +5320,14 @@
     435,
     5
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 435 en 5 partes iguales.",
+     "en": "Share 435 into 5 equal parts."
+    }
+   }
   }
  },
  {
@@ -5131,7 +5341,14 @@
     372,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 372 en 6 partes iguales.",
+     "en": "Share 372 into 6 equal parts."
+    }
+   }
   }
  },
  {
@@ -5145,7 +5362,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5159,7 +5383,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5173,7 +5404,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5187,7 +5425,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5202,7 +5447,14 @@
     3
    ],
    "op": "÷",
-   "container": "🧒"
+   "container": "🧒",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 156 en 3 partes iguales.",
+     "en": "Share 156 into 3 equal parts."
+    }
+   }
   }
  },
  {
@@ -5216,7 +5468,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5230,7 +5489,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5244,7 +5510,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5259,7 +5532,14 @@
     3
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 156 en 3 partes iguales.",
+     "en": "Share 156 into 3 equal parts."
+    }
+   }
   }
  },
  {
@@ -5273,7 +5553,14 @@
     248,
     4
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 248 en 4 partes iguales.",
+     "en": "Share 248 into 4 equal parts."
+    }
+   }
   }
  },
  {
@@ -5288,7 +5575,14 @@
     5
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 435 en 5 partes iguales.",
+     "en": "Share 435 into 5 equal parts."
+    }
+   }
   }
  },
  {
@@ -5303,7 +5597,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 372 en 6 partes iguales.",
+     "en": "Share 372 into 6 equal parts."
+    }
+   }
   }
  },
  {
@@ -5317,7 +5618,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5332,7 +5640,14 @@
     3
    ],
    "op": "÷",
-   "container": "🧒"
+   "container": "🧒",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 156 en 3 partes iguales.",
+     "en": "Share 156 into 3 equal parts."
+    }
+   }
   }
  },
  {
@@ -5347,7 +5662,14 @@
     4
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 248 en 4 partes iguales.",
+     "en": "Share 248 into 4 equal parts."
+    }
+   }
   }
  },
  {
@@ -5361,7 +5683,14 @@
     435,
     5
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 435 en 5 partes iguales.",
+     "en": "Share 435 into 5 equal parts."
+    }
+   }
   }
  },
  {
@@ -5376,7 +5705,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 372 en 6 partes iguales.",
+     "en": "Share 372 into 6 equal parts."
+    }
+   }
   }
  },
  {
@@ -5390,7 +5726,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5404,7 +5747,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5418,7 +5768,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
