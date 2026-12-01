@@ -2,6 +2,22 @@ import { isEmojiModel, type EmojiModelVisual, type ExercisePublic, type WorkedSt
 
 /** Exact, deterministic solution only for structured, nonnegative integer operands. */
 export function arithmeticSteps(visual: ExercisePublic['visual']): WorkedStep[] {
+  if (visual?.kind === 'combine') {
+    const { a, b } = visual;
+    if (!ok(a) || !ok(b) || !ok(a + b)) return [];
+    return [
+      { es: `Hay ${a} y agregamos ${b}.`, en: `There are ${a}. Add ${b} more.` },
+      { es: `Juntamos los dos grupos: ${a} + ${b} = ${a + b}.`, en: `Put the two groups together: ${a} + ${b} = ${a + b}.` },
+    ];
+  }
+  if (visual?.kind === 'takeaway') {
+    const { total, removed } = visual;
+    if (!ok(total) || !ok(removed) || removed > total) return [];
+    return [
+      { es: `Había ${total}. Quitamos ${removed}: están tachados.`, en: `There were ${total}. Take away ${removed}: they are crossed out.` },
+      { es: `Quedan ${total - removed}: ${total} − ${removed} = ${total - removed}.`, en: `${total - removed} remain: ${total} − ${removed} = ${total - removed}.` },
+    ];
+  }
   if (!isEmojiModel(visual)) return [];
   if (visual.kind === 'grupos') return gruposSteps(visual);
   if (visual.kind !== 'bloques') return [];

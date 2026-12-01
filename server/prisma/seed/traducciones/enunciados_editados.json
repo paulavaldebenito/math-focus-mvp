@@ -6243,5 +6243,573 @@
     }
    }
   }
+ },
+ {
+  "exerciseId": "cmtsx18eu0009ftrhq7sr27q6",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 6 + 7?",
+   "new": "Tienes 6 manzanas y recibes 7 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 6 + 7?",
+   "new": "You have 6 apples and get 7 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 6,
+   "b": 7,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18f8000eftrhakfbmmfu",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 20 − 20?",
+   "new": "Tienes 20 galletas y regalas 20. ¿Cuántas galletas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 20 − 20?",
+   "new": "You have 20 cookies and give away 20. How many cookies are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 20,
+   "removed": 20,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18fj000jftrh9asm8y1x",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 8 + 5?",
+   "new": "Tienes 8 lápices y recibes 5 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 8 + 5?",
+   "new": "You have 8 pencils and get 5 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 8,
+   "b": 5,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18gf000tftrhfygd1s4r",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 9 + 9?",
+   "new": "Tienes 9 huevos y recibes 9 más. ¿Cuántos huevos tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 9 + 9?",
+   "new": "You have 9 eggs and get 9 more. How many eggs do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 9,
+   "b": 9,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18h00013ftrhz8ypk5dd",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 3 + 4?",
+   "new": "Tienes 3 manzanas y recibes 4 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 3 + 4?",
+   "new": "You have 3 apples and get 4 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 3,
+   "b": 4,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18h80018ftrhnvm5z7zw",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 9 − 3?",
+   "new": "Tienes 9 galletas y regalas 3. ¿Cuántas galletas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 9 − 3?",
+   "new": "You have 9 cookies and give away 3. How many cookies are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 9,
+   "removed": 3,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18hf001dftrhke4q50u9",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 5 + 5?",
+   "new": "Tienes 5 lápices y recibes 5 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 5 + 5?",
+   "new": "You have 5 pencils and get 5 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 5,
+   "b": 5,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18hu001nftrhnc8x8esf",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 10 − 4?",
+   "new": "Tienes 10 huevos y regalas 4. ¿Cuántos huevos te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 10 − 4?",
+   "new": "You have 10 eggs and give away 4. How many eggs are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 10,
+   "removed": 4,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18i6001sftrhzf0a2fnp",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 2 + 6?",
+   "new": "Tienes 2 manzanas y recibes 6 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 2 + 6?",
+   "new": "You have 2 apples and get 6 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 2,
+   "b": 6,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18ie001xftrhzk6nkluu",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 7 + 6?",
+   "new": "Tienes 7 galletas y recibes 6 más. ¿Cuántas galletas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 7 + 6?",
+   "new": "You have 7 cookies and get 6 more. How many cookies do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 7,
+   "b": 6,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18ir0027ftrhx0zhqlt2",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 12 − 5?",
+   "new": "Tienes 12 lápices y regalas 5. ¿Cuántos lápices te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 12 − 5?",
+   "new": "You have 12 pencils and give away 5. How many pencils are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 12,
+   "removed": 5,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18iz002cftrhu1s1grtm",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 6 + 8?",
+   "new": "Tienes 6 huevos y recibes 8 más. ¿Cuántos huevos tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 6 + 8?",
+   "new": "You have 6 eggs and get 8 more. How many eggs do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 6,
+   "b": 8,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18jb002mftrh0sl478uy",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 9 + 4?",
+   "new": "Tienes 9 manzanas y recibes 4 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 9 + 4?",
+   "new": "You have 9 apples and get 4 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 9,
+   "b": 4,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18jl002rftrh5z7kbkxy",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 20 − 8?",
+   "new": "Tienes 20 galletas y regalas 8. ¿Cuántas galletas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 20 − 8?",
+   "new": "You have 20 cookies and give away 8. How many cookies are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 20,
+   "removed": 8,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18jy0031ftrhp3m38q0w",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 8 + 9?",
+   "new": "Tienes 8 lápices y recibes 9 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 8 + 9?",
+   "new": "You have 8 pencils and get 9 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 8,
+   "b": 9,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18k30036ftrhwiedrcc1",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 19 − 12?",
+   "new": "Tienes 19 huevos y regalas 12. ¿Cuántos huevos te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 19 − 12?",
+   "new": "You have 19 eggs and give away 12. How many eggs are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 19,
+   "removed": 12,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18kg003gftrht3f686ey",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 7 + 9?",
+   "new": "Tienes 7 manzanas y recibes 9 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 7 + 9?",
+   "new": "You have 7 apples and get 9 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 7,
+   "b": 9,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18ru008dftrhd6swlec4",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuál número es mayor: 3 o 9?",
+   "new": "Hay un grupo de 3 galletas y otro de 9. ¿Qué cantidad es mayor: 3 o 9?"
+  },
+  "promptEn": {
+   "old": "Which number is greater: 3 or 9?",
+   "new": "One group has 3 cookies and another has 9. Which number is greater: 3 or 9?"
+  },
+  "visual": {
+   "kind": "compare",
+   "a": 3,
+   "b": 9,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18s1008gftrhwiugs034",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuál número es menor: 15 o 6?",
+   "new": "Hay un grupo de 15 lápices y otro de 6. ¿Qué cantidad es menor: 15 o 6?"
+  },
+  "promptEn": {
+   "old": "Which number is smaller: 15 or 6?",
+   "new": "One group has 15 pencils and another has 6. Which number is smaller: 15 or 6?"
+  },
+  "visual": {
+   "kind": "compare",
+   "a": 15,
+   "b": 6,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18s4008jftrhg50dxsyw",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuál número es mayor: 8 o 2?",
+   "new": "Hay un grupo de 8 huevos y otro de 2. ¿Qué cantidad es mayor: 8 o 2?"
+  },
+  "promptEn": {
+   "old": "Which number is greater: 8 or 2?",
+   "new": "One group has 8 eggs and another has 2. Which number is greater: 8 or 2?"
+  },
+  "visual": {
+   "kind": "compare",
+   "a": 8,
+   "b": 2,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18sa008mftrhg4sdolqa",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuál número es menor: 4 o 17?",
+   "new": "Hay un grupo de 4 manzanas y otro de 17. ¿Qué cantidad es menor: 4 o 17?"
+  },
+  "promptEn": {
+   "old": "Which number is smaller: 4 or 17?",
+   "new": "One group has 4 apples and another has 17. Which number is smaller: 4 or 17?"
+  },
+  "visual": {
+   "kind": "compare",
+   "a": 4,
+   "b": 17,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18mt005aftrhixh4sz3s",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 12 + 15?",
+   "new": "Tienes 12 galletas y recibes 15 más. ¿Cuántas galletas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 12 + 15?",
+   "new": "You have 12 cookies and get 15 more. How many cookies do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 12,
+   "b": 15,
+   "emoji": "🍪",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18n0005eftrhknqr2s4v",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 24 + 13?",
+   "new": "Tienes 24 lápices y recibes 13 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 24 + 13?",
+   "new": "You have 24 pencils and get 13 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 24,
+   "b": 13,
+   "emoji": "✏️",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18nd005iftrhr5gs6fgs",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 35 − 12?",
+   "new": "Tienes 35 huevos y regalas 12. ¿Cuántos huevos te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 35 − 12?",
+   "new": "You have 35 eggs and give away 12. How many eggs are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 35,
+   "removed": 12,
+   "emoji": "🥚",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18nh005mftrh176lxbz6",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 47 − 15?",
+   "new": "Tienes 47 manzanas y regalas 15. ¿Cuántas manzanas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 47 − 15?",
+   "new": "You have 47 apples and give away 15. How many apples are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 47,
+   "removed": 15,
+   "emoji": "🍎",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18np005qftrh0gkk390u",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 23 + 15?",
+   "new": "Tienes 23 galletas y recibes 15 más. ¿Cuántas galletas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 23 + 15?",
+   "new": "You have 23 cookies and get 15 more. How many cookies do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 23,
+   "b": 15,
+   "emoji": "🍪",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18nt005uftrhf5d8fdvi",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 34 + 25?",
+   "new": "Tienes 34 lápices y recibes 25 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 34 + 25?",
+   "new": "You have 34 pencils and get 25 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 34,
+   "b": 25,
+   "emoji": "✏️",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18o0005yftrh9jlptk4j",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 68 − 24?",
+   "new": "Tienes 68 huevos y regalas 24. ¿Cuántos huevos te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 68 − 24?",
+   "new": "You have 68 eggs and give away 24. How many eggs are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 68,
+   "removed": 24,
+   "emoji": "🥚",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18o50062ftrhyam7mygi",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 56 − 23?",
+   "new": "Tienes 56 manzanas y regalas 23. ¿Cuántas manzanas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 56 − 23?",
+   "new": "You have 56 apples and give away 23. How many apples are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 56,
+   "removed": 23,
+   "emoji": "🍎",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18om006gftrh6g70nyn4",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 63 + 26?",
+   "new": "Tienes 63 galletas y recibes 26 más. ¿Cuántas galletas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 63 + 26?",
+   "new": "You have 63 cookies and get 26 more. How many cookies do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 63,
+   "b": 26,
+   "emoji": "🍪",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18ov006kftrh9k3ny20l",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 88 − 45?",
+   "new": "Tienes 88 lápices y regalas 45. ¿Cuántos lápices te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 88 − 45?",
+   "new": "You have 88 pencils and give away 45. How many pencils are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 88,
+   "removed": 45,
+   "emoji": "✏️",
+   "tenFrames": true
+  }
  }
 ]

@@ -91,6 +91,61 @@
 }
 
 /* Keep operands together: wrapping individual icons mixes the two quantities. */
+.counting-operation {
+  width: 100%;
+  min-width: 0;
+  margin: var(--space-3) auto;
+  color: var(--ink);
+}
+.counting-equation {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+}
+.counting-operation .pictorial-row {
+  background: var(--illustration-surface);
+  border-radius: 0;
+  padding: var(--space-2) 0;
+}
+.counting-operation .counting-operands {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: var(--space-2);
+  max-width: 30rem;
+  margin: 0 auto;
+}
+.counting-operation .pictorial-group {
+  width: auto;
+  gap: var(--space-1);
+}
+.counting-operation .pictorial-op {
+  margin: 0;
+  text-align: center;
+  color: var(--ink);
+}
+.counting-operation .counting-takeaway {
+  gap: var(--space-2);
+  max-width: 30rem;
+  margin: 0 auto;
+}
+.counting-operation .pictorial-icon.removed {
+  opacity: 1;
+}
+.counting-operation .pictorial-icon.removed::after {
+  content: "";
+  inset: 4px 50%;
+  width: 3px;
+  background: var(--ink);
+  transform: rotate(35deg);
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .counting-operation .pictorial-icon,
+  .counting-operation .pictorial-ten { animation: none; }
+}
 .counting-ten-frame {
   display: grid;
   grid-template-columns: repeat(5, 20px);

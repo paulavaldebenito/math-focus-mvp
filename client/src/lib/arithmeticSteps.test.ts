@@ -1,6 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { arithmeticSteps } from './arithmeticSteps.js';
 describe('exact worked arithmetic', () => {
+  it('suma los grupos explícitos 3 y 6 sin inferir objetos del texto', () => {
+    const steps = arithmeticSteps({ kind: 'combine', a: 3, b: 6, emoji: '🍎' });
+    expect(steps.at(-1)?.es).toContain('3 + 6 = 9');
+    expect(steps.at(-1)?.en).toContain('3 + 6 = 9');
+  });
+  it('quita 3 de 5 y obtiene 2 a partir de cantidades explícitas', () => {
+    const steps = arithmeticSteps({ kind: 'takeaway', total: 5, removed: 3, emoji: '🍎' });
+    expect(steps.at(-1)?.es).toContain('5 − 3 = 2');
+    expect(steps.at(-1)?.en).toContain('5 − 3 = 2');
+  });
+  it('rechaza restas con más objetos retirados que iniciales', () => {
+    expect(arithmeticSteps({ kind: 'takeaway', total: 3, removed: 5 })).toEqual([]);
+  });
   it('346 + 289 carries twice and ends at 635', () => {
     const steps = arithmeticSteps({kind:'bloques',terms:[346,289],op:'+'});
     expect(steps.map(s => s.es)).toEqual([
