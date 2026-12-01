@@ -13,11 +13,19 @@ const skills = [
 ];
 
 describe("caminos de reforzamiento por tema", () => {
-  it("muestra solo peldaños del curso del niño o anteriores", () => {
+  it("muestra el camino completo: abiertos los peldaños del curso del niño o anteriores", () => {
     const paths = buildTopicPaths(skills, {}, 2);
     const suma = paths.find((p) => p.key === "suma_resta")!;
-    expect(suma.steps.map((s) => s.id)).toEqual(["sr1", "sr2"]);
-    expect(paths.find((p) => p.key === "division")).toBeUndefined();
+    expect(suma.steps.map((s) => s.id)).toEqual(["sr1", "sr2", "sr3"]);
+    expect(suma.steps.map((s) => s.status)).toEqual(["available", "available", "upcoming"]);
+  });
+
+  it("un tema que el niño aún no toca aparece igual, con su primer peldaño como pronto", () => {
+    const division = buildTopicPaths(skills, {}, 2).find((p) => p.key === "division")!;
+    expect(division.steps.map((s) => s.id)).toEqual(["div3"]);
+    expect(division.steps.map((s) => s.status)).toEqual(["upcoming"]);
+    // Se ve en el mapa, pero no se puede practicar todavía.
+    expect(isTopicStepFor({ grade: 3, oaCode: "MA03 OA09" }, 2)).toBe(false);
   });
 
   it("un niño de 6° ve multiplicación desde el primer peldaño", () => {
@@ -30,9 +38,10 @@ describe("caminos de reforzamiento por tema", () => {
     expect(ids).not.toContain("geo");
   });
 
-  it("ningún peldaño queda bloqueado; se completa con 5 aciertos", () => {
+  it("ningún peldaño abierto queda bloqueado; se completa con 5 aciertos", () => {
     const suma = buildTopicPaths(skills, { sr1: 5, sr2: 4 }, 3).find((p) => p.key === "suma_resta")!;
     expect(suma.steps.map((s) => s.status)).toEqual(["completed", "available", "available"]);
+    expect(suma.steps.some((s) => (s as { status: string }).status === "locked")).toBe(false);
   });
 
   it("solo permite practicar peldaños de su curso o anteriores", () => {

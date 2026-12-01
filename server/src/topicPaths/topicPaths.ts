@@ -3,9 +3,10 @@
  * se ordenan en cinco caminos con peldaños de 1° a 6° básico según las Bases Curriculares. El niño
  * nunca ve el curso de un peldaño; solo ve el tema y el nombre de la habilidad.
  *
- * Solo se muestran peldaños de su curso o anteriores: es repaso y refuerzo, no adelantar contenido.
- * Todos esos peldaños quedan abiertos (nunca bloqueados): un niño de 6° con vacíos puede volver a
- * las tablas sin pasar por una barrera. Función pura, sin acceso a BD.
+ * El camino se muestra completo para que el mapa se vea robusto: los peldaños del curso del niño o
+ * anteriores quedan abiertos (nunca bloqueados), y los de cursos siguientes se marcan como «pronto»
+ * — se ven, no se abren. Un niño de 6° con vacíos puede volver a las tablas sin pasar por una barrera.
+ * Función pura, sin acceso a BD.
  */
 import { SKILL_COMPLETE_THRESHOLD, type SkillPathInput } from "../skillPath/skillPath.js";
 
@@ -24,7 +25,8 @@ export interface TopicStep {
   id: string;
   name: string;
   nameEn: string | null;
-  status: "available" | "completed";
+  /** `upcoming` = peldaño de un curso siguiente: se muestra en el mapa, todavía no se abre. */
+  status: "available" | "completed" | "upcoming";
   correctCount: number;
 }
 
@@ -33,7 +35,7 @@ export interface TopicPath {
   steps: TopicStep[];
 }
 
-/** Peldaños visibles para un niño: los de su curso o anteriores, en el orden del camino. */
+/** Camino completo por tema: abiertos los peldaños del curso del niño o anteriores, «pronto» los siguientes. */
 export function buildTopicPaths(
   skills: readonly Pick<SkillPathInput, "id" | "grade" | "name" | "nameEn" | "oaCode">[],
   correctCountsBySkillId: Readonly<Record<string, number>>,
@@ -45,13 +47,18 @@ export function buildTopicPaths(
     const steps: TopicStep[] = [];
     for (const oa of topic.oaCodes) {
       const skill = byOa.get(oa);
-      if (!skill || skill.grade > childGrade) continue;
+      if (!skill) continue;
       const correctCount = correctCountsBySkillId[skill.id] ?? 0;
+      const upcoming = skill.grade > childGrade;
       steps.push({
         id: skill.id,
         name: skill.name,
         nameEn: skill.nameEn,
-        status: correctCount >= SKILL_COMPLETE_THRESHOLD ? "completed" : "available",
+        status: upcoming
+          ? "upcoming"
+          : correctCount >= SKILL_COMPLETE_THRESHOLD
+            ? "completed"
+            : "available",
         correctCount,
       });
     }

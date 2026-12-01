@@ -845,6 +845,56 @@ p {
   font-size: 1.15rem;
   color: var(--ink-soft);
 }
+/* Un tema = una tarjeta con su avance, para que el mapa se vea completo y no suelto. */
+.skill-topic {
+  width: 100%;
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  margin: var(--space-4) 0;
+  background: var(--surface);
+  overflow: hidden;
+}
+.skill-topic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: var(--ground);
+  padding: 0 var(--space-4);
+}
+.skill-topic-head .skill-axis-header {
+  background: transparent;
+  margin: 0;
+}
+.skill-topic-progress {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.skill-topic .skill-path {
+  padding-inline: var(--space-3);
+}
+.skill-topic-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ground);
+  overflow: hidden;
+}
+.skill-topic-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+}
+.skill-node-upcoming {
+  opacity: 0.55;
+  filter: grayscale(60%);
+  box-shadow: none;
+}
+.skill-node-upcoming-tag {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
 .skill-review {
   width: 100%;
   border-radius: 0;

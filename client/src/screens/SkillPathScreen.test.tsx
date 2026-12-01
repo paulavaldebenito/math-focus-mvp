@@ -178,6 +178,32 @@ describe("SkillPathScreen — repaso de bases (specs/020)", () => {
     await userEvent.click(buttons[0]!);
     expect(onSelect).toHaveBeenCalledWith({ id: "m1", name: "Tablas del 2, 5 y 10", nameEn: null });
   });
+  it("un peldaño de curso siguiente se ve como «Pronto» y no se abre", async () => {
+    const onSelect = vi.fn();
+    mocks.getSkillPath.mockResolvedValue({
+      grade: 2,
+      skills,
+      review: [],
+      topics: [
+        { key: "suma_resta", steps: [
+          { id: "a1", name: "Sumas hasta 20", nameEn: null, status: "completed", correctCount: 6 },
+          { id: "a2", name: "Sumas con dos dígitos", nameEn: null, status: "available", correctCount: 0 },
+          { id: "a3", name: "Sumas con llevada", nameEn: null, status: "upcoming", correctCount: 0 },
+        ] },
+      ],
+    });
+    render(<SkillPathScreen childId="child-1" onSelect={onSelect} onBack={vi.fn()} />);
+
+    await screen.findByRole("heading", { name: /Suma y resta/ });
+    // El camino se ve completo y con su avance, pero el peldaño futuro no se abre.
+    expect(screen.getByText("1 de 3")).toBeInTheDocument();
+    expect(screen.getByText("Pronto")).toBeInTheDocument();
+    const upcoming = screen.getByRole("button", { name: /Sumas con llevada — Pronto/ });
+    expect(upcoming).toBeDisabled();
+    await userEvent.click(upcoming);
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
   it("si dos peldaños de un camino se llaman igual, muestra sus nombres completos", async () => {
     mocks.getSkillPath.mockResolvedValue({
       grade: 6, skills, review: [],
