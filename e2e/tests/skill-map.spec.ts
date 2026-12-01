@@ -1,5 +1,6 @@
 import { setupFamilyAccess } from "./helpers/family.js";
 import { test, expect } from "@playwright/test";
+import { finishPlacementAssessment } from "./helpers/practice.js";
 
 /**
  * Recorrido real del mapa de habilidades (estilo Duolingo, specs pendiente):
@@ -43,28 +44,18 @@ test("mapa de caminos por tema: todos los peldaños abiertos, elegir uno muestra
 
   await page.getByRole("heading", { name: "¡Partimos con una prueba inicial!" }).waitFor();
   await page.getByRole("button", { name: "Empezar" }).click();
-  const doneAssessment = page.getByRole("heading", { name: "¡Mapa descubierto!" });
-  // Ubicación adaptativa (specs/020): hasta 15 preguntas.
-  for (let i = 0; i < 20; i++) {
-    if (await doneAssessment.isVisible()) break;
-    const option = page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
-    // Campamento de mitad de camino (specs/029): se sigue caminando.
-    const camp = page.getByRole("button", { name: "Seguir caminando" });
-    await Promise.race([doneAssessment.waitFor({ state: "visible" }), option.waitFor({ state: "visible" }), camp.waitFor({ state: "visible" })]);
-    if (await camp.isVisible()) {
-      await camp.click();
-      continue;
-    }
-    if (await doneAssessment.isVisible()) break;
-    await option.click({ timeout: 3000 }).catch(() => {});
-  }
+  // Ubicación adaptativa (specs/020): hasta 15 preguntas, con el campamento a mitad de camino.
+  await finishPlacementAssessment(page);
   await page.getByRole("button", { name: "Vamos a practicar" }).click();
 
   // El mapa reemplaza al botón directo de practicar.
   await page.getByRole("heading", { name: "Mapa de aprendizaje" }).waitFor();
   // Caminos de reforzamiento por tema (MVP): sin cursos y sin nodos bloqueados.
   await expect(page.getByRole("heading", { name: /Multiplicación/ })).toBeVisible();
-  const nodes = page.locator("main .skill-topic .skill-path .skill-node");
+  // Los peldaños «Pronto» (cursos siguientes) se ven pero no se abren; los demás nunca se bloquean.
+  await expect(page.locator("main .skill-node-upcoming").first()).toBeDisabled();
+  await expect(page.locator("main .skill-node-locked")).toHaveCount(0);
+  const nodes = page.locator("main .skill-topic .skill-path .skill-node:not(.skill-node-upcoming)");
   const nodeCount = await nodes.count();
   expect(nodeCount).toBeGreaterThan(1);
   for (let i = 0; i < nodeCount; i++) {
