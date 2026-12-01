@@ -32,6 +32,13 @@ function stableJson(v: unknown): string {
   );
 }
 
+/** Igual salvo `emoji`, y el anterior era el 🔵 genérico. */
+export function sameButObject(prev: unknown, next: Record<string, unknown>): boolean {
+  if (!prev || typeof prev !== "object" || Array.isArray(prev)) return false;
+  const p = prev as Record<string, unknown>;
+  return p.emoji === "🔵" && stableJson({ ...p, emoji: null }) === stableJson({ ...next, emoji: null });
+}
+
 export async function applyEmojiVisuals(prisma: PrismaClient): Promise<{ written: number; already: number; skipped: number; problems: string[] }> {
   const report = { written: 0, already: 0, skipped: 0, problems: [] as string[] };
   for (const e of loadEmojiVisuals()) {
@@ -48,7 +55,9 @@ export async function applyEmojiVisuals(prisma: PrismaClient): Promise<{ written
       report.already += 1;
       continue;
     }
-    if (ex.visual) {
+    // Un dibujo anterior de este mismo archivo que solo difería en el objeto (🔵 genérico → dibujo a mano
+    // del enunciado) se actualiza; cualquier otro dibujo se respeta.
+    if (ex.visual && !sameButObject(ex.visual, e.visual)) {
       report.skipped += 1;
       continue;
     }

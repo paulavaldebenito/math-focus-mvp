@@ -866,7 +866,7 @@
    "kind": "faltante",
    "known": 5,
    "total": 8,
-   "emoji": "🔵"
+   "emoji": "counter"
   }
  },
  {
@@ -878,7 +878,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "counter"
   }
  },
  {
@@ -890,7 +890,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "🍪"
   }
  },
  {
@@ -902,7 +902,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -914,7 +914,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "sticker"
   }
  },
  {
@@ -926,7 +926,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "👕"
   }
  },
  {
@@ -938,7 +938,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "ball"
   }
  },
  {
@@ -950,7 +950,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -962,7 +962,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "player-card"
   }
  },
  {
@@ -974,7 +974,7 @@
    "kind": "faltante",
    "known": 5,
    "total": 8,
-   "emoji": "🔵"
+   "emoji": "🐟"
   }
  },
  {
@@ -986,7 +986,7 @@
    "kind": "faltante",
    "known": 5,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "bird"
   }
  },
  {
@@ -998,7 +998,7 @@
    "kind": "faltante",
    "known": 10,
    "total": 12,
-   "emoji": "🔵"
+   "emoji": "🦆"
   }
  },
  {
@@ -1010,7 +1010,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "🐔"
   }
  },
  {
@@ -1022,7 +1022,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "🥕"
   }
  },
  {
@@ -1034,7 +1034,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "monkey"
   }
  },
  {
@@ -1046,7 +1046,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "🐟"
   }
  },
  {
@@ -1058,7 +1058,7 @@
    "kind": "faltante",
    "known": 5,
    "total": 8,
-   "emoji": "🔵"
+   "emoji": "🎵"
   }
  },
  {
@@ -1070,7 +1070,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "🎸"
   }
  },
  {
@@ -1082,7 +1082,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "jingle-bell"
   }
  },
  {
@@ -1094,7 +1094,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -1106,7 +1106,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "🥁"
   }
  },
  {
@@ -1118,19 +1118,7 @@
    "kind": "faltante",
    "known": 5,
    "total": 8,
-   "emoji": "🔵"
-  }
- },
- {
-  "exerciseId": "cmulu2tnq011t4crhw6nw2fra",
-  "grade": 1,
-  "oa": "MA01 OA06",
-  "prompt": "Un puzle del juego tiene 15 piezas: 8 son rojas y las demás son azules. ¿Cuántas piezas son azules?",
-  "visual": {
-   "kind": "faltante",
-   "known": 8,
-   "total": 15,
-   "emoji": "🔵"
+   "emoji": "⭐"
   }
  },
  {
@@ -1142,7 +1130,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "💎"
   }
  },
  {
@@ -1154,7 +1142,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -1166,7 +1154,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "🪙"
   }
  },
  {
@@ -1178,7 +1166,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "⭐"
   }
  },
  {
@@ -1190,7 +1178,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "sticker"
   }
  },
  {
@@ -1202,7 +1190,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -1214,7 +1202,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "sticker"
   }
  },
  {
@@ -1226,7 +1214,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "🥚"
   }
  },
  {
@@ -1238,7 +1226,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "🍃"
   }
  },
  {
@@ -1250,7 +1238,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -1262,7 +1250,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "dinosaur-card"
   }
  },
  {
@@ -1274,7 +1262,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "🧁"
   }
  },
  {
@@ -1286,7 +1274,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "🍪"
   }
  },
  {
@@ -1298,7 +1286,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -1310,7 +1298,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "🍪"
   }
  },
  {
@@ -1322,7 +1310,7 @@
    "kind": "faltante",
    "known": 5,
    "total": 8,
-   "emoji": "🔵"
+   "emoji": "🐚"
   }
  },
  {
@@ -1334,7 +1322,7 @@
    "kind": "faltante",
    "known": 5,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "🌹"
   }
  },
  {
@@ -1346,7 +1334,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "🌹"
   }
  },
  {
@@ -1358,7 +1346,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "seed"
   }
  },
  {
@@ -1370,19 +1358,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
-  }
- },
- {
-  "exerciseId": "cmulu2tqb014q4crhm0yd2l9k",
-  "grade": 1,
-  "oa": "MA01 OA06",
-  "prompt": "Pedro quiere plantar 20 lechugas en su huerto. Ya plantó 12. ¿Cuántas le faltan?",
-  "visual": {
-   "kind": "faltante",
-   "known": 12,
-   "total": 20,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -1394,7 +1370,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "🏐"
   }
  },
  {
@@ -1406,7 +1382,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "gymnastics-ribbon"
   }
  },
  {
@@ -1418,7 +1394,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -1430,7 +1406,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "sticker"
   }
  },
  {
@@ -1442,7 +1418,7 @@
    "kind": "faltante",
    "known": 8,
    "total": 15,
-   "emoji": "🔵"
+   "emoji": "🚗"
   }
  },
  {
@@ -1454,7 +1430,7 @@
    "kind": "faltante",
    "known": 4,
    "total": 9,
-   "emoji": "🔵"
+   "emoji": "🚗"
   }
  },
  {
@@ -1466,7 +1442,7 @@
    "kind": "faltante",
    "known": 11,
    "total": 18,
-   "emoji": "🔵"
+   "emoji": "person"
   }
  },
  {
@@ -1478,7 +1454,7 @@
    "kind": "faltante",
    "known": 12,
    "total": 20,
-   "emoji": "🔵"
+   "emoji": "🚗"
   }
  },
  {
@@ -1490,7 +1466,7 @@
    "kind": "combine",
    "a": 6,
    "b": 5,
-   "emoji": "🔵"
+   "emoji": "👏"
   }
  },
  {
@@ -1545,7 +1521,7 @@
    "groups": 6,
    "each": 2,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -1559,7 +1535,7 @@
    "groups": 3,
    "each": 5,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -1594,7 +1570,7 @@
    "groups": 9,
    "each": 2,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -1653,21 +1629,7 @@
    "groups": 2,
    "each": 6,
    "unknown": "total",
-   "emoji": "🔵",
-   "container": "📦"
-  }
- },
- {
-  "exerciseId": "cmulu2uzv02ca4crhk1zac3na",
-  "grade": 2,
-  "oa": "MA02 OA11",
-  "prompt": "Cada tambor se toca con 2 baquetas. ¿Cuántas baquetas se necesitan para 7 tambores?",
-  "visual": {
-   "kind": "grupos",
-   "groups": 7,
-   "each": 2,
-   "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -1727,7 +1689,7 @@
    "groups": 6,
    "each": 2,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "🍪",
    "container": "📦"
   }
  },
@@ -1800,7 +1762,7 @@
    "groups": 2,
    "each": 6,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "🐟",
    "container": "📦"
   }
  },
@@ -1814,21 +1776,7 @@
    "groups": 5,
    "each": 3,
    "unknown": "total",
-   "emoji": "🔵",
-   "container": "📦"
-  }
- },
- {
-  "exerciseId": "cmulu2v4202gl4crh7qkmz7fj",
-  "grade": 2,
-  "oa": "MA02 OA11",
-  "prompt": "Hay 10 filas con 7 lechugas cada una en el huerto. ¿Cuántas lechugas hay en total?",
-  "visual": {
-   "kind": "grupos",
-   "groups": 10,
-   "each": 7,
-   "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "🌷",
    "container": "📦"
   }
  },
@@ -1842,21 +1790,7 @@
    "groups": 2,
    "each": 9,
    "unknown": "total",
-   "emoji": "🔵",
-   "container": "📦"
-  }
- },
- {
-  "exerciseId": "cmulu2v5102hp4crh8e6hc0lg",
-  "grade": 2,
-  "oa": "MA02 OA11",
-  "prompt": "En una carrera de ciclismo escolar, cada bicicleta tiene 2 ruedas. ¿Cuántas ruedas hay en 7 bicicletas?",
-  "visual": {
-   "kind": "grupos",
-   "groups": 7,
-   "each": 2,
-   "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "🍃",
    "container": "📦"
   }
  },
@@ -2494,7 +2428,7 @@
    "groups": 6,
    "each": 7,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -2508,7 +2442,7 @@
    "groups": 8,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -2522,7 +2456,7 @@
    "groups": 9,
    "each": 6,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -2536,7 +2470,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2550,21 +2484,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
-   "container": "📦"
-  }
- },
- {
-  "exerciseId": "cmulu2w9103kb4crho7b76okx",
-  "grade": 3,
-  "oa": "MA03 OA08",
-  "prompt": "En una granja hay 7 corrales y en cada uno viven 4 conejos. ¿Cuántos conejos hay en total?",
-  "visual": {
-   "kind": "grupos",
-   "groups": 7,
-   "each": 4,
-   "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2578,7 +2498,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2592,7 +2512,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "🪙",
    "container": "📦"
   }
  },
@@ -2606,7 +2526,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2620,7 +2540,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2634,7 +2554,7 @@
    "groups": 6,
    "each": 7,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "🧁",
    "container": "📦"
   }
  },
@@ -2662,21 +2582,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
-   "container": "📦"
-  }
- },
- {
-  "exerciseId": "cmulu2wbs03n84crhm119vlvl",
-  "grade": 3,
-  "oa": "MA03 OA08",
-  "prompt": "Un huerto tiene 6 surcos con 7 lechugas cada uno. ¿Cuántas lechugas hay en total?",
-  "visual": {
-   "kind": "grupos",
-   "groups": 6,
-   "each": 7,
-   "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2690,7 +2596,7 @@
    "groups": 8,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2704,7 +2610,7 @@
    "groups": 9,
    "each": 6,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "sapling",
    "container": "📦"
   }
  },
@@ -2718,7 +2624,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2732,7 +2638,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2746,7 +2652,7 @@
    "groups": 7,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2760,7 +2666,7 @@
    "total": 42,
    "groups": 6,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -2774,7 +2680,7 @@
    "total": 48,
    "groups": 8,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -2788,7 +2694,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "✏️",
    "container": "🧒"
   }
  },
@@ -2802,7 +2708,7 @@
    "total": 63,
    "groups": 9,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -2816,7 +2722,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2872,7 +2778,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "ball",
    "container": "🧒"
   }
  },
@@ -2886,7 +2792,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2900,7 +2806,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🥕",
    "container": "📦"
   }
  },
@@ -2914,7 +2820,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "🐔",
    "container": "📦"
   }
  },
@@ -2940,20 +2846,6 @@
   }
  },
  {
-  "exerciseId": "cmulu2wev03q04crhl5w339ii",
-  "grade": 3,
-  "oa": "MA03 OA09",
-  "prompt": "Reparte 20 baquetas en partes iguales entre 4 niños. ¿Cuántas baquetas recibe cada niño?",
-  "visual": {
-   "kind": "grupos",
-   "total": 20,
-   "groups": 4,
-   "unknown": "each",
-   "emoji": "🔵",
-   "container": "🧒"
-  }
- },
- {
   "exerciseId": "cmulu2wey03q54crhoc18bt9q",
   "grade": 3,
   "oa": "MA03 OA09",
@@ -2963,7 +2855,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -2998,7 +2890,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🪙",
    "container": "🧒"
   }
  },
@@ -3012,7 +2904,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -3026,7 +2918,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "⭐",
    "container": "🧒"
   }
  },
@@ -3040,7 +2932,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -3075,7 +2967,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🍃",
    "container": "📦"
   }
  },
@@ -3089,7 +2981,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -3103,7 +2995,7 @@
    "total": 42,
    "groups": 6,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🍪",
    "container": "📦"
   }
  },
@@ -3131,7 +3023,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🍪",
    "container": "🧒"
   }
  },
@@ -3145,7 +3037,7 @@
    "total": 63,
    "groups": 9,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🍓",
    "container": "📦"
   }
  },
@@ -3159,7 +3051,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -3216,21 +3108,7 @@
    "total": 42,
    "groups": 6,
    "unknown": "each",
-   "emoji": "🔵",
-   "container": "📦"
-  }
- },
- {
-  "exerciseId": "cmulu2whw03th4crhs9khz0nx",
-  "grade": 3,
-  "oa": "MA03 OA09",
-  "prompt": "48 kilos de pescado se reparten en partes iguales en 8 cajas. ¿Cuántos kilos van en cada caja?",
-  "visual": {
-   "kind": "grupos",
-   "total": 48,
-   "groups": 8,
-   "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "sapling",
    "container": "📦"
   }
  },
@@ -3244,7 +3122,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "seed",
    "container": "📦"
   }
  },
@@ -3258,7 +3136,7 @@
    "total": 63,
    "groups": 9,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "sapling",
    "container": "📦"
   }
  },
@@ -3272,7 +3150,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -3307,7 +3185,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "gymnastics-ribbon",
    "container": "🧒"
   }
  },
@@ -3321,7 +3199,7 @@
    "total": 30,
    "each": 5,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "person",
    "container": "📦"
   }
  },
@@ -3356,7 +3234,7 @@
    "total": 20,
    "groups": 4,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🚗",
    "container": "🧒"
   }
  },
@@ -4824,7 +4702,7 @@
    "total": 48,
    "groups": 6,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -4859,7 +4737,7 @@
    "total": 75,
    "groups": 5,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "counter",
    "container": "📦"
   }
  },
@@ -4953,20 +4831,6 @@
   }
  },
  {
-  "exerciseId": "cmulu2xol04za4crh62w5ykub",
-  "grade": 4,
-  "oa": "MA04 OA06",
-  "prompt": "Un mapa de 78 unidades de largo se divide en 6 zonas iguales. ¿Cuántas unidades mide cada zona?",
-  "visual": {
-   "kind": "grupos",
-   "total": 78,
-   "groups": 6,
-   "unknown": "each",
-   "emoji": "🔵",
-   "container": "📦"
-  }
- },
- {
   "exerciseId": "cmulu2xou04zk4crhrsvljub7",
   "grade": 4,
   "oa": "MA04 OA06",
@@ -5020,7 +4884,7 @@
    "total": 48,
    "groups": 6,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🍪",
    "container": "📦"
   }
  },
@@ -5057,7 +4921,7 @@
    "total": 75,
    "groups": 5,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "🍪",
    "container": "📦"
   }
  },
@@ -5093,7 +4957,7 @@
    "total": 48,
    "groups": 6,
    "unknown": "each",
-   "emoji": "🔵",
+   "emoji": "seed",
    "container": "📦"
   }
  },
@@ -5118,20 +4982,6 @@
     },
     "object": "🐚"
    }
-  }
- },
- {
-  "exerciseId": "cmulu2xqv051x4crhrigyx0m8",
-  "grade": 4,
-  "oa": "MA04 OA06",
-  "prompt": "Se plantan 75 árboles en 5 filas iguales. ¿Cuántos árboles hay en cada fila?",
-  "visual": {
-   "kind": "grupos",
-   "total": 75,
-   "groups": 5,
-   "unknown": "each",
-   "emoji": "🔵",
-   "container": "📦"
   }
  },
  {

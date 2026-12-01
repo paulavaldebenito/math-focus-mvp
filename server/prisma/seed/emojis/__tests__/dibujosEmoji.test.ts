@@ -40,3 +40,15 @@ describe("dibujos con emojis (specs/040)", () => {
     }
   });
 });
+
+import { sameButObject } from "../applyEmojiVisuals.js";
+describe("cambio de 🔵 genérico a dibujo a mano", () => {
+  const next = { kind: "grupos", groups: 3, each: 5, unknown: "total", emoji: "🍪", container: "📦" };
+  it("actualiza el dibujo anterior que solo tenía 🔵", () => {
+    expect(sameButObject({ ...next, emoji: "🔵" }, next)).toBe(true);
+  });
+  it("no pisa un dibujo con otras cantidades u otro objeto", () => {
+    expect(sameButObject({ ...next, emoji: "🔵", each: 4 }, next)).toBe(false);
+    expect(sameButObject({ ...next, emoji: "🍎" }, next)).toBe(false);
+  });
+});

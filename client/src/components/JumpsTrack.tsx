@@ -3,7 +3,7 @@ import type { JumpsVisual } from "../api/types.js";
 import type { Lang } from "../lib/i18n.js";
 
 /// Más arcos que esto no caben en un celular: el tramo se dibuja como un solo arco «15 saltos de −1».
-const MAX_ARCS = 6;
+const MAX_ARCS = 10;
 
 /**
  * Saltos en la recta numérica (specs/038): quien salta parte en su número y cada salto es un arco con su
