@@ -24,6 +24,6 @@ export function BaseTenBlocks({ n, lang, upTo = n }: { n: number; lang: Lang; up
         <span className="base-ten-value">{count * value}</span>
       </span>)}
     </span>
-    <span className="base-ten-expanded">{parts.join(' + ') || '0'} = {n}</span>
+    {parts.length > 1 && <span className="base-ten-expanded">{parts.join(' + ')} = {n}</span>}
   </span>;
 }

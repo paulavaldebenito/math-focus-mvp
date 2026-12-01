@@ -73,7 +73,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
             <span className="em-row">
               {Array.from({ length: (visual.groups ?? 0) }, (_, i) => (
                 <span key={i} className="em-slot">
-                  <span>{visual.container}</span>
+                  <span><IllustratedObject emoji={visual.container ?? ""} /></span>
                   <Ask />
                 </span>
               ))}
@@ -138,7 +138,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
               <span className="em-blocks">
                 <span className="em-blocks-row">
                   {Array.from({ length: b }, (_, i) => (
-                    <span key={i}>{visual.container}</span>
+                    <span key={i}><IllustratedObject emoji={visual.container ?? ""} /></span>
                   ))}
                 </span>
                 <span className="em-caption">{fmt(b)}</span>

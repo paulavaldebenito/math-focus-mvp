@@ -16,7 +16,7 @@ describe("SocialCheckIn (pregunta social de la semana, specs/018)", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("le dice al niño que su familia ve las respuestas, las envía, y si lo molestaron le sugiere contarle a un adulto", async () => {
+  it("le dice al niño que su familia ve las respuestas, las envía, y luego solo agradece", async () => {
     mocks.getSocialCheckIn.mockResolvedValue({ due: true });
     mocks.submitSocialCheckIn.mockResolvedValue({ id: "s1" });
     render(<SocialCheckIn childId="c1" lang="es" />);
@@ -26,7 +26,7 @@ describe("SocialCheckIn (pregunta social de la semana, specs/018)", () => {
     await user.click(screen.getByRole("radio", { name: /Una vez/ }));
     await user.click(screen.getByRole("button", { name: "Listo" }));
     expect(mocks.submitSocialCheckIn).toHaveBeenCalledWith("c1", { recess: 4, excluded: "una_vez" });
-    expect(await screen.findByText(/no es tu culpa. Cuéntale a un adulto de confianza/)).toBeInTheDocument();
+    expect(await screen.findByText("¡Gracias por responder! 💙")).toBeInTheDocument();
   });
 
   it("se puede saltar sin responder", async () => {

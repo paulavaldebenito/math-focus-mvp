@@ -5,7 +5,7 @@ import { EmojiModel } from "./EmojiModel.js";
 describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
   it("repartir: el montón y los grupos usan exactamente el objeto del enunciado", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "grupos", unknown: "each", total: 20, groups: 4, emoji: "✏️", container: "📦" }} />);
-    expect(container.querySelectorAll(".illustrated-object")).toHaveLength(20);
+    expect(container.querySelectorAll(".em-qty .illustrated-object")).toHaveLength(20);
     expect((container.textContent ?? "").match(/❓/g)).toHaveLength(4);
     expect(container.textContent).not.toContain("5");
   });

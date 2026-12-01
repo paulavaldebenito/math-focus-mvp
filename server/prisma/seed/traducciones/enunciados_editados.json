@@ -5859,5 +5859,957 @@
     }
    }
   ]
+ },
+ {
+  "exerciseId": "cmtsx18td0099ftrhn4c7jh3t",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila leyó 12 páginas y Beto leyó 19. ¿Quién leyó más páginas?",
+   "new": "Camila leyó 12 cuentos y Beto leyó 19. ¿Quién leyó más cuentos?"
+  },
+  "promptEn": {
+   "old": "Camila read 12 pages and Beto read 19. Who read more pages?",
+   "new": "Camila read 12 stories and Beto read 19. Who read more stories?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "📘",
+    "label": {
+     "es": "cuentos",
+     "en": "stories"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "📘",
+    "label": {
+     "es": "cuentos",
+     "en": "stories"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t7l00og4crhk162y5w4",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila dio 12 pases y Beto dio 19 pases en el recreo. ¿Quién dio más pases?",
+   "new": "Camila pateó 12 pelotas al arco y Beto pateó 19 pelotas al arco en el recreo. ¿Quién pateó más pelotas al arco?"
+  },
+  "promptEn": {
+   "old": "Camila made 12 passes and Beto made 19 passes at recess. Who made more passes?",
+   "new": "Camila kicked 12 balls at the goal and Beto kicked 19 balls at the goal at recess. Who kicked more balls at the goal?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "⚽",
+    "label": {
+     "es": "pelotas al arco",
+     "en": "balls at the goal"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "⚽",
+    "label": {
+     "es": "pelotas al arco",
+     "en": "balls at the goal"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9b00po4crh7tfl7aph",
+  "grade": 1,
+  "prompt": {
+   "old": "Ana ensayó 8 canciones y Pedro ensayó 13. ¿Quién ensayó más canciones?",
+   "new": "Ana ensayó 8 partituras y Pedro ensayó 13. ¿Quién ensayó más partituras?"
+  },
+  "promptEn": {
+   "old": "Ana rehearsed 8 songs and Pedro rehearsed 13. Who rehearsed more songs?",
+   "new": "Ana rehearsed 8 pieces of sheet music and Pedro rehearsed 13. Who rehearsed more pieces of sheet music?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🎼",
+    "label": {
+     "es": "partituras",
+     "en": "pieces of sheet music"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🎼",
+    "label": {
+     "es": "partituras",
+     "en": "pieces of sheet music"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9l00pu4crh708t9v0m",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila practicó 12 minutos de flauta y Beto practicó 19 minutos. ¿Quién practicó más minutos?",
+   "new": "Camila guardó 12 flautas y Beto guardó 19 flautas. ¿Quién guardó más flautas?"
+  },
+  "promptEn": {
+   "old": "Camila practiced the flute for 12 minutes and Beto practiced for 19 minutes. Who practiced more minutes?",
+   "new": "Camila put away 12 flutes and Beto put away 19 flutes. Who put away more flutes?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🪈",
+    "label": {
+     "es": "flautas",
+     "en": "flutes"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🪈",
+    "label": {
+     "es": "flautas",
+     "en": "flutes"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tbz00rk4crhmur2yq3m",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila leyó 12 páginas de un libro de fósiles y Beto leyó 19. ¿Quién leyó más páginas?",
+   "new": "Camila encontró 12 fósiles y Beto encontró 19. ¿Quién encontró más fósiles?"
+  },
+  "promptEn": {
+   "old": "Camila read 12 pages of a fossil book and Beto read 19. Who read more pages?",
+   "new": "Camila found 12 fossils and Beto found 19. Who found more fossils?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "fossil",
+    "label": {
+     "es": "fósiles",
+     "en": "fossils"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "fossil",
+    "label": {
+     "es": "fósiles",
+     "en": "fossils"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tel00t74crhgpkvo23w",
+  "grade": 1,
+  "prompt": {
+   "old": "Tomás tiene 16 pelotas de tenis de mesa y Sofía tiene 9. ¿Quién tiene menos pelotas?",
+   "new": "Tomás tiene 16 paletas de tenis de mesa y Sofía tiene 9. ¿Quién tiene menos paletas?"
+  },
+  "promptEn": {
+   "old": "Tomás has 16 table tennis balls and Sofía has 9. Who has fewer balls?",
+   "new": "Tomás has 16 table tennis paddles and Sofía has 9. Who has fewer paddles?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "table-tennis-paddle",
+    "label": {
+     "es": "paletas",
+     "en": "paddles"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "table-tennis-paddle",
+    "label": {
+     "es": "paletas",
+     "en": "paddles"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmuli7jjb01hw6krhxmpsz1cy",
+  "grade": 6,
+  "prompt": {
+   "old": "En una bolsa hay 3 pelotas rojas y 5 pelotas azules. ¿Cuál es la razón entre pelotas rojas y pelotas azules?",
+   "new": "En una bolsa hay 3 manzanas y 5 peras. ¿Cuál es la razón entre manzanas y peras?"
+  },
+  "promptEn": {
+   "old": "A bag has 3 red balls and 5 blue balls. What is the ratio of red balls to blue balls?",
+   "new": "A bag has 3 apples and 5 pears. What is the ratio of apples to pears?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🍎",
+    "label": {
+     "es": "manzanas",
+     "en": "apples"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🍐",
+    "label": {
+     "es": "peras",
+     "en": "pears"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zfd06oy4crha8mqxi7b",
+  "grade": 6,
+  "prompt": {
+   "old": "En una bolsa hay 3 balones rojos y 5 balones azules. ¿Cuál es la razón entre balones rojos y balones azules?",
+   "new": "En una bolsa hay 3 pelotas de fútbol y 5 pelotas de vóleibol. ¿Cuál es la razón entre pelotas de fútbol y pelotas de vóleibol?"
+  },
+  "promptEn": {
+   "old": "A bag has 3 red balls and 5 blue balls. What is the ratio of red balls to blue balls?",
+   "new": "A bag has 3 soccer balls and 5 volleyballs. What is the ratio of soccer balls to volleyballs?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "⚽",
+    "label": {
+     "es": "pelotas de fútbol",
+     "en": "soccer balls"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🏐",
+    "label": {
+     "es": "pelotas de vóleibol",
+     "en": "volleyballs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zgl06qc4crhot1epg3e",
+  "grade": 6,
+  "prompt": {
+   "old": "En una caja hay 3 flautas rojas y 5 flautas azules. ¿Cuál es la razón entre flautas rojas y flautas azules?",
+   "new": "En una caja hay 3 flautas y 5 maracas. ¿Cuál es la razón entre flautas y maracas?"
+  },
+  "promptEn": {
+   "old": "A box has 3 red flutes and 5 blue flutes. What is the ratio of red flutes to blue flutes?",
+   "new": "A box has 3 flutes and 5 maracas. What is the ratio of flutes to maracas?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🪈",
+    "label": {
+     "es": "flautas",
+     "en": "flutes"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🪇",
+    "label": {
+     "es": "maracas",
+     "en": "maracas"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zhm06rg4crhq0a6xw60",
+  "grade": 6,
+  "prompt": {
+   "old": "En un mapa estelar hay 3 estrellas rojas y 5 estrellas azules. ¿Cuál es la razón entre estrellas rojas y estrellas azules?",
+   "new": "En un mapa estelar hay 3 cohetes y 5 satélites. ¿Cuál es la razón entre cohetes y satélites?"
+  },
+  "promptEn": {
+   "old": "On a star map there are 3 red stars and 5 blue stars. What is the ratio of red stars to blue stars?",
+   "new": "On a star map there are 3 rockets and 5 satellites. What is the ratio of rockets to satellites?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🚀",
+    "label": {
+     "es": "cohetes",
+     "en": "rockets"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🛰️",
+    "label": {
+     "es": "satélites",
+     "en": "satellites"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zih06sf4crh7ptfc2xg",
+  "grade": 6,
+  "prompt": {
+   "old": "En una bolsa hay 3 huevos de juguete rojos y 5 huevos de juguete azules. ¿Cuál es la razón entre huevos rojos y huevos azules?",
+   "new": "En una bolsa hay 3 huevos de juguete y 5 dinosaurios de juguete. ¿Cuál es la razón entre huevos de juguete y dinosaurios de juguete?"
+  },
+  "promptEn": {
+   "old": "In a bag there are 3 red toy eggs and 5 blue toy eggs. What is the ratio of red eggs to blue eggs?",
+   "new": "In a bag there are 3 toy eggs and 5 toy dinosaurs. What is the ratio of toy eggs to toy dinosaurs?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🥚",
+    "label": {
+     "es": "huevos de juguete",
+     "en": "toy eggs"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🦕",
+    "label": {
+     "es": "dinosaurios de juguete",
+     "en": "toy dinosaurs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zl106v74crhw2083ciq",
+  "grade": 6,
+  "prompt": {
+   "old": "En un estacionamiento hay 3 autos rojos y 5 autos azules. ¿Cuál es la razón entre autos rojos y autos azules?",
+   "new": "En un estacionamiento hay 3 buses y 5 autos. ¿Cuál es la razón entre buses y autos?"
+  },
+  "promptEn": {
+   "old": "In a parking lot there are 3 red cars and 5 blue cars. What is the ratio of red cars to blue cars?",
+   "new": "In a parking lot there are 3 buses and 5 cars. What is the ratio of buses to cars?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🚌",
+    "label": {
+     "es": "buses",
+     "en": "buses"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🚗",
+    "label": {
+     "es": "autos",
+     "en": "cars"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmtsx18eu0009ftrhq7sr27q6",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 6 + 7?",
+   "new": "Tienes 6 manzanas y recibes 7 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 6 + 7?",
+   "new": "You have 6 apples and get 7 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 6,
+   "b": 7,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18f8000eftrhakfbmmfu",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 20 − 20?",
+   "new": "Tienes 20 galletas y regalas 20. ¿Cuántas galletas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 20 − 20?",
+   "new": "You have 20 cookies and give away 20. How many cookies are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 20,
+   "removed": 20,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18fj000jftrh9asm8y1x",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 8 + 5?",
+   "new": "Tienes 8 lápices y recibes 5 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 8 + 5?",
+   "new": "You have 8 pencils and get 5 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 8,
+   "b": 5,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18gf000tftrhfygd1s4r",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 9 + 9?",
+   "new": "Tienes 9 huevos y recibes 9 más. ¿Cuántos huevos tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 9 + 9?",
+   "new": "You have 9 eggs and get 9 more. How many eggs do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 9,
+   "b": 9,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18h00013ftrhz8ypk5dd",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 3 + 4?",
+   "new": "Tienes 3 manzanas y recibes 4 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 3 + 4?",
+   "new": "You have 3 apples and get 4 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 3,
+   "b": 4,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18h80018ftrhnvm5z7zw",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 9 − 3?",
+   "new": "Tienes 9 galletas y regalas 3. ¿Cuántas galletas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 9 − 3?",
+   "new": "You have 9 cookies and give away 3. How many cookies are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 9,
+   "removed": 3,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18hf001dftrhke4q50u9",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 5 + 5?",
+   "new": "Tienes 5 lápices y recibes 5 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 5 + 5?",
+   "new": "You have 5 pencils and get 5 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 5,
+   "b": 5,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18hu001nftrhnc8x8esf",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 10 − 4?",
+   "new": "Tienes 10 huevos y regalas 4. ¿Cuántos huevos te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 10 − 4?",
+   "new": "You have 10 eggs and give away 4. How many eggs are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 10,
+   "removed": 4,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18i6001sftrhzf0a2fnp",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 2 + 6?",
+   "new": "Tienes 2 manzanas y recibes 6 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 2 + 6?",
+   "new": "You have 2 apples and get 6 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 2,
+   "b": 6,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18ie001xftrhzk6nkluu",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 7 + 6?",
+   "new": "Tienes 7 galletas y recibes 6 más. ¿Cuántas galletas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 7 + 6?",
+   "new": "You have 7 cookies and get 6 more. How many cookies do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 7,
+   "b": 6,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18ir0027ftrhx0zhqlt2",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 12 − 5?",
+   "new": "Tienes 12 lápices y regalas 5. ¿Cuántos lápices te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 12 − 5?",
+   "new": "You have 12 pencils and give away 5. How many pencils are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 12,
+   "removed": 5,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18iz002cftrhu1s1grtm",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 6 + 8?",
+   "new": "Tienes 6 huevos y recibes 8 más. ¿Cuántos huevos tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 6 + 8?",
+   "new": "You have 6 eggs and get 8 more. How many eggs do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 6,
+   "b": 8,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18jb002mftrh0sl478uy",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 9 + 4?",
+   "new": "Tienes 9 manzanas y recibes 4 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 9 + 4?",
+   "new": "You have 9 apples and get 4 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 9,
+   "b": 4,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18jl002rftrh5z7kbkxy",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 20 − 8?",
+   "new": "Tienes 20 galletas y regalas 8. ¿Cuántas galletas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 20 − 8?",
+   "new": "You have 20 cookies and give away 8. How many cookies are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 20,
+   "removed": 8,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18jy0031ftrhp3m38q0w",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 8 + 9?",
+   "new": "Tienes 8 lápices y recibes 9 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 8 + 9?",
+   "new": "You have 8 pencils and get 9 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 8,
+   "b": 9,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18k30036ftrhwiedrcc1",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 19 − 12?",
+   "new": "Tienes 19 huevos y regalas 12. ¿Cuántos huevos te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 19 − 12?",
+   "new": "You have 19 eggs and give away 12. How many eggs are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 19,
+   "removed": 12,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18kg003gftrht3f686ey",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuánto es 7 + 9?",
+   "new": "Tienes 7 manzanas y recibes 9 más. ¿Cuántas manzanas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 7 + 9?",
+   "new": "You have 7 apples and get 9 more. How many apples do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 7,
+   "b": 9,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18ru008dftrhd6swlec4",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuál número es mayor: 3 o 9?",
+   "new": "Hay un grupo de 3 galletas y otro de 9. ¿Qué cantidad es mayor: 3 o 9?"
+  },
+  "promptEn": {
+   "old": "Which number is greater: 3 or 9?",
+   "new": "One group has 3 cookies and another has 9. Which number is greater: 3 or 9?"
+  },
+  "visual": {
+   "kind": "compare",
+   "a": 3,
+   "b": 9,
+   "emoji": "🍪"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18s1008gftrhwiugs034",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuál número es menor: 15 o 6?",
+   "new": "Hay un grupo de 15 lápices y otro de 6. ¿Qué cantidad es menor: 15 o 6?"
+  },
+  "promptEn": {
+   "old": "Which number is smaller: 15 or 6?",
+   "new": "One group has 15 pencils and another has 6. Which number is smaller: 15 or 6?"
+  },
+  "visual": {
+   "kind": "compare",
+   "a": 15,
+   "b": 6,
+   "emoji": "✏️"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18s4008jftrhg50dxsyw",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuál número es mayor: 8 o 2?",
+   "new": "Hay un grupo de 8 huevos y otro de 2. ¿Qué cantidad es mayor: 8 o 2?"
+  },
+  "promptEn": {
+   "old": "Which number is greater: 8 or 2?",
+   "new": "One group has 8 eggs and another has 2. Which number is greater: 8 or 2?"
+  },
+  "visual": {
+   "kind": "compare",
+   "a": 8,
+   "b": 2,
+   "emoji": "🥚"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18sa008mftrhg4sdolqa",
+  "grade": 1,
+  "prompt": {
+   "old": "¿Cuál número es menor: 4 o 17?",
+   "new": "Hay un grupo de 4 manzanas y otro de 17. ¿Qué cantidad es menor: 4 o 17?"
+  },
+  "promptEn": {
+   "old": "Which number is smaller: 4 or 17?",
+   "new": "One group has 4 apples and another has 17. Which number is smaller: 4 or 17?"
+  },
+  "visual": {
+   "kind": "compare",
+   "a": 4,
+   "b": 17,
+   "emoji": "🍎"
+  }
+ },
+ {
+  "exerciseId": "cmtsx18mt005aftrhixh4sz3s",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 12 + 15?",
+   "new": "Tienes 12 galletas y recibes 15 más. ¿Cuántas galletas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 12 + 15?",
+   "new": "You have 12 cookies and get 15 more. How many cookies do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 12,
+   "b": 15,
+   "emoji": "🍪",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18n0005eftrhknqr2s4v",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 24 + 13?",
+   "new": "Tienes 24 lápices y recibes 13 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 24 + 13?",
+   "new": "You have 24 pencils and get 13 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 24,
+   "b": 13,
+   "emoji": "✏️",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18nd005iftrhr5gs6fgs",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 35 − 12?",
+   "new": "Tienes 35 huevos y regalas 12. ¿Cuántos huevos te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 35 − 12?",
+   "new": "You have 35 eggs and give away 12. How many eggs are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 35,
+   "removed": 12,
+   "emoji": "🥚",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18nh005mftrh176lxbz6",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 47 − 15?",
+   "new": "Tienes 47 manzanas y regalas 15. ¿Cuántas manzanas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 47 − 15?",
+   "new": "You have 47 apples and give away 15. How many apples are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 47,
+   "removed": 15,
+   "emoji": "🍎",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18np005qftrh0gkk390u",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 23 + 15?",
+   "new": "Tienes 23 galletas y recibes 15 más. ¿Cuántas galletas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 23 + 15?",
+   "new": "You have 23 cookies and get 15 more. How many cookies do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 23,
+   "b": 15,
+   "emoji": "🍪",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18nt005uftrhf5d8fdvi",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 34 + 25?",
+   "new": "Tienes 34 lápices y recibes 25 más. ¿Cuántos lápices tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 34 + 25?",
+   "new": "You have 34 pencils and get 25 more. How many pencils do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 34,
+   "b": 25,
+   "emoji": "✏️",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18o0005yftrh9jlptk4j",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 68 − 24?",
+   "new": "Tienes 68 huevos y regalas 24. ¿Cuántos huevos te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 68 − 24?",
+   "new": "You have 68 eggs and give away 24. How many eggs are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 68,
+   "removed": 24,
+   "emoji": "🥚",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18o50062ftrhyam7mygi",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 56 − 23?",
+   "new": "Tienes 56 manzanas y regalas 23. ¿Cuántas manzanas te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 56 − 23?",
+   "new": "You have 56 apples and give away 23. How many apples are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 56,
+   "removed": 23,
+   "emoji": "🍎",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18om006gftrh6g70nyn4",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 63 + 26?",
+   "new": "Tienes 63 galletas y recibes 26 más. ¿Cuántas galletas tienes en total?"
+  },
+  "promptEn": {
+   "old": "What is 63 + 26?",
+   "new": "You have 63 cookies and get 26 more. How many cookies do you have altogether?"
+  },
+  "visual": {
+   "kind": "combine",
+   "a": 63,
+   "b": 26,
+   "emoji": "🍪",
+   "tenFrames": true
+  }
+ },
+ {
+  "exerciseId": "cmtsx18ov006kftrh9k3ny20l",
+  "grade": 2,
+  "prompt": {
+   "old": "¿Cuánto es 88 − 45?",
+   "new": "Tienes 88 lápices y regalas 45. ¿Cuántos lápices te quedan?"
+  },
+  "promptEn": {
+   "old": "What is 88 − 45?",
+   "new": "You have 88 pencils and give away 45. How many pencils are left?"
+  },
+  "visual": {
+   "kind": "takeaway",
+   "total": 88,
+   "removed": 45,
+   "emoji": "✏️",
+   "tenFrames": true
+  }
  }
 ]

@@ -264,9 +264,9 @@ html body .practice-screen .question-quest-title { font-size: 1.65rem; line-heig
 .jumps-walker { font-size: 1.5rem; line-height: 1; }
 .jumps-num { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 999px; background: var(--surface, #fff); border: 2px solid currentColor; font-weight: 800; font-size: 1.05rem; }
 .jumps-stop.unknown .jumps-num { border-style: dashed; }
-.jumps-arc { display: flex; align-items: flex-start; justify-content: center; flex: 0 1 44px; min-width: 30px; height: 34px; border: 2px solid var(--info, #3b82a0); border-bottom: 0; border-radius: 44px 44px 0 0; padding-top: 4px; margin-bottom: 14px; }
+.jumps-arc { display: flex; align-items: flex-start; justify-content: center; flex: 0 1 44px; min-width: 26px; height: 34px; border: 2px solid var(--info, #3b82a0); border-bottom: 0; border-radius: 44px 44px 0 0; padding-top: 4px; margin-bottom: 14px; }
 .jumps-arc.wide { min-width: 96px; height: 52px; }
-.jumps-step { font-size: .85rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.jumps-step { font-size: .78rem; font-weight: 700; line-height: 1.15; text-align: center; }
 
 .answer-mode-hint { margin: 4px auto 6px; text-align: center; font-size: .95rem; color: var(--muted-ink, inherit); opacity: .85; }
 

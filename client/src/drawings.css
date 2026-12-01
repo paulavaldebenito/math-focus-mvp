@@ -73,7 +73,79 @@
   align-items: center;
 }
 
+/* Grupos iguales (multiplicar, repartir, agrupar): cada grupo se ve como una caja
+   dibujada a mano, para que el dibujo muestre lo mismo que dice el enunciado
+   («hay 3 cajas con 5 alfajores cada una»). Mismo trazo que las cajas de MulDivModel. */
+.em-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 44px;
+  margin: 4px 6px;
+  padding: 6px 8px;
+  border: 2px solid #5b8f8a;
+  border-radius: 14px 18px 12px 16px;
+  background: #fffdf6;
+}
+
 /* Keep operands together: wrapping individual icons mixes the two quantities. */
+.counting-operation {
+  width: 100%;
+  min-width: 0;
+  margin: var(--space-3) auto;
+  color: var(--ink);
+}
+.counting-equation {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+}
+.counting-operation .pictorial-row {
+  background: var(--illustration-surface);
+  border-radius: 0;
+  padding: var(--space-2) 0;
+}
+.counting-operation .counting-operands {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: var(--space-2);
+  max-width: 30rem;
+  margin: 0 auto;
+}
+.counting-operation .pictorial-group {
+  width: auto;
+  gap: var(--space-1);
+}
+.counting-operation .pictorial-op {
+  margin: 0;
+  text-align: center;
+  color: var(--ink);
+}
+.counting-operation .counting-takeaway {
+  gap: var(--space-2);
+  max-width: 30rem;
+  margin: 0 auto;
+}
+.counting-operation .pictorial-icon.removed {
+  opacity: 1;
+}
+.counting-operation .pictorial-icon.removed::after {
+  content: "";
+  inset: 4px 50%;
+  width: 3px;
+  background: var(--ink);
+  transform: rotate(35deg);
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .counting-operation .pictorial-icon,
+  .counting-operation .pictorial-ten { animation: none; }
+}
 .counting-ten-frame {
   display: grid;
   grid-template-columns: repeat(5, 20px);

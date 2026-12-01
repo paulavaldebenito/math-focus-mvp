@@ -111,22 +111,31 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
       id: string;
       name: string;
       nameEn: string | null;
-      status: SkillNode["status"];
+      status: SkillNode["status"] | "upcoming";
     },
     icon: ReactNode,
     side: "left" | "right",
     note?: string,
     fullName = false,
   ) => {
-    const clickable = skill.status !== "locked";
+    // «upcoming» (curso siguiente) se ve en el mapa, pero no se abre: no es una barrera, es un «todavía no».
+    const clickable = skill.status !== "locked" && skill.status !== "upcoming";
     const displayName = fullName ? localize(lang, skill.name, skill.nameEn) : shortSkillName(lang, skill.name, skill.nameEn);
+    const statusText =
+      skill.status === "locked"
+        ? t(lang, "mapLockedNode")
+        : skill.status === "upcoming"
+          ? t(lang, "mapUpcomingNode")
+          : skill.status === "completed"
+            ? t(lang, "mapCompletedNode")
+            : t(lang, "mapStartNode");
     return (
       <div className={`skill-node-row skill-node-${side}`}>
         <Button
           type="button"
           className={`skill-node skill-node-${skill.status}`}
           disabled={!clickable}
-          aria-label={`${displayName} — ${t(lang, skill.status === "locked" ? "mapLockedNode" : skill.status === "completed" ? "mapCompletedNode" : "mapStartNode")}`}
+          aria-label={`${displayName} — ${statusText}`}
           onClick={() => {
             if (!clickable) return;
             playSelect();
@@ -146,6 +155,9 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
           <p>{displayName}</p>
           {skill.id === currentId && (
             <span className="skill-node-cta">{t(lang, "mapStartNode")}</span>
+          )}
+          {skill.status === "upcoming" && (
+            <span className="skill-node-upcoming-tag">{t(lang, "mapUpcomingNode")}</span>
           )}
           {note && skill.id !== currentId && (
             <span className="skill-node-after-review">{note}</span>
@@ -188,25 +200,37 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
       )}
 
       {topics ? (
-        topics.map((topic) => (
-          <section key={topic.key} className="skill-topic" aria-labelledby={`topic-${topic.key}`}>
-            <h2 id={`topic-${topic.key}`} className="skill-axis-header">
-              <span aria-hidden="true">{TOPICS[topic.key].icon}</span> {TOPICS[topic.key][lang]}
-            </h2>
-            <div className="skill-path">
-              {topic.steps.map((step, i) => {
-                // Si dos peldaños del camino tienen el mismo nombre corto, se muestra el nombre completo.
-                const short = shortSkillName(lang, step.name, step.nameEn);
-                const repeated = topic.steps.filter((o) => shortSkillName(lang, o.name, o.nameEn) === short).length > 1;
-                return (
-                  <div key={step.id} className="skill-path-item">
-                    {node(step, TOPICS[topic.key].icon, i % 2 === 0 ? "left" : "right", undefined, repeated)}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ))
+        topics.map((topic) => {
+          const done = topic.steps.filter((s) => s.status === "completed").length;
+          const pct = topic.steps.length > 0 ? Math.round((done / topic.steps.length) * 100) : 0;
+          return (
+            <section key={topic.key} className="skill-topic" aria-labelledby={`topic-${topic.key}`}>
+              <div className="skill-topic-head">
+                <h2 id={`topic-${topic.key}`} className="skill-axis-header">
+                  <span aria-hidden="true">{TOPICS[topic.key].icon}</span> {TOPICS[topic.key][lang]}
+                </h2>
+                <p className="skill-topic-progress">
+                  {done} {t(lang, "mapTopicProgressOf")} {topic.steps.length}
+                </p>
+              </div>
+              <div className="skill-topic-track" aria-hidden="true">
+                <span className="skill-topic-fill" style={{ width: `${pct}%` }} />
+              </div>
+              <div className="skill-path">
+                {topic.steps.map((step, i) => {
+                  // Si dos peldaños del camino tienen el mismo nombre corto, se muestra el nombre completo.
+                  const short = shortSkillName(lang, step.name, step.nameEn);
+                  const repeated = topic.steps.filter((o) => shortSkillName(lang, o.name, o.nameEn) === short).length > 1;
+                  return (
+                    <div key={step.id} className="skill-path-item">
+                      {node(step, TOPICS[topic.key].icon, i % 2 === 0 ? "left" : "right", undefined, repeated)}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })
       ) : (
       <div className="skill-path">
         {skills.map((skill, i) => {

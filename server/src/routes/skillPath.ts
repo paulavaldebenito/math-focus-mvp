@@ -36,9 +36,10 @@ skillPathRouter.get("/", requireAuth, async (req, res) => {
 
   // Repaso de cursos anteriores (specs/020-ubicacion-adaptativa): va antes de las habilidades de su
   // curso que lo necesitan, que se marcan con `afterReview` (siguen abiertas: es una recomendación).
-  // Caminos de reforzamiento por tema (MVP): peldaños de su curso o anteriores, sin mostrar el curso.
+  // Caminos de reforzamiento por tema (MVP): el camino completo, sin mostrar el curso. Los peldaños
+  // de cursos siguientes llegan como «pronto» (se ven, no se abren): así el mapa no queda corto.
   const topicSkills = await prisma.mathSkill.findMany({
-    where: { oaCode: { in: TOPIC_PATHS.flatMap((t) => [...t.oaCodes]) }, grade: { lte: child.grade } },
+    where: { oaCode: { in: TOPIC_PATHS.flatMap((t) => [...t.oaCodes]) } },
     select: { id: true, grade: true, name: true, nameEn: true, oaCode: true },
   });
   const review = await loadChildReview(child.id, child.grade);

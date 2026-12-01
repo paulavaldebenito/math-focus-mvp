@@ -85,7 +85,8 @@ export type TopicKey = "suma_resta" | "valor_posicional" | "multiplicacion" | "d
 
 export interface TopicPath {
   key: TopicKey;
-  steps: Array<{ id: string; name: string; nameEn: string | null; status: "available" | "completed"; correctCount: number }>;
+  /** `upcoming` = peldaño de un curso siguiente: se muestra en el mapa, todavía no se abre. */
+  steps: Array<{ id: string; name: string; nameEn: string | null; status: "available" | "completed" | "upcoming"; correctCount: number }>;
 }
 
 export interface ExerciseOptionPublic {

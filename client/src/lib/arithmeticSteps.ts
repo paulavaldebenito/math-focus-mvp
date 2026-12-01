@@ -1,8 +1,26 @@
-import { isEmojiModel, type ExercisePublic, type WorkedStep } from '../api/types.js';
+import { isEmojiModel, type EmojiModelVisual, type ExercisePublic, type WorkedStep } from '../api/types.js';
 
 /** Exact, deterministic solution only for structured, nonnegative integer operands. */
 export function arithmeticSteps(visual: ExercisePublic['visual']): WorkedStep[] {
-  if (!isEmojiModel(visual) || visual.kind !== 'bloques') return [];
+  if (visual?.kind === 'combine') {
+    const { a, b } = visual;
+    if (!ok(a) || !ok(b) || !ok(a + b)) return [];
+    return [
+      { es: `Hay ${a} y agregamos ${b}.`, en: `There are ${a}. Add ${b} more.` },
+      { es: `Juntamos los dos grupos: ${a} + ${b} = ${a + b}.`, en: `Put the two groups together: ${a} + ${b} = ${a + b}.` },
+    ];
+  }
+  if (visual?.kind === 'takeaway') {
+    const { total, removed } = visual;
+    if (!ok(total) || !ok(removed) || removed > total) return [];
+    return [
+      { es: `Había ${total}. Quitamos ${removed}: están tachados.`, en: `There were ${total}. Take away ${removed}: they are crossed out.` },
+      { es: `Quedan ${total - removed}: ${total} − ${removed} = ${total - removed}.`, en: `${total - removed} remain: ${total} − ${removed} = ${total - removed}.` },
+    ];
+  }
+  if (!isEmojiModel(visual)) return [];
+  if (visual.kind === 'grupos') return gruposSteps(visual);
+  if (visual.kind !== 'bloques') return [];
   if (visual.op === '×' || visual.op === '÷') {
     const [a, b] = visual.terms;
     const steps = visual.op === '×' ? multiplySteps(a, b, visual.repeat === true) : divideSteps(a, b, visual.story?.mode);
@@ -46,6 +64,32 @@ export function arithmeticSteps(visual: ExercisePublic['visual']): WorkedStep[] 
 }
 
 const ok = (n: number, max = 999999) => Number.isSafeInteger(n) && n >= 0 && n <= max;
+
+/**
+ * Grupos iguales dibujados (multiplicar, repartir, agrupar). Los pasos leen el mismo
+ * dibujo que ve el niño: primero con palabras lo que hay en la pantalla, después la cuenta.
+ */
+function gruposSteps(visual: Extract<EmojiModelVisual, { kind: 'grupos' }>): WorkedStep[] {
+  const { groups: g, each: e, total: t, unknown } = visual;
+  if (unknown === 'total') {
+    if (g === undefined || e === undefined || !ok(g) || !ok(e) || g < 2 || g > 20 || e < 1 || e > 999) return [];
+    const p = g * e;
+    if (!ok(p)) return [];
+    const sum = Array(g).fill(e).join(' + ');
+    const steps: WorkedStep[] = [{ es: `Mira el dibujo: hay ${g} grupos de ${e}.`, en: `Look at the drawing: there are ${g} groups of ${e}.` }];
+    if (g <= 10) steps.push({ es: `${g} grupos de ${e}: ${sum} = ${p}.`, en: `${g} groups of ${e}: ${sum} = ${p}.` });
+    steps.push({ es: `Resultado: ${g} × ${e} = ${p}.`, en: `Result: ${g} × ${e} = ${p}.` });
+    return steps;
+  }
+  if (unknown === 'each') {
+    if (t === undefined || g === undefined || !ok(t) || !ok(g) || g < 2) return [];
+    const intro: WorkedStep = { es: `Mira el dibujo: hay ${t} para repartir en ${g} grupos iguales.`, en: `Look at the drawing: there are ${t} to share into ${g} equal groups.` };
+    return [intro, ...divideSteps(t, g, 'share')];
+  }
+  if (t === undefined || e === undefined || !ok(t) || !ok(e) || e < 2) return [];
+  const intro: WorkedStep = { es: `Mira el dibujo: hay ${t} y armamos grupos de ${e}.`, en: `Look at the drawing: there are ${t} and we make groups of ${e}.` };
+  return [intro, ...divideSteps(t, e, 'groupsOf')];
+}
 
 /** a × b. With `repeat`, the drawing shows b groups of a, so a small b is read as repeated addition. */
 function multiplySteps(a: number, b: number, repeat: boolean): WorkedStep[] {

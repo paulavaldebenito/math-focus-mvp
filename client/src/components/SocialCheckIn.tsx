@@ -20,7 +20,7 @@ const COPY = {
     listen: "🔊 Escuchar",
     skip: "Saltar",
     done: "Listo",
-    thanks: "¡Gracias por contarlo! 💙",
+    thanks: "¡Gracias por responder! 💙",
     trusted: "Si alguien te molesta o te deja fuera, no es tu culpa. Cuéntale a un adulto de confianza: a tu familia o a tu profesor o profesora. Contarlo es lo correcto.",
     trustedBrief: "Si algún día alguien te molesta o te deja fuera, no es tu culpa: cuéntale a un adulto de confianza.",
   },
@@ -30,7 +30,7 @@ const COPY = {
     listen: "🔊 Listen",
     skip: "Skip",
     done: "Done",
-    thanks: "Thanks for sharing! 💙",
+    thanks: "Thanks for answering! 💙",
     trusted: "If someone is mean to you or leaves you out, it's not your fault. Tell an adult you trust: your family or your teacher. Telling is the right thing to do.",
     trustedBrief: "If someone is ever mean to you or leaves you out, it's not your fault: tell an adult you trust.",
   },
@@ -104,19 +104,10 @@ export function SocialCheckIn({ childId, lang }: Props) {
 
   if (sent === "skipped") return null;
   if (sent === "answered") {
-    // A todos un mensaje breve (así el niño no aprende que su respuesta cambia lo que ve); el completo
-    // si contó que lo molestaron o prefirió no decirlo.
-    const full = recess !== NO_SCHOOL && (excluded === "una_vez" || excluded === "varias" || excluded === "prefiero_no");
-    const message = `${c.thanks} ${full ? c.trusted : c.trustedBrief}`;
+    // Paula: solo agradecer, sin más texto.
     return (
       <div className="reflection-thanks" role="status">
         <p>{c.thanks}</p>
-        <p>{full ? c.trusted : c.trustedBrief}</p>
-        {speechSupported && (
-          <button className="reflection-listen" type="button" onClick={() => speak(message, lang)}>
-            {c.listen}
-          </button>
-        )}
       </div>
     );
   }
