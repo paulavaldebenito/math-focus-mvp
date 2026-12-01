@@ -102,6 +102,25 @@ describe("Mapa de habilidades (GET skill-path, sesión y ejercicios por habilida
     expect(res.status).toBe(400);
   });
 
+  it("caminos por tema: trae peldaños de su curso o anteriores y permite practicar uno de un curso anterior", async () => {
+    const res = await fetch(`${baseUrl}/api/children/${childId}/skill-path`, { headers: { Cookie: cookie } });
+    const body = (await res.json()) as { topics: Array<{ key: string; steps: Array<{ id: string; status: string }> }> };
+    const mul = body.topics.find((t) => t.key === "multiplicacion")!;
+    const tables2 = await prisma.mathSkill.findFirstOrThrow({ where: { oaCode: "MA02 OA11" } });
+    expect(mul.steps[0]!.id).toBe(tables2.id);
+    expect(mul.steps.every((s) => s.status !== "locked")).toBe(true);
+    const grade5 = await prisma.mathSkill.findMany({ where: { grade: 5 }, select: { id: true } });
+    const ids = body.topics.flatMap((t) => t.steps.map((s) => s.id));
+    expect(ids.some((id) => grade5.some((g) => g.id === id))).toBe(false);
+
+    const session = await fetch(`${baseUrl}/api/children/${childId}/sessions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ mathSkillId: tables2.id }),
+    });
+    expect(session.status).toBe(201);
+  });
+
   it("una sesión de un nodo del mapa solo entrega ejercicios de esa habilidad, nunca de otra del mismo curso", async () => {
     const skills = await prisma.mathSkill.findMany({ where: { grade: 4 }, orderBy: { order: "asc" }, take: 2 });
     const [target, other] = skills;

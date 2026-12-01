@@ -1,6 +1,7 @@
 import { IllustratedObject } from "./IllustratedObject.js";
 import { BaseTenBlocks } from "./BaseTenBlocks.js";
 import { BaseTenPiece } from "./BaseTenPiece.js";
+import { MulDivModel, mulDivFits } from "./MulDivModel.js";
 import type { ReactNode } from "react";
 import type { EmojiModelVisual } from "../api/types.js";
 import type { Lang } from "../lib/i18n.js";
@@ -109,6 +110,9 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
           <BaseTenBlocks n={b} upTo={Math.max(a, b)} lang={lang} />
           <span className="base-ten-unknown" aria-hidden="true">= ?</span>
         </div>;
+      }
+      if ((visual.op === "×" || visual.op === "÷") && visual.story && mulDivFits(visual.op, a, b)) {
+        return <MulDivModel op={visual.op} a={a} b={b} story={visual.story} lang={lang} />;
       }
       const unit = NEUTRAL;
       if (visual.op === "×" && visual.repeat) {

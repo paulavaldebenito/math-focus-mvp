@@ -1574,7 +1574,14 @@
     10,
     7
    ],
-   "op": "×"
+   "op": "×",
+   "story": {
+    "mode": "plain",
+    "label": {
+     "es": "7 grupos de 10 = ?",
+     "en": "7 groups of 10 = ?"
+    }
+   }
   }
  },
  {
@@ -1603,7 +1610,15 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 helados de $10 = ?",
+     "en": "6 ice creams at $10 = ?"
+    },
+    "object": "🍦"
+   }
   }
  },
  {
@@ -1618,7 +1633,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 botellas de $10 = ?",
+     "en": "6 bottles at $10 = ?"
+    }
+   }
   }
  },
  {
@@ -1661,7 +1683,15 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 entradas de $10 = ?",
+     "en": "6 tickets at $10 = ?"
+    },
+    "object": "🎟️"
+   }
   }
  },
  {
@@ -1676,7 +1706,15 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 cohetes de $10 = ?",
+     "en": "6 rockets at $10 = ?"
+    },
+    "object": "🚀"
+   }
   }
  },
  {
@@ -1703,7 +1741,7 @@
    "groups": 3,
    "each": 5,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "alfajor",
    "container": "📦"
   }
  },
@@ -1719,7 +1757,14 @@
     7
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "7 bandejas de 10 empanadas = ?",
+     "en": "7 trays of 10 = ?"
+    }
+   }
   }
  },
  {
@@ -1734,7 +1779,15 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 cupcakes de $10 = ?",
+     "en": "6 cupcakes at $10 = ?"
+    },
+    "object": "🧁"
+   }
   }
  },
  {
@@ -1819,7 +1872,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 jugos de $10 = ?",
+     "en": "6 juices at $10 = ?"
+    }
+   }
   }
  },
  {
@@ -2588,7 +2648,7 @@
    "groups": 8,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "alfajor",
    "container": "📦"
   }
  },
@@ -2771,7 +2831,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -2785,7 +2852,14 @@
     72,
     8
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "priceShare",
+    "label": {
+     "es": "8 cuadernos cuestan $72. ¿Cuánto cada uno?",
+     "en": "8 notebooks cost $72. How much each?"
+    }
+   }
   }
  },
  {
@@ -2855,7 +2929,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -2897,7 +2978,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -2967,7 +3055,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -3022,7 +3117,7 @@
    "total": 48,
    "each": 8,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "alfajor",
    "container": "📦"
   }
  },
@@ -3079,7 +3174,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -3093,7 +3195,15 @@
     72,
     8
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "priceShare",
+    "label": {
+     "es": "8 cupcakes cuestan $72. ¿Cuánto cada uno?",
+     "en": "8 cupcakes cost $72. How much each?"
+    },
+    "object": "🧁"
+   }
   }
  },
  {
@@ -3177,7 +3287,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -3219,7 +3336,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -3247,7 +3371,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -4103,7 +4234,14 @@
     120,
     3
    ],
-   "op": "×"
+   "op": "×",
+   "story": {
+    "mode": "plain",
+    "label": {
+     "es": "120 × 3: separa 120 por partes",
+     "en": "120 × 3: split 120 into parts"
+    }
+   }
   }
  },
  {
@@ -4117,7 +4255,14 @@
     212,
     3
    ],
-   "op": "×"
+   "op": "×",
+   "story": {
+    "mode": "plain",
+    "label": {
+     "es": "212 × 3: separa 212 por partes",
+     "en": "212 × 3: split 212 into parts"
+    }
+   }
   }
  },
  {
@@ -4131,7 +4276,14 @@
     234,
     3
    ],
-   "op": "×"
+   "op": "×",
+   "story": {
+    "mode": "plain",
+    "label": {
+     "es": "234 × 3: separa 234 por partes",
+     "en": "234 × 3: split 234 into parts"
+    }
+   }
   }
  },
  {
@@ -4146,7 +4298,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4161,7 +4320,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4176,7 +4342,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4191,7 +4364,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4206,7 +4386,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4221,7 +4408,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4236,7 +4430,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4251,7 +4452,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4266,7 +4474,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 mapas de 157 metros = ?",
+     "en": "6 maps of 157 meters = ?"
+    }
+   }
   }
  },
  {
@@ -4281,7 +4496,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4296,7 +4518,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4311,7 +4540,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4326,7 +4562,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4341,7 +4584,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4356,7 +4606,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces 120 = ?",
+     "en": "3 times 120 = ?"
+    }
+   }
   }
  },
  {
@@ -4371,7 +4628,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces 212 = ?",
+     "en": "3 times 212 = ?"
+    }
+   }
   }
  },
  {
@@ -4386,7 +4650,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces 234 = ?",
+     "en": "3 times 234 = ?"
+    }
+   }
   }
  },
  {
@@ -4401,7 +4672,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4416,7 +4694,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces 120 = ?",
+     "en": "3 times 120 = ?"
+    }
+   }
   }
  },
  {
@@ -4431,7 +4716,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4446,7 +4738,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4461,7 +4760,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4476,7 +4782,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "6 días de 157 km = ?",
+     "en": "6 days of 157 km = ?"
+    }
+   }
   }
  },
  {
@@ -4491,7 +4804,14 @@
     3
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "3 veces $950 = ?",
+     "en": "3 times $950 = ?"
+    }
+   }
   }
  },
  {
@@ -4519,7 +4839,14 @@
     84,
     4
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 84 en 4 grupos iguales.",
+     "en": "Share 84 into 4 equal groups."
+    }
+   }
   }
  },
  {
@@ -4548,7 +4875,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4563,7 +4897,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4578,7 +4919,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4593,7 +4941,15 @@
     4
    ],
    "op": "÷",
-   "container": "🧒"
+   "container": "🧒",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "84 monedas para 4 jugadores. ¿Cuántas a cada uno?",
+     "en": "84 coins for 4 players. How many each?"
+    },
+    "object": "🪙"
+   }
   }
  },
  {
@@ -4622,7 +4978,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4637,7 +5000,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4666,7 +5036,15 @@
     4
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "84 frutillas en 4 tortas. ¿Cuántas en cada una?",
+     "en": "84 strawberries on 4 cakes. How many each?"
+    },
+    "object": "🍓"
+   }
   }
  },
  {
@@ -4695,7 +5073,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4724,7 +5109,15 @@
     4
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "84 conchitas en 4 cajas. ¿Cuántas en cada una?",
+     "en": "84 shells in 4 boxes. How many each?"
+    },
+    "object": "🐚"
+   }
   }
  },
  {
@@ -4753,7 +5146,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4768,7 +5168,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4782,7 +5189,14 @@
     78,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4864,7 +5278,14 @@
     156,
     3
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 156 en 3 partes iguales.",
+     "en": "Share 156 into 3 equal parts."
+    }
+   }
   }
  },
  {
@@ -4878,7 +5299,14 @@
     248,
     4
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 248 en 4 partes iguales.",
+     "en": "Share 248 into 4 equal parts."
+    }
+   }
   }
  },
  {
@@ -4892,7 +5320,14 @@
     435,
     5
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 435 en 5 partes iguales.",
+     "en": "Share 435 into 5 equal parts."
+    }
+   }
   }
  },
  {
@@ -4906,7 +5341,14 @@
     372,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 372 en 6 partes iguales.",
+     "en": "Share 372 into 6 equal parts."
+    }
+   }
   }
  },
  {
@@ -4920,7 +5362,15 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 alfajores en cajas de 6. ¿Cuántas cajas llenas?",
+     "en": "245 alfajores in boxes of 6. How many full boxes?"
+    },
+    "object": "alfajor"
+   }
   }
  },
  {
@@ -4934,7 +5384,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -4948,7 +5405,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -4962,7 +5426,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -4977,7 +5448,14 @@
     3
    ],
    "op": "÷",
-   "container": "🧒"
+   "container": "🧒",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 156 en 3 partes iguales.",
+     "en": "Share 156 into 3 equal parts."
+    }
+   }
   }
  },
  {
@@ -4991,7 +5469,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5005,7 +5490,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5019,7 +5511,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5034,7 +5533,14 @@
     3
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 156 en 3 partes iguales.",
+     "en": "Share 156 into 3 equal parts."
+    }
+   }
   }
  },
  {
@@ -5048,7 +5554,15 @@
     248,
     4
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 248 alfajores en 4 cajas iguales.",
+     "en": "Share 248 alfajores into 4 equal boxes."
+    },
+    "object": "alfajor"
+   }
   }
  },
  {
@@ -5063,7 +5577,14 @@
     5
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 435 en 5 partes iguales.",
+     "en": "Share 435 into 5 equal parts."
+    }
+   }
   }
  },
  {
@@ -5078,7 +5599,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 372 en 6 partes iguales.",
+     "en": "Share 372 into 6 equal parts."
+    }
+   }
   }
  },
  {
@@ -5092,7 +5620,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5107,7 +5642,14 @@
     3
    ],
    "op": "÷",
-   "container": "🧒"
+   "container": "🧒",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 156 en 3 partes iguales.",
+     "en": "Share 156 into 3 equal parts."
+    }
+   }
   }
  },
  {
@@ -5122,7 +5664,14 @@
     4
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 248 en 4 partes iguales.",
+     "en": "Share 248 into 4 equal parts."
+    }
+   }
   }
  },
  {
@@ -5136,7 +5685,14 @@
     435,
     5
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 435 en 5 partes iguales.",
+     "en": "Share 435 into 5 equal parts."
+    }
+   }
   }
  },
  {
@@ -5151,7 +5707,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 372 en 6 partes iguales.",
+     "en": "Share 372 into 6 equal parts."
+    }
+   }
   }
  },
  {
@@ -5165,7 +5728,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5179,7 +5749,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
@@ -5193,7 +5770,14 @@
     245,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "groupsOf",
+    "label": {
+     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
+     "en": "245 in groups of 6. How many full groups?"
+    }
+   }
   }
  },
  {
