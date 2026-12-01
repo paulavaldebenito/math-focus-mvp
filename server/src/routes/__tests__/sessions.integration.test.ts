@@ -292,50 +292,94 @@ describe("Sesión de práctica + motor adaptativo (T4.2)", () => {
       mode: string;
       id: string;
       characterAnswerLabel: string;
-      correctAnswerLabel: string;
+      correctAnswerLabel?: string;
       wrongOptionId: string;
-      explanationOptions: string[];
+      explanationOptions?: string[];
+      lines?: Array<{ es: string; en: string }>;
     };
-    expect(spot.mode).toBe("spot_error");
+    // Con el desarrollo ya cargado en el banco, la ronda llega como "find_step"
+    // (la versión más rica de la misma idea); sin él, como "spot_error".
+    expect(["spot_error", "find_step"]).toContain(spot.mode);
     expect(spot.wrongOptionId).toBeTruthy();
     expect(spot.characterAnswerLabel).toBeTruthy();
-    expect(spot.correctAnswerLabel).toBeTruthy();
-    expect(spot.explanationOptions).toHaveLength(3);
-    expect(new Set(spot.explanationOptions).size).toBe(3);
+    if (spot.mode === "spot_error") {
+      expect(spot.correctAnswerLabel).toBeTruthy();
+      expect(spot.explanationOptions).toHaveLength(3);
+      expect(new Set(spot.explanationOptions).size).toBe(3);
+    } else {
+      expect((spot.lines ?? []).length).toBeGreaterThan(0);
+    }
 
-    // Un diagnóstico deliberadamente equivocado — el código real nunca es
-    // este string, así que siempre da isCorrect:false.
-    const wrongGuessRes = await fetch(`${baseUrl}/api/sessions/${sessionId}/spot-error-attempts`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Cookie: cookie },
-      body: JSON.stringify({ exerciseId: spot.id, wrongOptionId: spot.wrongOptionId, chosenCode: "NO_ES_UN_CODIGO_REAL" }),
-    });
-    const wrongGuess = (await wrongGuessRes.json()) as {
-      isCorrect: boolean;
-      correctCode: string;
-      level: number;
-      action: { type: string };
-    };
-    expect(wrongGuess.isCorrect).toBe(false);
-    expect(wrongGuess.action.type).toBe("NO_CHANGE");
-    expect(wrongGuess.level).toBe(levelBefore.currentLevel);
+    if (spot.mode === "spot_error") {
+      // Un diagnóstico deliberadamente equivocado — el código real nunca es
+      // este string, así que siempre da isCorrect:false.
+      const wrongGuessRes = await fetch(`${baseUrl}/api/sessions/${sessionId}/spot-error-attempts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({ exerciseId: spot.id, wrongOptionId: spot.wrongOptionId, chosenCode: "NO_ES_UN_CODIGO_REAL" }),
+      });
+      const wrongGuess = (await wrongGuessRes.json()) as {
+        isCorrect: boolean;
+        correctCode: string;
+        level: number;
+        action: { type: string };
+      };
+      expect(wrongGuess.isCorrect).toBe(false);
+      expect(wrongGuess.action.type).toBe("NO_CHANGE");
+      expect(wrongGuess.level).toBe(levelBefore.currentLevel);
 
-    const starsAfterWrongGuess = await prisma.starEvent.count({ where: { sessionId, reason: "spot_error_correct" } });
-    expect(starsAfterWrongGuess).toBe(0);
+      const starsAfterWrongGuess = await prisma.starEvent.count({ where: { sessionId, reason: "spot_error_correct" } });
+      expect(starsAfterWrongGuess).toBe(0);
 
-    // Ahora con el código correcto (recién revelado en la respuesta anterior).
-    const rightGuessRes = await fetch(`${baseUrl}/api/sessions/${sessionId}/spot-error-attempts`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Cookie: cookie },
-      body: JSON.stringify({ exerciseId: spot.id, wrongOptionId: spot.wrongOptionId, chosenCode: wrongGuess.correctCode }),
-    });
-    const rightGuess = (await rightGuessRes.json()) as { isCorrect: boolean; level: number };
-    expect(rightGuess.isCorrect).toBe(true);
-    expect(rightGuess.level).toBe(levelBefore.currentLevel);
+      // Ahora con el código correcto (recién revelado en la respuesta anterior).
+      const rightGuessRes = await fetch(`${baseUrl}/api/sessions/${sessionId}/spot-error-attempts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({ exerciseId: spot.id, wrongOptionId: spot.wrongOptionId, chosenCode: wrongGuess.correctCode }),
+      });
+      const rightGuess = (await rightGuessRes.json()) as { isCorrect: boolean; level: number };
+      expect(rightGuess.isCorrect).toBe(true);
+      expect(rightGuess.level).toBe(levelBefore.currentLevel);
 
-    const starsAfterRightGuess = await prisma.starEvent.count({ where: { sessionId, reason: "spot_error_correct" } });
-    // Sin estrella (decisión de la dueña del producto, 2026-11-30): la ronda es para pensar, no se premia.
-    expect(starsAfterRightGuess).toBe(0);
+      const starsAfterRightGuess = await prisma.starEvent.count({ where: { sessionId, reason: "spot_error_correct" } });
+      // Sin estrella (decisión de la dueña del producto, 2026-11-30): la ronda es para pensar, no se premia.
+      expect(starsAfterRightGuess).toBe(0);
+    } else {
+      // "Encuentra el paso equivocado": la última línea mostrada es la errada,
+      // así que elegir una fila fuera de las mostradas siempre es equivocarse.
+      const shown = (spot.lines ?? []).length;
+      const wrongGuessRes = await fetch(`${baseUrl}/api/sessions/${sessionId}/find-step-attempts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({ exerciseId: spot.id, wrongOptionId: spot.wrongOptionId, chosenLine: shown }),
+      });
+      const wrongGuess = (await wrongGuessRes.json()) as {
+        isCorrect: boolean;
+        correctLine: number;
+        level: number;
+        action: { type: string };
+      };
+      expect(wrongGuess.isCorrect).toBe(false);
+      expect(wrongGuess.action.type).toBe("NO_CHANGE");
+      expect(wrongGuess.level).toBe(levelBefore.currentLevel);
+      expect(wrongGuess.correctLine).toBe(shown - 1);
+
+      const starsAfterWrongGuess = await prisma.starEvent.count({ where: { sessionId, reason: "spot_error_correct" } });
+      expect(starsAfterWrongGuess).toBe(0);
+
+      const rightGuessRes = await fetch(`${baseUrl}/api/sessions/${sessionId}/find-step-attempts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Cookie: cookie },
+        body: JSON.stringify({ exerciseId: spot.id, wrongOptionId: spot.wrongOptionId, chosenLine: shown - 1 }),
+      });
+      const rightGuess = (await rightGuessRes.json()) as { isCorrect: boolean; level: number };
+      expect(rightGuess.isCorrect).toBe(true);
+      expect(rightGuess.level).toBe(levelBefore.currentLevel);
+
+      // Acá la ronda sí entrega una estrella: encontrar el paso es un logro propio.
+      const starsAfterRightGuess = await prisma.starEvent.count({ where: { sessionId, reason: "spot_error_correct" } });
+      expect(starsAfterRightGuess).toBe(1);
+    }
 
     // No agrega una AdaptiveDecision nueva (nunca ajusta el nivel de dificultad).
     const decisionsAfterSpotError = await prisma.adaptiveDecision.count({ where: { sessionId } });
