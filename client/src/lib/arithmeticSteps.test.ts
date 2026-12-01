@@ -50,3 +50,16 @@ describe('exact worked arithmetic', () => {
     expect(arithmeticSteps({kind:'bloques',terms:[7,4],op:'×'})[0].es).toBe('4 grupos de 7: 7 + 7 + 7 + 7 = 28.');
   });
 });
+
+describe('pasos según la historia del dibujo', () => {
+  const v = (op: '×' | '÷', a: number, b: number, mode: string) => ({ kind: 'bloques', terms: [a, b], op, story: { mode, label: { es: '', en: '' } } }) as never;
+  it('precio: primero lee el dibujo con el precio y la cantidad', () => {
+    expect(arithmeticSteps(v('×', 10, 6, 'price'))[0].es).toBe('Mira el dibujo: son 6 y cada uno cuesta $10. Sumamos $10, 6 veces.');
+  });
+  it('repartir: reparte de a uno y dice cuánto recibe cada parte', () => {
+    const s = arithmeticSteps(v('÷', 12, 3, 'share')).map((x) => x.es);
+    expect(s[0]).toBe('Mira el dibujo: hay 12 para repartir en 3 partes iguales.');
+    expect(s[1]).toContain('cada parte recibe 4');
+    expect(s.at(-1)).toBe('Resultado: 12 ÷ 3 = 4.');
+  });
+});

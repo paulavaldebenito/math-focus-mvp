@@ -1741,7 +1741,7 @@
    "groups": 3,
    "each": 5,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "alfajor",
    "container": "📦"
   }
  },
@@ -2648,7 +2648,7 @@
    "groups": 8,
    "each": 4,
    "unknown": "total",
-   "emoji": "🔵",
+   "emoji": "alfajor",
    "container": "📦"
   }
  },
@@ -3117,7 +3117,7 @@
    "total": 48,
    "each": 8,
    "unknown": "groups",
-   "emoji": "🔵",
+   "emoji": "alfajor",
    "container": "📦"
   }
  },
@@ -5366,9 +5366,10 @@
    "story": {
     "mode": "groupsOf",
     "label": {
-     "es": "245 en grupos de 6. ¿Cuántos grupos completos?",
-     "en": "245 in groups of 6. How many full groups?"
-    }
+     "es": "245 alfajores en cajas de 6. ¿Cuántas cajas llenas?",
+     "en": "245 alfajores in boxes of 6. How many full boxes?"
+    },
+    "object": "alfajor"
    }
   }
  },
@@ -5557,9 +5558,10 @@
    "story": {
     "mode": "share",
     "label": {
-     "es": "Reparte 248 en 4 partes iguales.",
-     "en": "Share 248 into 4 equal parts."
-    }
+     "es": "Reparte 248 alfajores en 4 cajas iguales.",
+     "en": "Share 248 alfajores into 4 equal boxes."
+    },
+    "object": "alfajor"
    }
   }
  },
