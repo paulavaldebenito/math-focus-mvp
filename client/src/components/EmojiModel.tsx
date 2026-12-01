@@ -210,6 +210,6 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
     }
 
     case "fraccion":
-      return <FractionSumDrawing bars={visual.bars} />;
+      return <FractionSumDrawing bars={visual.bars} lang={lang} />;
   }
 }

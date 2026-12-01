@@ -3,6 +3,7 @@ import { ReviewedFractionParts } from './ReviewedFractionParts.js';
 import { IllustratedObject } from './IllustratedObject.js';
 import { ExerciseVisual } from './ExerciseVisual.js';
 import { FractionSumDrawing } from './FractionSumDrawing.js';
+import { FractionNumber } from './FractionNumber.js';
 import { fractionOperation, learningDigits, learningSteps, roundedNumber, smallestNumber, type LearningDescriptor } from '../lib/reviewedLearning.js';
 import type { Lang } from '../lib/i18n.js';
 
@@ -48,7 +49,7 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
       const figures = Array.from({ length: count }, (_, whole) => ({ parts: f.den, shaded: Math.min(f.den, Math.max(0, f.num - whole * f.den)) }));
       const label = typeof f.label === 'string' ? f.label : f.label?.[lang];
       return <div key={i} className={`learning-fraction-quantity${f.den === 100 ? ' learning-hundred-parts' : ''}`}>
-        <div className="counting-equation">{label && <span>{label}: </span>}{f.num}/{f.den}</div>
+        <div className="counting-equation fraction-equation">{label && <span>{label}: </span>}<FractionNumber num={f.num} den={f.den} lang={lang} /></div>
         <ReviewedFractionParts lang={lang} fraction={{ kind: 'fraction-parts', shape: 'bar', figures }} />
       </div>;
     })}
@@ -57,8 +58,8 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
     const r = fractionOperation(d.a, d.b, d.op);
     if (!r) return null;
     return <div className="learning-fraction-operation">
-      <div className="counting-equation">{d.a[0]}/{d.a[1]} {d.op === '-' ? '−' : '+'} {d.b[0]}/{d.b[1]} = {r.num}/{r.den}</div>
-      <FractionSumDrawing showLabel={false} bars={[{ den: r.den, parts: d.op === '+' ? [r.left, r.right] : [r.left] }]} {...(d.op === '-' ? { removed: r.right } : {})} />
+      <div className="counting-equation fraction-equation"><FractionNumber num={d.a[0]} den={d.a[1]} lang={lang} /><span className="fraction-equation-op">{d.op === '-' ? '−' : '+'}</span><FractionNumber num={d.b[0]} den={d.b[1]} lang={lang} /><span className="fraction-equation-op">=</span><FractionNumber num={r.num} den={r.den} lang={lang} /></div>
+      <FractionSumDrawing showLabel={false} lang={lang} bars={[{ den: r.den, parts: d.op === '+' ? [r.left, r.right] : [r.left] }]} {...(d.op === '-' ? { removed: r.right } : {})} />
     </div>;
   }
   const steps = learningSteps(d);

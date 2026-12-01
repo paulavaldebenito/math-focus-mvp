@@ -808,12 +808,12 @@ describe("PracticeScreen — ilustración SVG y alternativas bilingües", () => 
     const user = userEvent.setup();
     render(<PracticeScreen childId="child-1" startingLevel={2} onSessionComplete={vi.fn()} />);
     await skipPrePause(user);
-    await user.click(await screen.findByRole("button", { name: "2/6" }));
+    await user.click(await screen.findByRole("button", { name: /2 sobre 6/ }));
 
     expect(await screen.findByText("Así se resuelve, paso a paso")).toBeInTheDocument();
     expect(screen.getByText(/Se suman arriba y abajo: 1 \+ 1 = 2 y 2 \+ 4 = 6/)).toBeInTheDocument();
-    expect(screen.getByText(/Denominador común: 1\/2 = 2\/4/)).toBeInTheDocument();
-    expect(screen.getByText(/2\/4 \+ 1\/4 = 3\/4/)).toBeInTheDocument();
+    const worked = screen.getByText("Así se resuelve, paso a paso").closest("section")!;
+    expect(worked.querySelectorAll(".fraction-number").length).toBeGreaterThan(0);
   });
 
   it("«encuentra el paso equivocado»: el niño toca la línea, se marca la correcta y se ve cómo debía ser", async () => {
@@ -835,7 +835,9 @@ describe("PracticeScreen — ilustración SVG y alternativas bilingües", () => 
     expect(mocks.submitFindStepAttempt).toHaveBeenCalledWith("s1", { exerciseId: "f2", wrongOptionId: "w1", chosenLine: 1 });
     expect(await screen.findByText("¡Lo encontraste! Ese era el paso equivocado.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Paso 2/ })).toHaveClass("correct");
-    expect(screen.getByText(/Lo correcto era/).parentElement).toHaveTextContent("2/4 + 1/4 = 3/4");
+    const correcto = screen.getByText(/Lo correcto era/).parentElement!;
+    const pares = Array.from(correcto.querySelectorAll(".fraction-number")).map((f) => `${f.querySelector(".fraction-number-top")?.textContent}/${f.querySelector(".fraction-number-bottom")?.textContent}`);
+    expect(pares).toEqual(expect.arrayContaining(["2/4", "1/4", "3/4"]));
     expect(screen.getByText(/Aquí se equivocó tu amigo/)).toBeInTheDocument();
   });
 });

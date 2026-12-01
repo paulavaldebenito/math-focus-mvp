@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { t, useLang } from '../lib/i18n.js';
 import { exerciseQuestionText } from '../lib/exerciseQuestionText.js';
+import { fractionText } from '../lib/fractionText.js';
 import { ExerciseIllustration } from './ExerciseIllustration.js';
 
 type Props = ComponentProps<typeof ExerciseIllustration> & {
@@ -20,7 +21,7 @@ export function ExerciseQuestion({ prompt, promptEn, challenge, ...illustration 
         <span className="question-quest-total"> / {challenge.total}</span>
       </p>
     )}
-    <h1 className="question-quest-title">{exerciseQuestionText(lang, { prompt, ...(promptEn == null ? {} : { promptEn }), ...illustration })}</h1>
+    <h1 className="question-quest-title">{fractionText(exerciseQuestionText(lang, { prompt, ...(promptEn == null ? {} : { promptEn }), ...illustration }), lang)}</h1>
     <div className="question-quest-art"><ExerciseIllustration {...illustration} /></div>
   </div>;
 }

@@ -408,6 +408,34 @@ html body .md-model .counting-equation { font-size: 1.5rem; overflow-wrap: anywh
 .learning-place-column small { font-size: .625rem; overflow-wrap: anywhere; text-align: center; }
 .learning-place-column strong { font-size: 1.5rem; font-family: var(--font-display); }
 .learning-place-number .counting-equation, .learning-arithmetic-step .counting-equation, .learning-fraction-quantity .counting-equation, .learning-fraction-operation > .counting-equation { font-size: 1.5rem; overflow-wrap: anywhere; }
+
+/* Fracción vertical: número arriba, raya horizontal, número abajo (como en la pizarra). */
+.fraction-number {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.05;
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0.12em;
+}
+.fraction-number-top,
+.fraction-number-bottom { display: block; padding: 0 0.16em; }
+.fraction-number-bar {
+  display: block;
+  width: 100%;
+  min-width: 1.15em;
+  border-top: 0.13em solid currentColor;
+  border-radius: 0.12em;
+  margin: 0.08em 0;
+}
+.fraction-number-md { font-size: 1.25em; }
+.fraction-number-sm { font-size: 1em; }
+.fraction-equation { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3em; }
+.fraction-equation-item { display: inline-flex; align-items: center; gap: 0.25em; }
+.fraction-equation-sep { font-weight: 600; }
+.parts-figure-fraction { display: flex; justify-content: center; }
 .learning-operands { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-2); }
 .learning-round-line, .learning-round-distances, .learning-digit-pieces { display: flex; justify-content: space-between; gap: var(--space-2); font-weight: 700; text-align: center; }
 .learning-round-line { border-bottom: 2px solid var(--ink); padding-bottom: var(--space-2); }

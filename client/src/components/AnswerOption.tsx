@@ -1,6 +1,8 @@
-import type { ButtonHTMLAttributes } from "react";
+import { Children, type ButtonHTMLAttributes } from "react";
 import { Button } from "./ui/Button.js";
 import { reviewedSumPair } from '../lib/reviewedSumPairs.js';
+import { fractionText } from '../lib/fractionText.js';
+import { useLang } from '../lib/i18n.js';
 import { SumPairDrawing } from './SumPairDrawing.js';
 
 type AnswerOptionProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -20,6 +22,7 @@ export function AnswerOption({
   optionId,
   ...props
 }: AnswerOptionProps) {
+  const { lang } = useLang();
   const pair = exerciseId && optionId ? reviewedSumPair(exerciseId, optionId) : undefined;
   const correct = className.split(" ").includes("correct");
   const retry = className.split(" ").includes("incorrect");
@@ -34,7 +37,7 @@ export function AnswerOption({
       <span className="answer-indicator" aria-hidden="true">
         {selected ? (correct ? "✓" : retry ? "↻" : "•") : ""}
       </span>
-      <span className="answer-label">{children}{pair && <SumPairDrawing pair={pair} />}</span>
+      <span className="answer-label">{Children.map(children, (child) => typeof child === 'string' ? fractionText(child, lang) : child)}{pair && <SumPairDrawing pair={pair} />}</span>
     </Button>
   );
 }
