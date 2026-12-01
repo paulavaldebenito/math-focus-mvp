@@ -24,4 +24,23 @@ describe('exact worked arithmetic', () => {
   it('does not infer a solution from an unrelated drawing', () => {
     expect(arithmeticSteps({kind:'compare',a:4,b:2})).toEqual([]);
   });
+  it('6 helados de $10 se leen como 6 grupos de 10 = 60', () => {
+    const steps = arithmeticSteps({kind:'bloques',terms:[10,6],op:'×',repeat:true});
+    expect(steps[0].es).toBe('6 grupos de 10: 10 + 10 + 10 + 10 + 10 + 10 = 60.');
+    expect(steps.at(-1)?.es).toBe('Resultado: 10 × 6 = 60.');
+  });
+  it('23 × 4 se separa en 20 + 3 y da 92', () => {
+    const steps = arithmeticSteps({kind:'bloques',terms:[23,4],op:'×'});
+    expect(steps.map(s => s.es)).toContain('Suma: 80 + 12 = 92.');
+    expect(steps.at(-1)?.es).toBe('Resultado: 23 × 4 = 92.');
+  });
+  it('45 ÷ 9 = 5 exacto', () => {
+    expect(arithmeticSteps({kind:'bloques',terms:[45,9],op:'÷'}).at(-1)?.es).toBe('Resultado: 45 ÷ 9 = 5.');
+  });
+  it('245 ÷ 6 = 40 y sobran 5', () => {
+    expect(arithmeticSteps({kind:'bloques',terms:[245,6],op:'÷'}).at(-1)?.es).toBe('Resultado: 245 ÷ 6 = 40, y sobran 5.');
+  });
+  it('no divide por cero', () => {
+    expect(arithmeticSteps({kind:'bloques',terms:[5,0],op:'÷'})).toEqual([]);
+  });
 });

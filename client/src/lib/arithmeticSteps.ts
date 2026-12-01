@@ -2,7 +2,10 @@ import { isEmojiModel, type ExercisePublic, type WorkedStep } from '../api/types
 
 /** Exact, deterministic solution only for structured, nonnegative integer operands. */
 export function arithmeticSteps(visual: ExercisePublic['visual']): WorkedStep[] {
-  if (!isEmojiModel(visual) || visual.kind !== 'bloques' || !['+', '−'].includes(visual.op)) return [];
+  if (!isEmojiModel(visual) || visual.kind !== 'bloques') return [];
+  if (visual.op === '×') return multiplySteps(visual.terms[0], visual.terms[1], visual.repeat === true);
+  if (visual.op === '÷') return divideSteps(visual.terms[0], visual.terms[1]);
+  if (!['+', '−'].includes(visual.op)) return [];
   const [a, b] = visual.terms;
   if (![a, b].every(n => Number.isSafeInteger(n) && n >= 0 && n <= 999999) || (visual.op === '−' && a < b)) return [];
   const steps: WorkedStep[] = [];
@@ -35,5 +38,48 @@ export function arithmeticSteps(visual: ExercisePublic['visual']): WorkedStep[] 
     }
   }
   add(`Resultado: ${a} ${visual.op} ${b} = ${visual.op === '+' ? a + b : a - b}.`, `Result: ${a} ${visual.op} ${b} = ${visual.op === '+' ? a + b : a - b}.`);
+  return steps;
+}
+
+const ok = (n: number, max = 999999) => Number.isSafeInteger(n) && n >= 0 && n <= max;
+
+/** a × b. With `repeat`, the drawing shows b groups of a, so a small b is read as repeated addition. */
+function multiplySteps(a: number, b: number, repeat: boolean): WorkedStep[] {
+  if (!ok(a, 9999) || !ok(b, 9999)) return [];
+  const steps: WorkedStep[] = [];
+  const add = (es: string, en: string) => steps.push({ es, en });
+  const p = a * b;
+  if (repeat && b >= 2 && b <= 10) {
+    const sum = Array(b).fill(a).join(' + ');
+    add(`${b} grupos de ${a}: ${sum} = ${p}.`, `${b} groups of ${a}: ${sum} = ${p}.`);
+  } else {
+    // Se descompone el factor más grande por valor posicional: 23 × 4 = 20 × 4 + 3 × 4.
+    const [big, small] = a >= b ? [a, b] : [b, a];
+    const parts = String(big).split('').map((d, i, all) => Number(d) * 10 ** (all.length - 1 - i)).filter((n) => n > 0);
+    if (parts.length > 1) {
+      add(`Separa ${big} en ${parts.join(' + ')}.`, `Split ${big} into ${parts.join(' + ')}.`);
+      const partials = parts.map((n) => `${n} × ${small} = ${n * small}`).join('; ');
+      add(`Multiplica cada parte: ${partials}.`, `Multiply each part: ${partials}.`);
+      add(`Suma: ${parts.map((n) => n * small).join(' + ')} = ${p}.`, `Add: ${parts.map((n) => n * small).join(' + ')} = ${p}.`);
+    }
+  }
+  add(`Resultado: ${a} × ${b} = ${p}.`, `Result: ${a} × ${b} = ${p}.`);
+  return steps;
+}
+
+/** a ÷ b, showing the remainder when the division is not exact. */
+function divideSteps(a: number, b: number): WorkedStep[] {
+  if (!ok(a) || !ok(b) || b === 0) return [];
+  const q = Math.floor(a / b);
+  const r = a - q * b;
+  const steps: WorkedStep[] = [];
+  const add = (es: string, en: string) => steps.push({ es, en });
+  add(`Busca cuántas veces cabe ${b} en ${a}: ${b} × ${q} = ${q * b}.`, `Find how many times ${b} fits in ${a}: ${b} × ${q} = ${q * b}.`);
+  if (r > 0) {
+    add(`Sobran ${a} − ${q * b} = ${r}, que es menos que ${b}.`, `${a} − ${q * b} = ${r} is left over, less than ${b}.`);
+    add(`Resultado: ${a} ÷ ${b} = ${q}, y sobran ${r}.`, `Result: ${a} ÷ ${b} = ${q}, with ${r} left over.`);
+  } else {
+    add(`Resultado: ${a} ÷ ${b} = ${q}.`, `Result: ${a} ÷ ${b} = ${q}.`);
+  }
   return steps;
 }
