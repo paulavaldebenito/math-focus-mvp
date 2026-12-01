@@ -5859,5 +5859,389 @@
     }
    }
   ]
+ },
+ {
+  "exerciseId": "cmtsx18td0099ftrhn4c7jh3t",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila leyó 12 páginas y Beto leyó 19. ¿Quién leyó más páginas?",
+   "new": "Camila leyó 12 cuentos y Beto leyó 19. ¿Quién leyó más cuentos?"
+  },
+  "promptEn": {
+   "old": "Camila read 12 pages and Beto read 19. Who read more pages?",
+   "new": "Camila read 12 stories and Beto read 19. Who read more stories?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "📘",
+    "label": {
+     "es": "cuentos",
+     "en": "stories"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "📘",
+    "label": {
+     "es": "cuentos",
+     "en": "stories"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t7l00og4crhk162y5w4",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila dio 12 pases y Beto dio 19 pases en el recreo. ¿Quién dio más pases?",
+   "new": "Camila pateó 12 pelotas al arco y Beto pateó 19 pelotas al arco en el recreo. ¿Quién pateó más pelotas al arco?"
+  },
+  "promptEn": {
+   "old": "Camila made 12 passes and Beto made 19 passes at recess. Who made more passes?",
+   "new": "Camila kicked 12 balls at the goal and Beto kicked 19 balls at the goal at recess. Who kicked more balls at the goal?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "⚽",
+    "label": {
+     "es": "pelotas al arco",
+     "en": "balls at the goal"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "⚽",
+    "label": {
+     "es": "pelotas al arco",
+     "en": "balls at the goal"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9b00po4crh7tfl7aph",
+  "grade": 1,
+  "prompt": {
+   "old": "Ana ensayó 8 canciones y Pedro ensayó 13. ¿Quién ensayó más canciones?",
+   "new": "Ana ensayó 8 partituras y Pedro ensayó 13. ¿Quién ensayó más partituras?"
+  },
+  "promptEn": {
+   "old": "Ana rehearsed 8 songs and Pedro rehearsed 13. Who rehearsed more songs?",
+   "new": "Ana rehearsed 8 pieces of sheet music and Pedro rehearsed 13. Who rehearsed more pieces of sheet music?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 8,
+    "emoji": "🎼",
+    "label": {
+     "es": "partituras",
+     "en": "pieces of sheet music"
+    }
+   },
+   "b": {
+    "n": 13,
+    "emoji": "🎼",
+    "label": {
+     "es": "partituras",
+     "en": "pieces of sheet music"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2t9l00pu4crh708t9v0m",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila practicó 12 minutos de flauta y Beto practicó 19 minutos. ¿Quién practicó más minutos?",
+   "new": "Camila guardó 12 flautas y Beto guardó 19 flautas. ¿Quién guardó más flautas?"
+  },
+  "promptEn": {
+   "old": "Camila practiced the flute for 12 minutes and Beto practiced for 19 minutes. Who practiced more minutes?",
+   "new": "Camila put away 12 flutes and Beto put away 19 flutes. Who put away more flutes?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "🪈",
+    "label": {
+     "es": "flautas",
+     "en": "flutes"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "🪈",
+    "label": {
+     "es": "flautas",
+     "en": "flutes"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tbz00rk4crhmur2yq3m",
+  "grade": 1,
+  "prompt": {
+   "old": "Camila leyó 12 páginas de un libro de fósiles y Beto leyó 19. ¿Quién leyó más páginas?",
+   "new": "Camila encontró 12 fósiles y Beto encontró 19. ¿Quién encontró más fósiles?"
+  },
+  "promptEn": {
+   "old": "Camila read 12 pages of a fossil book and Beto read 19. Who read more pages?",
+   "new": "Camila found 12 fossils and Beto found 19. Who found more fossils?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 12,
+    "emoji": "fossil",
+    "label": {
+     "es": "fósiles",
+     "en": "fossils"
+    }
+   },
+   "b": {
+    "n": 19,
+    "emoji": "fossil",
+    "label": {
+     "es": "fósiles",
+     "en": "fossils"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2tel00t74crhgpkvo23w",
+  "grade": 1,
+  "prompt": {
+   "old": "Tomás tiene 16 pelotas de tenis de mesa y Sofía tiene 9. ¿Quién tiene menos pelotas?",
+   "new": "Tomás tiene 16 paletas de tenis de mesa y Sofía tiene 9. ¿Quién tiene menos paletas?"
+  },
+  "promptEn": {
+   "old": "Tomás has 16 table tennis balls and Sofía has 9. Who has fewer balls?",
+   "new": "Tomás has 16 table tennis paddles and Sofía has 9. Who has fewer paddles?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "compara",
+   "a": {
+    "n": 16,
+    "emoji": "table-tennis-paddle",
+    "label": {
+     "es": "paletas",
+     "en": "paddles"
+    }
+   },
+   "b": {
+    "n": 9,
+    "emoji": "table-tennis-paddle",
+    "label": {
+     "es": "paletas",
+     "en": "paddles"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmuli7jjb01hw6krhxmpsz1cy",
+  "grade": 6,
+  "prompt": {
+   "old": "En una bolsa hay 3 pelotas rojas y 5 pelotas azules. ¿Cuál es la razón entre pelotas rojas y pelotas azules?",
+   "new": "En una bolsa hay 3 manzanas y 5 peras. ¿Cuál es la razón entre manzanas y peras?"
+  },
+  "promptEn": {
+   "old": "A bag has 3 red balls and 5 blue balls. What is the ratio of red balls to blue balls?",
+   "new": "A bag has 3 apples and 5 pears. What is the ratio of apples to pears?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🍎",
+    "label": {
+     "es": "manzanas",
+     "en": "apples"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🍐",
+    "label": {
+     "es": "peras",
+     "en": "pears"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zfd06oy4crha8mqxi7b",
+  "grade": 6,
+  "prompt": {
+   "old": "En una bolsa hay 3 balones rojos y 5 balones azules. ¿Cuál es la razón entre balones rojos y balones azules?",
+   "new": "En una bolsa hay 3 pelotas de fútbol y 5 pelotas de vóleibol. ¿Cuál es la razón entre pelotas de fútbol y pelotas de vóleibol?"
+  },
+  "promptEn": {
+   "old": "A bag has 3 red balls and 5 blue balls. What is the ratio of red balls to blue balls?",
+   "new": "A bag has 3 soccer balls and 5 volleyballs. What is the ratio of soccer balls to volleyballs?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "⚽",
+    "label": {
+     "es": "pelotas de fútbol",
+     "en": "soccer balls"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🏐",
+    "label": {
+     "es": "pelotas de vóleibol",
+     "en": "volleyballs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zgl06qc4crhot1epg3e",
+  "grade": 6,
+  "prompt": {
+   "old": "En una caja hay 3 flautas rojas y 5 flautas azules. ¿Cuál es la razón entre flautas rojas y flautas azules?",
+   "new": "En una caja hay 3 flautas y 5 maracas. ¿Cuál es la razón entre flautas y maracas?"
+  },
+  "promptEn": {
+   "old": "A box has 3 red flutes and 5 blue flutes. What is the ratio of red flutes to blue flutes?",
+   "new": "A box has 3 flutes and 5 maracas. What is the ratio of flutes to maracas?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🪈",
+    "label": {
+     "es": "flautas",
+     "en": "flutes"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🪇",
+    "label": {
+     "es": "maracas",
+     "en": "maracas"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zhm06rg4crhq0a6xw60",
+  "grade": 6,
+  "prompt": {
+   "old": "En un mapa estelar hay 3 estrellas rojas y 5 estrellas azules. ¿Cuál es la razón entre estrellas rojas y estrellas azules?",
+   "new": "En un mapa estelar hay 3 cohetes y 5 satélites. ¿Cuál es la razón entre cohetes y satélites?"
+  },
+  "promptEn": {
+   "old": "On a star map there are 3 red stars and 5 blue stars. What is the ratio of red stars to blue stars?",
+   "new": "On a star map there are 3 rockets and 5 satellites. What is the ratio of rockets to satellites?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🚀",
+    "label": {
+     "es": "cohetes",
+     "en": "rockets"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🛰️",
+    "label": {
+     "es": "satélites",
+     "en": "satellites"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zih06sf4crh7ptfc2xg",
+  "grade": 6,
+  "prompt": {
+   "old": "En una bolsa hay 3 huevos de juguete rojos y 5 huevos de juguete azules. ¿Cuál es la razón entre huevos rojos y huevos azules?",
+   "new": "En una bolsa hay 3 huevos de juguete y 5 dinosaurios de juguete. ¿Cuál es la razón entre huevos de juguete y dinosaurios de juguete?"
+  },
+  "promptEn": {
+   "old": "In a bag there are 3 red toy eggs and 5 blue toy eggs. What is the ratio of red eggs to blue eggs?",
+   "new": "In a bag there are 3 toy eggs and 5 toy dinosaurs. What is the ratio of toy eggs to toy dinosaurs?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🥚",
+    "label": {
+     "es": "huevos de juguete",
+     "en": "toy eggs"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🦕",
+    "label": {
+     "es": "dinosaurios de juguete",
+     "en": "toy dinosaurs"
+    }
+   }
+  }
+ },
+ {
+  "exerciseId": "cmulu2zl106v74crhw2083ciq",
+  "grade": 6,
+  "prompt": {
+   "old": "En un estacionamiento hay 3 autos rojos y 5 autos azules. ¿Cuál es la razón entre autos rojos y autos azules?",
+   "new": "En un estacionamiento hay 3 buses y 5 autos. ¿Cuál es la razón entre buses y autos?"
+  },
+  "promptEn": {
+   "old": "In a parking lot there are 3 red cars and 5 blue cars. What is the ratio of red cars to blue cars?",
+   "new": "In a parking lot there are 3 buses and 5 cars. What is the ratio of buses to cars?"
+  },
+  "visual": {
+   "kind": "dosgrupos",
+   "mode": "razon",
+   "a": {
+    "n": 3,
+    "emoji": "🚌",
+    "label": {
+     "es": "buses",
+     "en": "buses"
+    }
+   },
+   "b": {
+    "n": 5,
+    "emoji": "🚗",
+    "label": {
+     "es": "autos",
+     "en": "cars"
+    }
+   }
+  }
  }
 ]

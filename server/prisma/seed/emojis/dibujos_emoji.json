@@ -9,7 +9,7 @@
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "sticker",
     "label": {
      "es": "Ana",
      "en": "Ana"
@@ -17,7 +17,7 @@
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "sticker",
     "label": {
      "es": "Pedro",
      "en": "Pedro"
@@ -35,7 +35,7 @@
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "✏️",
     "label": {
      "es": "Tomás",
      "en": "Tomás"
@@ -43,7 +43,7 @@
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "✏️",
     "label": {
      "es": "Sofía",
      "en": "Sofía"
@@ -55,24 +55,24 @@
   "exerciseId": "cmtsx18td0099ftrhn4c7jh3t",
   "grade": 1,
   "oa": "MA01 OA04",
-  "prompt": "Camila leyó 12 páginas y Beto leyó 19. ¿Quién leyó más páginas?",
+  "prompt": "Camila leyó 12 cuentos y Beto leyó 19. ¿Quién leyó más cuentos?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "compara",
    "a": {
     "n": 12,
-    "emoji": "🔵",
+    "emoji": "📘",
     "label": {
-     "es": "Camila",
-     "en": "Camila"
+     "es": "cuentos",
+     "en": "stories"
     }
    },
    "b": {
     "n": 19,
-    "emoji": "🟠",
+    "emoji": "📘",
     "label": {
-     "es": "Beto",
-     "en": "Beto"
+     "es": "cuentos",
+     "en": "stories"
     }
    }
   }
@@ -113,7 +113,7 @@
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "player-card",
     "label": {
      "es": "Ana",
      "en": "Ana"
@@ -121,7 +121,7 @@
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "player-card",
     "label": {
      "es": "Pedro",
      "en": "Pedro"
@@ -139,7 +139,7 @@
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "player-card",
     "label": {
      "es": "Tomás",
      "en": "Tomás"
@@ -147,7 +147,7 @@
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "player-card",
     "label": {
      "es": "Sofía",
      "en": "Sofía"
@@ -159,24 +159,24 @@
   "exerciseId": "cmulu2t7l00og4crhk162y5w4",
   "grade": 1,
   "oa": "MA01 OA04",
-  "prompt": "Camila dio 12 pases y Beto dio 19 pases en el recreo. ¿Quién dio más pases?",
+  "prompt": "Camila pateó 12 pelotas al arco y Beto pateó 19 pelotas al arco en el recreo. ¿Quién pateó más pelotas al arco?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "compara",
    "a": {
     "n": 12,
-    "emoji": "🔵",
+    "emoji": "⚽",
     "label": {
-     "es": "Camila",
-     "en": "Camila"
+     "es": "pelotas al arco",
+     "en": "balls at the goal"
     }
    },
    "b": {
     "n": 19,
-    "emoji": "🟠",
+    "emoji": "⚽",
     "label": {
-     "es": "Beto",
-     "en": "Beto"
+     "es": "pelotas al arco",
+     "en": "balls at the goal"
     }
    }
   }
@@ -217,7 +217,7 @@
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "🐟",
     "label": {
      "es": "Ana",
      "en": "Ana"
@@ -225,7 +225,7 @@
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "🐟",
     "label": {
      "es": "Pedro",
      "en": "Pedro"
@@ -263,24 +263,24 @@
   "exerciseId": "cmulu2t9b00po4crh7tfl7aph",
   "grade": 1,
   "oa": "MA01 OA04",
-  "prompt": "Ana ensayó 8 canciones y Pedro ensayó 13. ¿Quién ensayó más canciones?",
+  "prompt": "Ana ensayó 8 partituras y Pedro ensayó 13. ¿Quién ensayó más partituras?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "🎼",
     "label": {
-     "es": "Ana",
-     "en": "Ana"
+     "es": "partituras",
+     "en": "pieces of sheet music"
     }
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "🎼",
     "label": {
-     "es": "Pedro",
-     "en": "Pedro"
+     "es": "partituras",
+     "en": "pieces of sheet music"
     }
    }
   }
@@ -295,7 +295,7 @@
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "guitar-pick",
     "label": {
      "es": "Tomás",
      "en": "Tomás"
@@ -303,7 +303,7 @@
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "guitar-pick",
     "label": {
      "es": "Sofía",
      "en": "Sofía"
@@ -315,24 +315,24 @@
   "exerciseId": "cmulu2t9l00pu4crh708t9v0m",
   "grade": 1,
   "oa": "MA01 OA04",
-  "prompt": "Camila practicó 12 minutos de flauta y Beto practicó 19 minutos. ¿Quién practicó más minutos?",
+  "prompt": "Camila guardó 12 flautas y Beto guardó 19 flautas. ¿Quién guardó más flautas?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "compara",
    "a": {
     "n": 12,
-    "emoji": "🔵",
+    "emoji": "🪈",
     "label": {
-     "es": "Camila",
-     "en": "Camila"
+     "es": "flautas",
+     "en": "flutes"
     }
    },
    "b": {
     "n": 19,
-    "emoji": "🟠",
+    "emoji": "🪈",
     "label": {
-     "es": "Beto",
-     "en": "Beto"
+     "es": "flautas",
+     "en": "flutes"
     }
    }
   }
@@ -373,7 +373,7 @@
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "🚀",
     "label": {
      "es": "Ana",
      "en": "Ana"
@@ -381,7 +381,7 @@
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "🚀",
     "label": {
      "es": "Pedro",
      "en": "Pedro"
@@ -399,7 +399,7 @@
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "⭐",
     "label": {
      "es": "Tomás",
      "en": "Tomás"
@@ -407,7 +407,7 @@
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "⭐",
     "label": {
      "es": "Sofía",
      "en": "Sofía"
@@ -425,7 +425,7 @@
    "mode": "compara",
    "a": {
     "n": 12,
-    "emoji": "🔵",
+    "emoji": "⭐",
     "label": {
      "es": "Camila",
      "en": "Camila"
@@ -433,7 +433,7 @@
    },
    "b": {
     "n": 19,
-    "emoji": "🟠",
+    "emoji": "⭐",
     "label": {
      "es": "Beto",
      "en": "Beto"
@@ -477,7 +477,7 @@
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "footprint",
     "label": {
      "es": "Ana",
      "en": "Ana"
@@ -485,7 +485,7 @@
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "footprint",
     "label": {
      "es": "Pedro",
      "en": "Pedro"
@@ -503,7 +503,7 @@
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "🦕",
     "label": {
      "es": "Tomás",
      "en": "Tomás"
@@ -511,7 +511,7 @@
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "🦕",
     "label": {
      "es": "Sofía",
      "en": "Sofía"
@@ -523,24 +523,24 @@
   "exerciseId": "cmulu2tbz00rk4crhmur2yq3m",
   "grade": 1,
   "oa": "MA01 OA04",
-  "prompt": "Camila leyó 12 páginas de un libro de fósiles y Beto leyó 19. ¿Quién leyó más páginas?",
+  "prompt": "Camila encontró 12 fósiles y Beto encontró 19. ¿Quién encontró más fósiles?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "compara",
    "a": {
     "n": 12,
-    "emoji": "🔵",
+    "emoji": "fossil",
     "label": {
-     "es": "Camila",
-     "en": "Camila"
+     "es": "fósiles",
+     "en": "fossils"
     }
    },
    "b": {
     "n": 19,
-    "emoji": "🟠",
+    "emoji": "fossil",
     "label": {
-     "es": "Beto",
-     "en": "Beto"
+     "es": "fósiles",
+     "en": "fossils"
     }
    }
   }
@@ -555,7 +555,7 @@
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "🍪",
     "label": {
      "es": "Ana",
      "en": "Ana"
@@ -563,7 +563,7 @@
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "🍪",
     "label": {
      "es": "Pedro",
      "en": "Pedro"
@@ -581,7 +581,7 @@
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "🧁",
     "label": {
      "es": "Tomás",
      "en": "Tomás"
@@ -589,7 +589,7 @@
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "🧁",
     "label": {
      "es": "Sofía",
      "en": "Sofía"
@@ -607,7 +607,7 @@
    "mode": "compara",
    "a": {
     "n": 12,
-    "emoji": "🔵",
+    "emoji": "🍪",
     "label": {
      "es": "Camila",
      "en": "Camila"
@@ -615,7 +615,7 @@
    },
    "b": {
     "n": 19,
-    "emoji": "🟠",
+    "emoji": "🍪",
     "label": {
      "es": "Beto",
      "en": "Beto"
@@ -659,7 +659,7 @@
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "🐚",
     "label": {
      "es": "Ana",
      "en": "Ana"
@@ -667,7 +667,7 @@
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "🐚",
     "label": {
      "es": "Pedro",
      "en": "Pedro"
@@ -685,7 +685,7 @@
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "seed",
     "label": {
      "es": "Tomás",
      "en": "Tomás"
@@ -693,7 +693,7 @@
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "seed",
     "label": {
      "es": "Sofía",
      "en": "Sofía"
@@ -731,24 +731,24 @@
   "exerciseId": "cmulu2tel00t74crhgpkvo23w",
   "grade": 1,
   "oa": "MA01 OA04",
-  "prompt": "Tomás tiene 16 pelotas de tenis de mesa y Sofía tiene 9. ¿Quién tiene menos pelotas?",
+  "prompt": "Tomás tiene 16 paletas de tenis de mesa y Sofía tiene 9. ¿Quién tiene menos paletas?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "table-tennis-paddle",
     "label": {
-     "es": "Tomás",
-     "en": "Tomás"
+     "es": "paletas",
+     "en": "paddles"
     }
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "table-tennis-paddle",
     "label": {
-     "es": "Sofía",
-     "en": "Sofía"
+     "es": "paletas",
+     "en": "paddles"
     }
    }
   }
@@ -789,7 +789,7 @@
    "mode": "compara",
    "a": {
     "n": 8,
-    "emoji": "🔵",
+    "emoji": "🚗",
     "label": {
      "es": "Ana",
      "en": "Ana"
@@ -797,7 +797,7 @@
    },
    "b": {
     "n": 13,
-    "emoji": "🟠",
+    "emoji": "🚗",
     "label": {
      "es": "Pedro",
      "en": "Pedro"
@@ -815,7 +815,7 @@
    "mode": "compara",
    "a": {
     "n": 16,
-    "emoji": "🔵",
+    "emoji": "🚌",
     "label": {
      "es": "Tomás",
      "en": "Tomás"
@@ -823,7 +823,7 @@
    },
    "b": {
     "n": 9,
-    "emoji": "🟠",
+    "emoji": "🚌",
     "label": {
      "es": "Sofía",
      "en": "Sofía"
@@ -841,7 +841,7 @@
    "mode": "compara",
    "a": {
     "n": 12,
-    "emoji": "🔵",
+    "emoji": "🚂",
     "label": {
      "es": "Camila",
      "en": "Camila"
@@ -849,7 +849,7 @@
    },
    "b": {
     "n": 19,
-    "emoji": "🟠",
+    "emoji": "🚂",
     "label": {
      "es": "Beto",
      "en": "Beto"
@@ -5770,24 +5770,24 @@
   "exerciseId": "cmuli7jjb01hw6krhxmpsz1cy",
   "grade": 6,
   "oa": "MA06 OA03",
-  "prompt": "En una bolsa hay 3 pelotas rojas y 5 pelotas azules. ¿Cuál es la razón entre pelotas rojas y pelotas azules?",
+  "prompt": "En una bolsa hay 3 manzanas y 5 peras. ¿Cuál es la razón entre manzanas y peras?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "razon",
    "a": {
     "n": 3,
-    "emoji": "🔴",
+    "emoji": "🍎",
     "label": {
-     "es": "pelotas rojas",
-     "en": "red balls"
+     "es": "manzanas",
+     "en": "apples"
     }
    },
    "b": {
     "n": 5,
-    "emoji": "🔵",
+    "emoji": "🍐",
     "label": {
-     "es": "pelotas azules",
-     "en": "blue balls"
+     "es": "peras",
+     "en": "pears"
     }
    }
   }
@@ -5822,24 +5822,24 @@
   "exerciseId": "cmulu2zfd06oy4crha8mqxi7b",
   "grade": 6,
   "oa": "MA06 OA03",
-  "prompt": "En una bolsa hay 3 balones rojos y 5 balones azules. ¿Cuál es la razón entre balones rojos y balones azules?",
+  "prompt": "En una bolsa hay 3 pelotas de fútbol y 5 pelotas de vóleibol. ¿Cuál es la razón entre pelotas de fútbol y pelotas de vóleibol?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "razon",
    "a": {
     "n": 3,
-    "emoji": "🔴",
+    "emoji": "⚽",
     "label": {
-     "es": "balones rojos",
-     "en": "red balls"
+     "es": "pelotas de fútbol",
+     "en": "soccer balls"
     }
    },
    "b": {
     "n": 5,
-    "emoji": "🔵",
+    "emoji": "🏐",
     "label": {
-     "es": "balones azules",
-     "en": "blue balls"
+     "es": "pelotas de vóleibol",
+     "en": "volleyballs"
     }
    }
   }
@@ -5900,24 +5900,24 @@
   "exerciseId": "cmulu2zgl06qc4crhot1epg3e",
   "grade": 6,
   "oa": "MA06 OA03",
-  "prompt": "En una caja hay 3 flautas rojas y 5 flautas azules. ¿Cuál es la razón entre flautas rojas y flautas azules?",
+  "prompt": "En una caja hay 3 flautas y 5 maracas. ¿Cuál es la razón entre flautas y maracas?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "razon",
    "a": {
     "n": 3,
-    "emoji": "🔴",
+    "emoji": "🪈",
     "label": {
-     "es": "flautas rojas",
-     "en": "red flutes"
+     "es": "flautas",
+     "en": "flutes"
     }
    },
    "b": {
     "n": 5,
-    "emoji": "🔵",
+    "emoji": "🪇",
     "label": {
-     "es": "flautas azules",
-     "en": "blue flutes"
+     "es": "maracas",
+     "en": "maracas"
     }
    }
   }
@@ -6004,24 +6004,24 @@
   "exerciseId": "cmulu2zhm06rg4crhq0a6xw60",
   "grade": 6,
   "oa": "MA06 OA03",
-  "prompt": "En un mapa estelar hay 3 estrellas rojas y 5 estrellas azules. ¿Cuál es la razón entre estrellas rojas y estrellas azules?",
+  "prompt": "En un mapa estelar hay 3 cohetes y 5 satélites. ¿Cuál es la razón entre cohetes y satélites?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "razon",
    "a": {
     "n": 3,
-    "emoji": "🔴",
+    "emoji": "🚀",
     "label": {
-     "es": "estrellas rojas",
-     "en": "red stars"
+     "es": "cohetes",
+     "en": "rockets"
     }
    },
    "b": {
     "n": 5,
-    "emoji": "🔵",
+    "emoji": "🛰️",
     "label": {
-     "es": "estrellas azules",
-     "en": "blue stars"
+     "es": "satélites",
+     "en": "satellites"
     }
    }
   }
@@ -6056,24 +6056,24 @@
   "exerciseId": "cmulu2zih06sf4crh7ptfc2xg",
   "grade": 6,
   "oa": "MA06 OA03",
-  "prompt": "En una bolsa hay 3 huevos de juguete rojos y 5 huevos de juguete azules. ¿Cuál es la razón entre huevos rojos y huevos azules?",
+  "prompt": "En una bolsa hay 3 huevos de juguete y 5 dinosaurios de juguete. ¿Cuál es la razón entre huevos de juguete y dinosaurios de juguete?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "razon",
    "a": {
     "n": 3,
-    "emoji": "🔴",
+    "emoji": "🥚",
     "label": {
-     "es": "huevos de juguete rojos",
-     "en": "red toy eggs"
+     "es": "huevos de juguete",
+     "en": "toy eggs"
     }
    },
    "b": {
     "n": 5,
-    "emoji": "🔵",
+    "emoji": "🦕",
     "label": {
-     "es": "huevos de juguete azules",
-     "en": "blue toy eggs"
+     "es": "dinosaurios de juguete",
+     "en": "toy dinosaurs"
     }
    }
   }
@@ -6264,24 +6264,24 @@
   "exerciseId": "cmulu2zl106v74crhw2083ciq",
   "grade": 6,
   "oa": "MA06 OA03",
-  "prompt": "En un estacionamiento hay 3 autos rojos y 5 autos azules. ¿Cuál es la razón entre autos rojos y autos azules?",
+  "prompt": "En un estacionamiento hay 3 buses y 5 autos. ¿Cuál es la razón entre buses y autos?",
   "visual": {
    "kind": "dosgrupos",
    "mode": "razon",
    "a": {
     "n": 3,
-    "emoji": "🔴",
+    "emoji": "🚌",
     "label": {
-     "es": "autos rojos",
-     "en": "red cars"
+     "es": "buses",
+     "en": "buses"
     }
    },
    "b": {
     "n": 5,
-    "emoji": "🔵",
+    "emoji": "🚗",
     "label": {
-     "es": "autos azules",
-     "en": "blue cars"
+     "es": "autos",
+     "en": "cars"
     }
    }
   }

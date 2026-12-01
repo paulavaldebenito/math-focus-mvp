@@ -32,11 +32,40 @@ function stableJson(v: unknown): string {
   );
 }
 
-/** Igual salvo `emoji`, y el anterior era el 🔵 genérico. */
+/** Fichas de color que no representan ningún objeto del enunciado. */
+const GENERIC_DOTS = new Set(["🔵", "🟠", "🔴", "🟡", "🟣"]);
+
+/** El dibujo sin el objeto (y sin la leyenda del grupo, que nombra ese objeto). */
+function withoutObject(v: Record<string, unknown>): unknown {
+  if (v.kind === "dosgrupos") {
+    const strip = (g: unknown) => {
+      const src = { ...((g ?? {}) as Record<string, unknown>) };
+      delete src.emoji;
+      delete src.label;
+      return src;
+    };
+    return { ...v, a: strip(v.a), b: strip(v.b) };
+  }
+  return { ...v, emoji: null };
+}
+
+/**
+ * Igual salvo el objeto, y el anterior era una ficha de color genérica: el 🔵
+ * suelto o las dos fichas de un `dosgrupos`. La leyenda acompaña al objeto, así
+ * que se compara sin ella. Cualquier otro dibujo se respeta.
+ */
 export function sameButObject(prev: unknown, next: Record<string, unknown>): boolean {
   if (!prev || typeof prev !== "object" || Array.isArray(prev)) return false;
   const p = prev as Record<string, unknown>;
-  return p.emoji === "🔵" && stableJson({ ...p, emoji: null }) === stableJson({ ...next, emoji: null });
+  if (p.kind === "dosgrupos") {
+    const a = (p.a as Record<string, unknown> | undefined)?.emoji;
+    const b = (p.b as Record<string, unknown> | undefined)?.emoji;
+    return (
+      typeof a === "string" && typeof b === "string" && GENERIC_DOTS.has(a) && GENERIC_DOTS.has(b) &&
+      stableJson(withoutObject(p)) === stableJson(withoutObject(next))
+    );
+  }
+  return p.emoji === "🔵" && stableJson(withoutObject(p)) === stableJson(withoutObject(next));
 }
 
 export async function applyEmojiVisuals(prisma: PrismaClient): Promise<{ written: number; already: number; skipped: number; problems: string[] }> {
