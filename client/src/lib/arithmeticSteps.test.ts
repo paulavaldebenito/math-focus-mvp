@@ -63,3 +63,26 @@ describe('pasos según la historia del dibujo', () => {
     expect(s.at(-1)).toBe('Resultado: 12 ÷ 3 = 4.');
   });
 });
+
+describe('pasos de un dibujo de grupos iguales', () => {
+  const g = (unknown: 'total' | 'each' | 'groups', n: Record<string, number>) =>
+    ({ kind: 'grupos', unknown, emoji: 'alfajor', container: '📦', ...n }) as never;
+  it('3 cajas con 5 alfajores: 3 × 5 = 15', () => {
+    expect(arithmeticSteps(g('total', { groups: 3, each: 5 })).map((s) => s.es)).toEqual([
+      'Mira el dibujo: hay 3 grupos de 5.',
+      '3 grupos de 5: 5 + 5 + 5 = 15.',
+      'Resultado: 3 × 5 = 15.',
+    ]);
+  });
+  it('repartir 12 en 4 grupos: a cada grupo le tocan 3', () => {
+    const s = arithmeticSteps(g('each', { total: 12, groups: 4 })).map((x) => x.es);
+    expect(s[0]).toBe('Mira el dibujo: hay 12 para repartir en 4 grupos iguales.');
+    expect(s.at(-1)).toBe('Resultado: 12 ÷ 4 = 3.');
+  });
+  it('agrupar 12 de a 5: 2 grupos y sobran 2', () => {
+    expect(arithmeticSteps(g('groups', { total: 12, each: 5 })).at(-1)?.es).toBe('Resultado: 12 ÷ 5 = 2, y sobran 2.');
+  });
+  it('no inventa pasos si al dibujo le falta un número', () => {
+    expect(arithmeticSteps(g('total', { groups: 3 }))).toEqual([]);
+  });
+});

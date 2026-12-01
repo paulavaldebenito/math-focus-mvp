@@ -73,6 +73,23 @@
   align-items: center;
 }
 
+/* Grupos iguales (multiplicar, repartir, agrupar): cada grupo se ve como una caja
+   dibujada a mano, para que el dibujo muestre lo mismo que dice el enunciado
+   («hay 3 cajas con 5 alfajores cada una»). Mismo trazo que las cajas de MulDivModel. */
+.em-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 44px;
+  margin: 4px 6px;
+  padding: 6px 8px;
+  border: 2px solid #5b8f8a;
+  border-radius: 14px 18px 12px 16px;
+  background: #fffdf6;
+}
+
 /* Keep operands together: wrapping individual icons mixes the two quantities. */
 .counting-ten-frame {
   display: grid;
