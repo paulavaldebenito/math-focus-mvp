@@ -42,19 +42,24 @@ p {
   border-bottom: 1px solid var(--border);
   gap: var(--space-4);
 }
+/* Círculo con margen: el logo completo cabe dentro, sin que el borde redondo le corte las esquinas. */
 .app-brand {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: oklch(1 0 0);
   color: var(--ink);
   text-decoration: none;
   flex-shrink: 0;
 }
 .app-brand img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  border-radius: 50%;
+  width: 46px;
+  height: auto;
 }
 .app-brand > span {
   display: flex;
@@ -254,20 +259,6 @@ p {
   max-width: 31rem;
   gap: var(--space-5);
   padding-top: var(--space-7);
-}
-.auth-brand {
-  text-align: center;
-}
-.auth-eyebrow {
-  font-size: 1.1rem;
-  color: var(--info);
-  font-weight: 800;
-}
-.auth-motto {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  line-height: 1.25;
-  margin: var(--space-3) 0 0;
 }
 .language-segment {
   padding: var(--space-1);
@@ -903,9 +894,6 @@ p {
   }
   .auth-screen {
     padding-top: var(--space-6);
-  }
-  .auth-motto {
-    font-size: 1.75rem;
   }
   .focus-frame h1 {
     font-size: 1.5rem;

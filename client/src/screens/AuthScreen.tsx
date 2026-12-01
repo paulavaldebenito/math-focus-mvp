@@ -63,15 +63,6 @@ export function AuthScreen() {
 
   return (
     <main className="screen auth-screen">
-      {/* Marca Eureka: la ilustración ya trae el nombre; el <h1> queda para lectores de pantalla. */}
-      <div className="auth-brand">
-        <span className="auth-eyebrow">Eureka Latam</span>
-        <p className="auth-motto">
-          {lang === "es"
-            ? "Aprender sin miedo, descubrir con alegría."
-            : "Learn without fear, discover with joy."}
-        </p>
-      </div>
       <div
         className="choice-grid language-segment"
         role="group"
