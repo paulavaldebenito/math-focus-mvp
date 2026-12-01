@@ -269,3 +269,9 @@ html body .practice-screen .question-quest-title { font-size: 1.65rem; line-heig
 .jumps-step { font-size: .85rem; font-weight: 700; line-height: 1.15; text-align: center; }
 
 .answer-mode-hint { margin: 4px auto 6px; text-align: center; font-size: .95rem; color: var(--muted-ink, inherit); opacity: .85; }
+
+/* Caminos por tema: signos con la letra de la app, sin emoji. */
+.topic-sign{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;line-height:1;color:var(--ink)}
+.skill-axis-header .topic-sign{min-width:2rem;height:2rem;margin-right:.35rem;border:2px solid currentColor;border-radius:999px;font-size:1.05rem}
+.skill-node-icon .topic-sign{font-size:1.6rem}
+.topic-piece .base-ten-art{height:1.4em;width:auto}

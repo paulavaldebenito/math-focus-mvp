@@ -12,7 +12,7 @@ import { test, expect } from "@playwright/test";
  */
 if (process.env.PW_CHANNEL) test.use({ channel: process.env.PW_CHANNEL });
 
-test("mapa de habilidades: solo el primer nodo está disponible, elegirlo muestra su nombre en la práctica, y el rango se ve en Inicio", async ({
+test("mapa de caminos por tema: todos los peldaños abiertos, elegir uno muestra su nombre en la práctica, y el rango se ve en Inicio", async ({
   page,
 }) => {
   const email = `e2e.map.${Date.now()}@example.test`;
@@ -62,17 +62,17 @@ test("mapa de habilidades: solo el primer nodo está disponible, elegirlo muestr
 
   // El mapa reemplaza al botón directo de practicar.
   await page.getByRole("heading", { name: "Mapa de aprendizaje" }).waitFor();
-  // Camino de su curso (el Repaso de la ubicación, si lo hay, va aparte en .skill-review).
-  const nodes = page.locator("main > .skill-path .skill-node");
-  await expect(nodes.first()).toBeEnabled();
+  // Caminos de reforzamiento por tema (MVP): sin cursos y sin nodos bloqueados.
+  await expect(page.getByRole("heading", { name: /Multiplicación/ })).toBeVisible();
+  const nodes = page.locator("main .skill-topic .skill-path .skill-node");
   const nodeCount = await nodes.count();
   expect(nodeCount).toBeGreaterThan(1);
-  // Todos los demás (perfil recién creado, sin aciertos previos) están bloqueados.
-  for (let i = 1; i < nodeCount; i++) {
-    await expect(nodes.nth(i)).toBeDisabled();
+  for (let i = 0; i < nodeCount; i++) {
+    await expect(nodes.nth(i)).toBeEnabled();
   }
+  await expect(page.locator("main")).not.toContainText("básico");
 
-  const firstSkillName = await page.locator("main > .skill-path .skill-node-label p").first().innerText();
+  const firstSkillName = await page.locator("main .skill-topic .skill-node-label p").first().innerText();
   await nodes.first().click();
 
   // Check-in de caritas al empezar la práctica: opcional, se salta.

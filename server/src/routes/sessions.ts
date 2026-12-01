@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { isTopicStepFor } from "../topicPaths/topicPaths.js";
 import { z } from "zod";
 import { ANSWER_MODES } from "../domain/answerModes.js";
 import type { Prisma } from "../generated/prisma/client.js";
@@ -50,7 +51,8 @@ childSessionsRouter.post("/", requireAuth, async (req, res) => {
       skill && skill.grade < child.grade
         ? Boolean(await prisma.skillPlacement.findFirst({ where: { childProfileId: child.id, mathSkillId: skill.id, status: "reforzar" } }))
         : false;
-    if (!skill || (skill.grade !== child.grade && !inReview)) {
+    // O un peldaño de los caminos de reforzamiento (su curso o anteriores).
+    if (!skill || (skill.grade !== child.grade && !inReview && !isTopicStepFor(skill, child.grade))) {
       res.status(400).json({ error: "invalid_math_skill" });
       return;
     }

@@ -1,7 +1,8 @@
 import { Button } from "../components/ui/Button.js";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BaseTenPiece } from "../components/BaseTenPiece.js";
 import * as endpoints from "../api/endpoints.js";
-import type { ReviewNode, SkillNode } from "../api/types.js";
+import type { ReviewNode, SkillNode, TopicKey, TopicPath } from "../api/types.js";
 import { localize, t, useLang } from "../lib/i18n.js";
 import { playBack, playClick, playSelect } from "../lib/sound.js";
 import { shortSkillName } from "../lib/skillShortNames.js";
@@ -26,11 +27,23 @@ const AXIS_ICONS: Record<string, string> = {
   "Datos y probabilidades": "📊",
 };
 
+// Caminos de reforzamiento (MVP): un tema por camino, sin nombrar cursos.
+// Íconos sin emoji: el signo con la letra de la app o la barra de decena de los ejercicios.
+const sign = (text: string) => <span className="topic-sign">{text}</span>;
+const TOPICS: Record<TopicKey, { icon: ReactNode; es: string; en: string }> = {
+  suma_resta: { icon: sign("+ −"), es: "Suma y resta", en: "Addition and subtraction" },
+  valor_posicional: { icon: <span className="topic-sign topic-piece"><BaseTenPiece value={10} /></span>, es: "Decenas y unidades", en: "Tens and ones" },
+  multiplicacion: { icon: sign("×"), es: "Multiplicación", en: "Multiplication" },
+  division: { icon: sign("÷"), es: "División", en: "Division" },
+  fracciones: { icon: sign("½"), es: "Fracciones", en: "Fractions" },
+};
+
 export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
   const { lang } = useLang();
   const [skills, setSkills] = useState<SkillNode[] | null>(null);
   // Repaso de cursos anteriores (specs/020): va primero. El niño ve solo el nombre, nunca el curso.
   const [review, setReview] = useState<ReviewNode[]>([]);
+  const [topics, setTopics] = useState<TopicPath[] | null>(null);
   const [error, setError] = useState(false);
   const started = useRef(false);
 
@@ -41,6 +54,7 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
       .then((res) => {
         setSkills(res.skills);
         setReview(res.review ?? []);
+        setTopics(res.topics && res.topics.length > 0 ? res.topics : null);
       })
       .catch(() => setError(true));
   }
@@ -87,7 +101,9 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
   const reviewPending = review.some((r) => r.status !== "completed");
   const currentId = reviewPending
     ? review.find((r) => r.status === "available")?.id
-    : (skills.find((s) => s.status === "available" && !s.afterReview)?.id ??
+    : topics
+      ? topics.flatMap((tp) => tp.steps).find((st) => st.status === "available")?.id
+      : (skills.find((s) => s.status === "available" && !s.afterReview)?.id ??
       skills.find((s) => s.status === "available")?.id);
 
   const node = (
@@ -97,12 +113,13 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
       nameEn: string | null;
       status: SkillNode["status"];
     },
-    icon: string,
+    icon: ReactNode,
     side: "left" | "right",
     note?: string,
+    fullName = false,
   ) => {
     const clickable = skill.status !== "locked";
-    const displayName = shortSkillName(lang, skill.name, skill.nameEn);
+    const displayName = fullName ? localize(lang, skill.name, skill.nameEn) : shortSkillName(lang, skill.name, skill.nameEn);
     return (
       <div className={`skill-node-row skill-node-${side}`}>
         <Button
@@ -170,6 +187,27 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
         </section>
       )}
 
+      {topics ? (
+        topics.map((topic) => (
+          <section key={topic.key} className="skill-topic" aria-labelledby={`topic-${topic.key}`}>
+            <h2 id={`topic-${topic.key}`} className="skill-axis-header">
+              <span aria-hidden="true">{TOPICS[topic.key].icon}</span> {TOPICS[topic.key][lang]}
+            </h2>
+            <div className="skill-path">
+              {topic.steps.map((step, i) => {
+                // Si dos peldaños del camino tienen el mismo nombre corto, se muestra el nombre completo.
+                const short = shortSkillName(lang, step.name, step.nameEn);
+                const repeated = topic.steps.filter((o) => shortSkillName(lang, o.name, o.nameEn) === short).length > 1;
+                return (
+                  <div key={step.id} className="skill-path-item">
+                    {node(step, TOPICS[topic.key].icon, i % 2 === 0 ? "left" : "right", undefined, repeated)}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        ))
+      ) : (
       <div className="skill-path">
         {skills.map((skill, i) => {
           const showAxisHeader = skill.axis !== lastAxis;
@@ -197,6 +235,7 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
           );
         })}
       </div>
+      )}
     </main>
   );
 }

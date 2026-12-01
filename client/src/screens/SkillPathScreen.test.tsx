@@ -155,4 +155,39 @@ describe("SkillPathScreen — repaso de bases (specs/020)", () => {
     await screen.findByText("Restas");
     expect(screen.queryByRole("heading", { name: "🔁 Tu repaso" })).not.toBeInTheDocument();
   });
+  it("con caminos por tema muestra los temas, sin cursos ni nodos bloqueados", async () => {
+    const onSelect = vi.fn();
+    mocks.getSkillPath.mockResolvedValue({
+      grade: 6,
+      skills,
+      review: [],
+      topics: [
+        { key: "multiplicacion", steps: [
+          { id: "m1", name: "Tablas del 2, 5 y 10", nameEn: null, status: "completed", correctCount: 5 },
+          { id: "m2", name: "Tablas hasta el 10", nameEn: null, status: "available", correctCount: 0 },
+        ] },
+      ],
+    });
+    render(<SkillPathScreen childId="child-1" onSelect={onSelect} onBack={vi.fn()} />);
+
+    await screen.findByRole("heading", { name: /Multiplicación/ });
+    expect(screen.queryByText("Figuras")).not.toBeInTheDocument();
+    expect(screen.queryByText(/básico/)).not.toBeInTheDocument();
+    const buttons = screen.getAllByRole("button").filter((b) => b.classList.contains("skill-node"));
+    expect(buttons.every((b) => !(b as HTMLButtonElement).disabled)).toBe(true);
+    await userEvent.click(buttons[0]!);
+    expect(onSelect).toHaveBeenCalledWith({ id: "m1", name: "Tablas del 2, 5 y 10", nameEn: null });
+  });
+  it("si dos peldaños de un camino se llaman igual, muestra sus nombres completos", async () => {
+    mocks.getSkillPath.mockResolvedValue({
+      grade: 6, skills, review: [],
+      topics: [{ key: "division", steps: [
+        { id: "d1", name: "División de dos dígitos por uno, con y sin resto", nameEn: null, status: "available", correctCount: 0 },
+        { id: "d2", name: "División con dividendo de tres cifras y divisor de una cifra", nameEn: null, status: "available", correctCount: 0 },
+      ] }],
+    });
+    render(<SkillPathScreen childId="child-1" onSelect={vi.fn()} onBack={vi.fn()} />);
+    expect(await screen.findByText("División de dos dígitos por uno, con y sin resto")).toBeInTheDocument();
+    expect(screen.getByText("División con dividendo de tres cifras y divisor de una cifra")).toBeInTheDocument();
+  });
 });

@@ -4,6 +4,7 @@ import { requireAuth } from "../auth/session.js";
 import { getOwnedChild } from "./childAccess.js";
 import { computeSkillPath } from "../skillPath/skillPath.js";
 import { loadChildReview } from "../assessment/placementData.js";
+import { TOPIC_PATHS, buildTopicPaths } from "../topicPaths/topicPaths.js";
 
 export const skillPathRouter = Router({ mergeParams: true });
 
@@ -35,6 +36,11 @@ skillPathRouter.get("/", requireAuth, async (req, res) => {
 
   // Repaso de cursos anteriores (specs/020-ubicacion-adaptativa): va antes de las habilidades de su
   // curso que lo necesitan, que se marcan con `afterReview` (siguen abiertas: es una recomendación).
+  // Caminos de reforzamiento por tema (MVP): peldaños de su curso o anteriores, sin mostrar el curso.
+  const topicSkills = await prisma.mathSkill.findMany({
+    where: { oaCode: { in: TOPIC_PATHS.flatMap((t) => [...t.oaCodes]) }, grade: { lte: child.grade } },
+    select: { id: true, grade: true, name: true, nameEn: true, oaCode: true },
+  });
   const review = await loadChildReview(child.id, child.grade);
   const waiting = new Set(review.waitingOnReview);
   res.status(200).json({
@@ -42,5 +48,6 @@ skillPathRouter.get("/", requireAuth, async (req, res) => {
     skills: computeSkillPath(skills, correctCountsBySkillId).map((s) => ({ ...s, afterReview: waiting.has(s.id) })),
     review: review.nodes,
     placedAt: review.placedAt,
+    topics: buildTopicPaths(topicSkills, correctCountsBySkillId, child.grade),
   });
 });

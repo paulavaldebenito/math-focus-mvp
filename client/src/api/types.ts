@@ -77,6 +77,15 @@ export interface SkillPathResult {
   skills: SkillNode[];
   review?: ReviewNode[];
   placedAt?: string | null;
+  /** Caminos de reforzamiento por tema (MVP): peldaños de su curso o anteriores, nunca bloqueados. */
+  topics?: TopicPath[];
+}
+
+export type TopicKey = "suma_resta" | "valor_posicional" | "multiplicacion" | "division" | "fracciones";
+
+export interface TopicPath {
+  key: TopicKey;
+  steps: Array<{ id: string; name: string; nameEn: string | null; status: "available" | "completed"; correctCount: number }>;
 }
 
 export interface ExerciseOptionPublic {
