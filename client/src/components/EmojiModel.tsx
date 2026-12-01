@@ -111,8 +111,8 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
           <span className="base-ten-unknown" aria-hidden="true">= ?</span>
         </div>;
       }
-      if ((visual.op === "×" || visual.op === "÷") && mulDivFits(visual.op, a, b)) {
-        return <MulDivModel op={visual.op} a={a} b={b} lang={lang} />;
+      if ((visual.op === "×" || visual.op === "÷") && visual.story && mulDivFits(visual.op, a, b)) {
+        return <MulDivModel op={visual.op} a={a} b={b} story={visual.story} lang={lang} />;
       }
       const unit = NEUTRAL;
       if (visual.op === "×" && visual.repeat) {

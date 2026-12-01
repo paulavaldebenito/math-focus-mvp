@@ -1,23 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { MulDivModel, mulDivFits } from './MulDivModel.js';
-describe('dibujos de multiplicar y dividir', () => {
-  it('6 helados de $10: seis decenas en un solo cuadro, sin el resultado', () => {
-    const { container } = render(<MulDivModel op="×" a={10} b={6} lang="es" />);
-    expect(container.querySelectorAll('.md-rods .md-rod')).toHaveLength(6);
+const L = (es: string) => ({ es, en: es });
+describe('dibujos de multiplicar y dividir coherentes con el enunciado', () => {
+  it('6 helados de $10: seis helados con su precio, sin el total', () => {
+    const { container } = render(<MulDivModel op="×" a={10} b={6} story={{ mode: 'price', object: '🍦', label: L('6 helados de $10 = ?') }} lang="es" />);
+    expect(container.querySelectorAll('.md-card')).toHaveLength(6);
     expect(container.textContent).not.toContain('60');
   });
-  it('4 × 7: cuatro grupos de siete puntos', () => {
-    const { container } = render(<MulDivModel op="×" a={7} b={4} lang="es" />);
-    const rows = container.querySelectorAll('.md-row');
-    expect(rows).toHaveLength(4);
-    rows.forEach((r) => expect(r.querySelectorAll('.md-dot')).toHaveLength(7));
+  it('7 bandejas de 10: siete decenas', () => {
+    const { container } = render(<MulDivModel op="×" a={10} b={7} story={{ mode: 'groups', label: L('7 bandejas de 10 = ?') }} lang="es" />);
+    expect(container.querySelectorAll('.md-rod')).toHaveLength(7);
   });
-  it('45 ÷ 9: 45 puntos y un grupo vacío de 9, sin decir cuántos grupos', () => {
-    const { container } = render(<MulDivModel op="÷" a={45} b={9} lang="es" />);
-    expect(container.querySelectorAll('.md-pile .md-dot')).toHaveLength(45);
-    expect(container.querySelectorAll('.md-dot.empty')).toHaveLength(9);
-    expect(screen.queryByText(/\b5\b/)).toBeNull();
+  it('cinta de 45 cm en trozos de 9: cinta con 45 cm marcados y un trozo de 9, sin decir cuántos', () => {
+    const { container } = render(<MulDivModel op="÷" a={45} b={9} story={{ mode: 'length', label: L('45 cm en trozos de 9 cm') }} lang="es" />);
+    expect(container.querySelectorAll('.md-tick')).toHaveLength(46);
+    expect(container.querySelector('.md-piece')?.textContent).toBe('9 cm');
+    expect(container.querySelectorAll('.md-cut')).toHaveLength(0);
+  });
+  it('cordón de 78 cm en 6 partes: 5 cortes iguales', () => {
+    const { container } = render(<MulDivModel op="÷" a={78} b={6} story={{ mode: 'lengthShare', label: L('78 cm en 6 partes') }} lang="es" />);
+    expect(container.querySelectorAll('.md-cut')).toHaveLength(5);
+  });
+  it('84 monedas para 4: 84 monedas y 4 lugares vacíos', () => {
+    const { container } = render(<MulDivModel op="÷" a={84} b={4} story={{ mode: 'share', object: '🪙', label: L('84 monedas para 4') }} lang="es" />);
+    expect(container.querySelectorAll('.md-pile .md-obj')).toHaveLength(84);
+    expect(container.querySelectorAll('.md-slot')).toHaveLength(4);
   });
   it('números que no se pueden contar usan el dibujo de bloques', () => {
     expect(mulDivFits('÷', 245, 6)).toBe(false);

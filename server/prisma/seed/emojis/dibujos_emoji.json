@@ -1574,7 +1574,14 @@
     10,
     7
    ],
-   "op": "×"
+   "op": "×",
+   "story": {
+    "mode": "plain",
+    "label": {
+     "es": "7 grupos de 10 = ?",
+     "en": "7 groups of 10 = ?"
+    }
+   }
   }
  },
  {
@@ -1603,7 +1610,15 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 helados de $10 = ?",
+     "en": "6 ice creams at $10 = ?"
+    },
+    "object": "🍦"
+   }
   }
  },
  {
@@ -1618,7 +1633,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 botellas de $10 = ?",
+     "en": "6 bottles at $10 = ?"
+    }
+   }
   }
  },
  {
@@ -1661,7 +1683,15 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 entradas de $10 = ?",
+     "en": "6 tickets at $10 = ?"
+    },
+    "object": "🎟️"
+   }
   }
  },
  {
@@ -1676,7 +1706,15 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 cohetes de $10 = ?",
+     "en": "6 rockets at $10 = ?"
+    },
+    "object": "🚀"
+   }
   }
  },
  {
@@ -1719,7 +1757,14 @@
     7
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "groups",
+    "label": {
+     "es": "7 bandejas de 10 empanadas = ?",
+     "en": "7 trays of 10 = ?"
+    }
+   }
   }
  },
  {
@@ -1734,7 +1779,15 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 cupcakes de $10 = ?",
+     "en": "6 cupcakes at $10 = ?"
+    },
+    "object": "🧁"
+   }
   }
  },
  {
@@ -1819,7 +1872,14 @@
     6
    ],
    "op": "×",
-   "repeat": true
+   "repeat": true,
+   "story": {
+    "mode": "price",
+    "label": {
+     "es": "6 jugos de $10 = ?",
+     "en": "6 juices at $10 = ?"
+    }
+   }
   }
  },
  {
@@ -2771,7 +2831,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -2785,7 +2852,14 @@
     72,
     8
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "priceShare",
+    "label": {
+     "es": "8 cuadernos cuestan $72. ¿Cuánto cada uno?",
+     "en": "8 notebooks cost $72. How much each?"
+    }
+   }
   }
  },
  {
@@ -2855,7 +2929,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -2897,7 +2978,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -2967,7 +3055,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -3079,7 +3174,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -3093,7 +3195,15 @@
     72,
     8
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "priceShare",
+    "label": {
+     "es": "8 cupcakes cuestan $72. ¿Cuánto cada uno?",
+     "en": "8 cupcakes cost $72. How much each?"
+    },
+    "object": "🧁"
+   }
   }
  },
  {
@@ -3177,7 +3287,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -3219,7 +3336,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -3247,7 +3371,14 @@
     45,
     9
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "length",
+    "label": {
+     "es": "45 cm en trozos de 9 cm. ¿Cuántos trozos?",
+     "en": "45 cm in 9 cm pieces. How many pieces?"
+    }
+   }
   }
  },
  {
@@ -4519,7 +4650,14 @@
     84,
     4
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "Reparte 84 en 4 grupos iguales.",
+     "en": "Share 84 into 4 equal groups."
+    }
+   }
   }
  },
  {
@@ -4548,7 +4686,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4563,7 +4708,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4578,7 +4730,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4593,7 +4752,15 @@
     4
    ],
    "op": "÷",
-   "container": "🧒"
+   "container": "🧒",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "84 monedas para 4 jugadores. ¿Cuántas a cada uno?",
+     "en": "84 coins for 4 players. How many each?"
+    },
+    "object": "🪙"
+   }
   }
  },
  {
@@ -4622,7 +4789,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4637,7 +4811,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4666,7 +4847,15 @@
     4
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "84 frutillas en 4 tortas. ¿Cuántas en cada una?",
+     "en": "84 strawberries on 4 cakes. How many each?"
+    },
+    "object": "🍓"
+   }
   }
  },
  {
@@ -4695,7 +4884,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4724,7 +4920,15 @@
     4
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "share",
+    "label": {
+     "es": "84 conchitas en 4 cajas. ¿Cuántas en cada una?",
+     "en": "84 shells in 4 boxes. How many each?"
+    },
+    "object": "🐚"
+   }
   }
  },
  {
@@ -4753,7 +4957,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4768,7 +4979,14 @@
     6
    ],
    "op": "÷",
-   "container": "📦"
+   "container": "📦",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
@@ -4782,7 +5000,14 @@
     78,
     6
    ],
-   "op": "÷"
+   "op": "÷",
+   "story": {
+    "mode": "lengthShare",
+    "label": {
+     "es": "78 cm en 6 partes iguales. ¿Cuánto mide cada una?",
+     "en": "78 cm in 6 equal parts. How long is each?"
+    }
+   }
   }
  },
  {
