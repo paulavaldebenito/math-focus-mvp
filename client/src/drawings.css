@@ -361,3 +361,69 @@
   width: 20px;
   height: 24px;
 }
+
+/* Identical support for every reviewed sum-pair option; never show its total. */
+.answer-label:has(.sum-pair-drawing) { width: 100%; min-width: 0; }
+.sum-pair-drawing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+  width: 100%;
+  max-width: 18rem;
+  color: var(--ink);
+}
+.sum-pair-operand { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); min-width: 0; }
+.sum-pair-count { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; }
+.sum-pair-plus { position: absolute; left: calc(-1 * var(--space-4)); top: 0; font-size: 1.5rem; }
+.sum-pair-objects { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 120px; min-height: 50px; align-content: start; }
+.sum-pair-objects .illustrated-object { width: 100%; height: 24px; max-width: 22px; }
+.practice-answer .form.short-options:has(.sum-pair-drawing):not(:has(.balloon-field)):not(:has(.maze-field)) { grid-template-columns: minmax(0, 1fr); }
+
+/* Shared learning aids use the same existing artwork and equal-part drawing. */
+.learning-distribution { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: var(--space-2); width: 100%; min-width: 0; }
+.learning-filled-group { display: grid; grid-template-columns: repeat(5, 24px); max-width: 100%; }
+.learning-filled-group .md-obj { width: 24px; height: 28px; }
+.learning-group-count { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+.learning-container { display: block; width: 32px; height: 36px; margin: 0 auto; }
+.fraction-sum-drawing, .fraction-sum-bar { width: 100%; min-width: 0; margin: 0; }
+.fraction-sum-bar { margin-block: var(--space-3); }
+.fraction-sum-wholes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.fraction-sum-wholes .reviewed-fraction-bar { width: min(18rem, 100%); background: var(--illustration-surface); border-color: var(--ink); border-radius: 8px; }
+.fraction-sum-wholes .fraction-part { border-color: var(--ink); }
+html body .fraction-sum-wholes .reviewed-fraction-bar .fraction-part.fraction-summand-0 { background: var(--secondary); }
+html body .fraction-sum-wholes .reviewed-fraction-bar .fraction-part.fraction-summand-1 { background: var(--coral); }
+html body .fraction-sum-wholes .reviewed-fraction-bar .fraction-part.fraction-summand-2 { background: var(--brand); }
+.fraction-sum-bar .counting-equation { font-size: 1.5rem; overflow-wrap: anywhere; }
+html body .learning-distribution .em-group, html body .learning-distribution .md-group { border-color: var(--brand); background: var(--illustration-surface); }
+html body .jumps-track { width: 100%; box-sizing: border-box; overflow-x: auto; justify-content: safe center; }
+.jumps-walker .illustrated-object { width: 32px; height: 36px; }
+html body .md-model { min-width: 0; width: 100%; }
+html body .md-model .counting-equation { font-size: 1.5rem; overflow-wrap: anywhere; }
+.learning-drawing, .learning-arithmetic, .learning-fraction-figures { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; min-width: 0; }
+.learning-place-number, .learning-arithmetic-step, .learning-round, .learning-digits, .learning-partition { margin: 0; width: 100%; min-width: 0; }
+.learning-place-columns { display: flex; width: 100%; justify-content: center; border: 2px solid var(--brand); border-radius: 8px; background: var(--illustration-surface); overflow: hidden; }
+.learning-place-column { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2) 1px; border-inline-start: 1px solid var(--border); }
+.learning-place-column:first-child { border-inline-start: 0; }
+.learning-place-column small { font-size: .625rem; overflow-wrap: anywhere; text-align: center; }
+.learning-place-column strong { font-size: 1.5rem; font-family: var(--font-display); }
+.learning-place-number .counting-equation, .learning-arithmetic-step .counting-equation, .learning-fraction-quantity .counting-equation, .learning-fraction-operation > .counting-equation { font-size: 1.5rem; overflow-wrap: anywhere; }
+.learning-operands { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-2); }
+.learning-round-line, .learning-round-distances, .learning-digit-pieces { display: flex; justify-content: space-between; gap: var(--space-2); font-weight: 700; text-align: center; }
+.learning-round-line { border-bottom: 2px solid var(--ink); padding-bottom: var(--space-2); }
+.learning-round-distances { justify-content: center; margin-top: var(--space-2); }
+.learning-digit-pieces { justify-content: center; }
+.learning-digit-pieces span { padding: var(--space-2) var(--space-3); border: 2px solid var(--brand); border-radius: 8px; background: var(--illustration-surface); font-size: 1.5rem; }
+.learning-note { margin: 0; text-align: center; color: var(--ink-soft); }
+.learning-fraction-figures .reviewed-fraction { padding: 0; gap: var(--space-2); }
+.learning-fraction-figures .reviewed-fraction-figure { width: 100%; max-width: 18rem; }
+.learning-fraction-figures .reviewed-fraction-bar { width: 100%; }
+.learning-hundred-parts .reviewed-fraction-bar { display: grid; grid-template-columns: repeat(10, 1fr); height: 12rem; }
+.learning-hundred-parts .fraction-part { border: 1px solid var(--border); }
+.learning-partition { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.learning-partition > div { width: 100%; max-width: 18rem; text-align: center; }
+.learning-partition .reviewed-fraction-bar { width: 100%; }
+.learning-unequal .fraction-part:nth-child(3) { flex-grow: 2; }
+.learning-unequal .fraction-part:nth-child(4) { flex-grow: 4; }
+.learning-fraction-removed { position: relative; }
+.learning-fraction-removed::after { content: ''; position: absolute; inset: 10% 50%; width: 3px; background: var(--ink); transform: rotate(30deg); }

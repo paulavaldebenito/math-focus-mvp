@@ -6,7 +6,6 @@ import { ApiError } from "../api/client.js";
 import type { ExercisePublic, InitialAssessmentResult, PlacementStep } from "../api/types.js";
 import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
 import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
-import { isSchemaImage } from "../lib/schemaImages.js";
 import { BrickCompanionAvatar } from "../components/BrickCompanionAvatar.js";
 import { BreathingPause } from "../components/BreathingPause.js";
 import { companionByKey, type Companion } from "../lib/companions.js";
@@ -354,7 +353,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         <span className="fc-bl" aria-hidden="true" />
         <span className="fc-br" aria-hidden="true" />
 
-        <ExerciseQuestion prompt={current.prompt} promptEn={current.promptEn} image={isSchemaImage(current.image) ? null : current.image} visual={current.visual} options={current.options} />
+        <ExerciseQuestion exerciseId={current.id} prompt={current.prompt} promptEn={current.promptEn} image={current.image} visual={current.visual} options={current.options} />
 
         {speechSupported && (
           <Button
@@ -383,6 +382,8 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
             current.options.map((opt) => (
             <AnswerOption
               key={opt.id}
+              exerciseId={current.id}
+              optionId={opt.id}
               className="option-btn"
               selected={opt.id === selectedOptionId}
               pending={submitting && opt.id === selectedOptionId}

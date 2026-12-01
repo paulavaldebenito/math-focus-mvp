@@ -5,10 +5,12 @@ import { MulDivModel, mulDivFits } from "./MulDivModel.js";
 import type { ReactNode } from "react";
 import type { EmojiModelVisual } from "../api/types.js";
 import type { Lang } from "../lib/i18n.js";
+import { distribution, missingQuantity } from '../lib/visualLearning.js';
+import { FractionSumDrawing } from './FractionSumDrawing.js';
 
 /**
  * Dibujos con emojis para pensar la operación (specs/040): partes, grupos, bloques 💯 🔟, dos grupos,
- * porcentajes y fracciones. Nunca muestran la respuesta: lo que se pregunta va como «❓».
+ * porcentajes y fracciones. En reforzamiento, los datos explícitos también pueden mostrar la solución.
  */
 const NEUTRAL = "🔵";
 const UNKNOWN = "❓";
@@ -34,16 +36,18 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
   const fmt = (n: number) => n.toLocaleString(lang === "en" ? "en-US" : "es-CL");
 
   switch (visual.kind) {
-    case "faltante":
+    case "faltante": {
+      const missing = missingQuantity(visual.known, visual.total);
       return (
-        <div className="em-model" role="img" aria-label={`${fmt(visual.known)} + ? = ${fmt(visual.total)}`}>
+        <div className="em-model" role="img" aria-label={`${fmt(visual.known)} + ${missing ?? '?'} = ${fmt(visual.total)}`}>
           {visual.known > 20 ? <BaseTenBlocks n={visual.known} lang={lang} /> : <Quantity n={visual.known} emoji={visual.emoji} />}
           <span className="em-op">+</span>
-          <Ask />
+          {missing === null ? <Ask /> : <span className="em-labeled"><span className="em-num">{missing}</span>{missing > 20 ? <BaseTenBlocks n={missing} lang={lang} /> : <Quantity n={missing} emoji={visual.emoji} />}</span>}
           <span className="em-op">=</span>
           <span className="em-num">{fmt(visual.total)}</span>
         </div>
       );
+    }
 
     case "grupos": {
       const e = visual.emoji;
@@ -56,9 +60,27 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
               </span>
             ))}
             <span className="em-op">=</span>
-            <Ask />
+            <span className="em-num">{(visual.groups ?? 0) * (visual.each ?? 0)}</span>
           </div>
         );
+      }
+      const divisor = visual.unknown === 'each' ? visual.groups : visual.each;
+      const split = visual.total === undefined || divisor === undefined ? null : distribution(visual.total, divisor);
+      const groupCount = visual.unknown === 'each' ? divisor : split?.each;
+      const perGroup = visual.unknown === 'each' ? split?.each : divisor;
+      if (split && groupCount !== undefined && perGroup !== undefined && groupCount <= 20 && (visual.total ?? 0) <= 100) {
+        const result = split.each;
+        return <div className="em-model em-col" role="img" aria-label={`${visual.total} ÷ ${divisor} = ${result}${split.remainder ? ` (${split.remainder})` : ''}`}>
+          <div className="counting-equation">{visual.total} ÷ {divisor} = {result}</div>
+          <div className="learning-distribution">
+            {Array.from({ length: groupCount }, (_, i) => <span className="em-group em-labeled" key={i}>
+              {visual.container && <span className="learning-container"><IllustratedObject emoji={visual.container} /></span>}
+              <Quantity n={perGroup} emoji={e} loose />
+              <span className="em-caption">{perGroup}</span>
+            </span>)}
+          </div>
+          {split.remainder > 0 && <span className="em-labeled"><span>{lang === 'es' ? 'Sobran' : 'Left over'}: {split.remainder}</span><Quantity n={split.remainder} emoji={e} loose /></span>}
+        </div>;
       }
       if (visual.unknown === "each") {
         // Repartir: el montón y los grupos esperando, cada uno con ❓.
@@ -108,7 +130,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
           <BaseTenBlocks n={a} upTo={Math.max(a, b)} lang={lang} />
           <span className="base-ten-operator" aria-hidden="true">{visual.op}</span>
           <BaseTenBlocks n={b} upTo={Math.max(a, b)} lang={lang} />
-          <span className="base-ten-unknown" aria-hidden="true">= ?</span>
+          <span className="base-ten-unknown" aria-hidden="true">= {visual.op === '+' ? a + b : a - b}</span>
         </div>;
       }
       if ((visual.op === "×" || visual.op === "÷") && visual.story && mulDivFits(visual.op, a, b)) {
@@ -151,7 +173,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
           </span>
           <span className="em-row">
             <span className="em-op">=</span>
-            <Ask />
+            <span className="em-num">{visual.op === '×' ? a * b : b > 0 ? `${Math.floor(a / b)}${a % b ? ` (${lang === 'es' ? 'sobran' : 'left over'} ${a % b})` : ''}` : '?'}</span>
           </span>
         </div>
       );
@@ -188,24 +210,6 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
     }
 
     case "fraccion":
-      return (
-        <div className="em-model em-col" role="img" aria-label={visual.bars.map((b) => `${b.parts.join(" + ")} / ${b.den}`).join("; ")}>
-          {visual.bars.map((bar, i) => {
-            const cells: string[] = [];
-            const colors = ["🟧", "🟦", "🟪"];
-            bar.parts.forEach((k, j) => {
-              for (let c = 0; c < k; c++) cells.push((colors[j % colors.length] ?? "⬜"));
-            });
-            while (cells.length < bar.den) cells.push("⬜");
-            return (
-              <span key={i} className="em-frac">
-                {cells.map((c, j) => (
-                  <span key={j}>{c}</span>
-                ))}
-              </span>
-            );
-          })}
-        </div>
-      );
+      return <FractionSumDrawing bars={visual.bars} />;
   }
 }

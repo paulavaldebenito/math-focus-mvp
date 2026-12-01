@@ -86,7 +86,7 @@ async function answerAndContinue(user: ReturnType<typeof userEvent.setup>, label
 }
 
 describe("PracticeScreen", () => {
-  it("el esquema que repite el enunciado no va con la pregunta: aparece al pedir pista (specs/036)", async () => {
+  it("el esquema ayuda desde el planteamiento y no se duplica al pedir pista", async () => {
     const img = { es: "/exercise-images/x__part_whole.png", en: "/exercise-images/x__part_whole.png" };
     mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
     mocks.getNextExercise.mockResolvedValueOnce({
@@ -100,9 +100,9 @@ describe("PracticeScreen", () => {
     const user = userEvent.setup();
     await skipPrePause(user);
     await screen.findByText(/15 camisetas/);
-    expect(screen.queryByAltText("Esquema parte-todo")).not.toBeInTheDocument();
+    expect(screen.getByAltText("Esquema parte-todo")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Necesito una pista" }));
-    expect(await screen.findByAltText("Esquema parte-todo")).toBeInTheDocument();
+    expect(screen.getAllByAltText("Esquema parte-todo")).toHaveLength(1);
   });
 
   it("responde una pregunta, muestra feedback respetuoso y pasa a la siguiente", async () => {

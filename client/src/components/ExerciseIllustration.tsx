@@ -19,8 +19,12 @@ import { reviewedPieChart } from "../lib/reviewedPieCharts.js";
 import { ReviewedPieChart } from "./ReviewedPieChart.js";
 import { reviewedClock } from "../lib/reviewedClocks.js";
 import { ReviewedClock } from "./ReviewedClock.js";
+import { reviewedLearningFor } from '../lib/reviewedLearningBank.js';
+import { LearningDrawing } from './LearningDrawing.js';
+import { matchesLearningSource } from '../lib/reviewedLearningSources.js';
 
 interface Props {
+  exerciseId?: string;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
   options?: ExerciseOptionPublic[];
@@ -32,8 +36,12 @@ interface Props {
  * visual o, como respaldo, el dibujo de emojis del descriptor `visual`.
  * Ver specs/010-banco-visual-completo/estructura_visual_por_curso.md.
  */
-export function ExerciseIllustration({ image, visual, options }: Props) {
+export function ExerciseIllustration({ exerciseId, image, visual, options }: Props) {
   const { lang } = useLang();
+  const learning = matchesLearningSource(exerciseId, image) ? reviewedLearningFor(exerciseId) : undefined;
+  if (learning) return <LearningDrawing descriptor={learning} lang={lang} />;
+  // Authored jumps describe the actual route; do not hide them behind a static bank image.
+  if (isJumpsVisual(visual)) return <JumpsTrack visual={visual} lang={lang} />;
   const clock = image && !isEmojiPictograph(image) ? reviewedClock(image.src) : null;
   if (clock) return <ReviewedClock clock={clock} lang={lang} />;
   const pie = image && !isEmojiPictograph(image) ? reviewedPieChart(image.src) : null;
@@ -63,7 +71,6 @@ export function ExerciseIllustration({ image, visual, options }: Props) {
     if (reviewed) return <ExerciseVisual visual={reviewed} />;
     return <ExerciseImage image={image} options={options} />;
   }
-  if (isJumpsVisual(visual)) return <JumpsTrack visual={visual} lang={lang} />;
   if (isFractions3D(visual)) return <Fractions3D whole={visual.whole} pieces={visual.pieces} lang={lang} />;
   if (visual) return <ExerciseVisual visual={visual} />;
   return null;

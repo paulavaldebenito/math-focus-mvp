@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { arithmeticSteps } from './arithmeticSteps.js';
 describe('exact worked arithmetic', () => {
+  it('explica cinco saltos de dos hacia atrás desde 20 hasta 10', () => {
+    const steps = arithmeticSteps({ kind: 'saltos', emoji: '🚀', start: 20, legs: [{ step: 2, count: 5, back: true }], end: null });
+    expect(steps.at(-1)?.es).toContain('20 − 10 = 10');
+    expect(steps.at(-1)?.en).toContain('20 − 10 = 10');
+  });
+  it('explica las cinco partes faltantes de 8 para llegar a 13', () => {
+    expect(arithmeticSteps({ kind: 'faltante', known: 8, total: 13, emoji: '🍎' }).at(-1)?.es).toContain('8 + 5 = 13');
+  });
+  it('no infiere una suma de fracciones solo por sus colores', () => {
+    expect(arithmeticSteps({ kind: 'fraccion', bars: [{ den: 4, parts: [2, 3] }] })).toEqual([]);
+  });
   it('suma los grupos explícitos 3 y 6 sin inferir objetos del texto', () => {
     const steps = arithmeticSteps({ kind: 'combine', a: 3, b: 6, emoji: '🍎' });
     expect(steps.at(-1)?.es).toContain('3 + 6 = 9');

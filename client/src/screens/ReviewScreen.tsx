@@ -415,7 +415,7 @@ function ReviewExerciseView({
       <div className="focus-frame">
         <span className="fc-bl" aria-hidden="true" />
         <span className="fc-br" aria-hidden="true" />
-        <ExerciseQuestion prompt={exercise.prompt} promptEn={exercise.promptEn}
+        <ExerciseQuestion exerciseId={exercise.id} prompt={exercise.prompt} promptEn={exercise.promptEn}
           image={exercise.image}
           visual={exercise.visual}
           options={options}
@@ -440,6 +440,8 @@ function ReviewExerciseView({
             return (
               <AnswerOption
                 key={opt.id}
+                exerciseId={exercise.id}
+                optionId={opt.id}
                 className={cls}
                 selected={opt.id === selected}
                 pending={answerPending && opt.id === selected}
@@ -489,6 +491,8 @@ function ReviewExerciseView({
           )}
         {result && (
           <FeedbackSolution
+            exerciseId={exercise.id}
+            image={exercise.image}
             lang={lang}
             visual={exercise.visual}
             steps={result.solution}

@@ -7,8 +7,6 @@ import type { CheckInInput } from "../api/endpoints.js";
 import type { AttemptResult, HomeSummary, NextExercisePublic } from "../api/types.js";
 import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
 import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
-import { ExerciseImage } from "../components/ExerciseImage.js";
-import { isSchemaImage } from "../lib/schemaImages.js";
 import { BreathingPause } from "../components/BreathingPause.js";
 import { ChampionBoard } from "../components/ChampionBoard.js";
 import { MovementPause } from "../components/MovementPause.js";
@@ -1068,9 +1066,9 @@ export function PracticeScreen({
               <p className="spot-error-lead">{t(lang, "findStepLead")}</p>
             )}
 
-            <ExerciseQuestion prompt={exercise.prompt} promptEn={exercise.promptEn}
+            <ExerciseQuestion exerciseId={exercise.id} prompt={exercise.prompt} promptEn={exercise.promptEn}
               challenge={{ current: Math.min(answeredCount + 1, QUESTIONS_PER_SESSION), total: QUESTIONS_PER_SESSION }}
-              image={isSchemaImage(exercise.image) ? null : exercise.image}
+              image={exercise.image}
               visual={exercise.visual}
               options={"options" in exercise ? exercise.options : undefined}
             />
@@ -1215,6 +1213,8 @@ export function PracticeScreen({
                   return (
                     <AnswerOption
                       key={opt.id}
+                      exerciseId={exercise.id}
+                      optionId={opt.id}
                       className={cls + (hidden ? " gone" : "")}
                       selected={opt.id === selectedOptionId}
                       pending={phase === "question" && opt.id === selectedOptionId}
@@ -1337,14 +1337,6 @@ export function PracticeScreen({
                 </p>
               )}
 
-            {/* Esquema que repite el enunciado (specs/036): no va con la pregunta; aparece como ayuda
-              al pedir pista o al equivocarse. */}
-            {isSchemaImage(exercise.image) &&
-              ((phase === "question" && showHint) || (phase === "feedback" && result && !result.isCorrect)) && (
-                <div className="schema-help">
-                  <ExerciseImage image={exercise.image} options={"options" in exercise ? exercise.options : undefined} />
-                </div>
-              )}
             {phase === "feedback" && result && (
               <div
                 className={`feedback-card ${exercise.mode === "spot_error" ? "thought" : result.isCorrect ? "correct" : "retry"}`}
@@ -1383,6 +1375,8 @@ export function PracticeScreen({
               "encuentra el paso equivocado" se marca el paso del amigo. */}
             {phase === "feedback" && result && (
               <FeedbackSolution
+                exerciseId={exercise.id}
+                image={exercise.image}
                 lang={lang}
                 visual={exercise.visual}
                 steps={result.solution}
