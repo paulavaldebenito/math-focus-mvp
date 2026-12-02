@@ -419,7 +419,10 @@ nextExerciseRouter.get("/", requireAuth, async (req, res) => {
     });
 
   // Primero el nivel del niño y después la historia pedida: el nivel nunca se sacrifica por la historia.
-  const levelWhere = { difficultyLevel: currentLevel };
+  // Tras la respiración por 3 errores seguidos, el cliente pide `easier=1`: un nivel más simple que el
+  // actual (nunca bajo 1). No cambia el nivel guardado del niño, solo qué pregunta llega ahora.
+  const easier = req.query.easier === "1";
+  const levelWhere = { difficultyLevel: easier ? Math.max(1, currentLevel - 1) : currentLevel };
   let pool = await findPool(levelWhere);
   if (pool.length === 0 && themeWhere) pool = await findPool(levelWhere, false);
   if (pool.length === 0) pool = await findPool({});

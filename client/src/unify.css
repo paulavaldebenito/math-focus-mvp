@@ -345,3 +345,21 @@ html body .practice-screen .question-quest-title { font-size: 1.65rem; line-heig
 .md-card { padding: 4px 3px; min-width: 0; flex: 0 1 44px; font-size: 0.85rem; }
 .md-card .md-obj { width: 28px; height: 28px; }
 .md-slot { border-radius: 50%; width: 52px; height: 52px; justify-content: center; background: #fff; }
+
+/* «Atrapa tablas» grande y con la paleta de la app (tinta, turquesa, coral, estrella). */
+.tables-arcade { max-width: 44rem; padding: 1.4rem 1rem; border-radius: 24px; background: var(--surface); border: 2px solid var(--border); box-shadow: 0 6px 0 var(--brand-bg); }
+.tables-arcade h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--brand); }
+.tables-hint { font-size: 1.15rem; color: var(--ink-soft); }
+.tables-chip { min-width: 3.4rem; min-height: 3.4rem; font-size: 1.4rem; border-color: var(--secondary); background: var(--secondary-bg); color: var(--brand-dark); }
+.tables-top { font-size: 1.15rem; color: var(--ink); }
+.tables-fact { font-family: var(--font-display); font-size: clamp(3.2rem, 11vw, 4.6rem); color: var(--brand); margin: .5rem 0; }
+.tables-arcade h2.tables-fact { font-size: clamp(3.2rem, 11vw, 4.6rem); }
+.tb-grid { gap: 5px; margin: .6rem auto .9rem; }
+.tb-dot { width: var(--tb-dot, 20px); height: var(--tb-dot, 20px); background: var(--coral); }
+.tables-options { gap: .8rem; margin-top: .9rem; }
+.tables-card { min-width: 6rem; min-height: 4.4rem; font-size: 2rem; border-radius: 18px; border-color: var(--border); background: var(--star-bg); color: var(--brand-dark); box-shadow: 0 4px 0 var(--border); }
+.tables-card.right { background: var(--success-bg); border-color: var(--success); color: var(--success-dark); }
+.tables-card.wrong { background: var(--alert-bg); border-color: var(--alert); color: var(--alert); }
+.tables-feedback, .tables-explain, .tables-score { font-size: 1.25rem; }
+.tables-feedback .ok, .tables-new-best { color: var(--success); }
+.tables-feedback .nope { color: var(--alert); }

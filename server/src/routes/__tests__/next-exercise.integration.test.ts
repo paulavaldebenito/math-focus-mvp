@@ -78,6 +78,15 @@ describe("GET /api/children/:childId/next-exercise (T4.3)", () => {
     }
   });
 
+  it("después de la respiración por 3 errores (easier=1) llega un ejercicio un nivel más simple", async () => {
+    const res = await fetch(`${baseUrl}/api/children/${childId}/next-exercise?easier=1`, {
+      headers: { Cookie: cookie },
+    });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { difficultyLevel: number };
+    expect(body.difficultyLevel).toBe(1);
+  });
+
   it("envía la ilustración SVG por idioma (image) y labelEn de cada alternativa, nunca isCorrect", async () => {
     // El motor elige al azar; en 1° básico cerca de la mitad del banco tiene
     // imagen, así que en pocas vueltas llega uno ilustrado.

@@ -877,6 +877,6 @@ describe("PracticeScreen — escalera y ruleta del inicio", () => {
     await user.click(screen.getByRole("button", { name: "13" }));
     await user.click(await screen.findByRole("button", { name: "Continuar" }));
     await screen.findByText("¿Cuánto es 8 + 5?");
-    expect(mocks.getNextExercise).toHaveBeenLastCalledWith("child-1", "s1", "dinosaurios");
+    expect(mocks.getNextExercise).toHaveBeenLastCalledWith("child-1", "s1", "dinosaurios", false);
   });
 });

@@ -72,9 +72,10 @@ export function getSkillPath(childId: string) {
 }
 
 /** `theme`: historia pedida por la ruleta (un interés del niño o "neutro"), specs/027. */
-export function getNextExercise(childId: string, sessionId: string, theme?: string) {
+export function getNextExercise(childId: string, sessionId: string, theme?: string, easier = false) {
   const themeParam = theme ? `&theme=${encodeURIComponent(theme)}` : "";
-  return api.get<NextExercisePublic>(`/api/children/${childId}/next-exercise?sessionId=${sessionId}${themeParam}`);
+  const easierParam = easier ? "&easier=1" : "";
+  return api.get<NextExercisePublic>(`/api/children/${childId}/next-exercise?sessionId=${sessionId}${themeParam}${easierParam}`);
 }
 
 export interface SubmitAttemptInput {

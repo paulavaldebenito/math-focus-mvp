@@ -205,6 +205,7 @@ export function PracticeScreen({
   // esa sigue siendo la única fuente de verdad para nivel y pausas.
   const [streak, setStreak] = useState(0);
   const wrongStreakRef = useRef(0);
+  const easierNextRef = useRef(false);
   // Momento destacado de la mascota: grande, festejante, "de vez en cuando"
   // — cuando se otorga la estrella bonus de racha (cada 3 aciertos seguidos,
   // ver bonusStarAwarded/applyCorrectEffects) o al completar una pausa de
@@ -359,11 +360,15 @@ export function PracticeScreen({
 
   async function loadNextExercise(currentSessionId: string) {
     try {
+      // Solo la pregunta justo después de la respiración por errores llega más simple.
+      const easier = easierNextRef.current;
+      easierNextRef.current = false;
       showExercise(
         await endpoints.getNextExercise(
           childId,
           currentSessionId,
           storyTheme === null ? "neutro" : storyTheme,
+          easier,
         ),
         storyTheme !== undefined,
       );
@@ -535,6 +540,7 @@ export function PracticeScreen({
     wrongStreakRef.current = nextWrongStreak(wrongStreakRef.current, !!result?.isCorrect);
     if (needsBreathing(wrongStreakRef.current) && nextCount < QUESTIONS_PER_SESSION) {
       wrongStreakRef.current = 0;
+      easierNextRef.current = true;
       setPauseFlavor("fatigue");
       setPhase("pause-breathing");
       return;
