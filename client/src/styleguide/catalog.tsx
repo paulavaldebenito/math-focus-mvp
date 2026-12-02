@@ -220,12 +220,14 @@ const ANSWER_COMPONENTS: CatalogEntry[] = [
     category: "respuesta",
     status: "ok",
     usage:
-      "Alternativa de respuesta en la práctica, siempre la misma en todos los modos de ejercicio. El estado de corrección va en className: «correct» o «incorrect» (incorrecto = tono de apoyo, nunca de alarma).",
+      "Alternativa de respuesta en la práctica, siempre la misma en todos los modos de ejercicio. Muestra las fracciones del texto en vertical (número, raya, número). El estado de corrección va en className: «correct» o «incorrect» (incorrecto = tono de apoyo, nunca de alarma).",
     props: [
       { name: "children", type: "ReactNode", description: "Texto de la alternativa.", required: true },
       { name: "selected", type: "boolean", description: "La eligió el niño: muestra el indicador." },
       { name: "pending", type: "boolean", description: "Elegida y esperando la respuesta del servidor (aria-busy)." },
       { name: "className", type: "string", description: "«correct» o «incorrect» en la retroalimentación." },
+      { name: "exerciseId", type: "string", description: "Junto con optionId, dibuja la suma revisada de esa alternativa (solo ejercicios con par revisado en lib/reviewedSumPairs.ts)." },
+      { name: "optionId", type: "string", description: "Alternativa del ejercicio, para el dibujo de la suma revisada." },
       { name: "disabled", type: "boolean", description: "Bloquea las demás alternativas mientras se responde o en la retroalimentación." },
       { name: "onClick", type: "() => void", description: "Responder." },
     ],
@@ -235,6 +237,8 @@ const ANSWER_COMPONENTS: CatalogEntry[] = [
       { name: "Correcta", props: { children: "12", selected: true, className: "correct", disabled: true } },
       { name: "Incorrecta", props: { children: "75", selected: true, className: "incorrect", disabled: true } },
       { name: "Deshabilitada", props: { children: "13", disabled: true } },
+      { name: "Fracción (se muestra en vertical)", props: { children: "3/4" } },
+      { name: "Con dibujo de suma revisada", props: { children: "10", exerciseId: "cmuli7i1b00236krhdqpmsz5u", optionId: "cmuli7i1c00246krh5xemmrb0" } },
     ],
   }),
   defineComponent(BalloonAnswer)({
