@@ -46,7 +46,7 @@ function readChoice(): number | null | undefined {
 /** Cuadrícula de puntos: `a` filas de `b` puntos. Es el mismo hecho que se lee arriba. */
 function DotGrid({ a, b }: { a: number; b: number }) {
   const cells = a * b;
-  const size = cells > 80 ? 7 : cells > 40 ? 10 : 14;
+  const size = cells > 80 ? 12 : cells > 40 ? 16 : 22;
   return (
     <div
       className="tb-grid"

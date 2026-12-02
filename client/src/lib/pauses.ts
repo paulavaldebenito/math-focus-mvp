@@ -49,8 +49,8 @@ export const BREATHING_EXERCISES: BreathingExercise[] = [
     icon: "🎈",
     visual: "circle",
     phases: [8, 4, 18],
-    es: { title: "Respiración de globo", labels: ["inhala inflando la panza como un globo", "aguanta un poquito", "bota el aire lento"] },
-    en: { title: "Balloon breathing", labels: ["breathe in, filling your tummy like a balloon", "hold a little", "let the air out slowly"] },
+    es: { title: "Respiración de globo", labels: ["inhala inflando la panza", "aguanta un poquito", "bota el aire lento"] },
+    en: { title: "Balloon breathing", labels: ["breathe in, filling your tummy", "hold a little", "let the air out slowly"] },
   },
   // Abeja guiada paso a paso (specs/039): 3 veces, con una respiración normal entre cada una.
   {
@@ -63,7 +63,7 @@ export const BREATHING_EXERCISES: BreathingExercise[] = [
       title: "La abeja",
       labels: [
         "Toma aire suavemente",
-        "Suelta el aire haciendo un «mmm» bajito, como una abejita",
+        "Suelta el aire haciendo un «mmm» bajito",
         "Respira normal",
         "Toma aire suavemente",
         "Suelta el aire haciendo «mmm» bajito",
@@ -76,7 +76,7 @@ export const BREATHING_EXERCISES: BreathingExercise[] = [
       title: "The bee",
       labels: [
         "Breathe in gently",
-        "Let the air out with a soft “mmm”, like a little bee",
+        "Let the air out with a soft “mmm”",
         "Breathe normally",
         "Breathe in gently",
         "Let the air out with a soft “mmm”",
@@ -126,7 +126,7 @@ export const BREATHING_EXERCISES: BreathingExercise[] = [
     es: {
       title: "El gato que despierta",
       labels: [
-        "Eres un gatito que acaba de despertar: toma aire suave mientras estiras los brazos hacia arriba",
+        "Toma aire suave mientras estiras los brazos hacia arriba",
         "Suelta el aire mientras bajas los brazos y descansas los hombros",
         "Otra vez: toma aire y estira los brazos hacia arriba",
         "Suelta el aire y baja los brazos",
@@ -137,7 +137,7 @@ export const BREATHING_EXERCISES: BreathingExercise[] = [
     en: {
       title: "The waking cat",
       labels: [
-        "You're a kitten that just woke up: breathe in gently as you stretch your arms up",
+        "Breathe in gently as you stretch your arms up",
         "Breathe out as you lower your arms and relax your shoulders",
         "Again: breathe in and stretch your arms up",
         "Breathe out and lower your arms",
@@ -183,24 +183,24 @@ export const BREATHING_EXERCISES: BreathingExercise[] = [
       title: "La respiración de mariposa",
       labels: [
         "Dobla los codos y acerca las manos al pecho",
-        "Toma aire suave por la nariz y abre los brazos como alas",
-        "Suelta el aire y vuelve a juntar las manos frente al pecho, despacio, como una mariposa que se posa en una flor",
-        "Toma aire y abre tus alas",
+        "Toma aire suave por la nariz y abre los brazos",
+        "Suelta el aire y vuelve a juntar las manos frente al pecho, despacio",
+        "Toma aire y abre los brazos",
         "Suelta el aire y junta las manos, despacio",
-        "Una vez más: toma aire y abre las alas",
-        "Suéltalo y posa tu mariposa en la flor",
+        "Una vez más: toma aire y abre los brazos",
+        "Suelta el aire y junta las manos",
       ],
     },
     en: {
       title: "Butterfly breathing",
       labels: [
         "Bend your elbows and bring your hands to your chest",
-        "Breathe in gently through your nose and open your arms like wings",
-        "Breathe out and bring your hands back together in front of your chest, slowly, like a butterfly landing on a flower",
-        "Breathe in and open your wings",
+        "Breathe in gently through your nose and open your arms",
+        "Breathe out and bring your hands back together in front of your chest, slowly",
+        "Breathe in and open your arms",
         "Breathe out and bring your hands together, slowly",
-        "One more time: breathe in and open your wings",
-        "Breathe out and let your butterfly land on the flower",
+        "One more time: breathe in and open your arms",
+        "Breathe out and bring your hands together",
       ],
     },
   },
@@ -525,8 +525,10 @@ export function randomBreathing(
   exclude: readonly string[] = [],
   rng: () => number = Math.random,
   prefer: readonly string[] = [],
+  maxSeconds = Infinity,
 ): BreathingExercise {
-  return pickFresh(BREATHING_EXERCISES, exclude, rng, prefer);
+  const fit = BREATHING_EXERCISES.filter((e) => !exclude.includes(e.key) && e.phases.reduce((s, p) => s + p, 0) <= maxSeconds);
+  return pickFresh(fit.length > 0 ? fit : BREATHING_EXERCISES, exclude, rng, prefer);
 }
 
 /// Regulation is a simple physical break, not another math task, at every grade.

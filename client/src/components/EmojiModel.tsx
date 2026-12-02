@@ -1,3 +1,4 @@
+import { EquationBlank } from "./EquationBlank.js";
 import { BaseTenSubtraction } from './BaseTenSubtraction.js';
 import { canCrossBaseTen } from '../lib/subtractionDrawing.js';
 import { IllustratedObject } from "./IllustratedObject.js";
@@ -41,10 +42,10 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
     case "faltante": {
       const missing = missingQuantity(visual.known, visual.total);
       return (
-        <div className="em-model" role="img" aria-label={`${fmt(visual.known)} + ${missing ?? '?'} = ${fmt(visual.total)}`}>
+        <div className="em-model" role="img" aria-label={`${fmt(visual.known)} + ? = ${fmt(visual.total)}`}>
           {visual.known > 20 ? <BaseTenBlocks n={visual.known} lang={lang} /> : <Quantity n={visual.known} emoji={visual.emoji} />}
           <span className="em-op">+</span>
-          {missing === null ? <Ask /> : <span className="em-labeled"><span className="em-num">{missing}</span>{missing > 20 ? <BaseTenBlocks n={missing} lang={lang} /> : <Quantity n={missing} emoji={visual.emoji} />}</span>}
+          {missing === null ? <Ask /> : <span className="em-labeled">{missing > 20 ? <BaseTenBlocks n={missing} lang={lang} /> : <Quantity n={missing} emoji={visual.emoji} />}</span>}
           <span className="em-op">=</span>
           <span className="em-num">{fmt(visual.total)}</span>
         </div>
@@ -62,7 +63,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
               </span>
             ))}
             <span className="em-op">=</span>
-            <span className="em-num">{(visual.groups ?? 0) * (visual.each ?? 0)}</span>
+            <Ask />
           </div>
         );
       }
@@ -71,9 +72,8 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
       const groupCount = visual.unknown === 'each' ? divisor : split?.each;
       const perGroup = visual.unknown === 'each' ? split?.each : divisor;
       if (split && groupCount !== undefined && perGroup !== undefined && groupCount <= 20 && (visual.total ?? 0) <= 100) {
-        const result = split.each;
-        return <div className="em-model em-col" role="img" aria-label={`${visual.total} ÷ ${divisor} = ${result}${split.remainder ? ` (${split.remainder})` : ''}`}>
-          <div className="counting-equation">{visual.total} ÷ {divisor} = {result}</div>
+        return <div className="em-model em-col" role="img" aria-label={`${visual.total} ÷ ${divisor} = ?`}>
+          <div className="counting-equation">{visual.total} ÷ {divisor} = <EquationBlank /></div>
           <div className="learning-distribution">
             {Array.from({ length: groupCount }, (_, i) => <span className="em-group em-labeled" key={i}>
               {visual.container && <span className="learning-container"><IllustratedObject emoji={visual.container} /></span>}
@@ -176,7 +176,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
           </span>
           <span className="em-row">
             <span className="em-op">=</span>
-            <span className="em-num">{visual.op === '×' ? a * b : b > 0 ? `${Math.floor(a / b)}${a % b ? ` (${lang === 'es' ? 'sobran' : 'left over'} ${a % b})` : ''}` : '?'}</span>
+            <Ask />
           </span>
         </div>
       );

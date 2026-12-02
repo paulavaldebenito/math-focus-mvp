@@ -1,3 +1,4 @@
+import { EquationBlank } from "./EquationBlank.js";
 import { IllustratedObject } from "./IllustratedObject.js";
 import type { ReactNode } from "react";
 import type { CountingVisual } from "../lib/countingVisual.js";
@@ -95,7 +96,7 @@ export function ExerciseVisual({ visual }: Props) {
   if (visual.kind === "combine") {
     return (
       <div className="counting-operation" aria-hidden="true">
-        <div className="counting-equation">{visual.a} + {visual.b} = {visual.a + visual.b}</div>
+        <div className="counting-equation">{visual.a} + {visual.b} = <EquationBlank /></div>
         <div className="pictorial-row counting-operands">
         <span className="pictorial-group">{renderQuantity(visual.a, 0, visual.groupEmojis?.a ?? emoji, "a", visual.tenFrames)}</span>
         <span className="pictorial-op">+</span>
@@ -111,7 +112,7 @@ export function ExerciseVisual({ visual }: Props) {
         <div className="pictorial-row counting-takeaway">
         {renderQuantity(visual.total, visual.removed, emoji, "t", visual.tenFrames)}
         </div>
-        <div className="counting-equation">{visual.total} − {visual.removed} = {visual.total - visual.removed}</div>
+        <div className="counting-equation">{visual.total} − {visual.removed} = <EquationBlank /></div>
       </div>
     );
   }

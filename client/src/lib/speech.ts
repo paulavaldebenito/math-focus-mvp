@@ -39,12 +39,20 @@ function voicesFor(lang: Lang): SpeechSynthesisVoice[] {
 // sistema; se prefieren siempre que el dispositivo las tenga.
 const NATURAL_HINTS = ["natural", "neural", "online", "premium", "enhanced", "mejorada", "google"];
 
-function voiceScore(v: SpeechSynthesisVoice, exactTag: string): number {
+// Acento latinoamericano siempre antes que el de España, aunque la de España sea "natural".
+const LATAM_TAGS = ["es-cl", "es-419", "es-mx", "es-us", "es-ar", "es-co", "es-pe", "es-uy", "es-ve", "es-ec", "es-bo", "es-py", "es-cr", "es-gt", "es-pa", "es-do", "es-pr", "es-hn", "es-ni", "es-sv", "es-cu"];
+
+export function voiceScore(v: Pick<SpeechSynthesisVoice, "name" | "lang" | "localService">, exactTag: string): number {
   const name = v.name.toLowerCase();
+  const tag = v.lang.toLowerCase().replace("_", "-");
   let score = 0;
+  if (exactTag.startsWith("es")) {
+    if (LATAM_TAGS.includes(tag) || /latin|méxico|mexico|chile|argentin|colombia|us spanish/.test(name)) score += 20;
+    else if (tag === "es-es" || /españa|spain|castilian/.test(name)) score -= 20;
+  }
   if (NATURAL_HINTS.some((h) => name.includes(h))) score += 4;
   if (FEMALE_NAME_HINTS.some((h) => name.includes(h))) score += 2;
-  if (v.lang.toLowerCase().replace("_", "-") === exactTag) score += 1;
+  if (tag === exactTag) score += 1;
   if (!v.localService) score += 1; // voces en la nube suelen ser las naturales
   return score;
 }
@@ -75,7 +83,7 @@ function speakNow(text: string, lang: Lang) {
       utterance.voice = voice;
       utterance.lang = voice.lang;
     } else {
-      utterance.lang = lang === "en" ? "en-US" : "es-ES";
+      utterance.lang = lang === "en" ? "en-US" : "es-MX";
     }
     // Más pausado y cálido para niños de 1.º a 6.º básico.
     utterance.rate = 0.85;

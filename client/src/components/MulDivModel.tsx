@@ -1,3 +1,4 @@
+import { EquationBlank } from "./EquationBlank.js";
 import { BaseTenPiece } from "./BaseTenPiece.js";
 import { IllustratedObject } from "./IllustratedObject.js";
 import { BaseTenBlocks } from "./BaseTenBlocks.js";
@@ -46,11 +47,10 @@ export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: num
   if (!mulDivFits(op, a, b)) return null;
   const label = lang === "en" ? story.label.en : story.label.es;
   const split = distribution(a, b);
-  const result = op === '×' ? a * b : split?.each;
   const frame = (body: React.ReactNode) => (
     <div className="md-model" role="img" aria-label={label}>
       {body}
-      <div className="counting-equation">{a} {op} {b} = {result ?? '?'}{op === '÷' && split && split.remainder > 0 ? ` (${lang === 'es' ? 'sobran' : 'left over'} ${split.remainder})` : ''}</div>
+      <div className="counting-equation">{a} {op} {b} = <EquationBlank /></div>
       <div className="md-caption">{label}</div>
     </div>
   );

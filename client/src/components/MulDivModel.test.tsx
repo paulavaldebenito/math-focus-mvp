@@ -3,10 +3,12 @@ import { render } from '@testing-library/react';
 import { MulDivModel, mulDivFits } from './MulDivModel.js';
 const L = (es: string) => ({ es, en: es });
 describe('dibujos de multiplicar y dividir coherentes con el enunciado', () => {
-  it('6 helados de $10: seis helados con su precio y el total', () => {
+  it('6 helados de $10: seis helados con su precio sin revelar el total', () => {
     const { container } = render(<MulDivModel op="×" a={10} b={6} story={{ mode: 'price', object: '🍦', label: L('6 helados de $10 = ?') }} lang="es" />);
     expect(container.querySelectorAll('.md-card')).toHaveLength(6);
-    expect(container.textContent).toContain('60');
+    expect(container.textContent).toContain('10 × 6 =');
+    expect(container.textContent).not.toContain('60');
+    expect(container.querySelector('.equation-blank')).toBeInTheDocument();
   });
   it('7 bandejas de 10: siete decenas', () => {
     const { container } = render(<MulDivModel op="×" a={10} b={7} story={{ mode: 'groups', label: L('7 bandejas de 10 = ?') }} lang="es" />);

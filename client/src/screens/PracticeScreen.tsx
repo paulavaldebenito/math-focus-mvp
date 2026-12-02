@@ -1,3 +1,5 @@
+import { MiniGames } from "../components/games/MiniGames.js";
+import { needsBreathing, nextWrongStreak } from "../lib/wrongStreak.js";
 import { AnswerOption } from "../components/AnswerOption.js";
 import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
@@ -93,6 +95,7 @@ type Phase =
   | "question"
   | "feedback"
   | "pause-offer"
+  | "minigame"
   | "pause-breathing"
   | "pause-movement"
   | "done"
@@ -203,6 +206,8 @@ export function PracticeScreen({
   // visible al niño). Nunca se persiste ni influye en el motor adaptativo:
   // esa sigue siendo la única fuente de verdad para nivel y pausas.
   const [streak, setStreak] = useState(0);
+  const wrongStreakRef = useRef(0);
+  const easierNextRef = useRef(false);
   // Momento destacado de la mascota: grande, festejante, "de vez en cuando"
   // — cuando se otorga la estrella bonus de racha (cada 3 aciertos seguidos,
   // ver bonusStarAwarded/applyCorrectEffects) o al completar una pausa de
@@ -357,11 +362,15 @@ export function PracticeScreen({
 
   async function loadNextExercise(currentSessionId: string) {
     try {
+      // Solo la pregunta justo después de la respiración por errores llega más simple.
+      const easier = easierNextRef.current;
+      easierNextRef.current = false;
       showExercise(
         await endpoints.getNextExercise(
           childId,
           currentSessionId,
           storyTheme === null ? "neutro" : storyTheme,
+          easier,
         ),
         storyTheme !== undefined,
       );
@@ -528,6 +537,16 @@ export function PracticeScreen({
   async function handleContinueAfterFeedback() {
     const nextCount = answeredCount + 1;
     setAnsweredCount(nextCount);
+
+    // 3 errores seguidos: directo a una respiración para calmarse antes de seguir.
+    wrongStreakRef.current = nextWrongStreak(wrongStreakRef.current, !!result?.isCorrect);
+    if (needsBreathing(wrongStreakRef.current) && nextCount < QUESTIONS_PER_SESSION) {
+      wrongStreakRef.current = 0;
+      easierNextRef.current = true;
+      setPauseFlavor("fatigue");
+      setPhase("pause-breathing");
+      return;
+    }
 
     if (result?.action.type === "OFFER_PAUSE") {
       // Señal real de cansancio del motor adaptativo — tiene prioridad sobre
@@ -739,6 +758,7 @@ export function PracticeScreen({
     return (
       <main className="screen">
         <BreathingPause
+          childId={childId}
           lang={lang}
           companion={companion}
           exclude={usedPauseKeys}
@@ -811,6 +831,16 @@ export function PracticeScreen({
           type="button"
           onClick={() => {
             playClick();
+            setPhase("minigame");
+          }}
+        >
+          {t(lang, "pauseGameOption")}
+        </Button>
+        <Button
+          className="btn-secondary"
+          type="button"
+          onClick={() => {
+            playClick();
             void handleDeclinePause();
           }}
         >
@@ -820,10 +850,19 @@ export function PracticeScreen({
     );
   }
 
+  if (phase === "minigame") {
+    return (
+      <main className="screen">
+        <MiniGames lang={lang} onClose={() => void proceedToNextOrDone(answeredCount)} />
+      </main>
+    );
+  }
+
   if (phase === "pause-breathing") {
     return (
       <main className="screen">
         <BreathingPause
+          childId={childId}
           lang={lang}
           companion={companion}
           exclude={usedPauseKeys}

@@ -583,3 +583,6 @@ html body .jumps-track .jumps-stop { min-width: 0; }
 .match-actions{display:flex;gap:var(--space-3);margin-top:var(--space-4);flex-wrap:wrap}
 @keyframes match-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.match-card.wrong{animation:none}}
+
+/* La operación se muestra sin resultado: «20 − 15 = ___». */
+.equation-blank { display: inline-block; min-width: 1.6em; height: 1em; margin-left: .2em; border-bottom: 3px solid currentColor; vertical-align: -.1em; }
