@@ -14,6 +14,7 @@ import { allowedThemeWhere, notAttemptedWhere, pickExercise, preferUnseen, probl
 import { buildFindStepRound, buildSpotErrorRound, isFindStepEligible, isSpotErrorEligible, wantsSpotErrorRound } from "../exercises/spotError.js";
 import { extraQuestionFor } from "../domain/feelings.js";
 import { flagPrerequisitesFromPractice } from "../assessment/placementData.js";
+import { observationsFor } from "../domain/sessionObservations.js";
 
 // Cada cuántos aciertos seguidos (sin cortar racha) se otorga una estrella
 // extra — decisión de diseño del juego, no un umbral pedagógico validado.
@@ -58,6 +59,16 @@ childSessionsRouter.post("/", requireAuth, async (req, res) => {
     }
   }
 
+  // A new practice cannot resume an old one. Record only prior practices with actual answers,
+  // never an empty session, a wellbeing pause or a completed practice. No cause is inferred.
+  const unfinished = await prisma.session.findMany({
+    where: { childProfileId: child.id, kind: "practica", endedAt: null, attempts: { some: { isSpotError: false } } },
+    select: { id: true },
+  });
+  await prisma.sessionObservation.createMany({
+    data: unfinished.map((s) => ({ sessionId: s.id, code: "abandono", sourceKey: "replaced-by-new-practice" })),
+    skipDuplicates: true,
+  });
   const session = await prisma.session.create({
     data: { childProfileId: child.id, mathSkillId: parsed.data.mathSkillId },
   });
@@ -149,6 +160,11 @@ sessionAttemptsRouter.post("/", requireAuth, async (req, res) => {
     where: { sessionId: practiceSession.id, isSpotError: false },
     include: { errorType: true },
     orderBy: { createdAt: "asc" },
+  });
+
+  await prisma.sessionObservation.createMany({
+    data: observationsFor(priorAttempts).map((observation) => ({ sessionId: practiceSession.id, ...observation })),
+    skipDuplicates: true,
   });
 
   // Estrella extra cada STREAK_BONUS_EVERY aciertos seguidos EN ESTA SESIÓN

@@ -356,9 +356,23 @@ model Session {
   scoreRecord       ScoreRecord?
   checkIns          WellbeingCheckIn[]
   reflection        SessionReflection?
+  observations      SessionObservation[]
 
   // Índices de claves foráneas (specs/024): Postgres no los crea solo.
   @@index([childProfileId, startedAt])
+}
+
+/// Session patterns kept separate from answer accuracy and adaptive difficulty.
+model SessionObservation {
+  id        String   @id @default(cuid())
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  code      String
+  sourceKey String
+  createdAt DateTime @default(now())
+
+  @@unique([sessionId, code, sourceKey])
+  @@index([sessionId, createdAt])
 }
 
 /// Un intento de respuesta a un ejercicio dentro de una sesión.

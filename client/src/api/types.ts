@@ -530,6 +530,10 @@ export interface ProgressResponse {
   accuracy: number | null;
   errorBreakdown: Record<string, number>;
   /** Cruce del ánimo autorreportado (1 por día) con la precisión de ese día. */
+  observations?: {
+    counts: Record<string, number>;
+    recent: Array<{ code: string; createdAt: string; sessionId: string }>;
+  };
   wellbeing?: WellbeingCross;
   /** Contenidos con menos aciertos, cada uno con una sugerencia para la casa. */
   skillsToReview?: SkillToReview[];
