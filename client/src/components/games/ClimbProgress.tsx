@@ -5,6 +5,7 @@
 import type { GameScene } from "../../lib/gameScenes.js";
 import { sceneText } from "../../lib/gameScenes.js";
 import type { Lang } from "../../lib/i18n.js";
+import { IllustratedObject } from "../IllustratedObject.js";
 
 interface Props {
   steps: number;
@@ -25,16 +26,16 @@ export function ClimbProgress({ steps, results, scene, walkerEmoji, lang }: Prop
         {sceneText(scene.climb, lang)} · {at}/{steps}
       </p>
       <div className="climb-steps" role="img" aria-label={`${at}/${steps} · ★ ${stars}`}>
-        <span className="climb-base">{at === 0 && <span className="climb-walker start">{walkerEmoji}</span>}</span>
+        <span className="climb-base">{at === 0 && <span className="climb-walker start"><IllustratedObject emoji={walkerEmoji} /></span>}</span>
         {Array.from({ length: steps }, (_, i) => (
           <span key={i} className={`climb-step${i < at ? " done" : ""}`} style={{ height: `${28 + i * 10}px` }}>
             {i < at && results[i] && <span className="climb-star">★</span>}
-            {i === at - 1 && !top && <span className="climb-walker">{walkerEmoji}</span>}
+            {i === at - 1 && !top && <span className="climb-walker"><IllustratedObject emoji={walkerEmoji} /></span>}
           </span>
         ))}
         <span className="climb-top" aria-hidden="true">
-          {top && <span className="climb-walker">{walkerEmoji}</span>}
-          {top ? scene.prizes[1]?.icon ?? "🏆" : "🚩"}
+          {top && <span className="climb-walker"><IllustratedObject emoji={walkerEmoji} /></span>}
+          <IllustratedObject emoji={top ? (scene.prizes[1]?.icon ?? "🏆") : "🏁"} />
         </span>
       </div>
     </div>

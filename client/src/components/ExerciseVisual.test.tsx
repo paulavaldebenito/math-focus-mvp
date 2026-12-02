@@ -40,14 +40,16 @@ describe("ExerciseVisual", () => {
     expect(screen.queryByText("🚀")).not.toBeInTheDocument();
   });
 
-  it("un contenido neutro conserva el círculo neutro, sin tomar un objeto de otro tema", () => {
-    render(<ExerciseVisual visual={{ kind: "combine", a: 2, b: 1, emoji: "🔵" }} />);
-    expect(screen.getAllByText("🔵")).toHaveLength(3);
+  it("un contenido neutro usa tres fichas manuales azules, sin tomar un objeto de otro tema", () => {
+    const { container } = render(<ExerciseVisual visual={{ kind: "combine", a: 2, b: 1, emoji: "🔵" }} />);
+    expect(container.querySelectorAll('img.art-blue')).toHaveLength(3);
+    expect(container.textContent).not.toContain('🔵');
   });
 
-  it("sin emoji definido, usa el círculo neutro", () => {
-    render(<ExerciseVisual visual={{ kind: "combine", a: 1, b: 1 }} />);
-    expect(screen.getAllByText("🔵")).toHaveLength(2);
+  it("sin emoji definido, usa dos fichas manuales azules", () => {
+    const { container } = render(<ExerciseVisual visual={{ kind: "combine", a: 1, b: 1 }} />);
+    expect(container.querySelectorAll('img.art-blue')).toHaveLength(2);
+    expect(container.textContent).not.toContain('🔵');
   });
 
   it("en 'takeaway', lo quitado se marca sin cambiar el total de íconos mostrados", () => {

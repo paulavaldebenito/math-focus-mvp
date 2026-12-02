@@ -3,6 +3,7 @@ import * as endpoints from "../api/endpoints.js";
 import type { SessionScore } from "../api/endpoints.js";
 import { t, type Lang } from "../lib/i18n.js";
 import { playCombo, playConfirm } from "../lib/sound.js";
+import { IllustratedObject, illustratedSrc } from "./IllustratedObject.js";
 
 const MEDALS = ["🥇", "🥈", "🥉", "4", "5"];
 
@@ -101,12 +102,12 @@ export function ChampionBoard({ sessionId, lang, defaultName }: { sessionId: str
       )}
       {score.name && score.inTable && <p className="champion-headline">{t(lang, "scoreSigned").replace("{name}", score.name)}</p>}
 
-      <h2 className="champion-title">🏆 {t(lang, "scoreTableTitle")}</h2>
+      <h2 className="champion-title"><IllustratedObject emoji="🏆" /> {t(lang, "scoreTableTitle")}</h2>
       <ol className="champion-table">
         {score.table.map((row) => (
           <li key={row.place} className={row.mine ? "mine" : undefined}>
             <span className="champion-medal" aria-hidden="true">
-              {MEDALS[row.place - 1]}
+              {illustratedSrc(MEDALS[row.place - 1] ?? "") ? <IllustratedObject emoji={MEDALS[row.place - 1] ?? ""} /> : (MEDALS[row.place - 1] ?? "")}
             </span>
             <span className="champion-name">{row.name ?? (row.mine ? t(lang, "scoreMine") : "· · ·")}</span>
             <span className="champion-row-points">{row.points.toLocaleString("es-CL")}</span>

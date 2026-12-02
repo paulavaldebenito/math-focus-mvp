@@ -5,7 +5,7 @@ export type LearningDescriptor =
   | { kind: 'place'; numbers: number[] }
   | { kind: 'round'; number: number; unit: number }
   | { kind: 'digits'; digits: number[] }
-  | { kind: 'arithmetic'; terms: number[]; ops: Array<'+' | '−' | '×' | '÷'>; object?: string; divisionMode?: 'share' | 'groupsOf' | 'abstract'; divisionAnswer?: 'remainder' | 'capacity'; note?: { es: string; en: string } }
+  | { kind: 'arithmetic'; terms: number[]; ops: Array<'+' | '−' | '×' | '÷'>; object?: string; recipient?: { object: string; label: { es: string; en: string } }; divisionMode?: 'share' | 'groupsOf' | 'abstract'; divisionAnswer?: 'remainder' | 'capacity'; note?: { es: string; en: string } }
   | { kind: 'fractionFigures'; figures: FractionQuantity[]; note?: { es: string; en: string } }
   | { kind: 'partition' }
   | { kind: 'fractionOperation'; a: [number, number]; b: [number, number]; op: '+' | '-' };

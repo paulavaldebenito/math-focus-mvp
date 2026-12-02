@@ -2,6 +2,7 @@
 // según el interés: pelotas, huevos…). Suben despacio, se quedan flotando y nunca se escapan: no hay
 // apuro ni forma de perder por lento. Un toque = una respuesta. El servidor decide si es correcta.
 import { useRef, useState } from "react";
+import { IllustratedObject } from "../IllustratedObject.js";
 import type { ExerciseOptionPublic } from "../../api/types.js";
 import { gameLabelFor, gamePosition } from "../../lib/answerMode.js";
 import { fractionText } from "../../lib/fractionText.js";
@@ -66,7 +67,7 @@ export function BalloonAnswer({ options, lang, phase, selectedOptionId, isCorrec
           >
             <span className="balloon-skin">
               <span className="balloon-icon" aria-hidden="true">
-                {exerciseEmoji ?? ""}
+                {exerciseEmoji ? <IllustratedObject emoji={exerciseEmoji} /> : ""}
               </span>
               <span className="balloon-text">{fractionText(gameLabelFor(o, lang), lang)}</span>
             </span>

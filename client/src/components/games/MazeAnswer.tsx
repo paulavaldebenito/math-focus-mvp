@@ -3,6 +3,7 @@
 // toque) y la mascota camina hasta ahí en menos de 1 s. Si acierta encuentra un premio de su
 // interés; si no, se sienta y anima. Nunca hay que adivinar el camino: los carteles son botones.
 import { useEffect, useRef, useState } from "react";
+import { IllustratedObject } from "../IllustratedObject.js";
 import type { ExerciseOptionPublic } from "../../api/types.js";
 import { gameLabelFor, gamePosition } from "../../lib/answerMode.js";
 import { fractionText } from "../../lib/fractionText.js";
@@ -122,7 +123,7 @@ export function MazeAnswer({ options, lang, phase, selectedOptionId, isCorrect, 
           aria-hidden="true"
           style={{ left: `${(signCenter(chosenIdx!, n).x / W) * 100}%`, top: `${((signCenter(chosenIdx!, n).y + 46) / H) * 100}%` }}
         >
-          {scene.prizes[0]?.icon ?? "⭐"}
+          {scene.prizes[0]?.icon ? <IllustratedObject emoji={scene.prizes[0].icon} /> : <IllustratedObject emoji="⭐" />}
         </span>
       )}
       <span
@@ -130,7 +131,7 @@ export function MazeAnswer({ options, lang, phase, selectedOptionId, isCorrect, 
         aria-hidden="true"
         style={{ left: `${(pos.x / W) * 100}%`, top: `${(pos.y / H) * 100}%` }}
       >
-        {walkerEmoji}
+        {walkerEmoji ? <IllustratedObject emoji={walkerEmoji} /> : ""}
       </span>
     </div>
   );

@@ -3,6 +3,7 @@
 // motor en el servidor. La ruleta siempre cae en lo que el servidor realmente sirvió, así lo que se
 // ve y la pregunta coinciden. Ningún casillero quita nada.
 import { useEffect, useRef, useState } from "react";
+import { IllustratedObject, illustratedSrc } from "../IllustratedObject.js";
 import { interestByKey, interestName } from "../../lib/interests.js";
 import { t, type Lang } from "../../lib/i18n.js";
 
@@ -23,7 +24,7 @@ export function wheelSlots(interests: readonly string[], lang: Lang): WheelSlot[
     const i = interestByKey(k);
     return i ? [{ key: i.key, emoji: i.emoji, label: interestName(i, lang), color: i.color }] : [];
   });
-  base.push({ key: SURPRISE, emoji: "✨", label: t(lang, "wheelSurprise"), color: SURPRISE_COLOR });
+  base.push({ key: SURPRISE, emoji: "⭐", label: t(lang, "wheelSurprise"), color: SURPRISE_COLOR });
   const slots: WheelSlot[] = [];
   while (slots.length < 6) slots.push(...base);
   return slots.slice(0, Math.max(6, base.length));
@@ -109,17 +110,17 @@ export function StoryWheel({ interests, lang, onSpin, onLanded }: Props) {
             return (
               <g key={i}>
                 <path d={`M100 100 L${x1} ${y1} A100 100 0 0 1 ${x2} ${y2} Z`} fill={s.color} stroke="#fff" strokeWidth={3} />
-                <text x={tx} y={ty} fontSize={26} textAnchor="middle" dominantBaseline="central">
-                  {s.emoji}
-                </text>
+                {illustratedSrc(s.emoji)
+                  ? <image href={illustratedSrc(s.emoji)!} x={tx - 14} y={ty - 14} width={28} height={28} />
+                  : <text x={tx} y={ty} fontSize={26} textAnchor="middle" dominantBaseline="central">{s.emoji}</text>}
               </g>
             );
           })}
         </svg>
-        <span className="story-wheel-hub" aria-hidden="true">🎡</span>
+        <span className="story-wheel-hub" aria-hidden="true"><IllustratedObject emoji="⭐" /></span>
       </div>
       <p className="story-wheel-result" aria-live="polite">
-        {landed ? `${t(lang, "wheelGotPrefix")} ${landed.emoji} ${landed.label}` : " "}
+        {landed ? <>{t(lang, "wheelGotPrefix")} <IllustratedObject emoji={landed.emoji} /> {landed.label}</> : " "}
       </p>
       <button type="button" className="btn-primary story-wheel-go" onClick={() => void spin()} disabled={spinning}>
         {spinning ? t(lang, "wheelSpinning") : t(lang, "wheelSpin")}

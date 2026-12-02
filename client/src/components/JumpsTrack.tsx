@@ -4,8 +4,8 @@ import type { Lang } from "../lib/i18n.js";
 import { IllustratedObject } from './IllustratedObject.js';
 import { learningJumps } from '../lib/visualLearning.js';
 
-/// Más arcos que esto no caben en un celular: el tramo se dibuja como un solo arco «15 saltos de −1».
-const MAX_ARCS = 10;
+/// Every validated jump stays visible; long routes wrap instead of collapsing into one arc.
+const MAX_ARCS = 100;
 
 /**
  * Saltos en la recta numérica (specs/038): quien salta parte en su número y cada salto es un arco con su

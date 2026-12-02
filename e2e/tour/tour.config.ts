@@ -10,7 +10,17 @@ import base from "../playwright.config";
 // los iPhone de `devices` piden WebKit, que no está instalado en este ambiente.
 export default defineConfig({
   ...base,
-  testDir: "./tour",
+  // `testDir` se resuelve contra la carpeta de este config (e2e/tour), así que
+  // el recorrido vive en la misma carpeta: ".".
+  testDir: ".",
+  // El config base declara `cwd: "../server"` y `"../client"`, que Playwright
+  // resuelve contra la carpeta del config activo. Desde tour/ eso apuntaría a
+  // e2e/server (no existe) y el arranque muere con `spawn /bin/sh ENOENT`, así
+  // que se reescriben con la ruta correcta desde esta carpeta.
+  webServer: (base.webServer ?? []).map((s) => ({
+    ...s,
+    cwd: typeof s.cwd === "string" ? s.cwd.replace(/^\.\.\//, "../../") : s.cwd,
+  })),
   // Carpeta propia: Playwright vacía outputDir en cada corrida, y la de por
   // omisión (test-results/) guarda las tomas de los videos.
   outputDir: "./test-results-tour",

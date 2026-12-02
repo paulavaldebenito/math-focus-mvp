@@ -38,7 +38,7 @@ describe("StoryWheel", () => {
   it("pide la pregunta una sola vez, anuncia la historia que llegó y recién entonces la muestra", async () => {
     const onSpin = vi.fn(async () => "dinosaurios");
     const onLanded = vi.fn();
-    render(<StoryWheel interests={["futbol", "dinosaurios"]} lang="es" onSpin={onSpin} onLanded={onLanded} />);
+    const { container } = render(<StoryWheel interests={["futbol", "dinosaurios"]} lang="es" onSpin={onSpin} onLanded={onLanded} />);
 
     const go = screen.getByRole("button", { name: "Girar" });
     await act(async () => {
@@ -52,7 +52,9 @@ describe("StoryWheel", () => {
     await act(async () => {
       vi.advanceTimersByTime(2400);
     });
-    expect(screen.getByText(/Te tocó: 🦕 Dinosaurios/)).toBeInTheDocument();
+    expect(container.textContent).toContain("Te tocó:");
+    expect(container.textContent).toContain("Dinosaurios");
+    expect(container.querySelector('img[src*="illustrated-dinosaur"]')).toBeInTheDocument();
     await act(async () => {
       vi.advanceTimersByTime(700);
     });

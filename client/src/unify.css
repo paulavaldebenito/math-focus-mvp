@@ -158,6 +158,41 @@ html body :is(h1, h2, h3) { font-family: var(--font-display); }
 .answer-mode-toggle button { padding: .4rem .9rem; border-radius: 999px; border: 2px solid rgba(26,95,107,.2); background: #fffdf7; color: #1a5f6b; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: .9rem; box-shadow: 0 2px 0 rgba(26,95,107,.12); cursor: pointer; }
 .answer-mode-toggle button[aria-pressed="true"] { background: #1a5f6b; border-color: #1a5f6b; color: #fff; }
 
+/* «¿Con qué jugamos hoy?» (specs/036): mismo lenguaje visual de los modos, con dibujo a mano. */
+.play-with { margin: 1rem auto; text-align: center; }
+.play-with h2 { margin: 0 0 .2rem; font-size: 1.15rem; }
+.play-with-hint { margin: 0 0 .6rem; font-size: .92rem; color: var(--muted-ink, inherit); opacity: .85; }
+.play-with-chips { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.play-with-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .9rem; border-radius: 999px; border: 2px solid rgba(26,95,107,.2); background: #fffdf7; color: #1a5f6b; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: .9rem; box-shadow: 0 2px 0 rgba(26,95,107,.12); cursor: pointer; }
+.play-with-chip[aria-pressed="true"] { background: #1a5f6b; border-color: #1a5f6b; color: #fff; }
+.play-with-chip.game { border-style: dashed; }
+.play-with-icon { display: inline-flex; width: 1.35rem; height: 1.35rem; }
+.play-with-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+/* «Atrapa tablas» (specs/037): las tablas en formato arcade, con la cuadrícula del hecho. */
+.tables-arcade { margin: 1rem auto; text-align: center; }
+.tables-hint { margin: 0 0 .6rem; font-size: .92rem; color: var(--muted-ink, inherit); opacity: .85; }
+.tables-choice { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: .5rem auto .8rem; }
+.tables-chip { min-width: 2.6rem; padding: .4rem .7rem; border-radius: 999px; border: 2px solid rgba(26,95,107,.2); background: #fffdf7; color: #1a5f6b; font-family: Fredoka, Nunito, sans-serif; font-weight: 700; font-size: 1rem; box-shadow: 0 2px 0 rgba(26,95,107,.12); cursor: pointer; }
+.tables-chip.mixed { border-style: dashed; }
+.tables-top { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; align-items: center; font-size: .9rem; font-weight: 600; color: #1a5f6b; }
+.tables-top span { display: inline-flex; align-items: center; gap: .25rem; }
+.tables-fact { margin: .2rem 0 .1rem; font-size: 2.4rem; line-height: 1.1; color: #1a5f6b; }
+.tb-grid { display: grid; gap: 3px; justify-content: center; margin: .35rem auto .5rem; }
+.tb-dot { width: var(--tb-dot, 12px); height: var(--tb-dot, 12px); border-radius: 52% 48% 45% 55%; background: rgba(26,95,107,.72); }
+.tables-options { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .5rem; }
+.tables-card { min-width: 4.2rem; padding: .5rem .8rem; border-radius: 14px; border: 2px solid rgba(26,95,107,.25); background: #fffdf7; color: #1a5f6b; font-family: Fredoka, Nunito, sans-serif; font-weight: 700; font-size: 1.3rem; box-shadow: 0 2px 0 rgba(26,95,107,.12); cursor: pointer; }
+.tables-card.right { background: #e7f6e9; border-color: #2e7d32; color: #1f5e24; }
+.tables-card.wrong { background: #fdecea; border-color: #c62828; color: #8e1b1b; }
+.tables-feedback { margin-top: .6rem; }
+.tables-feedback .ok { color: #2e7d32; font-weight: 700; margin: .2rem 0; }
+.tables-feedback .nope { color: #b3541e; font-weight: 700; margin: .2rem 0; }
+.tables-explain { margin: .2rem 0 .5rem; }
+.tables-score { font-size: 1.2rem; font-weight: 700; margin: .3rem 0; }
+.tables-new-best { color: #2e7d32; font-weight: 700; }
+.tables-weak { opacity: .85; }
+.tables-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .6rem; }
+
 /* Avisos para la familia: cada aviso en su tarjeta, con interruptor, título y explicación separados. */
 .family-email-row { display: flex; flex-direction: column; gap: .4rem; padding: .9rem 1rem; margin: .6rem 0; border-radius: 1rem; background: #fffdf7; border: 2px solid rgba(26,95,107,.14); }
 .family-email-switch { display: flex; align-items: flex-start; gap: .75rem; cursor: pointer; }

@@ -1,10 +1,12 @@
+import { canCrossBaseTen } from '../lib/subtractionDrawing.js';
 import type { Lang } from '../lib/i18n.js';
 import { placeValue } from '../lib/placeValue.js';
 import { BaseTenPiece } from './BaseTenPiece.js';
 import { learningDigits } from '../lib/reviewedLearning.js';
 
 /** `upTo`: the largest number in the operation, so every operand shows the same columns. */
-export function BaseTenBlocks({ n, lang, upTo = n }: { n: number; lang: Lang; upTo?: number }) {
+export function BaseTenBlocks({ n, lang, upTo = n, removed = 0 }: { n: number; lang: Lang; upTo?: number; removed?: number }) {
+  const crossed = canCrossBaseTen(n, removed) ? removed : 0;
   if (n > 9999) {
     const digits = learningDigits(n);
     const format = (value: number) => value.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US');
@@ -26,13 +28,13 @@ export function BaseTenBlocks({ n, lang, upTo = n }: { n: number; lang: Lang; up
       {columns.map(({ count, value, label, name }) => <span className="base-ten-column" key={value}>
         <span className="base-ten-label" title={name}>{label}<small>{value.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US')}</small></span>
         <span className={`base-ten-pieces base-ten-pieces-${value}`}>
-          {Array.from({ length: count }, (_, index) => <span key={index} className={`base-ten-piece base-ten-piece-${value}`}>
+          {Array.from({ length: count }, (_, index) => <span key={index} className={`base-ten-piece base-ten-piece-${value}${index >= count - Math.floor(crossed / value) % 10 ? " removed" : ""}`}>
             <BaseTenPiece value={value} />
           </span>)}
         </span>
         <span className="base-ten-value">{count * value}</span>
       </span>)}
     </span>
-    {parts.length > 1 && <span className="base-ten-expanded">{parts.join(' + ')} = {n}</span>}
+    {crossed === 0 && parts.length > 1 && <span className="base-ten-expanded">{parts.join(' + ')} = {n}</span>}
   </span>;
 }

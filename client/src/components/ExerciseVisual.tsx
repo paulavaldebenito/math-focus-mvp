@@ -108,10 +108,10 @@ export function ExerciseVisual({ visual }: Props) {
   if (visual.kind === "takeaway") {
     return (
       <div className="counting-operation" aria-hidden="true">
-        <div className="counting-equation">{visual.total} − {visual.removed} = {visual.total - visual.removed}</div>
         <div className="pictorial-row counting-takeaway">
         {renderQuantity(visual.total, visual.removed, emoji, "t", visual.tenFrames)}
         </div>
+        <div className="counting-equation">{visual.total} − {visual.removed} = {visual.total - visual.removed}</div>
       </div>
     );
   }

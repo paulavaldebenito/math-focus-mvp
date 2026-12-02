@@ -78,6 +78,27 @@ import condor from "../assets/illustrated-condor.png";
 import pudu from "../assets/illustrated-pudu.png";
 import shell from "../assets/illustrated-shell.png";
 import snail from "../assets/illustrated-snail.png";
+import owl from "../assets/illustrated-owl.png";
+import capybara from "../assets/illustrated-capybara.png";
+import mapArt from "../assets/illustrated-map.png";
+import volcano from "../assets/illustrated-volcano.png";
+import island from "../assets/illustrated-island.png";
+import castle from "../assets/illustrated-castle.png";
+import stadium from "../assets/illustrated-stadium.png";
+import palette from "../assets/illustrated-palette.png";
+import sneaker from "../assets/illustrated-sneaker.png";
+import bubble from "../assets/illustrated-bubble.png";
+import ladybug from "../assets/illustrated-ladybug.png";
+import planet from "../assets/illustrated-planet.png";
+import gift from "../assets/illustrated-gift.png";
+import medalSilver from "../assets/illustrated-medal-silver.png";
+import medalBronze from "../assets/illustrated-medal-bronze.png";
+import lock from "../assets/illustrated-lock.png";
+import numbers from "../assets/illustrated-numbers.png";
+import pattern from "../assets/illustrated-pattern.png";
+import geometry from "../assets/illustrated-geometry.png";
+import measure from "../assets/illustrated-measure.png";
+import data from "../assets/illustrated-data.png";
 import butterfly from "../assets/illustrated-butterfly.png";
 import tomato from "../assets/illustrated-tomato.png";
 import sapling from "../assets/illustrated-sapling.png";
@@ -117,7 +138,56 @@ import ball from "../assets/illustrated-ball.png";
 import raceTrack from "../assets/illustrated-race-track.png";
 import gamePlatform from "../assets/illustrated-game-platform.png";
 
+import puzzlePiece from "../assets/illustrated-puzzle-piece.png";
+import puzzlePieceRed from "../assets/illustrated-puzzle-piece-red.png";
+import puzzlePieceBlue from "../assets/illustrated-puzzle-piece-blue.png";
+import wave from "../assets/illustrated-wave.png";
+import kite from "../assets/illustrated-kite.png";
+import runner from "../assets/illustrated-runner.png";
+import gymnast from "../assets/illustrated-gymnast.png";
+import kangaroo from "../assets/illustrated-kangaroo.png";
+import frog from "../assets/illustrated-frog.png";
+import canary from "../assets/illustrated-canary.png";
+import rabbit from "../assets/illustrated-rabbit.png";
+import turtle from "../assets/illustrated-turtle.png";
+import keyboard from "../assets/illustrated-keyboard.png";
+
 const objects: Record<string, string> = {
+  "🦉": owl,
+  "🦫": capybara,
+  "🗺️": mapArt,
+  "🌋": volcano,
+  "🏝️": island,
+  "🏰": castle,
+  "🏟️": stadium,
+  "🎨": palette,
+  "👟": sneaker,
+  "🫧": bubble,
+  "🐞": ladybug,
+  "🪐": planet,
+  "🎁": gift,
+  "🥈": medalSilver,
+  "🥉": medalBronze,
+  "🔒": lock,
+  "🔢": numbers,
+  "🔁": pattern,
+  "📐": geometry,
+  "📏": measure,
+  "📊": data,
+  "🧩": puzzlePiece,
+  "puzzle-red": puzzlePieceRed,
+  "puzzle-blue": puzzlePieceBlue,
+  "🌊": wave,
+  "🪁": kite,
+  "🏃": runner,
+  "🤸": gymnast,
+  "🦘": kangaroo,
+  "🐸": frog,
+  "🐤": canary,
+  "canary": canary,
+  "🐇": rabbit,
+  "🐢": turtle,
+  "keyboard": keyboard,
   "🐚": shell,
   "🐌": snail,
   "🦋": butterfly,
@@ -157,6 +227,7 @@ const objects: Record<string, string> = {
   "training-cone": trainingCone,
   "marble": marble,
   "🐟": fish,
+  "🐠": fish,
   "🦆": duck,
   "🐶": dog,
   "🐱": cat,
@@ -198,6 +269,7 @@ const objects: Record<string, string> = {
   "🎟️": ticketArt,
   "👏": clapHandArt,
   "🏅": medalArt,
+  "🥇": medalArt,
   "🏐": volleyballArt,
   "⛑️": helmetArt,
   "📘": bookArt,
@@ -270,8 +342,155 @@ const objects: Record<string, string> = {
   "🕊️": pigeon,
 };
 
+/** Reviewed colour and size variants reuse existing artwork. */
+export const illustratedVariants: Record<string, { base: string; className: string; foliage?: boolean }> = {
+  '🔴': { base: 'counter', className: 'art-red' },
+  '🔵': { base: 'counter', className: 'art-blue' },
+  '🟢': { base: 'counter', className: 'art-green' },
+  '🟣': { base: 'counter', className: 'art-purple' },
+  '🟠': { base: 'counter', className: 'art-orange' },
+  '🟡': { base: 'counter', className: 'art-yellow' },
+  '🥈': { base: '🏅', className: 'art-silver' },
+  '🐟': { base: '🐟', className: 'art-gray' },
+  '🐠': { base: '🐟', className: 'art-orange' },
+  'fish-orange': { base: '🐟', className: 'art-orange' },
+  'fish-blue': { base: '🐟', className: 'art-blue' },
+  'boat-blue': { base: 'rowboat', className: 'art-blue' },
+  'boat-red': { base: 'rowboat', className: 'art-red' },
+  'leaf-red': { base: '🍃', className: 'art-red' },
+  'leaf-yellow': { base: '🍃', className: 'art-yellow' },
+  'tree-green': { base: 'sapling', className: 'art-natural' },
+  'tree-red': { base: 'sapling', className: 'art-red', foliage: true },
+  'wave-large': { base: '🌊', className: 'art-large' },
+  'wave-small': { base: '🌊', className: 'art-small' },
+  'drum-large': { base: '🥁', className: 'art-large' },
+  'drum-small': { base: '🥁', className: 'art-small' },
+  'bone-large': { base: '🦴', className: 'art-large' },
+  'bone-small': { base: '🦴', className: 'art-small' },
+  'dinosaur-large': { base: '🦕', className: 'art-large' },
+  'dinosaur-small': { base: '🦕', className: 'art-small' },
+  'fish-large': { base: '🐟', className: 'art-large' },
+  'fish-small': { base: '🐟', className: 'art-small' },
+  "jersey-red": {
+    "base": "👕",
+    "className": "art-jersey-red"
+  },
+  "jersey-blue": {
+    "base": "👕",
+    "className": "art-jersey-blue"
+  },
+  "jersey-yellow": {
+    "base": "👕",
+    "className": "art-jersey-yellow"
+  },
+  "counter-red": {
+    "base": "counter",
+    "className": "art-red"
+  },
+  "counter-blue": {
+    "base": "counter",
+    "className": "art-blue"
+  },
+  "star-red": {
+    "base": "⭐",
+    "className": "art-red"
+  },
+  "star-blue": {
+    "base": "⭐",
+    "className": "art-blue"
+  },
+  "star-yellow": {
+    "base": "⭐",
+    "className": "art-natural"
+  },
+  "cupcake-red": {
+    "base": "🧁",
+    "className": "art-cupcake-red"
+  },
+  "cupcake-blue": {
+    "base": "🧁",
+    "className": "art-cupcake-blue"
+  },
+  "car-red": {
+    "base": "🚗",
+    "className": "art-red"
+  },
+  "car-blue": {
+    "base": "🚗",
+    "className": "art-blue"
+  },
+  "guitar-red": {
+    "base": "🎸",
+    "className": "art-red"
+  },
+  "guitar-yellow": {
+    "base": "🎸",
+    "className": "art-yellow"
+  },
+  "butterfly-red": {
+    "base": "🦋",
+    "className": "art-red"
+  },
+  "butterfly-yellow": {
+    "base": "🦋",
+    "className": "art-yellow"
+  },
+  "ball-red": {
+    "base": "ball",
+    "className": "art-red"
+  },
+  "ball-yellow": {
+    "base": "ball",
+    "className": "art-yellow"
+  },
+  "apple-red": {
+    "base": "🍎",
+    "className": "art-natural"
+  },
+  "apple-yellow": {
+    "base": "🍎",
+    "className": "art-yellow"
+  },
+  "egg-large": {
+    "base": "🥚",
+    "className": "art-large"
+  },
+  "egg-small": {
+    "base": "🥚",
+    "className": "art-small"
+  },
+  "person-large": {
+    "base": "person",
+    "className": "art-large"
+  },
+  "person-small": {
+    "base": "person",
+    "className": "art-small"
+  },
+  "monkey-large": {
+    "base": "monkey",
+    "className": "art-large"
+  },
+  "monkey-small": {
+    "base": "monkey",
+    "className": "art-small"
+  }
+};
+
 /** Exact object substitution only; quantities belong to the exercise descriptor. */
 export function IllustratedObject({ emoji }: { emoji: string }) {
-  const src = objects[emoji];
-  return src ? <img className="illustrated-object" src={src} alt="" aria-hidden="true" loading="eager" decoding="async" width={816} height={816} /> : <>{emoji}</>;
+  const variant = illustratedVariants[emoji];
+  const src = objects[variant?.base ?? emoji];
+  if (src && variant?.foliage) return <span className="illustrated-object illustrated-foliage" aria-hidden="true">
+    <img className="illustrated-foliage-base" src={src} alt="" loading="eager" decoding="async" width={816} height={816} />
+    <span className={`illustrated-foliage-leaves ${variant.className}`} style={{ backgroundImage: `url(${src})` }} />
+  </span>;
+  return src ? <img className={`illustrated-object${variant ? ` ${variant.className}` : ""}`} src={src} alt="" aria-hidden="true" loading="eager" decoding="async" width={816} height={816} /> : <>{emoji}</>;
+}
+
+/** URL del dibujo a mano de un objeto, o null si no existe. Para superficies que no admiten <img>
+ * (por ejemplo, el interior de un SVG). */
+export function illustratedSrc(emoji: string): string | null {
+  const variant = illustratedVariants[emoji];
+  return objects[variant?.base ?? emoji] ?? null;
 }

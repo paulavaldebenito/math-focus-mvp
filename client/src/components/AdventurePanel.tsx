@@ -3,13 +3,14 @@ import type { Companion } from "../lib/companions.js";
 import { t, useLang, type StringKey } from "../lib/i18n.js";
 import { achievementStates, dailyMission, giftProgress } from "../lib/rewards.js";
 import { CompanionGift } from "./CompanionGift.js";
+import { IllustratedObject } from "./IllustratedObject.js";
 import { Button } from "./ui/Button.js";
 
 const BADGE_COPY: Record<
   "first-star" | "consistency" | "collector",
   { icon: string; name: StringKey; hint: StringKey }
 > = {
-  "first-star": { icon: "🌟", name: "badgeFirstStar", hint: "badgeFirstStarHint" },
+  "first-star": { icon: "⭐", name: "badgeFirstStar", hint: "badgeFirstStarHint" },
   consistency: { icon: "🌱", name: "badgeConsistency", hint: "badgeConsistencyHint" },
   collector: { icon: "🎁", name: "badgeCollector", hint: "badgeCollectorHint" },
 };
@@ -41,18 +42,18 @@ export function AdventurePanel({ summary, companion, onPractice }: Props) {
     <section className="adventure-panel" aria-labelledby="adventure-title">
       <div className="adventure-heading">
         <div className="adventure-title-group">
-          <h2 id="adventure-title">✨ {t(lang, "adventureTitle")}</h2>
-          <span className="total-stars">⭐ {summary.totalStars} {t(lang, "starsTotal")}</span>
+          <h2 id="adventure-title"><IllustratedObject emoji="⭐" /> {t(lang, "adventureTitle")}</h2>
+          <span className="total-stars"><IllustratedObject emoji="⭐" /> {summary.totalStars} {t(lang, "starsTotal")}</span>
         </div>
         {summary.streak > 0 && (
           <span className="streak-pill">
-            🌱 {summary.streak} {t(lang, summary.streak === 1 ? "streakDay" : "streakDays")}
+            <IllustratedObject emoji="🌱" /> {summary.streak} {t(lang, summary.streak === 1 ? "streakDay" : "streakDays")}
           </span>
         )}
       </div>
 
       <div className={`daily-mission${mission.complete ? " complete" : ""}`}>
-        <span className="daily-mission-icon" aria-hidden="true">{mission.complete ? "🏆" : "⭐"}</span>
+        <span className="daily-mission-icon" aria-hidden="true"><IllustratedObject emoji={mission.complete ? "🏆" : "⭐"} /></span>
         <div className="daily-mission-copy">
           <h3>{t(lang, mission.complete ? "dailyMissionComplete" : "dailyMissionTitle")}</h3>
           <p>
@@ -86,7 +87,7 @@ export function AdventurePanel({ summary, companion, onPractice }: Props) {
 
       <div className="adventure-grid">
         <section className="adventure-subcard" aria-labelledby="rank-card-title">
-          <h3 id="rank-card-title">🏅 {t(lang, "rankLabel")} {summary.rank}</h3>
+          <h3 id="rank-card-title"><IllustratedObject emoji="🏅" /> {t(lang, "rankLabel")} {summary.rank}</h3>
           <div
             className="adventure-progress rank-progress"
             role="progressbar"
@@ -129,7 +130,7 @@ export function AdventurePanel({ summary, companion, onPractice }: Props) {
             const copy = BADGE_COPY[badge.key];
             return (
               <li key={badge.key} className={badge.earned ? "earned" : "pending"}>
-                <span className="badge-icon" aria-hidden="true">{copy.icon}</span>
+                <span className="badge-icon" aria-hidden="true"><IllustratedObject emoji={copy.icon} /></span>
                 <strong>{t(lang, copy.name)}</strong>
                 <small>
                   {badge.earned
