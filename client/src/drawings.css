@@ -380,6 +380,25 @@
 .sum-pair-objects .illustrated-object { width: 100%; height: 24px; max-width: 22px; }
 .practice-answer .form.short-options:has(.sum-pair-drawing):not(:has(.balloon-field)):not(:has(.maze-field)) { grid-template-columns: minmax(0, 1fr); }
 
+/* Compared quantities: one row per option, its number and that many objects. */
+.number-stacks { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; max-width: 22rem; margin: var(--space-2) auto 0; color: var(--ink); }
+.number-stack { display: flex; align-items: center; gap: var(--space-2); }
+.number-stack-count { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; min-width: 2ch; text-align: right; }
+.number-stack-objects { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 240px; }
+.number-stack-objects .illustrated-object { width: 100%; height: 22px; max-width: 20px; }
+
+/* Ordered numbers on a line, and one bar per option filled to its value over 100. */
+.number-line-points { position: relative; display: block; width: 100%; max-width: 24rem; height: 3.4rem; margin: var(--space-3) auto 0; }
+.number-line-axis { position: absolute; left: 0; right: 0; top: 1.2rem; height: 2px; background: var(--ink); opacity: .45; }
+.number-line-point { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.number-line-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+.number-line-num { font-family: var(--font-display); font-size: 1.1rem; }
+.value-bars { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; max-width: 22rem; margin: var(--space-2) auto 0; color: var(--ink); }
+.value-bar { display: flex; align-items: center; gap: var(--space-2); }
+.value-bar-label { font-family: var(--font-display); font-size: 1.1rem; min-width: 3.5rem; text-align: right; }
+.value-bar-track { flex: 1; height: 14px; border: 1px solid var(--ink); border-radius: 7px; overflow: hidden; opacity: .8; }
+.value-bar-fill { display: block; height: 100%; background: var(--ink); opacity: .35; }
+
 /* Shared learning aids use the same existing artwork and equal-part drawing. */
 .learning-distribution { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: var(--space-2); width: 100%; min-width: 0; }
 .learning-filled-group { display: grid; grid-template-columns: repeat(5, 24px); max-width: 100%; }

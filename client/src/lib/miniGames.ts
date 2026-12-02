@@ -2,8 +2,8 @@
  * Juegos cortitos para la mitad de la práctica: balanza, pirámide numérica y sudoku 4×4.
  * Cada ronda dura menos de un minuto y siempre tiene una sola respuesta correcta.
  */
-export type MiniGameKind = "balanza" | "piramide" | "sudoku";
-export const MINI_GAMES: readonly MiniGameKind[] = ["balanza", "piramide", "sudoku"];
+export type MiniGameKind = "balanza" | "piramide" | "sudoku" | "giros";
+export const MINI_GAMES: readonly MiniGameKind[] = ["balanza", "piramide", "sudoku", "giros"];
 
 type Rng = () => number;
 const int = (rng: Rng, min: number, max: number) => min + Math.floor(rng() * (max - min + 1));
@@ -59,4 +59,23 @@ export function isValidSudoku(grid: number[][]): boolean {
     if (!ok([grid[r]![c]!, grid[r]![c + 1]!, grid[r + 1]![c]!, grid[r + 1]![c + 1]!])) return false;
   }
   return true;
+}
+
+/**
+ * Giros (documento de Paula, dic 2026): una ruleta de estaciones (4 partes de 90°)
+ * o de días (7 partes). La flecha parte en una casilla y gira `turn` partes en
+ * sentido horario; la respuesta es la casilla donde queda.
+ */
+export type SpinWheel = "estaciones" | "dias";
+export const SPIN_SECTORS: Record<SpinWheel, number> = { estaciones: 4, dias: 7 };
+export interface Spin { wheel: SpinWheel; start: number; turn: number; answer: number; options: number[] }
+export function makeSpin(rng: Rng = Math.random): Spin {
+  const wheel: SpinWheel = rng() < 0.5 ? "estaciones" : "dias";
+  const n = SPIN_SECTORS[wheel];
+  const start = int(rng, 0, n - 1);
+  const turn = wheel === "estaciones" ? int(rng, 1, 4) : int(rng, 1, 7);
+  const answer = (start + turn) % n;
+  const set = new Set<number>([answer]);
+  for (let d = 1; set.size < 4; d++) set.add((answer + d) % n);
+  return { wheel, start, turn, answer, options: [...set].sort(() => rng() - 0.5) };
 }

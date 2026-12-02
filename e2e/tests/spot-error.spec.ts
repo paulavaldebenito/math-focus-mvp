@@ -1,4 +1,5 @@
 import { setupFamilyAccess } from "./helpers/family.js";
+import { finishPracticeSession } from "./helpers/practice.js";
 import { test, expect, type Page } from "@playwright/test";
 
 /**
@@ -80,69 +81,24 @@ test("detecta el error: aparece dentro de la sesión, muestra la respuesta ajena
   await page.getByRole("heading", { name: "Antes de empezar" }).waitFor();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
 
-  const sessionDone = page.getByRole("heading", { name: "¡Práctica terminada!" });
-  const pauseDecline = page.getByRole("button", { name: "Prefiero seguir" });
-  const spotErrorLead = page.getByText("Tu amigo resolvió este problema:");
   let sawSpotError = false;
-
-  // Importante: se actúa sobre el resultado YA RESUELTO de la carrera, nunca
-  // con un `isVisible()` suelto después — volver a preguntar por separado
-  // deja una ventana en la que la página ya pudo avanzar a la siguiente
-  // pregunta (remount por `key={exercise.id}`), y ese reintento independiente
-  // terminaría mirando un DOM distinto al que ganó la carrera.
-  for (let i = 0; i < 20; i++) {
-    if (await sessionDone.isVisible()) break;
-
-    const option = enabledOption(page);
-    const outcome = await Promise.race([
-      sessionDone.waitFor({ state: "visible" }).then(() => "done" as const),
-      pauseDecline.waitFor({ state: "visible" }).then(() => "pause" as const),
-      spotErrorLead.waitFor({ state: "visible" }).then(() => "spot" as const),
-      option.waitFor({ state: "visible" }).then(() => "option" as const),
-    ]);
-
-    if (outcome === "done") break;
-
-    if (outcome === "pause") {
-      await pauseDecline.click();
-      await pauseDecline.waitFor({ state: "hidden" });
-      continue;
-    }
-
-    if (outcome === "spot") {
+  await finishPracticeSession(page, 30, {
+    onSpotError: async (p) => {
       sawSpotError = true;
       // Respuesta del personaje visible, y las 3 alternativas de diagnóstico.
-      await expect(page.locator(".spot-error-answer")).toBeVisible();
-      await expect(page.getByText("¿Qué crees que le pasó?")).toBeVisible();
-      const chips = page.locator(".form .option-btn");
+      await expect(p.locator(".spot-error-answer")).toBeVisible();
+      await expect(p.getByText("¿Qué crees que le pasó?")).toBeVisible();
+      const chips = p.locator(".form .option-btn");
       await expect(chips).toHaveCount(3);
-
-      await chips.first().click();
+    },
+    onSpotFeedback: async (p) => {
       // Feedback: nunca dice si acertó (decisión de la dueña del producto, 2026-11-30);
       // agradece la idea del niño y muestra la respuesta correcta del ejercicio.
-      await expect(page.getByText(/¡Gracias por contar lo que piensas! Guardamos tu idea:/)).toBeVisible();
-      await expect(page.getByText("La respuesta correcta era:")).toBeVisible();
+      await expect(p.getByText(/¡Gracias por contar lo que piensas! Guardamos tu idea:/)).toBeVisible();
+      await expect(p.getByText("La respuesta correcta era:")).toBeVisible();
+    },
+  });
 
-      const continueBtn = page.getByRole("button", { name: "Continuar" });
-      await continueBtn.waitFor({ state: "visible" });
-      await continueBtn.click();
-      // "Tu amigo resolvió..." sigue en el DOM durante el feedback de ESTA
-      // misma ronda (a propósito, para que el niño lo siga viendo) — sin
-      // esperar a que desaparezca, la vuelta de arriba del loop la vuelve a
-      // detectar como si fuera una ronda nueva, justo mientras la página ya
-      // está cambiando a la siguiente pregunta (normal, nunca dos rondas de
-      // esta mecánica seguidas). Mismo cuidado que ya se toma con la pausa.
-      await spotErrorLead.waitFor({ state: "hidden" });
-      continue;
-    }
-
-    await option.click();
-    const continueBtn = page.getByRole("button", { name: "Continuar" });
-    await continueBtn.waitFor({ state: "visible" });
-    await continueBtn.click();
-  }
-
-  await sessionDone.waitFor();
   expect(sawSpotError).toBe(true);
   await expect(page.getByText(/\d\/6/)).toBeVisible();
 });

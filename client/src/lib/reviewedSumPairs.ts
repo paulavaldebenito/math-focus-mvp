@@ -32,6 +32,14 @@ export function reviewedSumPair(exerciseId: string, optionId: string): SumPair |
   return pairs[exerciseId]?.[optionId];
 }
 
+/// La pareja revisada que resuelve el ejercicio (la opción correcta). Sirve para dibujar el apoyo
+/// visual durante la pregunta: en reforzamiento, que el dibujo muestre la respuesta está bien.
+export function reviewedSumPairAnswer(exerciseId: string | undefined): SumPair | undefined {
+  if (!exerciseId) return undefined;
+  const correct = reviewedSolutions[exerciseId];
+  return correct ? pairs[exerciseId]?.[correct] : undefined;
+}
+
 const reviewedSolutions: Record<string, string> = {
   cmuli7i1b00236krhdqpmsz5u: 'cmuli7i1c00246krh5xemmrb0',
   cmuli7i1i00286krhysxgu4b3: 'cmuli7i1j00296krhbceyclps',

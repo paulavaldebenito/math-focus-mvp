@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Button } from "../ui/Button.js";
 import type { Lang } from "../../lib/i18n.js";
 import { playClick, playConfirm, playSelect } from "../../lib/sound.js";
-import { MINI_GAMES, isValidSudoku, makeBalance, makePyramid, makeSudoku, type MiniGameKind } from "../../lib/miniGames.js";
+import { MINI_GAMES, isValidSudoku, makeBalance, makePyramid, makeSudoku, makeSpin, type MiniGameKind } from "../../lib/miniGames.js";
 
 const COPY = {
   es: {
@@ -12,6 +12,12 @@ const COPY = {
     balanza: "Balanza", balanzaHint: "¿Qué número deja la balanza pareja?",
     piramide: "Pirámide", piramideHint: "Cada bloque es la suma de los dos de abajo.",
     sudoku: "Sudoku", sudokuHint: "Toca una casilla vacía. En cada fila, columna y cuadro van 1, 2, 3 y 4.",
+    giros: "Giros", girosHintEstaciones: "Gira {t} en el sentido del reloj. ¿A qué estación llega la flecha?",
+    girosHintDias: "Gira {t} en el sentido del reloj. ¿A qué día llega la flecha?",
+    turnsEstaciones: ["", "1/4 de vuelta (90°)", "1/2 vuelta (180°)", "3/4 de vuelta (270°)", "1 vuelta completa (360°)"],
+    turnDia: "1 espacio", turnDias: "{n} espacios",
+    estaciones: ["Verano", "Otoño", "Invierno", "Primavera"],
+    dias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
     yes: "¡Lo lograste!", again: "Jugar otra vez", other: "Otro juego", back: "Seguir practicando", try: "Casi, prueba otro número",
   },
   en: {
@@ -19,6 +25,12 @@ const COPY = {
     balanza: "Balance", balanzaHint: "Which number makes the scale even?",
     piramide: "Pyramid", piramideHint: "Each block is the sum of the two below it.",
     sudoku: "Sudoku", sudokuHint: "Tap an empty square. Each row, column and box has 1, 2, 3 and 4.",
+    giros: "Turns", girosHintEstaciones: "Turn {t} clockwise. Which season does the arrow land on?",
+    girosHintDias: "Turn {t} clockwise. Which day does the arrow land on?",
+    turnsEstaciones: ["", "1/4 turn (90°)", "1/2 turn (180°)", "3/4 turn (270°)", "1 full turn (360°)"],
+    turnDia: "1 space", turnDias: "{n} spaces",
+    estaciones: ["Summer", "Autumn", "Winter", "Spring"],
+    dias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     yes: "You did it!", again: "Play again", other: "Another game", back: "Keep practicing", try: "Almost, try another number",
   },
 };
@@ -74,6 +86,47 @@ function PyramidGame({ c, onSolved }: { c: Copy; onSolved: () => void }) {
   </>;
 }
 
+function SpinGame({ c, onSolved }: { c: Copy; onSolved: () => void }) {
+  const g = useMemo(() => makeSpin(), []);
+  const [solved, setSolved] = useState(false);
+  const [wrong, setWrong] = useState<number[]>([]);
+  const names = c[g.wheel];
+  const n = names.length;
+  const t = g.wheel === "estaciones" ? c.turnsEstaciones[g.turn]! : g.turn === 1 ? c.turnDia : c.turnDias.replace("{n}", String(g.turn));
+  const hint = (g.wheel === "estaciones" ? c.girosHintEstaciones : c.girosHintDias).replace("{t}", t);
+  const at = solved ? g.start + g.turn : g.start;
+  const R = 110;
+  return <>
+    <p className="tables-hint">{hint}</p>
+    <svg className="mini-wheel" viewBox="-130 -130 260 260" role="img" aria-label={`${names[g.start]} → ${t}`}>
+      <circle r={R} className="mini-wheel-rim" />
+      {names.map((name, i) => {
+        const a0 = ((i - 0.5) / n) * 2 * Math.PI, mid = (i / n) * 2 * Math.PI;
+        return <g key={name}>
+          <line x1={0} y1={0} x2={R * Math.sin(a0)} y2={-R * Math.cos(a0)} className="mini-wheel-line" />
+          <text x={R * 0.6 * Math.sin(mid)} y={-R * 0.6 * Math.cos(mid)} textAnchor="middle" dominantBaseline="middle"
+            className={`mini-wheel-label${i === g.start ? " start" : ""}`} fontSize={n > 4 ? 12 : 15}>{name}</text>
+        </g>;
+      })}
+      <g className="mini-wheel-arrow" style={{ transform: `rotate(${(at / n) * 360}deg)` }}>
+        <line x1={0} y1={0} x2={0} y2={-R * 0.42} />
+        <path d={`M -9 ${-R * 0.38} L 0 ${-R * 0.52} L 9 ${-R * 0.38} Z`} />
+      </g>
+      <circle r={7} className="mini-wheel-hub" />
+    </svg>
+    <div className="mini-options">
+      {g.options.map((o) => (
+        <button key={o} type="button" className={`tables-card mini-word${solved && o === g.answer ? " right" : wrong.includes(o) ? " wrong" : ""}`}
+          disabled={solved || wrong.includes(o)}
+          onClick={() => { if (o === g.answer) { playConfirm(); setSolved(true); onSolved(); } else { playSelect(); setWrong((w) => [...w, o]); } }}>
+          {names[o]}
+        </button>
+      ))}
+    </div>
+    {wrong.length > 0 && !solved && <p className="mini-try">{c.try}</p>}
+  </>;
+}
+
 function SudokuGame({ c, onSolved }: { c: Copy; onSolved: () => void }) {
   const g = useMemo(() => makeSudoku(), []);
   const isBlank = (r: number, col: number) => g.blanks.some(([br, bc]) => br === r && bc === col);
@@ -125,6 +178,7 @@ export function MiniGames({ lang, onClose, start }: { lang: Lang; onClose: () =>
       {kind === "balanza" && <BalanceGame key={round} c={c} onSolved={() => setWon(true)} />}
       {kind === "piramide" && <PyramidGame key={round} c={c} onSolved={() => setWon(true)} />}
       {kind === "sudoku" && <SudokuGame key={round} c={c} onSolved={() => setWon(true)} />}
+      {kind === "giros" && <SpinGame key={round} c={c} onSolved={() => setWon(true)} />}
       {won && <p className="tables-feedback"><span className="ok">{c.yes}</span></p>}
       <div className="tables-actions">
         {won && <Button className="btn-primary" type="button" onClick={() => again()}>{c.again}</Button>}

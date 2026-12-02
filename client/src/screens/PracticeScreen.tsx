@@ -1,5 +1,6 @@
 import { MiniGames } from "../components/games/MiniGames.js";
 import { needsBreathing, nextWrongStreak } from "../lib/wrongStreak.js";
+import { needsMovement, nextRushStreak } from "../lib/rushStreak.js";
 import { AnswerOption } from "../components/AnswerOption.js";
 import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
@@ -208,6 +209,8 @@ export function PracticeScreen({
   const [streak, setStreak] = useState(0);
   const wrongStreakRef = useRef(0);
   const easierNextRef = useRef(false);
+  const rushStreakRef = useRef(0);
+  const lastResponseMsRef = useRef(Infinity);
   // Momento destacado de la mascota: grande, festejante, "de vez en cuando"
   // — cuando se otorga la estrella bonus de racha (cada 3 aciertos seguidos,
   // ver bonusStarAwarded/applyCorrectEffects) o al completar una pausa de
@@ -424,6 +427,7 @@ export function PracticeScreen({
     setSelectedOptionId(optionId);
     setMascotMoment(null);
     const responseTimeMs = tapTime - questionShownAt.current;
+    lastResponseMsRef.current = responseTimeMs;
 
     try {
       const res = await endpoints.submitAttempt(sessionId, {
@@ -537,6 +541,17 @@ export function PracticeScreen({
   async function handleContinueAfterFeedback() {
     const nextCount = answeredCount + 1;
     setAnsweredCount(nextCount);
+
+    // 3 errores seguidos en menos de 3 s: aprieta sin leer → movimiento (antes que la respiración).
+    rushStreakRef.current = nextRushStreak(rushStreakRef.current, lastResponseMsRef.current, !!result?.isCorrect);
+    lastResponseMsRef.current = Infinity;
+    if (needsMovement(rushStreakRef.current) && nextCount < QUESTIONS_PER_SESSION) {
+      rushStreakRef.current = 0;
+      wrongStreakRef.current = 0;
+      setPauseFlavor("fatigue");
+      setPhase("pause-movement");
+      return;
+    }
 
     // 3 errores seguidos: directo a una respiración para calmarse antes de seguir.
     wrongStreakRef.current = nextWrongStreak(wrongStreakRef.current, !!result?.isCorrect);

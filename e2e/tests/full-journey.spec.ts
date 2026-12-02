@@ -57,15 +57,40 @@ async function answerPracticeUntil(page: Page, doneHeading: string, maxSteps: nu
     if (await done.isVisible()) return;
 
     const option = enabledOption(page);
-    await Promise.race([
-      done.waitFor({ state: "visible" }),
-      pauseDecline.waitFor({ state: "visible" }),
-      option.waitFor({ state: "visible" }),
+    // «Listo» cierra la pausa de movimiento (3 respuestas rápidas sin leer);
+    // «Seguir practicando» sale del juego cortito; la respiración termina sola.
+    const movementDone = page.getByRole("button", { name: "Listo", exact: true });
+    const minigameBack = page.getByRole("button", { name: "Seguir practicando" });
+    const breathingFrame = page.locator(".pause-frame-breathing");
+    const outcome = await Promise.race([
+      done.waitFor({ state: "visible" }).then(() => "done" as const),
+      pauseDecline.waitFor({ state: "visible" }).then(() => "pause" as const),
+      movementDone.waitFor({ state: "visible" }).then(() => "movement" as const),
+      minigameBack.waitFor({ state: "visible" }).then(() => "minigame" as const),
+      breathingFrame.waitFor({ state: "visible" }).then(() => "breathing" as const),
+      option.waitFor({ state: "visible" }).then(() => "option" as const),
     ]);
 
-    if (await done.isVisible()) return;
+    if (outcome === "done") return;
 
-    if (await pauseDecline.isVisible()) {
+    if (outcome === "movement") {
+      await movementDone.click();
+      await movementDone.waitFor({ state: "hidden" });
+      continue;
+    }
+
+    if (outcome === "minigame") {
+      await minigameBack.click();
+      await minigameBack.waitFor({ state: "hidden" });
+      continue;
+    }
+
+    if (outcome === "breathing") {
+      await breathingFrame.waitFor({ state: "hidden", timeout: 150_000 });
+      continue;
+    }
+
+    if (outcome === "pause") {
       await pauseDecline.click();
       // La pantalla de pausa sigue visible mientras carga la siguiente
       // pregunta: sin esperar a que desaparezca, la próxima vuelta del bucle
