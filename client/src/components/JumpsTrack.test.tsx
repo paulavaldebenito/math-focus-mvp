@@ -14,8 +14,8 @@ describe("JumpsTrack: saltos en la recta (specs/038)", () => {
 
   it("de 20 a 6 hacia atrás de a uno son 14 saltos", () => {
     const { container } = render(<JumpsTrack lang="es" visual={{ kind: "saltos", emoji: "🧒", start: 20, legs: [{ step: 1, count: null, back: true }], end: 6 }} />);
-    expect(container.querySelectorAll(".jumps-arc.wide")).toHaveLength(1);
-    expect(container.querySelector(".jumps-arc.wide")?.textContent).toBe("14 saltosde −1");
+    expect(container.querySelectorAll(".jumps-arc")).toHaveLength(14);
+    expect(screen.getAllByText("−1")).toHaveLength(14);
     expect(screen.getByText("6")).toBeInTheDocument();
   });
 

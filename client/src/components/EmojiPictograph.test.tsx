@@ -61,7 +61,7 @@ describe("ExerciseIllustration — un solo apoyo visual, nunca dos", () => {
 // Regression examples supplied by Paula: counts and category symbols must not change.
 describe("Pictogramas de las capturas de Paula", () => {
   it("conserva 4 votos rojos, 7 azules y 2 verdes, sin usar la mascota", () => {
-    inLang("es", <EmojiPictograph image={{
+    const { container } = inLang("es", <EmojiPictograph image={{
       kind: "pictograph", source: "emoji_pictograph",
       rows: [
         { emoji: "🔴", count: 4, label: { es: "Rojo", en: "Red" } },
@@ -69,10 +69,10 @@ describe("Pictogramas de las capturas de Paula", () => {
         { emoji: "🟢", count: 2, label: { es: "Verde", en: "Green" } },
       ], alt: { es: "Votos por color", en: "Votes by colour" },
     }} />);
-    expect(screen.getAllByText("🔴")).toHaveLength(4);
-    expect(screen.getAllByText("🔵")).toHaveLength(7);
-    expect(screen.getAllByText("🟢")).toHaveLength(2);
-    expect(screen.queryByText("🦊")).toBeNull();
+    expect(container.querySelectorAll('img.art-red')).toHaveLength(4);
+    expect(container.querySelectorAll('img.art-blue')).toHaveLength(7);
+    expect(container.querySelectorAll('img.art-green')).toHaveLength(2);
+    expect(container.textContent).not.toMatch(/🔴|🔵|🟢|🦊/u);
   });
   it("conserva 5 galletas, 7 cupcakes y 3 tartas del descriptor", () => {
     inLang("es", <EmojiPictograph image={{

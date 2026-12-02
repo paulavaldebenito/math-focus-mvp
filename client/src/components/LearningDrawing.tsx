@@ -1,3 +1,5 @@
+import { BaseTenSubtraction } from './BaseTenSubtraction.js';
+import { canCrossBaseTen } from '../lib/subtractionDrawing.js';
 import { BaseTenBlocks } from './BaseTenBlocks.js';
 import { ReviewedFractionParts } from './ReviewedFractionParts.js';
 import { IllustratedObject } from './IllustratedObject.js';
@@ -78,6 +80,7 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
       if (d.object && a <= 20 && b <= 20 && (op === '+' || op === '−')) {
         return <ExerciseVisual key={i} visual={op === '+' ? { kind: 'combine', a, b, emoji: d.object } : { kind: 'takeaway', total: a, removed: b, emoji: d.object }} />;
       }
+      if (op === '−' && canCrossBaseTen(a, b)) return <BaseTenSubtraction key={i} total={a} removed={b} lang={lang} />;
       return <figure key={i} className="learning-arithmetic-step">
         <figcaption className="counting-equation">{fmt(a)} {op} {fmt(b)} = {fmt(result)}{remainder ? ` (${lang === 'es' ? 'sobran' : 'left over'} ${fmt(remainder)})` : ''}</figcaption>
         {groups ? <div className="learning-distribution">{Array.from({ length: groupCount }, (_, group) => <span className="em-group" key={group}>

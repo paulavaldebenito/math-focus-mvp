@@ -54,7 +54,12 @@ test("mapa de caminos por tema: todos los peldaños abiertos, elegir uno muestra
   await expect(page.getByRole("heading", { name: /Multiplicación/ })).toBeVisible();
   // Los peldaños «Pronto» (cursos siguientes) se ven pero no se abren; los demás nunca se bloquean.
   await expect(page.locator("main .skill-node-upcoming").first()).toBeDisabled();
+  // Cobertura completa: también el refuerzo anterior debe quedar abierto, no solo los cinco temas.
   await expect(page.locator("main .skill-node-locked")).toHaveCount(0);
+  const reviewNodes = page.locator("main .skill-review .skill-node");
+  for (let i = 0; i < await reviewNodes.count(); i++) {
+    await expect(reviewNodes.nth(i)).toBeEnabled();
+  }
   const nodes = page.locator("main .skill-topic .skill-path .skill-node:not(.skill-node-upcoming)");
   const nodeCount = await nodes.count();
   expect(nodeCount).toBeGreaterThan(1);

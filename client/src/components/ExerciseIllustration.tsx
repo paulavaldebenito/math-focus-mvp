@@ -1,3 +1,4 @@
+import { DistinctGroupsDrawing } from './DistinctGroupsDrawing.js';
 import { reviewedIllustration } from "../lib/reviewedIllustrations.js";
 import "../drawings.css";
 import type { EmojiPictographPublic, ExerciseImagePublic, ExerciseOptionPublic, ExerciseVisualDescriptor, EmojiModelVisual, Fractions3DVisual, JumpsVisual } from "../api/types.js";
@@ -42,6 +43,7 @@ export function ExerciseIllustration({ exerciseId, image, visual: originalVisual
   const { lang } = useLang();
   const revision = reviewedMvpPresentationFor(exerciseId, image, originalVisual);
   const visual = revision?.visual ?? originalVisual;
+  if (revision?.groups) return <DistinctGroupsDrawing groups={revision.groups} lang={lang} />;
   if (revision?.counting) return <ExerciseVisual visual={revision.counting} />;
   if (revision?.aid) return <MvpLearningAid aid={revision.aid} lang={lang} />;
   const learning = revision?.learning ?? (matchesLearningSource(exerciseId, image) ? reviewedLearningFor(exerciseId) : undefined);
@@ -58,8 +60,7 @@ export function ExerciseIllustration({ exerciseId, image, visual: originalVisual
   if (groupedChart) return <ReviewedGroupedBarChart chart={groupedChart} lang={lang} />;
   const chart = image && !isEmojiPictograph(image) ? reviewedBarChart(image.src) : null;
   if (chart) return <ReviewedBarChart chart={chart} lang={lang} />;
-  // Los dibujos con emojis para operar (specs/040) van antes que una imagen del banco: se pidió
-  // expresamente que las preguntas tuvieran emojis (no imágenes PNG/JPG).
+  // Structured quantities use the shared hand-drawn object artwork.
   if (isEmojiModel(visual)) return <EmojiModel visual={visual} lang={lang} />;
   if (image && isEmojiPictograph(image)) return <EmojiPictograph image={image} />;
   const reviewed = image ? reviewedIllustration(image.src) : null;

@@ -1,3 +1,5 @@
+import { BaseTenSubtraction } from './BaseTenSubtraction.js';
+import { canCrossBaseTen } from '../lib/subtractionDrawing.js';
 import { IllustratedObject } from "./IllustratedObject.js";
 import { BaseTenBlocks } from "./BaseTenBlocks.js";
 import { BaseTenPiece } from "./BaseTenPiece.js";
@@ -125,6 +127,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
 
     case "bloques": {
       const [a, b] = visual.terms;
+      if (visual.op === '−' && canCrossBaseTen(a, b)) return <BaseTenSubtraction total={a} removed={b} lang={lang} />;
       if (visual.op === '+' || visual.op === '−') {
         return <div className="em-model base-ten-operation" role="img" aria-label={`${fmt(a)} ${visual.op} ${fmt(b)} = ?`}>
           <BaseTenBlocks n={a} upTo={Math.max(a, b)} lang={lang} />
@@ -197,13 +200,13 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
       const total = `${visual.money ? "$" : ""}${fmt(visual.total)}`;
       return (
         <div className="em-model em-col" role="img" aria-label={`${visual.percent}% de ${total}`}>
-          <span className="em-pct-bar">
+          <span className="em-pct-bar" aria-hidden="true">
             {Array.from({ length: visual.cells }, (_, i) => (
-              <span key={i}>{i < filled ? "🟩" : "⬜"}</span>
+              <span key={i} className={`em-pct-cell${i < filled ? " filled" : ""}`} />
             ))}
           </span>
           <span className="em-caption">
-            🟩 = {visual.percent}% · 100% = {total}
+            <span className="em-pct-cell em-pct-cell-key filled" aria-hidden="true" /> = {visual.percent}% · 100% = {total}
           </span>
         </div>
       );

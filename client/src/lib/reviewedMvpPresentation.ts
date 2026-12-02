@@ -1,3 +1,5 @@
+import { reviewedDistinctGroups } from './reviewedDistinctGroups.js';
+import { distinctGroupSteps, type DistinctGroups } from './distinctGroups.js';
 import type { ExercisePublic, WorkedStep } from '../api/types.js';
 import type { CountingVisual } from './countingVisual.js';
 import type { LearningDescriptor } from './reviewedLearning.js';
@@ -14,6 +16,8 @@ export interface ReviewedMvpPresentation {
   source: { visual: ExercisePublic['visual']; image: Bi | null };
   originalPrompt: Bi;
   counting?: CountingVisual;
+  groups?: DistinctGroups;
+  alternativeImage?: Bi;
   visual?: ExercisePublic['visual'];
   learning?: LearningDescriptor;
   aid?: MvpAid;
@@ -1368,32 +1372,6 @@ export const reviewedMvpPresentations: Record<string, ReviewedMvpPresentation> =
       "tenFrames": true
     }
   },
-  "cmulu2t3100ks4crhi4zz5gv6": {
-    "source": {
-      "visual": {
-        "a": 6,
-        "b": 8,
-        "kind": "combine",
-        "emoji": "🌊"
-      },
-      "image": null
-    },
-    "originalPrompt": {
-      "es": "Desde la orilla cuentas 6 olas grandes y 8 olas chicas. ¿Cuántas olas contaste?",
-      "en": "From the shore you count 6 big waves and 8 small waves. How many waves did you count?"
-    },
-    "prompt": {
-      "es": "Hay 6 botes junto al muelle y 8 en la playa. ¿Cuántos botes hay en total?",
-      "en": "There are 6 boats by the pier and 8 on the beach. How many boats are there in all?"
-    },
-    "counting": {
-      "a": 6,
-      "b": 8,
-      "kind": "combine",
-      "emoji": "rowboat",
-      "tenFrames": true
-    }
-  },
   "cmulu2t3n00lh4crhsb4cts2e": {
     "source": {
       "visual": {
@@ -1443,36 +1421,6 @@ export const reviewedMvpPresentations: Record<string, ReviewedMvpPresentation> =
       "emoji": "🍃",
       "total": 15,
       "removed": 7
-    }
-  },
-  "cmulu2su500bc4crhem6wljx6": {
-    "source": {
-      "visual": {
-        "a": 7,
-        "b": 9,
-        "kind": "combine",
-        "emoji": "🧩"
-      },
-      "image": null
-    },
-    "originalPrompt": {
-      "es": "Un puzle de un videojuego tiene 7 piezas rojas y 9 piezas azules. ¿Cuántas piezas tiene en total?",
-      "en": "A video game puzzle has 7 red pieces and 9 blue pieces. How many pieces does it have in total?"
-    },
-    "prompt": {
-      "es": "Un juego entrega 7 estrellas y 9 gemas. ¿Cuántos premios entrega en total?",
-      "en": "A game gives you 7 stars and 9 gems. How many rewards does it give in all?"
-    },
-    "counting": {
-      "a": 7,
-      "b": 9,
-      "kind": "combine",
-      "emoji": "⭐",
-      "tenFrames": true,
-      "groupEmojis": {
-        "a": "⭐",
-        "b": "💎"
-      }
     }
   },
   "cmulu2sre008u4crhxqhjp2an": {
@@ -3076,6 +3024,7 @@ export const reviewedMvpPresentations: Record<string, ReviewedMvpPresentation> =
 };
 Object.assign(reviewedMvpPresentations, reviewedMvpExtras);
 Object.assign(reviewedMvpPresentations, reviewedMvpDiscreteFractions);
+Object.assign(reviewedMvpPresentations, reviewedDistinctGroups);
 function stable(value: unknown): string {
   return JSON.stringify(value ?? null, (_key, v: unknown) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v);
 }
@@ -3084,10 +3033,11 @@ export function reviewedMvpPresentationFor(id: string | undefined, image: Exerci
   const entry = reviewedMvpPresentations[id];
   if (!entry || stable(visual) !== stable(entry.source.visual)) return undefined;
   const paths = image && 'src' in image ? image.src : null;
-  return stable(paths) === stable(entry.source.image) ? entry : undefined;
+  return stable(paths) === stable(entry.source.image) || (entry.alternativeImage && stable(paths) === stable(entry.alternativeImage)) ? entry : undefined;
 }
 export function reviewedMvpSteps(entry: ReviewedMvpPresentation, id: string, visual: ExercisePublic['visual']): WorkedStep[] {
   if (!entry.preferReviewedSteps) return [];
+  if (entry.groups) return distinctGroupSteps(entry.groups);
   if (entry.aid) return mvpAidSteps(entry.aid);
   if (entry.counting) return arithmeticSteps(entry.counting);
   const d = entry.learning ?? reviewedLearningFor(id);

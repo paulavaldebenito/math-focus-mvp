@@ -10,9 +10,10 @@ describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
     expect(container.textContent).toContain('20 ÷ 4 = 5');
   });
 
-  it("un modelo neutro conserva círculos neutros", () => {
+  it("un modelo neutro usa seis fichas manuales azules, sin emoji", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "grupos", unknown: "total", groups: 2, each: 3, emoji: "🔵", container: "📦" }} />);
-    expect((container.textContent ?? "").match(/🔵/g)).toHaveLength(6);
+    expect(container.querySelectorAll('img.art-blue')).toHaveLength(6);
+    expect(container.textContent).not.toContain('🔵');
   });
 
   it("bloques: conserva los operandos de suma y permite ver el resultado", () => {
@@ -40,9 +41,11 @@ describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
     expect(screen.getByRole("img")).toHaveAccessibleName("1.258 + 0 = ?");
   });
 
-  it("porcentaje: pinta la parte y muestra el total, nunca la respuesta", () => {
+  it("porcentaje: pinta una de cuatro casillas sin emojis y muestra el total, nunca la respuesta", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "porcentaje", percent: 25, cells: 4, total: 8000, money: true }} />);
-    expect((container.textContent ?? "").match(/🟩/g)).toHaveLength(2);
+    expect(container.querySelectorAll('.em-pct-bar .em-pct-cell')).toHaveLength(4);
+    expect(container.querySelectorAll('.em-pct-bar .em-pct-cell.filled')).toHaveLength(1);
+    expect(container.textContent).not.toMatch(/🟩|⬜/u);
     expect(container.textContent).toContain("100% = $8.000");
     expect(container.textContent).not.toContain("6.000");
   });
@@ -56,6 +59,8 @@ describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
     );
     expect(screen.getByText("red balls")).toBeInTheDocument();
     expect(screen.getByText("blue balls")).toBeInTheDocument();
-    expect((container.textContent ?? "").match(/🔵/g)).toHaveLength(5);
+    expect(container.querySelectorAll('img.art-red')).toHaveLength(3);
+    expect(container.querySelectorAll('img.art-blue')).toHaveLength(5);
+    expect(container.textContent).not.toMatch(/🔴|🔵/u);
   });
 });
