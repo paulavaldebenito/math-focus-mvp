@@ -1,4 +1,11 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+// Reloj que avanza 5 s por lectura: el niño simulado "lee" cada pregunta, así
+// estas pruebas no disparan la pausa por respuestas rápidas (rushStreak).
+beforeEach(() => {
+  let clock = 1_700_000_000_000;
+  vi.spyOn(Date, "now").mockImplementation(() => (clock += 5000));
+});
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PracticeScreen } from "./PracticeScreen.js";

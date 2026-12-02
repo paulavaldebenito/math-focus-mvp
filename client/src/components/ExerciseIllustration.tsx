@@ -25,6 +25,14 @@ import { LearningDrawing } from './LearningDrawing.js';
 import { matchesLearningSource } from '../lib/reviewedLearningSources.js';
 import { reviewedMvpPresentationFor } from '../lib/reviewedMvpPresentation.js';
 import { MvpLearningAid } from './MvpLearningAid.js';
+import { reviewedSumPairAnswer } from '../lib/reviewedSumPairs.js';
+import { SumPairDrawing } from './SumPairDrawing.js';
+import { reviewedCountingTrack } from '../lib/reviewedCountingTracks.js';
+import { reviewedNumberStacks } from '../lib/reviewedNumberStacks.js';
+import { NumberStacksDrawing } from './NumberStacksDrawing.js';
+import { reviewedNumberLine } from '../lib/reviewedNumberLines.js';
+import { reviewedValueBars } from '../lib/reviewedValueBars.js';
+import { NumberLinePoints, ValueBarDrawing } from './NumberLinePoints.js';
 
 interface Props {
   exerciseId?: string;
@@ -48,6 +56,19 @@ export function ExerciseIllustration({ exerciseId, image, visual: originalVisual
   if (revision?.aid) return <MvpLearningAid aid={revision.aid} lang={lang} />;
   const learning = revision?.learning ?? (matchesLearningSource(exerciseId, image) ? reviewedLearningFor(exerciseId) : undefined);
   if (learning) return <LearningDrawing descriptor={learning} lang={lang} />;
+  // «¿Qué pareja suma 13?»: los dos grupos dibujados, con la pareja revisada que resuelve el ejercicio.
+  const sumPair = reviewedSumPairAnswer(exerciseId);
+  if (sumPair) return <SumPairDrawing pair={sumPair} />;
+  // Conteos («de 2 en 2…»): recta con los saltos del paso; comparar números: una fila de objetos por opción.
+  const track = reviewedCountingTrack(exerciseId);
+  if (track) return <JumpsTrack visual={track} lang={lang} />;
+  const stacks = reviewedNumberStacks(exerciseId);
+  if (stacks && options?.length) return <NumberStacksDrawing stacks={stacks} options={options} />;
+  // «Ordena de menor a mayor»: los números marcados en la recta. «¿Cuál valor es mayor?»:: barras sobre 100.
+  const line = reviewedNumberLine(exerciseId);
+  if (line) return <NumberLinePoints numbers={line} />;
+  const valueBars = reviewedValueBars(exerciseId);
+  if (valueBars && options?.length) return <ValueBarDrawing bars={valueBars} options={options} />;
   // Authored jumps describe the actual route; do not hide them behind a static bank image.
   if (isJumpsVisual(visual)) return <JumpsTrack visual={visual} lang={lang} />;
   const clock = image && !isEmojiPictograph(image) ? reviewedClock(image.src) : null;

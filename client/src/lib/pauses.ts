@@ -86,6 +86,61 @@ export const BREATHING_EXERCISES: BreathingExercise[] = [
       ],
     },
   },
+  // Nivel 1 · Iniciación (pedido de Paula, dic 2026): estímulos externos y sentidos básicos, 1 a 3 minutos.
+  {
+    key: "cinco-sentidos",
+    icon: "🖐️",
+    visual: "cue",
+    phases: [15, 15, 15, 15, 15],
+    stepIcons: ["👀", "✋", "👂", "👃", "👅"],
+    es: {
+      title: "Los 5 sentidos",
+      labels: [
+        "Mira a tu alrededor: busca 5 cosas que ves",
+        "Toca 4 cosas cerca de ti",
+        "Escucha: encuentra 3 sonidos",
+        "Huele: ¿notas 2 olores?",
+        "Saborea: ¿qué sabor tienes en la boca?",
+      ],
+    },
+    en: {
+      title: "The 5 senses",
+      labels: [
+        "Look around: find 5 things you can see",
+        "Touch 4 things near you",
+        "Listen: find 3 sounds",
+        "Smell: can you notice 2 smells?",
+        "Taste: what taste is in your mouth?",
+      ],
+    },
+  },
+  {
+    key: "fruta-consciente",
+    icon: "🍎",
+    visual: "cue",
+    phases: [15, 15, 15, 15, 20],
+    stepIcons: ["👀", "✋", "👃", "👂", "😋"],
+    es: {
+      title: "Come una fruta despacito",
+      labels: [
+        "Toma una fruta (o imagínala). Mírala: ¿de qué color es?",
+        "Tócala: ¿es suave, lisa o rugosa?",
+        "Huélela despacio",
+        "Dale un mordisco y escucha el sonido",
+        "Mastica muy lento: ¿es dulce o ácida?",
+      ],
+    },
+    en: {
+      title: "Eat a fruit slowly",
+      labels: [
+        "Take a fruit (or imagine one). Look: what colour is it?",
+        "Touch it: is it soft, smooth or rough?",
+        "Smell it slowly",
+        "Take a bite and listen to the sound",
+        "Chew very slowly: is it sweet or sour?",
+      ],
+    },
+  },
   // Ejercicios sumados por la dueña del producto (specs/039, 2026-11-28). Escritos para el aula («marchen»);
   // aquí le hablan a un solo niño («marcha») y la app va cambiando la indicación sola.
   {

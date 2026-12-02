@@ -1,4 +1,5 @@
 import { setupFamilyAccess } from "./helpers/family.js";
+import { finishPracticeSession } from "./helpers/practice.js";
 import { test, expect } from "@playwright/test";
 
 /**
@@ -102,39 +103,14 @@ test("elegir hasta 3 intereses, la 4ª tarjeta se deshabilita, y llegan pregunta
   // para no fallar por eso. Con ~70% de preguntas temáticas, la
   // probabilidad de no ver ninguna en 6 preguntas es de ~0,3^6 ≈ 0,07%.
   let sawThemed = false;
-  const sessionDone = page.getByRole("heading", { name: "¡Práctica terminada!" });
-  const pauseDecline = page.getByRole("button", { name: "Prefiero seguir" });
-  for (let i = 0; i < 20; i++) {
-    if (await sessionDone.isVisible()) break;
-
-    const option = page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
-    await Promise.race([
-      sessionDone.waitFor({ state: "visible" }),
-      pauseDecline.waitFor({ state: "visible" }),
-      option.waitFor({ state: "visible" }),
-    ]);
-    if (await sessionDone.isVisible()) break;
-
-    if (await pauseDecline.isVisible()) {
-      await pauseDecline.click();
-      // La pantalla de pausa sigue visible mientras carga la siguiente
-      // pregunta: sin esperar a que desaparezca, la próxima vuelta la
-      // vuelve a pulsar justo cuando se desmonta y el click se cuelga.
-      await pauseDecline.waitFor({ state: "hidden" });
-      continue;
-    }
-
-    const text = (await page.locator("main").innerText()).toLowerCase();
-    if (THEMED_WORDS.test(text)) sawThemed = true;
-    await option.click();
-
-    const continueFeedback = page.getByRole("button", { name: "Continuar" });
-    await continueFeedback.waitFor({ state: "visible" });
-    await continueFeedback.click();
-  }
+  await finishPracticeSession(page, 30, {
+    onQuestion: async (p) => {
+      const text = (await p.locator("main").innerText()).toLowerCase();
+      if (THEMED_WORDS.test(text)) sawThemed = true;
+    },
+  });
   expect(sawThemed).toBe(true);
 
-  await sessionDone.waitFor();
   await page.getByRole("button", { name: "Volver al inicio" }).click();
 
   // "Cambiar mis intereses" desde Home: vuelve a la pantalla con lo elegido marcado.

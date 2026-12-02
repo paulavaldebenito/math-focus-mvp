@@ -1,6 +1,6 @@
 import { setupFamilyAccess } from "./helpers/family.js";
 import { test, expect } from "@playwright/test";
-import { finishPlacementAssessment } from "./helpers/practice.js";
+import { finishPlacementAssessment, finishPracticeSession } from "./helpers/practice.js";
 
 /**
  * Recorrido real del mapa de habilidades (estilo Duolingo, specs pendiente):
@@ -80,29 +80,10 @@ test("mapa de caminos por tema: todos los peldaños abiertos, elegir uno muestra
   // La práctica muestra el nombre de la habilidad elegida.
   await expect(page.getByText(firstSkillName)).toBeVisible();
 
-  // Termina la sesión (6 preguntas) sin asumir cuáles son correctas.
-  const sessionDone = page.getByRole("heading", { name: "¡Práctica terminada!" });
-  const pauseDecline = page.getByRole("button", { name: "Prefiero seguir" });
-  for (let i = 0; i < 20; i++) {
-    if (await sessionDone.isVisible()) break;
-    const option = page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
-    await Promise.race([
-      sessionDone.waitFor({ state: "visible" }),
-      pauseDecline.waitFor({ state: "visible" }),
-      option.waitFor({ state: "visible" }),
-    ]);
-    if (await sessionDone.isVisible()) break;
-    if (await pauseDecline.isVisible()) {
-      await pauseDecline.click();
-      await pauseDecline.waitFor({ state: "hidden" });
-      continue;
-    }
-    await option.click();
-    const continueBtn = page.getByRole("button", { name: "Continuar" });
-    await continueBtn.waitFor({ state: "visible" });
-    await continueBtn.click();
-  }
-  await sessionDone.waitFor();
+  // Termina la sesión (6 preguntas) sin asumir cuáles son correctas. El
+  // ayudante reconoce también la pausa de movimiento, la respiración y el
+  // juego cortito, que pueden aparecer en el camino.
+  await finishPracticeSession(page);
   // Reporte de fin de sesión: cuenta de correctas sobre el total.
   await expect(page.getByText(/\d\/6/)).toBeVisible();
 

@@ -104,4 +104,7 @@ test("atrapa tablas: se elige la tabla, se practica el hecho con su cuadrícula 
   await mini.getByRole("button", { name: "Sudoku" }).click();
   await expect(mini.locator(".mini-sudoku")).toBeVisible();
   await page.screenshot({ path: "screenshots/mini-sudoku.png" });
+  await mini.getByRole("button", { name: "Giros" }).click();
+  await expect(mini.locator(".mini-wheel")).toBeVisible();
+  await page.screenshot({ path: "screenshots/mini-giros.png" });
 });

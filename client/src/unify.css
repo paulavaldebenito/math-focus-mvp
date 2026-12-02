@@ -385,3 +385,16 @@ html body .practice-screen .question-quest-title { font-size: 1.65rem; line-heig
 .mini-cell.active { border-color: var(--brand); border-style: solid; box-shadow: 0 0 0 3px var(--brand-bg); }
 .mini-cell.gap-r { margin-right: 8px; }
 .mini-cell.gap-b { margin-bottom: 8px; }
+
+/* Giros: ruleta de estaciones o días */
+.mini-wheel { width: min(300px, 80vw); height: auto; margin: 0.5rem auto; display: block; }
+.mini-wheel-rim { fill: var(--surface); stroke: var(--brand); stroke-width: 4; }
+.mini-wheel-line { stroke: var(--border); stroke-width: 2; }
+.mini-wheel-label { fill: var(--text, #23395b); font-weight: 700; }
+.mini-wheel-label.start { fill: var(--brand); }
+.mini-wheel-arrow { transition: transform 0.9s ease-in-out; transform-origin: 0 0; }
+.mini-wheel-arrow line { stroke: var(--coral); stroke-width: 6; stroke-linecap: round; }
+.mini-wheel-arrow path { fill: var(--coral); }
+.mini-wheel-hub { fill: var(--brand); }
+.tables-card.mini-word { font-size: 1.15rem; min-width: 7.5rem; }
+@media (prefers-reduced-motion: reduce) { .mini-wheel-arrow { transition: none; } }

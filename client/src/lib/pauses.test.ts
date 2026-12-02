@@ -51,17 +51,17 @@ describe("movimientos matemáticos por curso", () => {
 });
 
 describe("pausas guiadas paso a paso (specs/039)", () => {
-  it("cada fase tiene su ícono y su indicación en español e inglés; duran hasta ~1 minuto", async () => {
+  it("cada fase tiene su ícono y su indicación en español e inglés; duran hasta 3 minutos", async () => {
     const { BREATHING_EXERCISES } = await import("./pauses.js");
     const guided = BREATHING_EXERCISES.filter((e) => e.stepIcons);
-    expect(guided.map((e) => e.key).sort()).toEqual(["abeja", "arbol-viento", "arcoiris", "gato-despierta", "mariposa", "semaforo"]);
+    expect(guided.map((e) => e.key).sort()).toEqual(["abeja", "arbol-viento", "arcoiris", "cinco-sentidos", "fruta-consciente", "gato-despierta", "mariposa", "semaforo"]);
     for (const e of guided) {
       expect(e.stepIcons, e.key).toHaveLength(e.phases.length);
       expect(e.es.labels, e.key).toHaveLength(e.phases.length);
       expect(e.en.labels, e.key).toHaveLength(e.phases.length);
       const total = e.phases.reduce((a, b) => a + b, 0);
       expect(total, e.key).toBeGreaterThanOrEqual(30);
-      expect(total, e.key).toBeLessThanOrEqual(65);
+      expect(total, e.key).toBeLessThanOrEqual(180);
     }
   });
 });
