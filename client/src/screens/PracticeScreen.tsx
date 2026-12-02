@@ -1,3 +1,4 @@
+import { needsBreathing, nextWrongStreak } from "../lib/wrongStreak.js";
 import { AnswerOption } from "../components/AnswerOption.js";
 import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState } from "react";
@@ -203,6 +204,7 @@ export function PracticeScreen({
   // visible al niño). Nunca se persiste ni influye en el motor adaptativo:
   // esa sigue siendo la única fuente de verdad para nivel y pausas.
   const [streak, setStreak] = useState(0);
+  const wrongStreakRef = useRef(0);
   // Momento destacado de la mascota: grande, festejante, "de vez en cuando"
   // — cuando se otorga la estrella bonus de racha (cada 3 aciertos seguidos,
   // ver bonusStarAwarded/applyCorrectEffects) o al completar una pausa de
@@ -528,6 +530,15 @@ export function PracticeScreen({
   async function handleContinueAfterFeedback() {
     const nextCount = answeredCount + 1;
     setAnsweredCount(nextCount);
+
+    // 3 errores seguidos: directo a una respiración para calmarse antes de seguir.
+    wrongStreakRef.current = nextWrongStreak(wrongStreakRef.current, !!result?.isCorrect);
+    if (needsBreathing(wrongStreakRef.current) && nextCount < QUESTIONS_PER_SESSION) {
+      wrongStreakRef.current = 0;
+      setPauseFlavor("fatigue");
+      setPhase("pause-breathing");
+      return;
+    }
 
     if (result?.action.type === "OFFER_PAUSE") {
       // Señal real de cansancio del motor adaptativo — tiene prioridad sobre
