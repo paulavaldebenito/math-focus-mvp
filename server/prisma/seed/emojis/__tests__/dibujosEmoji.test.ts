@@ -40,3 +40,63 @@ describe("dibujos con emojis (specs/040)", () => {
     }
   });
 });
+
+import { sameButObject } from "../applyEmojiVisuals.js";
+describe("cambio de 🔵 genérico a dibujo a mano", () => {
+  const next = { kind: "grupos", groups: 3, each: 5, unknown: "total", emoji: "🍪", container: "📦" };
+  it("actualiza el dibujo anterior que solo tenía 🔵", () => {
+    expect(sameButObject({ ...next, emoji: "🔵" }, next)).toBe(true);
+  });
+  it("no pisa un dibujo con otras cantidades u otro objeto", () => {
+    expect(sameButObject({ ...next, emoji: "🔵", each: 4 }, next)).toBe(false);
+    expect(sameButObject({ ...next, emoji: "🍎" }, next)).toBe(false);
+  });
+});
+
+describe("cambio de fichas de color a dosgrupos con su objeto", () => {
+  const next = {
+    kind: "dosgrupos",
+    mode: "compara",
+    a: { n: 12, emoji: "📘", label: { es: "cuentos", en: "stories" } },
+    b: { n: 19, emoji: "📘", label: { es: "cuentos", en: "stories" } },
+  };
+  it("actualiza las dos fichas de color, aunque la leyenda cambie con el objeto", () => {
+    const prev = {
+      kind: "dosgrupos",
+      mode: "compara",
+      a: { n: 12, emoji: "🔵", label: { es: "Camila", en: "Camila" } },
+      b: { n: 19, emoji: "🟠", label: { es: "Beto", en: "Beto" } },
+    };
+    expect(sameButObject(prev, next)).toBe(true);
+  });
+  it("no pisa un dosgrupos con otras cantidades", () => {
+    expect(sameButObject({ ...next, a: { ...next.a, n: 13 } }, next)).toBe(false);
+  });
+  it("no pisa un dosgrupos que ya muestra objetos", () => {
+    const prev = {
+      kind: "dosgrupos",
+      mode: "compara",
+      a: { n: 12, emoji: "🍎", label: { es: "manzanas", en: "apples" } },
+      b: { n: 19, emoji: "🍐", label: { es: "peras", en: "pears" } },
+    };
+    expect(sameButObject(prev, next)).toBe(false);
+  });
+});
+
+describe("los dibujos ya no usan el 🔵 genérico", () => {
+  const all = loadEmojiVisuals();
+  it("ningún dibujo queda con 🔵", () => {
+    for (const e of all) expect(JSON.stringify(e.visual), e.exerciseId).not.toContain("🔵");
+  });
+  it("los 12 enunciados reescritos nombran el objeto de su dibujo", () => {
+    const rewritten = ["cmtsx18td0099ftrhn4c7jh3t", "cmulu2t7l00og4crhk162y5w4", "cmulu2t9b00po4crh7tfl7aph", "cmulu2t9l00pu4crh708t9v0m", "cmulu2tbz00rk4crhmur2yq3m", "cmulu2tel00t74crhgpkvo23w", "cmuli7jjb01hw6krhxmpsz1cy", "cmulu2zfd06oy4crha8mqxi7b", "cmulu2zgl06qc4crhot1epg3e", "cmulu2zhm06rg4crhq0a6xw60", "cmulu2zih06sf4crh7ptfc2xg", "cmulu2zl106v74crhw2083ciq"];
+    const byId = new Map(all.map((e) => [e.exerciseId, e]));
+    for (const id of rewritten) {
+      const e = byId.get(id);
+      expect(e, `${id} no está en los dibujos`).toBeTruthy();
+      const v = e!.visual as { a: { label: { es: string } }; b: { label: { es: string } } };
+      expect(e!.prompt, `${id}: «${e!.prompt}» no nombra «${v.a.label.es}»`).toContain(v.a.label.es);
+      expect(e!.prompt, `${id}: «${e!.prompt}» no nombra «${v.b.label.es}»`).toContain(v.b.label.es);
+    }
+  });
+});

@@ -3,20 +3,19 @@ import { render, screen } from "@testing-library/react";
 import { JumpsTrack } from "./JumpsTrack.js";
 
 describe("JumpsTrack: saltos en la recta (specs/038)", () => {
-  it("el sapito: 5 arcos de −2 desde el 20 y el final con «?», sin la respuesta", () => {
+  it("el sapito: 5 arcos de −2 desde el 20 hasta 10", () => {
     const { container } = render(<JumpsTrack lang="es" visual={{ kind: "saltos", emoji: "🐸", start: 20, legs: [{ step: 2, count: 5, back: true }], end: null }} />);
     expect(container.querySelectorAll(".jumps-arc")).toHaveLength(5);
     expect(screen.getAllByText("−2")).toHaveLength(5);
-    expect(screen.getByText("?")).toBeInTheDocument();
-    expect(container.textContent).not.toContain("10");
+    expect(screen.getByText("10")).toBeInTheDocument();
     expect(container.querySelector(".jumps-track.back")).not.toBeNull();
     expect(screen.getByRole("img")).toHaveAccessibleName(/parte en 20/);
   });
 
-  it("muchos saltos o cantidad desconocida: un solo arco «? saltos de −1»", () => {
+  it("de 20 a 6 hacia atrás de a uno son 14 saltos", () => {
     const { container } = render(<JumpsTrack lang="es" visual={{ kind: "saltos", emoji: "🧒", start: 20, legs: [{ step: 1, count: null, back: true }], end: 6 }} />);
     expect(container.querySelectorAll(".jumps-arc.wide")).toHaveLength(1);
-    expect(container.querySelector(".jumps-arc.wide")!.textContent).toBe("? saltosde −1");
+    expect(container.querySelector(".jumps-arc.wide")?.textContent).toBe("14 saltosde −1");
     expect(screen.getByText("6")).toBeInTheDocument();
   });
 

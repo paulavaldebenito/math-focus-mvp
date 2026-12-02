@@ -85,7 +85,8 @@ export type TopicKey = "suma_resta" | "valor_posicional" | "multiplicacion" | "d
 
 export interface TopicPath {
   key: TopicKey;
-  steps: Array<{ id: string; name: string; nameEn: string | null; status: "available" | "completed"; correctCount: number }>;
+  /** `upcoming` = peldaño de un curso siguiente: se muestra en el mapa, todavía no se abre. */
+  steps: Array<{ id: string; name: string; nameEn: string | null; status: "available" | "completed" | "upcoming"; correctCount: number }>;
 }
 
 export interface ExerciseOptionPublic {
@@ -179,7 +180,7 @@ export type EmojiModelVisual =
       container: string;
     }
   /** Números grandes con bloques 💯 🔟 y unidades, y la operación entre ellos. */
-  | { kind: "bloques"; terms: [number, number]; op: "+" | "−" | "×" | "÷"; repeat?: boolean; container?: string | null }
+  | { kind: "bloques"; terms: [number, number]; op: "+" | "−" | "×" | "÷"; repeat?: boolean; container?: string | null; story?: MulDivStory }
   /** Dos grupos con nombre: comparar (1°) o razón (6°). */
   | {
       kind: "dosgrupos";
@@ -191,6 +192,13 @@ export type EmojiModelVisual =
   | { kind: "porcentaje"; percent: number; cells: number; total: number; money: boolean }
   /** Un entero partido en partes iguales, con las partes que nombra el enunciado pintadas. */
   | { kind: "fraccion"; bars: Array<{ den: number; parts: number[] }> };
+
+/** Historia revisada de un ejercicio de multiplicar o dividir, escrita a mano en dibujos_emoji.json: dice qué se dibuja para que calce con el enunciado. */
+export interface MulDivStory {
+  mode: "plain" | "price" | "groups" | "length" | "lengthShare" | "share" | "priceShare" | "groupsOf";
+  label: Record<"es" | "en", string>;
+  object?: string;
+}
 
 const EMOJI_MODEL_KINDS = new Set(["faltante", "grupos", "bloques", "dosgrupos", "porcentaje", "fraccion"]);
 

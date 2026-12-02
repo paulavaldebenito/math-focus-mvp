@@ -5,9 +5,9 @@ import { EmojiModel } from "./EmojiModel.js";
 describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
   it("repartir: el montón y los grupos usan exactamente el objeto del enunciado", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "grupos", unknown: "each", total: 20, groups: 4, emoji: "✏️", container: "📦" }} />);
-    expect(container.querySelectorAll(".illustrated-object")).toHaveLength(20);
-    expect((container.textContent ?? "").match(/❓/g)).toHaveLength(4);
-    expect(container.textContent).not.toContain("5");
+    expect(container.querySelectorAll(".em-qty .illustrated-object")).toHaveLength(20);
+    expect(container.querySelectorAll('.em-group .em-qty .illustrated-object')).toHaveLength(20);
+    expect(container.textContent).toContain('20 ÷ 4 = 5');
   });
 
   it("un modelo neutro conserva círculos neutros", () => {
@@ -15,19 +15,19 @@ describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
     expect((container.textContent ?? "").match(/🔵/g)).toHaveLength(6);
   });
 
-  it("bloques: conserva los operandos de suma sin revelar el resultado", () => {
+  it("bloques: conserva los operandos de suma y permite ver el resultado", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "bloques", terms: [385, 279], op: "+" }} />);
     expect(container.textContent).toContain("300 + 80 + 5 = 385");
     expect(container.textContent).toContain("200 + 70 + 9 = 279");
-    expect(container.textContent).not.toContain("664");
+    expect(container.textContent).toContain("664");
     expect(screen.getByRole("img")).toHaveAccessibleName("385 + 279 = ?");
   });
 
-  it("conserva 452 − 187 como incógnita sin mostrar 265", () => {
+  it("conserva 452 − 187 y muestra 265 como apoyo", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "bloques", terms: [452, 187], op: "−" }} />);
     expect(container.textContent).toContain("400 + 50 + 2 = 452");
     expect(container.textContent).toContain("100 + 80 + 7 = 187");
-    expect(container.textContent).not.toContain("265");
+    expect(container.textContent).toContain("265");
     expect(screen.getByRole("img")).toHaveAccessibleName("452 − 187 = ?");
   });
 

@@ -266,9 +266,9 @@ html body .practice-screen .question-quest-title { font-size: 1.65rem; line-heig
 .jumps-walker { font-size: 1.5rem; line-height: 1; }
 .jumps-num { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 999px; background: var(--surface, #fff); border: 2px solid currentColor; font-weight: 800; font-size: 1.05rem; }
 .jumps-stop.unknown .jumps-num { border-style: dashed; }
-.jumps-arc { display: flex; align-items: flex-start; justify-content: center; flex: 0 1 44px; min-width: 30px; height: 34px; border: 2px solid var(--info, #3b82a0); border-bottom: 0; border-radius: 44px 44px 0 0; padding-top: 4px; margin-bottom: 14px; }
+.jumps-arc { display: flex; align-items: flex-start; justify-content: center; flex: 0 1 44px; min-width: 26px; height: 34px; border: 2px solid var(--info, #3b82a0); border-bottom: 0; border-radius: 44px 44px 0 0; padding-top: 4px; margin-bottom: 14px; }
 .jumps-arc.wide { min-width: 96px; height: 52px; }
-.jumps-step { font-size: .85rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.jumps-step { font-size: .78rem; font-weight: 700; line-height: 1.15; text-align: center; }
 
 .answer-mode-hint { margin: 4px auto 6px; text-align: center; font-size: .95rem; color: var(--muted-ink, inherit); opacity: .85; }
 
@@ -277,3 +277,38 @@ html body .practice-screen .question-quest-title { font-size: 1.65rem; line-heig
 .skill-axis-header .topic-sign{min-width:2rem;height:2rem;margin-right:.35rem;border:2px solid currentColor;border-radius:999px;font-size:1.05rem}
 .skill-node-icon .topic-sign{font-size:1.6rem}
 .topic-piece .base-ten-art{height:1.4em;width:auto}
+
+/* Multiplicar y dividir: grupos, filas y área con trazo a mano (MulDivModel). */
+.md-model { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0; }
+.md-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 6px 10px; border: 2px solid #5b8f8a; border-radius: 14px 18px 12px 16px; background: #fffdf6; }
+.md-group.dashed { border-style: dashed; min-width: 60px; }
+.md-row { gap: 3px; padding: 4px 10px; }
+.md-rods { gap: 8px; padding: 10px 14px; }
+.md-rod { width: 14px; height: 120px; display: inline-flex; }
+.md-rod svg { width: 100%; height: 100%; }
+.md-pile { display: grid; grid-template-columns: repeat(10, 18px); gap: 3px; }
+.md-dot { width: 18px; height: 18px; }
+.md-dot path { fill: #f2b84b; stroke: #8a5a1e; stroke-width: 1.5; }
+.md-dot.empty path { fill: none; stroke: #5b8f8a; stroke-dasharray: 3 2; }
+.md-caption { font-weight: 700; font-size: 1rem; color: #2f4a48; text-align: center; }
+.md-area { display: flex; align-items: stretch; width: min(320px, 100%); min-height: 90px; }
+.md-side { align-self: center; font-weight: 800; padding-right: 8px; }
+.md-cell { position: relative; display: flex; align-items: center; justify-content: center; border: 2px solid #5b8f8a; background: #e8f4f1; font-weight: 700; margin-left: -2px; padding: 20px 6px 8px; border-radius: 6px; }
+.md-top { position: absolute; top: -1.4em; font-weight: 800; }
+.md-card { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; border: 2px solid #5b8f8a; border-radius: 12px 14px 10px 13px; background: #fffdf6; font-weight: 800; color: #2f4a48; }
+.md-obj { width: 34px; height: 34px; display: inline-flex; }
+.md-obj img { width: 100%; height: 100%; object-fit: contain; }
+.md-pile .md-obj { width: 18px; height: 18px; }
+.md-rods { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.md-slot { width: 44px; height: 44px; align-items: center; font-weight: 800; color: #5b8f8a; }
+.md-price-total { font-size: 1.4rem; font-weight: 800; padding: 4px 14px; border: 2px dashed #8a5a1e; border-radius: 12px; background: #fff4d8; }
+.md-ribbon { width: min(300px, 100%); }
+.md-ribbon-body { fill: #f6a6b8; stroke: #9b4a5e; stroke-width: 1.5; }
+.md-tick { stroke: #4a3a2a; stroke-width: 1; }
+.md-cut { stroke: #2f4a48; stroke-width: 2; stroke-dasharray: 4 3; }
+.md-tick-label { font-size: 9px; font-weight: 700; fill: #4a3a2a; }
+.md-piece { height: 20px; background: #f6a6b8; border: 2px dashed #9b4a5e; border-radius: 4px; font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; align-self: flex-start; margin-left: max(4px, calc(50% - 150px)); }
+.md-rods { flex-wrap: nowrap; gap: 4px; }
+.md-card { padding: 4px 3px; min-width: 0; flex: 0 1 44px; font-size: 0.85rem; }
+.md-card .md-obj { width: 28px; height: 28px; }
+.md-slot { border-radius: 50%; width: 52px; height: 52px; justify-content: center; background: #fff; }

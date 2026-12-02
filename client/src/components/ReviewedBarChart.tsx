@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { ReviewedBarChartDescriptor } from '../lib/reviewedBarCharts.js';
 import { barChartLayout } from '../lib/barChartLayout.js';
+import { fractionText } from '../lib/fractionText.js';
 
 export function ReviewedBarChart({chart, lang}: {chart: ReviewedBarChartDescriptor; lang: 'es'|'en'}) {
   const layout = barChartLayout(chart);
@@ -14,7 +15,7 @@ export function ReviewedBarChart({chart, lang}: {chart: ReviewedBarChartDescript
       <div className="reviewed-bar-chart-grid">
         <div className="reviewed-bar-chart-bars">
           {chart.rows.map((row, index) => <div key={index} className={`reviewed-bar-chart-bar reviewed-bar-chart-bar--${row.tone}`} data-value={row.value} data-tone={row.tone} style={{height: `${(layout.ratios[index] ?? 0) * 100}%`}}>
-            <span className="reviewed-bar-chart-value">{row.value}</span>
+            <span className="reviewed-bar-chart-value">{fractionText(String(row.value), lang)}</span>
           </div>)}
         </div>
       </div>

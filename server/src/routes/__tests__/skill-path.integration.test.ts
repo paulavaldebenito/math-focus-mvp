@@ -102,17 +102,30 @@ describe("Mapa de habilidades (GET skill-path, sesión y ejercicios por habilida
     expect(res.status).toBe(400);
   });
 
-  it("caminos por tema: trae peldaños de su curso o anteriores y permite practicar uno de un curso anterior", async () => {
+  it("caminos por tema: muestra el camino completo, con los peldaños de cursos siguientes como «pronto»", async () => {
     const res = await fetch(`${baseUrl}/api/children/${childId}/skill-path`, { headers: { Cookie: cookie } });
     const body = (await res.json()) as { topics: Array<{ key: string; steps: Array<{ id: string; status: string }> }> };
     const mul = body.topics.find((t) => t.key === "multiplicacion")!;
     const tables2 = await prisma.mathSkill.findFirstOrThrow({ where: { oaCode: "MA02 OA11" } });
     expect(mul.steps[0]!.id).toBe(tables2.id);
     expect(mul.steps.every((s) => s.status !== "locked")).toBe(true);
-    const grade5 = await prisma.mathSkill.findMany({ where: { grade: 5 }, select: { id: true } });
-    const ids = body.topics.flatMap((t) => t.steps.map((s) => s.id));
-    expect(ids.some((id) => grade5.some((g) => g.id === id))).toBe(false);
 
+    // El mapa no queda corto: los peldaños de cursos siguientes se muestran, marcados «pronto».
+    const grade5 = await prisma.mathSkill.findMany({ where: { grade: 5 }, select: { id: true } });
+    const steps = body.topics.flatMap((t) => t.steps);
+    const future = steps.filter((s) => grade5.some((g) => g.id === s.id));
+    expect(future.length).toBeGreaterThan(0);
+    expect(future.every((s) => s.status === "upcoming")).toBe(true);
+
+    // Un peldaño «pronto» se ve, pero todavía no se abre.
+    const upcoming = await fetch(`${baseUrl}/api/children/${childId}/sessions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ mathSkillId: future[0]!.id }),
+    });
+    expect(upcoming.status).toBe(400);
+
+    // Un peldaño de un curso anterior sí se puede practicar.
     const session = await fetch(`${baseUrl}/api/children/${childId}/sessions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Cookie: cookie },

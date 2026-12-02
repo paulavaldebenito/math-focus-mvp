@@ -9,6 +9,7 @@ import cookie from "../assets/illustrated-cookie.png";
 import cupcake from "../assets/illustrated-cupcake.png";
 import banana from "../assets/illustrated-banana.png";
 import pie from "../assets/illustrated-pie.png";
+import monkey from "../assets/illustrated-monkey.png";
 
 const countArtwork = (src: string) => Array.from(document.querySelectorAll("img")).filter(image => image.getAttribute("src") === src);
 
@@ -53,7 +54,7 @@ describe("ExerciseIllustration — un solo apoyo visual, nunca dos", () => {
   it("sin imagen, el dibujo de emojis del descriptor", () => {
     const { container } = inLang("es", <ExerciseIllustration visual={{ kind: "takeaway", total: 5, removed: 2, emoji: "🐒" }} />);
     expect(container.querySelector(".pictorial-row")).toBeInTheDocument();
-    expect(screen.getAllByText("🐒")).toHaveLength(5);
+    expect(countArtwork(monkey)).toHaveLength(5);
   });
 });
 

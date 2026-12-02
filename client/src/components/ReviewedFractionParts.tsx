@@ -1,4 +1,5 @@
 import type { ReviewedFractionPartsDescriptor, FractionFigure } from '../lib/reviewedFractionParts.js';
+import { fractionText } from '../lib/fractionText.js';
 
 const name = (f: FractionFigure, lang: 'es' | 'en') => typeof f.label === 'string' ? f.label : f.label?.[lang];
 const text = {
@@ -23,7 +24,7 @@ export function ReviewedFractionParts({ fraction, lang }: { fraction: ReviewedFr
         : <div className="reviewed-fraction-bar" aria-hidden="true">
             {Array.from({ length: f.parts }, (_, i) => <span key={i} className={i < f.shaded ? 'fraction-part shaded' : 'fraction-part'} />)}
           </div>}
-      {f.label && <span className="reviewed-fraction-label">{name(f, lang)}</span>}
+      {f.label && <span className="reviewed-fraction-label">{fractionText(name(f, lang) ?? '', lang)}</span>}
     </div>)}
   </figure>;
 }

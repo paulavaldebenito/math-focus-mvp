@@ -324,7 +324,7 @@ function TopNav() {
         href="https://eurekalatam.com"
         aria-label="Eureka Latam"
       >
-        <img src={eurekaLogo} alt="" width="48" height="48" />
+        <img src={eurekaLogo} alt="" width="600" height="391" />
       </a>
       <div className="top-nav-tools">
         <Button

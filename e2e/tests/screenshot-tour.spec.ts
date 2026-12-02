@@ -5,7 +5,8 @@ import { finishPlacementAssessment, finishPracticeSession } from "./helpers/prac
 // Script de una sola vez para tomar capturas del flujo real con el nuevo
 // reskin — no forma parte de la suite de regresión, se puede borrar después.
 
-test.use({ channel: "chrome" });
+// Use the configured bundled Chromium; an optional local Chrome channel may be requested.
+if (process.env['PW_CHANNEL']) test.use({ channel: process.env['PW_CHANNEL'] });
 
 function enabledOption(page: Page) {
   return page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();

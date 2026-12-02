@@ -1432,7 +1432,8 @@
   padding-left: 6%;
 }
 .skill-node-right {
-  justify-content: flex-end;
+  /* Con row-reverse, el inicio del eje principal queda a la derecha: ahí debe ir el nodo. */
+  justify-content: flex-start;
   padding-right: 6%;
   flex-direction: row-reverse;
   text-align: right;

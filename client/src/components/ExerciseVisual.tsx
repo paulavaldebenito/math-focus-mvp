@@ -94,20 +94,24 @@ export function ExerciseVisual({ visual }: Props) {
 
   if (visual.kind === "combine") {
     return (
-      <div className="pictorial-row" aria-hidden="true">
+      <div className="counting-operation" aria-hidden="true">
+        <div className="counting-equation">{visual.a} + {visual.b} = {visual.a + visual.b}</div>
+        <div className="pictorial-row counting-operands">
         <span className="pictorial-group">{renderQuantity(visual.a, 0, visual.groupEmojis?.a ?? emoji, "a", visual.tenFrames)}</span>
         <span className="pictorial-op">+</span>
         <span className="pictorial-group">{renderQuantity(visual.b, 0, visual.groupEmojis?.b ?? emoji, "b", visual.tenFrames)}</span>
-        <span className="pictorial-eq">= ?</span>
+        </div>
       </div>
     );
   }
 
   if (visual.kind === "takeaway") {
     return (
-      <div className="pictorial-row" aria-hidden="true">
+      <div className="counting-operation" aria-hidden="true">
+        <div className="counting-equation">{visual.total} − {visual.removed} = {visual.total - visual.removed}</div>
+        <div className="pictorial-row counting-takeaway">
         {renderQuantity(visual.total, visual.removed, emoji, "t", visual.tenFrames)}
-        <span className="pictorial-eq">= ?</span>
+        </div>
       </div>
     );
   }

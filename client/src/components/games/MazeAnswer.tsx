@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ExerciseOptionPublic } from "../../api/types.js";
 import { gameLabelFor, gamePosition } from "../../lib/answerMode.js";
+import { fractionText } from "../../lib/fractionText.js";
 import type { GameScene } from "../../lib/gameScenes.js";
 import type { Lang } from "../../lib/i18n.js";
 
@@ -111,7 +112,7 @@ export function MazeAnswer({ options, lang, phase, selectedOptionId, isCorrect, 
               onAnswer(o.id);
             }}
           >
-            {gameLabelFor(o, lang)}
+            {fractionText(gameLabelFor(o, lang), lang)}
           </button>
         );
       })}

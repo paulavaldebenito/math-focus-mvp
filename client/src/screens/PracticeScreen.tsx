@@ -7,8 +7,6 @@ import type { CheckInInput } from "../api/endpoints.js";
 import type { AttemptResult, HomeSummary, NextExercisePublic } from "../api/types.js";
 import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
 import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
-import { ExerciseImage } from "../components/ExerciseImage.js";
-import { isSchemaImage } from "../lib/schemaImages.js";
 import { BreathingPause } from "../components/BreathingPause.js";
 import { ChampionBoard } from "../components/ChampionBoard.js";
 import { MovementPause } from "../components/MovementPause.js";
@@ -60,6 +58,8 @@ import {
   type Lang,
 } from "../lib/i18n.js";
 import { shortSkillName } from "../lib/skillShortNames.js";
+import { reviewedMvpStepText } from '../lib/reviewedMvpStepText.js';
+import { reviewedMvpFeedbackText, reviewedMvpHint } from '../lib/reviewedMvpPresentation.js';
 
 const QUESTIONS_PER_SESSION = 6;
 // A mitad de sesión se ofrece un recreo con movimiento/respiración aunque no
@@ -1068,9 +1068,9 @@ export function PracticeScreen({
               <p className="spot-error-lead">{t(lang, "findStepLead")}</p>
             )}
 
-            <ExerciseQuestion prompt={exercise.prompt} promptEn={exercise.promptEn}
+            <ExerciseQuestion exerciseId={exercise.id} prompt={exercise.prompt} promptEn={exercise.promptEn}
               challenge={{ current: Math.min(answeredCount + 1, QUESTIONS_PER_SESSION), total: QUESTIONS_PER_SESSION }}
-              image={isSchemaImage(exercise.image) ? null : exercise.image}
+              image={exercise.image}
               visual={exercise.visual}
               options={"options" in exercise ? exercise.options : undefined}
             />
@@ -1144,7 +1144,7 @@ export function PracticeScreen({
                       <span className="find-step-n">
                         {t(lang, "findStepStep")} {i + 1}
                       </span>{" "}
-                      {localize(lang, line.es, line.en)}
+                      {reviewedMvpStepText(exercise, lang, localize(lang, line.es, line.en))}
                     </AnswerOption>
                   );
                 })
@@ -1215,6 +1215,8 @@ export function PracticeScreen({
                   return (
                     <AnswerOption
                       key={opt.id}
+                      exerciseId={exercise.id}
+                      optionId={opt.id}
                       className={cls + (hidden ? " gone" : "")}
                       selected={opt.id === selectedOptionId}
                       pending={phase === "question" && opt.id === selectedOptionId}
@@ -1329,22 +1331,14 @@ export function PracticeScreen({
               exercise.procedureNote && (
                 <p className="hint-text">
                   {t(lang, "hintLabel")}:{" "}
-                  {localize(
+                  {reviewedMvpHint(exercise, lang, localize(
                     lang,
                     exercise.procedureNote,
                     exercise.procedureNoteEn,
-                  )}
+                  ))}
                 </p>
               )}
 
-            {/* Esquema que repite el enunciado (specs/036): no va con la pregunta; aparece como ayuda
-              al pedir pista o al equivocarse. */}
-            {isSchemaImage(exercise.image) &&
-              ((phase === "question" && showHint) || (phase === "feedback" && result && !result.isCorrect)) && (
-                <div className="schema-help">
-                  <ExerciseImage image={exercise.image} options={"options" in exercise ? exercise.options : undefined} />
-                </div>
-              )}
             {phase === "feedback" && result && (
               <div
                 className={`feedback-card ${exercise.mode === "spot_error" ? "thought" : result.isCorrect ? "correct" : "retry"}`}
@@ -1353,7 +1347,7 @@ export function PracticeScreen({
                 <span className="icon" aria-hidden="true">
                   {exercise.mode === "spot_error" ? "💭" : result.isCorrect ? "✓" : "💡"}
                 </span>
-                <span>{feedbackVariant}</span>
+                <span>{exercise.mode === 'find_step' || exercise.mode === 'spot_error' ? feedbackVariant : reviewedMvpFeedbackText(exercise, lang, result.isCorrect, feedbackVariant)}</span>
               </div>
             )}
             {/* Al fallar, siempre se muestra el "cómo se hace" — antes solo
@@ -1383,6 +1377,8 @@ export function PracticeScreen({
               "encuentra el paso equivocado" se marca el paso del amigo. */}
             {phase === "feedback" && result && (
               <FeedbackSolution
+                exerciseId={exercise.id}
+                image={exercise.image}
                 lang={lang}
                 visual={exercise.visual}
                 steps={result.solution}

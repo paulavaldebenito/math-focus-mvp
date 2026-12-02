@@ -1,7 +1,7 @@
 {
  "entries": 2136,
- "linked": 1794,
- "emojiPreferred": 334,
+ "linked": 1462,
+ "emojiPreferred": 666,
  "emojiPictographs": 66,
  "absent": [
   {
@@ -47,32 +47,32 @@
  ],
  "promptMismatch": [],
  "legends": {
-  "generic": 501,
-  "none": 1107,
+  "generic": 412,
+  "none": 864,
   "named:optionBindings": 19,
   "named:prompt": 101
  },
  "genericReasons": {
-  "grupos_sin_nombre": 340,
+  "grupos_sin_nombre": 251,
   "nombres_no_verificables": 161
  },
  "byGrade": {
-  "1": 331,
-  "2": 288,
-  "3": 359,
-  "4": 296,
-  "5": 204,
-  "6": 316
+  "1": 248,
+  "2": 270,
+  "3": 267,
+  "4": 246,
+  "5": 172,
+  "6": 259
  },
  "rutasVerificadas": 3953,
  "rutasTotales": 3953,
- "conImagen": 1794,
+ "conImagen": 1462,
  "porCurso": {
-  "1": 331,
-  "2": 288,
-  "3": 359,
-  "4": 296,
-  "5": 204,
-  "6": 316
+  "1": 248,
+  "2": 270,
+  "3": 267,
+  "4": 246,
+  "5": 172,
+  "6": 259
  }
 }
