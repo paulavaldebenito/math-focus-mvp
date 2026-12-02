@@ -1,9 +1,11 @@
 /** Regalo propio de cada especie; se comparte entre el hábitat y las metas. */
+import { IllustratedObject } from "./IllustratedObject.js";
+
 export function CompanionGift({ speciesKey }: { speciesKey: string }) {
   if (speciesKey === "buho") return <Twig />;
   if (speciesKey === "zorro") return <Leaf />;
   if (speciesKey === "conejo") return <Carrot />;
-  return <span className="gift-emoji">🌸</span>;
+  return <span className="gift-emoji"><IllustratedObject emoji="🌹" /></span>;
 }
 
 function Twig() {

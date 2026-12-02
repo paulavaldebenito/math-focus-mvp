@@ -46,6 +46,10 @@ export function fitsGame(exercise: ExercisePublic, lang: Lang, game: "globos" | 
   return exercise.options.every((o) => gameLabelFor(o, lang).split(/\s+/).every((w) => w.length <= max));
 }
 
+/** Formas de responder que el niño puede elegir (specs/027). "botones" = Normal. */
+export const ANSWER_MODES = ["botones", "globos", "escalera", "laberinto"] as const;
+export type AnswerMode = (typeof ANSWER_MODES)[number];
+
 /**
  * Posición de la alternativa i de n en los juegos (globos y laberinto): siempre en 2 columnas, para que
  * cada una tenga la mitad del ancho y quepan palabras normales en un celular de 360 px. Fila 0 = arriba

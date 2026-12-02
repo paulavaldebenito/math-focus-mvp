@@ -7,7 +7,10 @@ import { t, useLang } from "../lib/i18n.js";
 import { useAuth } from "../context/useAuth.js";
 import { SceneHabitat } from "../components/SceneHabitat.js";
 import { StoryWheel } from "../components/games/StoryWheel.js";
+import { MatchArrows } from "../components/games/MatchArrows.js";
+import { TablesArcade } from "../components/games/TablesArcade.js";
 import { AdventurePanel } from "../components/AdventurePanel.js";
+import { PlayWithPicker } from "../components/PlayWithPicker.js";
 import { playBack, playClick, playConfirm } from "../lib/sound.js";
 import { shouldOfferStoryWheel } from "../lib/storyWheelOffer.js";
 
@@ -39,6 +42,8 @@ export function HomeScreen({
   const { logout } = useAuth();
   const [summary, setSummary] = useState<HomeSummary | null>(null);
   const [offerStoryWheel] = useState(() => shouldOfferStoryWheel());
+  const [matchOpen, setMatchOpen] = useState(false);
+  const [tablesOpen, setTablesOpen] = useState(false);
   const started = useRef(false);
 
   useEffect(() => {
@@ -79,6 +84,15 @@ export function HomeScreen({
         </Button>
       )}
 
+      <PlayWithPicker
+        childId={childId}
+        lang={lang}
+        onOpenMatch={() => setMatchOpen(true)}
+        onOpenTables={() => setTablesOpen(true)}
+      />
+
+      {tablesOpen && <TablesArcade lang={lang} onClose={() => setTablesOpen(false)} />}
+
       {offerStoryWheel && onStartStory && (summary?.interests?.length ?? 0) > 0 && summary && (
         <div className="home-story-wheel">
           <StoryWheel
@@ -89,6 +103,10 @@ export function HomeScreen({
           />
         </div>
       )}
+
+      {matchOpen ? (
+        <MatchArrows lang={lang} onClose={() => setMatchOpen(false)} />
+      ) : null}
 
       <div className="home-customise">
         <Button

@@ -4,6 +4,7 @@ import { companionName } from "../lib/companions.js";
 import { t, type Lang } from "../lib/i18n.js";
 import { giftProgress, sessionAchievements } from "../lib/rewards.js";
 import { CompanionGift } from "./CompanionGift.js";
+import { IllustratedObject } from "./IllustratedObject.js";
 
 interface Props {
   lang: Lang;
@@ -28,7 +29,7 @@ export function SessionRewards({ lang, summary, startingSummary, companion, masc
     <section className="session-rewards" aria-label={t(lang, "adventureTitle")} role="status">
       {achieved.missionCompletedNow && (
         <div className="session-reward mission-reward">
-          <span aria-hidden="true">🏆</span>
+          <span aria-hidden="true"><IllustratedObject emoji="🏆" /></span>
           <div>
             <h2>{t(lang, "sessionMissionComplete")}</h2>
             <p>{t(lang, "sessionMissionCompleteBody").replace("{n}", String(summary.starsToday))}</p>

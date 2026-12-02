@@ -9,6 +9,7 @@ import { ExerciseQuestion } from "../components/ExerciseQuestion.js";
 import { exerciseQuestionText } from "../lib/exerciseQuestionText.js";
 import { BreathingPause } from "../components/BreathingPause.js";
 import { ChampionBoard } from "../components/ChampionBoard.js";
+import { IllustratedObject } from "../components/IllustratedObject.js";
 import { MovementPause } from "../components/MovementPause.js";
 import { MoodCheckIn } from "../components/MoodCheckIn.js";
 import {
@@ -25,7 +26,7 @@ import { arithmeticSteps } from "../lib/arithmeticSteps.js";
 import { BalloonAnswer } from "../components/games/BalloonAnswer.js";
 import { MazeAnswer } from "../components/games/MazeAnswer.js";
 import { ClimbProgress } from "../components/games/ClimbProgress.js";
-import { fitsGame } from "../lib/answerMode.js";
+import { ANSWER_MODES, fitsGame, type AnswerMode } from "../lib/answerMode.js";
 import { isFractions3D } from "../api/types.js";
 import { exerciseSceneFor, sceneFor } from "../lib/gameScenes.js";
 import { exerciseEmoji } from "../lib/exerciseEmoji.js";
@@ -110,13 +111,6 @@ function spotErrorFeedbackText(lang: Lang, chosenCode: string): string {
 }
 
 /** Formas de responder que el niño puede elegir (specs/027). "botones" = Normal. */
-const ANSWER_MODES = [
-  "botones",
-  "globos",
-  "escalera",
-  "laberinto",
-] as const;
-type AnswerMode = (typeof ANSWER_MODES)[number];
 const MODE_LABEL: Record<
   AnswerMode,
   | "answerModeNormal"
@@ -1246,7 +1240,7 @@ export function PracticeScreen({
                       {localize(lang, opt.label, opt.labelEn)}
                       {thinkingId === opt.id && (
                         <span className="climb-think" aria-hidden="true">
-                          {companion.emoji}💭
+                          <IllustratedObject emoji={companion.emoji} />
                         </span>
                       )}
                     </AnswerOption>

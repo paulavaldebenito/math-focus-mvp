@@ -46,9 +46,9 @@ describe.each([
 
 describe("BalloonAnswer — coherencia con el enunciado", () => {
   it("muestra el objeto del ejercicio y no el adorno del escenario", () => {
-    render(<BalloonAnswer options={options} lang="es" phase="question" selectedOptionId={null} isCorrect={undefined} scene={sceneFor("animales")} exerciseEmoji="✏️" onAnswer={() => {}} />);
-    expect(screen.getAllByText("✏️")).toHaveLength(4);
-    expect(screen.queryByText("🦋")).not.toBeInTheDocument();
+    const { container } = render(<BalloonAnswer options={options} lang="es" phase="question" selectedOptionId={null} isCorrect={undefined} scene={sceneFor("animales")} exerciseEmoji="✏️" onAnswer={() => {}} />);
+    expect(container.querySelectorAll('img[src*="illustrated-pencil"]')).toHaveLength(4);
+    expect(container.querySelector('img[src*="illustrated-butterfly"]')).not.toBeInTheDocument();
   });
 });
 
@@ -69,7 +69,7 @@ describe("ClimbProgress", () => {
     expect(screen.getAllByText("★")).toHaveLength(1);
   });
   it("con errores también llega a la cima y gana el premio del interés", () => {
-    render(<ClimbProgress steps={6} results={[true, false, false, true, false, false]} scene={scene} walkerEmoji="🦊" lang="es" />);
-    expect(screen.getByText("🏆")).toBeInTheDocument();
+    const { container } = render(<ClimbProgress steps={6} results={[true, false, false, true, false, false]} scene={scene} walkerEmoji="🦊" lang="es" />);
+    expect(container.querySelector('img[src*="illustrated-trophy"]')).toBeInTheDocument();
   });
 });

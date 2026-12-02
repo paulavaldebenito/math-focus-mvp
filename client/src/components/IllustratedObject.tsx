@@ -78,6 +78,27 @@ import condor from "../assets/illustrated-condor.png";
 import pudu from "../assets/illustrated-pudu.png";
 import shell from "../assets/illustrated-shell.png";
 import snail from "../assets/illustrated-snail.png";
+import owl from "../assets/illustrated-owl.png";
+import capybara from "../assets/illustrated-capybara.png";
+import mapArt from "../assets/illustrated-map.png";
+import volcano from "../assets/illustrated-volcano.png";
+import island from "../assets/illustrated-island.png";
+import castle from "../assets/illustrated-castle.png";
+import stadium from "../assets/illustrated-stadium.png";
+import palette from "../assets/illustrated-palette.png";
+import sneaker from "../assets/illustrated-sneaker.png";
+import bubble from "../assets/illustrated-bubble.png";
+import ladybug from "../assets/illustrated-ladybug.png";
+import planet from "../assets/illustrated-planet.png";
+import gift from "../assets/illustrated-gift.png";
+import medalSilver from "../assets/illustrated-medal-silver.png";
+import medalBronze from "../assets/illustrated-medal-bronze.png";
+import lock from "../assets/illustrated-lock.png";
+import numbers from "../assets/illustrated-numbers.png";
+import pattern from "../assets/illustrated-pattern.png";
+import geometry from "../assets/illustrated-geometry.png";
+import measure from "../assets/illustrated-measure.png";
+import data from "../assets/illustrated-data.png";
 import butterfly from "../assets/illustrated-butterfly.png";
 import tomato from "../assets/illustrated-tomato.png";
 import sapling from "../assets/illustrated-sapling.png";
@@ -132,6 +153,27 @@ import turtle from "../assets/illustrated-turtle.png";
 import keyboard from "../assets/illustrated-keyboard.png";
 
 const objects: Record<string, string> = {
+  "🦉": owl,
+  "🦫": capybara,
+  "🗺️": mapArt,
+  "🌋": volcano,
+  "🏝️": island,
+  "🏰": castle,
+  "🏟️": stadium,
+  "🎨": palette,
+  "👟": sneaker,
+  "🫧": bubble,
+  "🐞": ladybug,
+  "🪐": planet,
+  "🎁": gift,
+  "🥈": medalSilver,
+  "🥉": medalBronze,
+  "🔒": lock,
+  "🔢": numbers,
+  "🔁": pattern,
+  "📐": geometry,
+  "📏": measure,
+  "📊": data,
   "🧩": puzzlePiece,
   "puzzle-red": puzzlePieceRed,
   "puzzle-blue": puzzlePieceBlue,
@@ -444,4 +486,11 @@ export function IllustratedObject({ emoji }: { emoji: string }) {
     <span className={`illustrated-foliage-leaves ${variant.className}`} style={{ backgroundImage: `url(${src})` }} />
   </span>;
   return src ? <img className={`illustrated-object${variant ? ` ${variant.className}` : ""}`} src={src} alt="" aria-hidden="true" loading="eager" decoding="async" width={816} height={816} /> : <>{emoji}</>;
+}
+
+/** URL del dibujo a mano de un objeto, o null si no existe. Para superficies que no admiten <img>
+ * (por ejemplo, el interior de un SVG). */
+export function illustratedSrc(emoji: string): string | null {
+  const variant = illustratedVariants[emoji];
+  return objects[variant?.base ?? emoji] ?? null;
 }

@@ -1,6 +1,7 @@
 import { Button } from "../components/ui/Button.js";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BaseTenPiece } from "../components/BaseTenPiece.js";
+import { IllustratedObject } from "../components/IllustratedObject.js";
 import * as endpoints from "../api/endpoints.js";
 import type { ReviewNode, SkillNode, TopicKey, TopicPath } from "../api/types.js";
 import { localize, t, useLang } from "../lib/i18n.js";
@@ -143,11 +144,11 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
           }}
         >
           <span className="skill-node-icon" aria-hidden="true">
-            {skill.status === "locked" ? "🔒" : icon}
+            {typeof icon === "string" ? <IllustratedObject emoji={skill.status === "locked" ? "🔒" : icon} /> : icon}
           </span>
           {skill.status === "completed" && (
             <span className="skill-node-crown" aria-hidden="true">
-              ⭐
+              <IllustratedObject emoji="⭐" />
             </span>
           )}
         </Button>
@@ -244,12 +245,12 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
             <div key={skill.id} className="skill-path-item">
               {showAxisHeader && (
                 <h2 className="skill-axis-header">
-                  {AXIS_ICONS[skill.axis] ?? "✨"} {displayAxis}
+                  <IllustratedObject emoji={AXIS_ICONS[skill.axis] ?? "⭐"} /> {displayAxis}
                 </h2>
               )}
               {node(
                 skill,
-                AXIS_ICONS[skill.axis] ?? "✨",
+                AXIS_ICONS[skill.axis] ?? "⭐",
                 i % 2 === 0 ? "left" : "right",
                 skill.afterReview && skill.status === "available"
                   ? t(lang, "mapAfterReview")
