@@ -3,11 +3,12 @@ import { IllustratedObject } from "./IllustratedObject.js";
 import { BaseTenBlocks } from "./BaseTenBlocks.js";
 import type { MulDivStory } from "../api/types.js";
 import type { Lang } from "../lib/i18n.js";
+import { distribution } from '../lib/visualLearning.js';
 
 /**
  * Dibujos para multiplicar y dividir que calzan con su enunciado: la historia revisada (`story`) dice si
- * son precios, grupos, una cinta que se corta o algo que se reparte, y con qué dibujo. Nunca muestran el
- * resultado. Sin historia, o con números que no se pueden contar, se usa el dibujo de bloques de siempre.
+ * son precios, grupos, una cinta que se corta o algo que se reparte, y con qué dibujo.
+ * El resultado explícito ayuda a comprender, sin cambiar respuestas ni servicios.
  */
 const Dot = ({ empty = false }: { empty?: boolean }) => (
   <svg className={`md-dot${empty ? " empty" : ""}`} viewBox="0 0 20 20" aria-hidden="true">
@@ -44,26 +45,43 @@ function Ribbon({ total, parts }: { total: number; parts?: number }) {
 export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: number; b: number; story: MulDivStory; lang: Lang }) {
   if (!mulDivFits(op, a, b)) return null;
   const label = lang === "en" ? story.label.en : story.label.es;
+  const split = distribution(a, b);
+  const result = op === '×' ? a * b : split?.each;
   const frame = (body: React.ReactNode) => (
     <div className="md-model" role="img" aria-label={label}>
       {body}
+      <div className="counting-equation">{a} {op} {b} = {result ?? '?'}{op === '÷' && split && split.remainder > 0 ? ` (${lang === 'es' ? 'sobran' : 'left over'} ${split.remainder})` : ''}</div>
       <div className="md-caption">{label}</div>
     </div>
   );
 
   if (op === "÷") {
+    if (!split) return null;
     if (story.mode === "length") {
       // Se corta en trozos de b: un trozo de muestra arriba, la cinta entera abajo.
       return frame(<>
         <div className="md-piece" style={{ width: `${(b / a) * 300}px` }}>{b} cm</div>
-        <Ribbon total={a} />
+        <Ribbon total={a} {...(split && split.remainder === 0 && split.each <= 30 ? { parts: split.each } : {})} />
       </>);
     }
     if (story.mode === "lengthShare") return frame(<Ribbon total={a} parts={b} />);
     if (story.mode === "priceShare") {
       return frame(<>
         <div className="md-price-total">${a}</div>
-        <div className="md-rods">{Array.from({ length: b }, (_, i) => <span key={i} className="md-card"><Thing object={story.object} /><span>$?</span></span>)}</div>
+        <div className="md-rods">{Array.from({ length: b }, (_, i) => <span key={i} className="md-card"><Thing object={story.object} /><span>${a / b}</span></span>)}</div>
+      </>);
+    }
+    const groups = story.mode === 'groupsOf' ? split?.each : b;
+    const each = story.mode === 'groupsOf' ? b : split?.each;
+    if (story.object && split && groups !== undefined && each !== undefined && groups <= 20 && a <= 100) {
+      return frame(<>
+        <div className="learning-distribution">
+          {Array.from({ length: groups }, (_, group) => <div className="md-group learning-filled-group" key={group}>
+            {Array.from({ length: each }, (_, i) => <Thing key={i} object={story.object} />)}
+            <span className="learning-group-count">{each}</span>
+          </div>)}
+        </div>
+        {split.remainder > 0 && <div className="md-group"><span>{lang === 'es' ? 'Sobran' : 'Left over'}: {split.remainder}</span>{Array.from({ length: split.remainder }, (_, i) => <Thing key={i} object={story.object} />)}</div>}
       </>);
     }
     // Más de 100 no se cuenta suelto: el total va en bloques de centenas, decenas y unidades.
@@ -77,10 +95,11 @@ export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: num
         <div className="md-group dashed">{Array.from({ length: b }, (_, i) => <Dot key={i} empty />)}</div>
       </>);
     }
-    // Repartir a en b partes iguales: el total y b lugares vacíos.
+    // The answer can be visible: show all equal shares, not empty question marks.
     return frame(<>
       {total}
-      <div className="md-rods">{Array.from({ length: b }, (_, i) => <span key={i} className="md-group dashed md-slot">?</span>)}</div>
+      <div className="learning-distribution">{Array.from({ length: b }, (_, i) => <div key={i} className="md-group mvp-share-group"><BaseTenBlocks n={split.each} lang={lang} /></div>)}</div>
+      {split.remainder > 0 && <p className="learning-note">{lang === 'es' ? 'Sobran' : 'Left over'}: {split.remainder}</p>}
     </>);
   }
 

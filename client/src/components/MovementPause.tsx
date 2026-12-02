@@ -3,6 +3,7 @@ import { randomMovement } from "../lib/pauses.js";
 import { t, type Lang } from "../lib/i18n.js";
 import { BrickCompanionAvatar } from "./BrickCompanionAvatar.js";
 import { MoveCounter, PauseFrame } from "./PauseFrame.js";
+import { fractionText } from "../lib/fractionText.js";
 import type { Companion } from "../lib/companions.js";
 
 interface Props {
@@ -49,7 +50,7 @@ export function MovementPause({ lang, companion, onDone, exclude = [], prefer = 
       </div>
       <PauseFrame kind="movement" lang={lang} title={lang === "en" ? "Move with me" : "Muévete conmigo"} icon={exercise.icon}>
       <p className="hint-text">{t(lang, "pauseCheckSpace")}</p>
-      <p className="movement-instruction">{instruction}</p>
+      <p className="movement-instruction">{fractionText(instruction, lang)}</p>
       <MoveCounter
         lang={lang}
         icon={exercise.icon}

@@ -1,5 +1,7 @@
 import type { StepFigure, WorkedStep, WrongStep } from "../api/types.js";
 import { localize, t, type Lang } from "../lib/i18n.js";
+import { FractionNumber } from "./FractionNumber.js";
+import { fractionText } from "../lib/fractionText.js";
 
 interface Props {
   lang: Lang;
@@ -25,16 +27,16 @@ export function WorkedSolution({ lang, steps, wrongStep, open = true, whose = "y
           {wrongStep && wrongStep.step === i ? (
             <>
               <p className="worked-yours">
-                <span aria-hidden="true">❌</span> <b>{t(lang, whose === "friend" ? "workedFriendStep" : "workedYourStep")}:</b> {localize(lang, wrongStep.es, wrongStep.en)}
+                <span aria-hidden="true">❌</span> <b>{t(lang, whose === "friend" ? "workedFriendStep" : "workedYourStep")}:</b> {fractionText(localize(lang, wrongStep.es, wrongStep.en), lang)}
               </p>
               <p className="worked-right">
-                <span aria-hidden="true">✅</span> <b>{t(lang, "workedShouldBe")}:</b> {localize(lang, s.es, s.en)}
+                <span aria-hidden="true">✅</span> <b>{t(lang, "workedShouldBe")}:</b> {fractionText(localize(lang, s.es, s.en), lang)}
               </p>
             </>
           ) : (
-            localize(lang, s.es, s.en)
+            fractionText(localize(lang, s.es, s.en), lang)
           )}
-          {s.figure && <PartsFigure figure={s.figure} />}
+          {s.figure && <PartsFigure figure={s.figure} lang={lang} />}
         </li>
       ))}
     </ol>
@@ -60,7 +62,7 @@ export function WorkedSolution({ lang, steps, wrongStep, open = true, whose = "y
  * uno (specs/026): se ve que mientras más partes, más chica es cada una. Decorativo: el paso ya lo
  * dice en texto.
  */
-export function PartsFigure({ figure }: { figure: StepFigure }) {
+export function PartsFigure({ figure, lang = "es" }: { figure: StepFigure; lang?: Lang }) {
   const W = 240;
   const H = 120;
   const cancha = figure.motivo !== "barra";
@@ -83,7 +85,7 @@ export function PartsFigure({ figure }: { figure: StepFigure }) {
               return <line key={k} x1={x} y1="1" x2={x} y2={H - 1} stroke="#134A63" strokeWidth="3" strokeDasharray="7 5" />;
             })}
           </svg>
-          <figcaption>1/{den}</figcaption>
+          <figcaption className="parts-figure-fraction"><FractionNumber num={1} den={den} lang={lang} size="sm" /></figcaption>
         </figure>
       ))}
     </div>

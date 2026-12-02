@@ -1,9 +1,18 @@
 import type { Lang } from '../lib/i18n.js';
 import { placeValue } from '../lib/placeValue.js';
 import { BaseTenPiece } from './BaseTenPiece.js';
+import { learningDigits } from '../lib/reviewedLearning.js';
 
 /** `upTo`: the largest number in the operation, so every operand shows the same columns. */
 export function BaseTenBlocks({ n, lang, upTo = n }: { n: number; lang: Lang; upTo?: number }) {
+  if (n > 9999) {
+    const digits = learningDigits(n);
+    const format = (value: number) => value.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US');
+    return <span className="base-ten-number" aria-label={digits.map(c => `${c.digit} × ${c.value}`).join(' + ')}>
+      <span className="learning-place-columns">{digits.map(c => <span className="learning-place-column" key={c.value}><small>{format(c.value)}</small><strong>{c.digit}</strong></span>)}</span>
+      <span className="base-ten-expanded">{digits.filter(c => c.digit).map(c => format(c.digit * c.value)).join(' + ')} = {format(n)}</span>
+    </span>;
+  }
   const { thousands, hundreds, tens, ones } = placeValue(n);
   const columns = [
     { count: thousands, value: 1000 as const, label: lang === 'es' ? 'M' : 'Th', name: lang === 'es' ? 'Millares' : 'Thousands' },

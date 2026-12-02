@@ -5766,5 +5766,2692 @@
     "en": "They are different fractions: they can't be compared. Answer: you can't tell."
    }
   }
+ },
+ {
+  "key": "09d6e8c626d0",
+  "oa": "MA01 OA04",
+  "prompt": "Tomás tiene 16 gallinas y Sofía tiene 9 gallinas. ¿Quién tiene menos gallinas?",
+  "steps": [
+   {
+    "es": "Tomás tiene 16 gallinas y Sofía tiene 9.",
+    "en": "Tomás has 16 and Sofía has 9."
+   },
+   {
+    "es": "Se comparan los números: 16 > 9.",
+    "en": "The numbers are compared: 16 > 9."
+   },
+   {
+    "es": "Respuesta: Sofía.",
+    "en": "Answer: Sofía."
+   }
+  ],
+  "wrong": {
+   "9": {
+    "step": 1,
+    "es": "La pregunta pide el nombre, no la cantidad: Sofía.",
+    "en": "The question asks for the name, not the amount: Sofía."
+   },
+   "Tienen lo mismo": {
+    "step": 1,
+    "es": "No es lo mismo: 16 y 9 son distintos, cumple Sofía.",
+    "en": "They are not the same: 16 and 9 differ, Sofía fits."
+   },
+   "Tomás": {
+    "step": 1,
+    "es": "Se eligió a Tomás, que tiene 16; la pregunta la cumple Sofía con 9.",
+    "en": "Tomás was chosen, who has 16; the question is met by Sofía with 9."
+   }
+  }
+ },
+ {
+  "key": "b994b159c8d8",
+  "oa": "MA01 OA04",
+  "prompt": "Camila alimentó a 12 patos y Beto alimentó a 19 patos. ¿Quién alimentó a más patos?",
+  "steps": [
+   {
+    "es": "Camila tiene 12 patos y Beto tiene 19.",
+    "en": "Camila has 12 and Beto has 19."
+   },
+   {
+    "es": "Se comparan los números: 12 < 19.",
+    "en": "The numbers are compared: 12 < 19."
+   },
+   {
+    "es": "Respuesta: Beto.",
+    "en": "Answer: Beto."
+   }
+  ],
+  "wrong": {
+   "19": {
+    "step": 1,
+    "es": "La pregunta pide el nombre, no la cantidad: Beto.",
+    "en": "The question asks for the name, not the amount: Beto."
+   },
+   "Camila": {
+    "step": 1,
+    "es": "Se eligió a Camila, que tiene 12; la pregunta la cumple Beto con 19.",
+    "en": "Camila was chosen, who has 12; the question is met by Beto with 19."
+   },
+   "Leyeron lo mismo": {
+    "step": 1,
+    "es": "No es lo mismo: 12 y 19 son distintos, cumple Beto.",
+    "en": "They are not the same: 12 and 19 differ, Beto fits."
+   }
+  }
+ },
+ {
+  "key": "281e4a1b6f1e",
+  "oa": "MA01 OA06",
+  "prompt": "Completa: 9 = 5 + ___",
+  "steps": [
+   {
+    "es": "Se sabe que 9 = 5 + algo.",
+    "en": "We know 9 = 5 + something."
+   },
+   {
+    "es": "Ese algo es 9 - 5 = 4. Respuesta: 4.",
+    "en": "That something is 9 - 5 = 4. Answer: 4."
+   }
+  ],
+  "wrong": {
+   "14": {
+    "step": 1,
+    "es": "Se sumaron las dos cantidades: 9 + 5 = 14.",
+    "en": "The two amounts were added: 9 + 5 = 14."
+   },
+   "3": {
+    "step": 1,
+    "es": "9 - 5 da 4, no 3.",
+    "en": "9 - 5 is 4, not 3."
+   },
+   "5": {
+    "step": 1,
+    "es": "Esa es la parte que ya se conocía: 5.",
+    "en": "That is the part we already knew: 5."
+   }
+  }
+ },
+ {
+  "key": "956da7e99e18",
+  "oa": "MA01 OA06",
+  "prompt": "Completa: 12 = 10 + ___",
+  "steps": [
+   {
+    "es": "Se sabe que 12 = 10 + algo.",
+    "en": "We know 12 = 10 + something."
+   },
+   {
+    "es": "Ese algo es 12 - 10 = 2. Respuesta: 2.",
+    "en": "That something is 12 - 10 = 2. Answer: 2."
+   }
+  ],
+  "wrong": {
+   "12": {
+    "step": 1,
+    "es": "Ese es el total, no la parte que falta: 12.",
+    "en": "That is the total, not the missing part: 12."
+   },
+   "22": {
+    "step": 1,
+    "es": "Se sumaron las dos cantidades: 12 + 10 = 22.",
+    "en": "The two amounts were added: 12 + 10 = 22."
+   },
+   "3": {
+    "step": 1,
+    "es": "12 - 10 da 2, no 3.",
+    "en": "12 - 10 is 2, not 3."
+   }
+  }
+ },
+ {
+  "key": "060abf619ab7",
+  "oa": "MA01 OA06",
+  "prompt": "Un puzle del juego tiene 15 piezas: 8 son rojas y las demás son azules. ¿Cuántas piezas son azules?",
+  "steps": [
+   {
+    "es": "En total son 15 y ya están 8.",
+    "en": "There are 15 in all and 8 are already there."
+   },
+   {
+    "es": "Faltan 15 - 8 = 7. Respuesta: 7.",
+    "en": "Missing: 15 - 8 = 7. Answer: 7."
+   }
+  ],
+  "wrong": {
+   "23": {
+    "step": 1,
+    "es": "Se sumaron las dos cantidades: 15 + 8 = 23.",
+    "en": "The two amounts were added: 15 + 8 = 23."
+   },
+   "6": {
+    "step": 1,
+    "es": "15 - 8 da 7, no 6.",
+    "en": "15 - 8 is 7, not 6."
+   },
+   "8": {
+    "step": 1,
+    "es": "Esa es la parte que ya se conocía: 8.",
+    "en": "That is the part we already knew: 8."
+   }
+  }
+ },
+ {
+  "key": "14ba47efce4a",
+  "oa": "MA01 OA06",
+  "prompt": "Pedro quiere plantar 20 lechugas en su huerto. Ya plantó 12. ¿Cuántas le faltan?",
+  "steps": [
+   {
+    "es": "En total son 20 y ya están 12.",
+    "en": "There are 20 in all and 12 are already there."
+   },
+   {
+    "es": "Faltan 20 - 12 = 8. Respuesta: 8.",
+    "en": "Missing: 20 - 12 = 8. Answer: 8."
+   }
+  ],
+  "wrong": {
+   "12": {
+    "step": 1,
+    "es": "Esa es la parte que ya se conocía: 12.",
+    "en": "That is the part we already knew: 12."
+   },
+   "32": {
+    "step": 1,
+    "es": "Se sumaron las dos cantidades: 20 + 12 = 32.",
+    "en": "The two amounts were added: 20 + 12 = 32."
+   },
+   "7": {
+    "step": 1,
+    "es": "20 - 12 da 8, no 7.",
+    "en": "20 - 12 is 8, not 7."
+   }
+  }
+ },
+ {
+  "key": "2fb7fbcf7cc0",
+  "oa": "MA01 OA01",
+  "prompt": "Ema junta stickers en grupos de 5. Los va contando: 5, 10, 15, 20, 25. Si agrega un grupo más, ¿cuántos stickers tiene?",
+  "steps": [
+   {
+    "es": "Los números avanzan de 5 en 5: 5, 10, 15, 20, 25.",
+    "en": "The numbers go up by 5: 5, 10, 15, 20, 25."
+   },
+   {
+    "es": "El siguiente es 25 + 5 = 30. Respuesta: 30.",
+    "en": "The next one is 25 + 5 = 30. Answer: 30."
+   }
+  ],
+  "wrong": {
+   "26": {
+    "step": 1,
+    "es": "Después de 25 viene 30, no 26.",
+    "en": "After 25 comes 30, not 26."
+   },
+   "35": {
+    "step": 1,
+    "es": "Se sumó dos veces 5: 25 + 10 = 35.",
+    "en": "5 was added twice: 25 + 10 = 35."
+   },
+   "5": {
+    "step": 1,
+    "es": "Después de 25 viene 30, no 5.",
+    "en": "After 25 comes 30, not 5."
+   }
+  }
+ },
+ {
+  "key": "f6f160500ba5",
+  "oa": "MA01 OA01",
+  "prompt": "Hay 3 bolsas con 10 caramelos cada una. Cuenta los caramelos de 10 en 10 (suma 10 cada vez). ¿Cuántos caramelos hay en total?",
+  "steps": [
+   {
+    "es": "El total se obtiene con la multiplicación 3 × 10 = 30.",
+    "en": "The total comes from the multiplication 3 × 10 = 30."
+   },
+   {
+    "es": "Se puede contar sumando 10, 3 veces: 10 + 10 + 10 = 30.",
+    "en": "You can count it by adding 10, 3 times: 10 + 10 + 10 = 30."
+   },
+   {
+    "es": "Respuesta: 30.",
+    "en": "Answer: 30."
+   }
+  ],
+  "wrong": {
+   "13": {
+    "step": 0,
+    "es": "Se sumaron las dos cantidades: 3 + 10 = 13.",
+    "en": "The two amounts were added: 3 + 10 = 13."
+   },
+   "3": {
+    "step": 0,
+    "es": "3 × 10 da 30, no 3.",
+    "en": "3 × 10 is 30, not 3."
+   },
+   "40": {
+    "step": 0,
+    "es": "3 × 10 da 30, no 40.",
+    "en": "3 × 10 is 30, not 40."
+   }
+  }
+ },
+ {
+  "key": "8ff1f5a4b2db",
+  "oa": "MA02 OA07",
+  "prompt": "En el número 47, ¿cuántas decenas hay?",
+  "steps": [
+   {
+    "es": "En 47 cada decena vale 10.",
+    "en": "In 47 each ten is worth 10."
+   },
+   {
+    "es": "Las decenas son 4 y sobran 7 unidades. Respuesta: 4.",
+    "en": "There are 4 tens and 7 ones left. Answer: 4."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 4.",
+    "en": "It does not match what the question asks; the correct answer is 4."
+   },
+   "40": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 4.",
+    "en": "It does not match what the question asks; the correct answer is 4."
+   },
+   "7": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 4.",
+    "en": "It does not match what the question asks; the correct answer is 4."
+   }
+  }
+ },
+ {
+  "key": "a282b8cae383",
+  "oa": "MA02 OA07",
+  "prompt": "En el número 63, ¿cuántas unidades sueltas hay?",
+  "steps": [
+   {
+    "es": "En 63 la última cifra son las unidades sueltas.",
+    "en": "In 63 the last digit is the ones."
+   },
+   {
+    "es": "Es 3. Respuesta: 3.",
+    "en": "It is 3. Answer: 3."
+   }
+  ],
+  "wrong": {
+   "6": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.",
+    "en": "It does not match what the question asks; the correct answer is 3."
+   },
+   "60": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.",
+    "en": "It does not match what the question asks; the correct answer is 3."
+   },
+   "9": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.",
+    "en": "It does not match what the question asks; the correct answer is 3."
+   }
+  }
+ },
+ {
+  "key": "beba89f183ed",
+  "oa": "MA02 OA07",
+  "prompt": "¿Cuánto vale el 5 en el número 52?",
+  "steps": [
+   {
+    "es": "El dígito 52 está en un lugar que vale 10, 100 o 1000.",
+    "en": "The digit 52 sits in a place worth 10, 100 or 1000."
+   },
+   {
+    "es": "Ahí vale 50. Respuesta: 50.",
+    "en": "There it is worth 50. Answer: 50."
+   }
+  ],
+  "wrong": {
+   "2": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 50.",
+    "en": "It does not match what the question asks; the correct answer is 50."
+   },
+   "5": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 50.",
+    "en": "It does not match what the question asks; the correct answer is 50."
+   },
+   "7": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 50.",
+    "en": "It does not match what the question asks; the correct answer is 50."
+   }
+  }
+ },
+ {
+  "key": "5b835377ef8b",
+  "oa": "MA02 OA07",
+  "prompt": "¿Cuántas unidades hay en 3 decenas?",
+  "steps": [
+   {
+    "es": "Cada decena tiene 10 unidades.",
+    "en": "Each ten has 10 ones."
+   },
+   {
+    "es": "3 decenas: 3 × 10 = 30. Respuesta: 30.",
+    "en": "3 tens: 3 × 10 = 30. Answer: 30."
+   }
+  ],
+  "wrong": {
+   "13": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 30.",
+    "en": "It does not match what the question asks; the correct answer is 30."
+   },
+   "3": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 30.",
+    "en": "It does not match what the question asks; the correct answer is 30."
+   },
+   "33": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 30.",
+    "en": "It does not match what the question asks; the correct answer is 30."
+   }
+  }
+ },
+ {
+  "key": "b7272fa6eb6e",
+  "oa": "MA02 OA07",
+  "prompt": "¿Qué número tiene 6 decenas y 4 unidades?",
+  "steps": [
+   {
+    "es": "6 decenas valen 60.",
+    "en": "6 tens are worth 60."
+   },
+   {
+    "es": "Se agregan 4 unidades: 60 + 4 = 64. Respuesta: 64.",
+    "en": "4 ones are added: 60 + 4 = 64. Answer: 64."
+   }
+  ],
+  "wrong": {
+   "10": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 64.",
+    "en": "It does not match what the question asks; the correct answer is 64."
+   },
+   "46": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 64.",
+    "en": "It does not match what the question asks; the correct answer is 64."
+   },
+   "60": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 64.",
+    "en": "It does not match what the question asks; the correct answer is 64."
+   }
+  }
+ },
+ {
+  "key": "cmuli7id100af6krhhu8pqvxr",
+  "oa": "MA02 OA07",
+  "prompt": "Un número tiene 9 decenas y 0 unidades. ¿Qué número es?",
+  "steps": [
+   {
+    "es": "9 decenas valen 90.",
+    "en": "9 tens are worth 90."
+   },
+   {
+    "es": "Se agregan 0 unidades: 90 + 0 = 90. Respuesta: 90.",
+    "en": "0 ones are added: 90 + 0 = 90. Answer: 90."
+   }
+  ],
+  "wrong": {
+   "80": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 90.",
+    "en": "It does not match what the question asks; the correct answer is 90."
+   },
+   "9": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 90.",
+    "en": "It does not match what the question asks; the correct answer is 90."
+   },
+   "99": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 90.",
+    "en": "It does not match what the question asks; the correct answer is 90."
+   }
+  }
+ },
+ {
+  "key": "800e1c1d1c92",
+  "oa": "MA02 OA07",
+  "prompt": "Marta dice: “Mi número tiene el 2 en las decenas y el 8 en las unidades”. ¿Qué número es?",
+  "steps": [
+   {
+    "es": "2 decenas valen 20.",
+    "en": "2 tens are worth 20."
+   },
+   {
+    "es": "Se agregan 8 unidades: 20 + 8 = 28. Respuesta: 28.",
+    "en": "8 ones are added: 20 + 8 = 28. Answer: 28."
+   }
+  ],
+  "wrong": {
+   "10": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 28.",
+    "en": "It does not match what the question asks; the correct answer is 28."
+   },
+   "20": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 28.",
+    "en": "It does not match what the question asks; the correct answer is 28."
+   },
+   "82": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 28.",
+    "en": "It does not match what the question asks; the correct answer is 28."
+   }
+  }
+ },
+ {
+  "key": "ce7b717c345e",
+  "oa": "MA02 OA07",
+  "prompt": "Si a 34 le agregas 1 decena, ¿qué número obtienes?",
+  "steps": [
+   {
+    "es": "Partimos de 34.",
+    "en": "We start from 34."
+   },
+   {
+    "es": "Agregar 1 decena significa sumar 10: 34 + 10 = 44. Respuesta: 44.",
+    "en": "Adding 1 ten means adding 10: 34 + 10 = 44. Answer: 44."
+   }
+  ],
+  "wrong": {
+   "134": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 44.",
+    "en": "It does not match what the question asks; the correct answer is 44."
+   },
+   "24": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 44.",
+    "en": "It does not match what the question asks; the correct answer is 44."
+   },
+   "35": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 44.",
+    "en": "It does not match what the question asks; the correct answer is 44."
+   }
+  }
+ },
+ {
+  "key": "ced50643591e",
+  "oa": "MA02 OA07",
+  "prompt": "Sofía tiene 4 cajas con 10 lápices cada una y 6 lápices sueltos. ¿Cuántos lápices tiene en total?",
+  "steps": [
+   {
+    "es": "4 grupos de 10 dan 40.",
+    "en": "4 groups of 10 make 40."
+   },
+   {
+    "es": "Más los 6 sueltos: 40 + 6 = 46. Respuesta: 46.",
+    "en": "Plus the 6 loose ones: 40 + 6 = 46. Answer: 46."
+   }
+  ],
+  "wrong": {
+   "10": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 46.",
+    "en": "It does not match what the question asks; the correct answer is 46."
+   },
+   "40": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 46.",
+    "en": "It does not match what the question asks; the correct answer is 46."
+   },
+   "64": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 46.",
+    "en": "It does not match what the question asks; the correct answer is 46."
+   }
+  }
+ },
+ {
+  "key": "74a729464dea",
+  "oa": "MA02 OA07",
+  "prompt": "Hay 52 huevos y se guardan en cartones de 10 huevos. ¿Cuántos cartones llenos se arman y cuántos huevos sobran?",
+  "steps": [
+   {
+    "es": "Son 52 huevos y cada cartón guarda 10.",
+    "en": "There are 52 eggs and each carton holds 10."
+   },
+   {
+    "es": "52 ÷ 10 = 5 cartones llenos, con 2 huevos sueltos.",
+    "en": "52 ÷ 10 = 5 full cartons, with 2 eggs left over."
+   },
+   {
+    "es": "Respuesta: 5 cartones llenos y 2 huevos sueltos.",
+    "en": "Answer: 5 full cartons and 2 loose eggs."
+   }
+  ],
+  "wrong": {
+   "2 cartones y 5 huevos": {
+    "step": 1,
+    "es": "Son 5 cartones llenos y 2 sueltos, no \"2 cartones y 5 huevos\".",
+    "en": "It is 5 full cartons and 2 loose, not this one."
+   },
+   "5 cartones y 0 huevos": {
+    "step": 1,
+    "es": "Son 5 cartones llenos y 2 sueltos, no \"5 cartones y 0 huevos\".",
+    "en": "It is 5 full cartons and 2 loose, not this one."
+   },
+   "7 cartones": {
+    "step": 1,
+    "es": "Son 5 cartones llenos y 2 sueltos, no \"7 cartones\".",
+    "en": "It is 5 full cartons and 2 loose, not this one."
+   }
+  }
+ },
+ {
+  "key": "677d864da246",
+  "oa": "MA02 OA07",
+  "prompt": "Con 2 monedas de $10 y 9 monedas de $1, ¿cuánto dinero juntas?",
+  "steps": [
+   {
+    "es": "2 monedas de $10 suman 20.",
+    "en": "2 coins of $10 make 20."
+   },
+   {
+    "es": "9 monedas de $1 suman 9.",
+    "en": "9 coins of $1 make 9."
+   },
+   {
+    "es": "En total 20 + 9 = 29. Respuesta: 29.",
+    "en": "Altogether 20 + 9 = 29. Answer: 29."
+   }
+  ],
+  "wrong": {
+   "$11": {
+    "step": 2,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 29.",
+    "en": "It does not match what the question asks; the correct answer is 29."
+   },
+   "$20": {
+    "step": 2,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 29.",
+    "en": "It does not match what the question asks; the correct answer is 29."
+   },
+   "$92": {
+    "step": 2,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 29.",
+    "en": "It does not match what the question asks; the correct answer is 29."
+   }
+  }
+ },
+ {
+  "key": "7d8af9313b3c",
+  "oa": "MA02 OA11",
+  "prompt": "Cada bicicleta tiene 2 ruedas. ¿Cuántas ruedas hay en 7 bicicletas?",
+  "steps": [
+   {
+    "es": "Hay 7 grupos de 2 ruedas.",
+    "en": "There are 7 groups of 2."
+   },
+   {
+    "es": "Se suman 7 veces 2: 2 + 2 + 2 + 2 + 2 + 2 + 2 = 14.",
+    "en": "2 is added 7 times: 2 + 2 + 2 + 2 + 2 + 2 + 2 = 14."
+   },
+   {
+    "es": "También se escribe 7 × 2 = 14. Respuesta: 14.",
+    "en": "It can also be written 7 × 2 = 14. Answer: 14."
+   }
+  ],
+  "wrong": {
+   "12": {
+    "step": 1,
+    "es": "Faltó un grupo: 7 grupos de 2 dan 14, no 12.",
+    "en": "A group is missing: 7 groups of 2 make 14, not 12."
+   },
+   "72": {
+    "step": 1,
+    "es": "Se juntaron los dos números para formar 72. Con grupos se suma 2, 7 veces.",
+    "en": "The two numbers were glued together to make 72. With groups you add 2, 7 times."
+   },
+   "9": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 7 + 2 = 9. Con grupos se suma 2, 7 veces.",
+    "en": "The two numbers were added: 7 + 2 = 9. With groups you add 2, 7 times."
+   }
+  }
+ },
+ {
+  "key": "6b2f9e41999f",
+  "oa": "MA02 OA11",
+  "prompt": "En una mano hay 5 dedos. ¿Cuántos dedos hay en 6 manos?",
+  "steps": [
+   {
+    "es": "Hay 6 grupos de 5 dedos.",
+    "en": "There are 6 groups of 5."
+   },
+   {
+    "es": "Se suman 6 veces 5: 5 + 5 + 5 + 5 + 5 + 5 = 30.",
+    "en": "5 is added 6 times: 5 + 5 + 5 + 5 + 5 + 5 = 30."
+   },
+   {
+    "es": "También se escribe 6 × 5 = 30. Respuesta: 30.",
+    "en": "It can also be written 6 × 5 = 30. Answer: 30."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 6 + 5 = 11. Con grupos se suma 5, 6 veces.",
+    "en": "The two numbers were added: 6 + 5 = 11. With groups you add 5, 6 times."
+   },
+   "35": {
+    "step": 1,
+    "es": "Se contó un grupo más: 6 grupos de 5 dan 30, no 35.",
+    "en": "One extra group was counted: 6 groups of 5 make 30, not 35."
+   },
+   "56": {
+    "step": 1,
+    "es": "Se juntaron los dos números para formar 56. Con grupos se suma 5, 6 veces.",
+    "en": "The two numbers were glued together to make 56. With groups you add 5, 6 times."
+   }
+  }
+ },
+ {
+  "key": "8b285c174cad",
+  "oa": "MA02 OA11",
+  "prompt": "Un paquete trae 10 lápices. ¿Cuántos lápices hay en 4 paquetes?",
+  "steps": [
+   {
+    "es": "Hay 4 grupos de 10 lápices.",
+    "en": "There are 4 groups of 10."
+   },
+   {
+    "es": "Se suman 4 veces 10: 10 + 10 + 10 + 10 = 40.",
+    "en": "10 is added 4 times: 10 + 10 + 10 + 10 = 40."
+   },
+   {
+    "es": "También se escribe 4 × 10 = 40. Respuesta: 40.",
+    "en": "It can also be written 4 × 10 = 40. Answer: 40."
+   }
+  ],
+  "wrong": {
+   "104": {
+    "step": 1,
+    "es": "Se juntaron los dos números para formar 104. Con grupos se suma 10, 4 veces.",
+    "en": "The two numbers were glued together to make 104. With groups you add 10, 4 times."
+   },
+   "14": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 4 + 10 = 14. Con grupos se suma 10, 4 veces.",
+    "en": "The two numbers were added: 4 + 10 = 14. With groups you add 10, 4 times."
+   },
+   "50": {
+    "step": 1,
+    "es": "Se contó un grupo más: 4 grupos de 10 dan 40, no 50.",
+    "en": "One extra group was counted: 4 groups of 10 make 40, not 50."
+   }
+  }
+ },
+ {
+  "key": "cmuli7iew00c96krh8aht6m84",
+  "oa": "MA02 OA11",
+  "prompt": "¿Cuánto es 5 + 5 + 5 + 5 + 5 + 5?",
+  "steps": [
+   {
+    "es": "Se suman 6 veces el número 5: 5 + 5 + 5 + 5 + 5 + 5.",
+    "en": "The number 5 is added 6 times: 5 + 5 + 5 + 5 + 5 + 5."
+   },
+   {
+    "es": "Todos suman 30. También es 6 × 5 = 30. Respuesta: 30.",
+    "en": "They add up to 30. It is also 6 × 5 = 30. Answer: 30."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 0,
+    "es": "Se sumaron el número y la cantidad de veces: 5 + 6 = 11.",
+    "en": "The number and how many times were added: 5 + 6 = 11."
+   },
+   "25": {
+    "step": 0,
+    "es": "Faltó una suma de 5: 5 veces 5 da 25.",
+    "en": "One 5 is missing: 5 times 5 is 25."
+   },
+   "35": {
+    "step": 0,
+    "es": "Sobró una suma de 5: 7 veces 5 da 35.",
+    "en": "One extra 5: 7 times 5 is 35."
+   }
+  }
+ },
+ {
+  "key": "64fa5ee1bb18",
+  "oa": "MA02 OA11",
+  "prompt": "¿Cuál es el doble de 8?",
+  "steps": [
+   {
+    "es": "El doble es dos veces el número: 8 + 8 = 16.",
+    "en": "The double is the number twice: 8 + 8 = 16."
+   },
+   {
+    "es": "También es 2 × 8 = 16. Respuesta: 16.",
+    "en": "It is also 2 × 8 = 16. Answer: 16."
+   }
+  ],
+  "wrong": {
+   "10": {
+    "step": 0,
+    "es": "Se sumó 2 en lugar de sumar el número otra vez: 8 + 2 = 10.",
+    "en": "2 was added instead of the number again: 8 + 2 = 10."
+   },
+   "14": {
+    "step": 0,
+    "es": "El doble de 8 es 16, no 14.",
+    "en": "The double of 8 is 16, not 14."
+   },
+   "8": {
+    "step": 0,
+    "es": "Es el número solo, sin duplicarlo: 8.",
+    "en": "That is the number itself, not doubled: 8."
+   }
+  }
+ },
+ {
+  "key": "96ed56a955ff",
+  "oa": "MA02 OA11",
+  "prompt": "Camila tiene 3 bolsas con 5 dulces cada una y regala 4 dulces. ¿Cuántos dulces le quedan?",
+  "steps": [
+   {
+    "es": "Había 3 grupos de 5 dulces: 3 × 5 = 15.",
+    "en": "There were 3 groups of 5: 3 × 5 = 15."
+   },
+   {
+    "es": "Se quitaron 4: 15 - 4 = 11.",
+    "en": "4 were taken away: 15 - 4 = 11."
+   },
+   {
+    "es": "Respuesta: 11.",
+    "en": "Answer: 11."
+   }
+  ],
+  "wrong": {
+   "15": {
+    "step": 1,
+    "es": "Se olvidó quitar los 4: 3 × 5 = 15.",
+    "en": "Taking away the 4 was forgotten: 3 × 5 = 15."
+   },
+   "19": {
+    "step": 1,
+    "es": "Se sumaron los 4 en vez de quitarlos: 15 + 4 = 19.",
+    "en": "The 4 were added instead of taken away: 15 + 4 = 19."
+   },
+   "8": {
+    "step": 1,
+    "es": "3 grupos de 5 menos 4 dan 11, no 8.",
+    "en": "3 groups of 5 minus 4 make 11, not 8."
+   }
+  }
+ },
+ {
+  "key": "3acc314056ca",
+  "oa": "MA02 OA11",
+  "prompt": "En un parque hay 8 bancas y en cada una se sientan 2 niños. También hay 3 niños jugando en el pasto. ¿Cuántos niños hay en total?",
+  "steps": [
+   {
+    "es": "Hay 8 grupos de 2 niños: 8 × 2 = 16.",
+    "en": "There are 8 groups of 2: 8 × 2 = 16."
+   },
+   {
+    "es": "Se agregan los 3 sueltos: 16 + 3 = 19.",
+    "en": "The 3 loose ones are added: 16 + 3 = 19."
+   },
+   {
+    "es": "Respuesta: 19.",
+    "en": "Answer: 19."
+   }
+  ],
+  "wrong": {
+   "13": {
+    "step": 0,
+    "es": "Se sumaron los números sueltos: 8 + 2 + 3 = 13.",
+    "en": "The numbers were added one by one: 8 + 2 + 3 = 13."
+   },
+   "16": {
+    "step": 1,
+    "es": "Se olvidaron los 3 sueltos: 8 × 2 = 16.",
+    "en": "The 3 loose ones were forgotten: 8 × 2 = 16."
+   },
+   "21": {
+    "step": 1,
+    "es": "8 grupos de 2 más 3 dan 19, no 21.",
+    "en": "8 groups of 2 plus 3 make 19, not 21."
+   }
+  }
+ },
+ {
+  "key": "cdc07f16b590",
+  "oa": "MA02 OA11",
+  "prompt": "Cada conejo tiene 2 orejas. ¿Cuántas orejas hay en 6 conejos?",
+  "steps": [
+   {
+    "es": "Hay 6 grupos de 2 orejas.",
+    "en": "There are 6 groups of 2."
+   },
+   {
+    "es": "Se suman 6 veces 2: 2 + 2 + 2 + 2 + 2 + 2 = 12.",
+    "en": "2 is added 6 times: 2 + 2 + 2 + 2 + 2 + 2 = 12."
+   },
+   {
+    "es": "También se escribe 6 × 2 = 12. Respuesta: 12.",
+    "en": "It can also be written 6 × 2 = 12. Answer: 12."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 1,
+    "es": "No es el total de 6 grupos de 2, que da 12.",
+    "en": "It is not the total of 6 groups of 2, which is 12."
+   },
+   "26": {
+    "step": 1,
+    "es": "Se juntaron los dos números para formar 26. Con grupos se suma 2, 6 veces.",
+    "en": "The two numbers were glued together to make 26. With groups you add 2, 6 times."
+   },
+   "8": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 6 + 2 = 8. Con grupos se suma 2, 6 veces.",
+    "en": "The two numbers were added: 6 + 2 = 8. With groups you add 2, 6 times."
+   }
+  }
+ },
+ {
+  "key": "12c473d9fca8",
+  "oa": "MA02 OA11",
+  "prompt": "Beto pone 5 semillas en cada uno de los 3 comederos de los pájaros. ¿Cuántas semillas pone en total?",
+  "steps": [
+   {
+    "es": "El total se obtiene con la multiplicación 5 × 3 = 15.",
+    "en": "The total comes from the multiplication 5 × 3 = 15."
+   },
+   {
+    "es": "Se puede contar sumando 3, 5 veces: 3 + 3 + 3 + 3 + 3 = 15.",
+    "en": "You can count it by adding 3, 5 times: 3 + 3 + 3 + 3 + 3 = 15."
+   },
+   {
+    "es": "Respuesta: 15.",
+    "en": "Answer: 15."
+   }
+  ],
+  "wrong": {
+   "14": {
+    "step": 0,
+    "es": "5 × 3 da 15, no 14.",
+    "en": "5 × 3 is 15, not 14."
+   },
+   "35": {
+    "step": 0,
+    "es": "5 × 3 da 15, no 35.",
+    "en": "5 × 3 is 15, not 35."
+   },
+   "8": {
+    "step": 0,
+    "es": "Se sumaron las dos cantidades: 5 + 3 = 8.",
+    "en": "The two amounts were added: 5 + 3 = 8."
+   }
+  }
+ },
+ {
+  "key": "4790a7bb9512",
+  "oa": "MA02 OA11",
+  "prompt": "Un granjero pone 10 huevos en cada caja y llena 7 cajas. ¿Cuántos huevos hay en total?",
+  "steps": [
+   {
+    "es": "Hay 7 grupos de 10 huevos.",
+    "en": "There are 7 groups of 10."
+   },
+   {
+    "es": "Se suman 7 veces 10: 10 + 10 + 10 + 10 + 10 + 10 + 10 = 70.",
+    "en": "10 is added 7 times: 10 + 10 + 10 + 10 + 10 + 10 + 10 = 70."
+   },
+   {
+    "es": "También se escribe 7 × 10 = 70. Respuesta: 70.",
+    "en": "It can also be written 7 × 10 = 70. Answer: 70."
+   }
+  ],
+  "wrong": {
+   "17": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 7 + 10 = 17. Con grupos se suma 10, 7 veces.",
+    "en": "The two numbers were added: 7 + 10 = 17. With groups you add 10, 7 times."
+   },
+   "60": {
+    "step": 1,
+    "es": "Faltó un grupo: 7 grupos de 10 dan 70, no 60.",
+    "en": "A group is missing: 7 groups of 10 make 70, not 60."
+   },
+   "700": {
+    "step": 1,
+    "es": "No es el total de 7 grupos de 10, que da 70.",
+    "en": "It is not the total of 7 groups of 10, which is 70."
+   }
+  }
+ },
+ {
+  "key": "4a836488399f",
+  "oa": "MA02 OA11",
+  "prompt": "Cada gallina tiene 2 patas. ¿Cuántas patas hay en 9 gallinas?",
+  "steps": [
+   {
+    "es": "Hay 9 grupos de 2 patas.",
+    "en": "There are 9 groups of 2."
+   },
+   {
+    "es": "Se suman 9 veces 2: 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 18.",
+    "en": "2 is added 9 times: 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 18."
+   },
+   {
+    "es": "También se escribe 9 × 2 = 18. Respuesta: 18.",
+    "en": "It can also be written 9 × 2 = 18. Answer: 18."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 9 + 2 = 11. Con grupos se suma 2, 9 veces.",
+    "en": "The two numbers were added: 9 + 2 = 11. With groups you add 2, 9 times."
+   },
+   "16": {
+    "step": 1,
+    "es": "Faltó un grupo: 9 grupos de 2 dan 18, no 16.",
+    "en": "A group is missing: 9 groups of 2 make 18, not 16."
+   },
+   "29": {
+    "step": 1,
+    "es": "Se juntaron los dos números para formar 29. Con grupos se suma 2, 9 veces.",
+    "en": "The two numbers were glued together to make 29. With groups you add 2, 9 times."
+   }
+  }
+ },
+ {
+  "key": "a6f976798bfa",
+  "oa": "MA02 OA11",
+  "prompt": "En la feria, cada vuelta en el carrusel de autitos cuesta $10. Si das 6 vueltas, ¿cuánto pagas?",
+  "steps": [
+   {
+    "es": "El total se obtiene con la multiplicación 10 × 6 = 60.",
+    "en": "The total comes from the multiplication 10 × 6 = 60."
+   },
+   {
+    "es": "Se puede contar sumando 6, 10 veces: 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6 = 60.",
+    "en": "You can count it by adding 6, 10 times: 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6 = 60."
+   },
+   {
+    "es": "Respuesta: 60.",
+    "en": "Answer: 60."
+   }
+  ],
+  "wrong": {
+   "$10": {
+    "step": 0,
+    "es": "10 × 6 da 60, no $10.",
+    "en": "10 × 6 is 60, not $10."
+   },
+   "$16": {
+    "step": 0,
+    "es": "Se sumaron las dos cantidades: 10 + 6 = 16.",
+    "en": "The two amounts were added: 10 + 6 = 16."
+   },
+   "$50": {
+    "step": 0,
+    "es": "Faltó una vez: 9 × 6 = 50.",
+    "en": "One time is missing: 9 × 6 = 50."
+   }
+  }
+ },
+ {
+  "key": "cmuli7iqw00ok6krhab48wf9v",
+  "oa": "MA03 OA09",
+  "prompt": "¿Qué multiplicación te ayuda a resolver 56 ÷ 7?",
+  "steps": [
+   {
+    "es": "La división 56 ÷ 7 pregunta cuántas veces cabe 7 en 56.",
+    "en": "The division 56 ÷ 7 asks how many times 7 fits into 56."
+   },
+   {
+    "es": "Eso se ve con la multiplicación 7 × 8.",
+    "en": "That is seen with the multiplication 7 × 8."
+   },
+   {
+    "es": "Respuesta: 7 × 8.",
+    "en": "Answer: 7 × 8."
+   }
+  ],
+  "wrong": {
+   "56 × 7": {
+    "step": 1,
+    "es": "Esa multiplicación no da 56; la que sirve es 7 × 8.",
+    "en": "That multiplication does not give 56; the one that works is 7 × 8."
+   },
+   "7 + 8": {
+    "step": 1,
+    "es": "Esa multiplicación no da 56; la que sirve es 7 × 8.",
+    "en": "That multiplication does not give 56; the one that works is 7 × 8."
+   },
+   "7 × 9": {
+    "step": 1,
+    "es": "Esa multiplicación no da 56; la que sirve es 7 × 8.",
+    "en": "That multiplication does not give 56; the one that works is 7 × 8."
+   }
+  }
+ },
+ {
+  "key": "cmuli7ir800ou6krhvgh4sflp",
+  "oa": "MA03 OA09",
+  "prompt": "¿Qué número falta? 72 ÷ □ = 9",
+  "steps": [
+   {
+    "es": "Se busca el número que multiplicado por 9 dé 72.",
+    "en": "We look for the number that times 9 gives 72."
+   },
+   {
+    "es": "72 ÷ 9 = 8. Respuesta: 8.",
+    "en": "72 ÷ 9 = 8. Answer: 8."
+   }
+  ],
+  "wrong": {
+   "63": {
+    "step": 1,
+    "es": "72 ÷ 9 da 8, no 63.",
+    "en": "72 ÷ 9 is 8, not 63."
+   },
+   "7": {
+    "step": 1,
+    "es": "72 ÷ 9 da 8, no 7.",
+    "en": "72 ÷ 9 is 8, not 7."
+   },
+   "81": {
+    "step": 1,
+    "es": "72 ÷ 9 da 8, no 81.",
+    "en": "72 ÷ 9 is 8, not 81."
+   }
+  }
+ },
+ {
+  "key": "cmuli7ird00oz6krhj5a6eh2y",
+  "oa": "MA03 OA09",
+  "prompt": "Si a 18 le restas 3 una y otra vez hasta llegar a 0, ¿cuántas veces restaste 3?",
+  "steps": [
+   {
+    "es": "Se resta 3 una y otra vez hasta llegar a 0.",
+    "en": "3 is subtracted again and again until reaching 0."
+   },
+   {
+    "es": "Es lo mismo que 18 ÷ 3 = 6.",
+    "en": "That is the same as 18 ÷ 3 = 6."
+   },
+   {
+    "es": "Respuesta: 6.",
+    "en": "Answer: 6."
+   }
+  ],
+  "wrong": {
+   "15": {
+    "step": 1,
+    "es": "Se restó una sola vez: 18 - 3 = 15.",
+    "en": "It was subtracted only once: 18 - 3 = 15."
+   },
+   "21": {
+    "step": 1,
+    "es": "18 ÷ 3 da 6, no 21.",
+    "en": "18 ÷ 3 is 6, not 21."
+   },
+   "5": {
+    "step": 1,
+    "es": "18 ÷ 3 da 6, no 5.",
+    "en": "18 ÷ 3 is 6, not 5."
+   }
+  }
+ },
+ {
+  "key": "ff37d3aa7436",
+  "oa": "MA03 OA09",
+  "prompt": "Se reparten 32 caramelos en partes iguales entre 4 amigos y luego cada uno regala 3. ¿Cuántos caramelos le quedan a cada amigo?",
+  "steps": [
+   {
+    "es": "Primero se reparten 32 entre 4: 32 ÷ 4 = 8.",
+    "en": "First 32 is shared among 4: 32 ÷ 4 = 8."
+   },
+   {
+    "es": "Después cada uno quita 3: 8 - 3 = 5.",
+    "en": "Then each one takes away 3: 8 - 3 = 5."
+   },
+   {
+    "es": "Respuesta: 5.",
+    "en": "Answer: 5."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 1,
+    "es": "32 ÷ 4 = 8 y luego 8 - 3 = 5, no 11.",
+    "en": "32 ÷ 4 = 8 and then 8 - 3 = 5, not 11."
+   },
+   "29": {
+    "step": 0,
+    "es": "Se quitó del total sin repartir: 32 - 3 = 29.",
+    "en": "They were taken from the total without sharing: 32 - 3 = 29."
+   },
+   "8": {
+    "step": 1,
+    "es": "Se olvidó quitar los 3: a cada uno le tocan 8.",
+    "en": "Taking away the 3 was forgotten: each one gets 8."
+   }
+  }
+ },
+ {
+  "key": "e943036bac18",
+  "oa": "MA03 OA09",
+  "prompt": "Ocho cintas de capitán iguales cuestan $72 en total. ¿Cuánto cuesta cada cinta?",
+  "steps": [
+   {
+    "es": "Son 8 cosas iguales que cuestan 72 en total.",
+    "en": "There are 8 identical things that cost 72 in all."
+   },
+   {
+    "es": "Se divide 72 ÷ 8 = 9.",
+    "en": "Divide 72 ÷ 8 = 9."
+   },
+   {
+    "es": "Respuesta: 9.",
+    "en": "Answer: 9."
+   }
+  ],
+  "wrong": {
+   "$64": {
+    "step": 1,
+    "es": "Se restaron los dos números: 72 - 8 = 64.",
+    "en": "The two numbers were subtracted: 72 - 8 = 64."
+   },
+   "$8": {
+    "step": 1,
+    "es": "72 ÷ 8 da 9, no $8.",
+    "en": "72 ÷ 8 is 9, not $8."
+   },
+   "$80": {
+    "step": 1,
+    "es": "72 ÷ 8 da 9, no $80.",
+    "en": "72 ÷ 8 is 9, not $80."
+   }
+  }
+ },
+ {
+  "key": "13d3db5c16e4",
+  "oa": "MA03 OA09",
+  "prompt": "Reparte 20 baquetas en partes iguales entre 4 niños. ¿Cuántas baquetas recibe cada niño?",
+  "steps": [
+   {
+    "es": "Son 20 repartidos en 4 partes iguales.",
+    "en": "There are 20 shared into 4 equal parts."
+   },
+   {
+    "es": "Se divide 20 ÷ 4 = 5.",
+    "en": "Divide 20 ÷ 4 = 5."
+   },
+   {
+    "es": "Respuesta: 5.",
+    "en": "Answer: 5."
+   }
+  ],
+  "wrong": {
+   "16": {
+    "step": 1,
+    "es": "Se restaron los dos números: 20 - 4 = 16.",
+    "en": "The two numbers were subtracted: 20 - 4 = 16."
+   },
+   "4": {
+    "step": 1,
+    "es": "Se contaron las partes, no lo que toca a cada una: 4.",
+    "en": "The parts were counted, not what each one gets: 4."
+   },
+   "80": {
+    "step": 1,
+    "es": "20 ÷ 4 da 5, no 80.",
+    "en": "20 ÷ 4 is 5, not 80."
+   }
+  }
+ },
+ {
+  "key": "49fefb4e6014",
+  "oa": "MA03 OA09",
+  "prompt": "48 kilos de pescado se reparten en partes iguales en 8 cajas. ¿Cuántos kilos van en cada caja?",
+  "steps": [
+   {
+    "es": "Son 48 repartidos en 8 partes iguales.",
+    "en": "There are 48 shared into 8 equal parts."
+   },
+   {
+    "es": "Se divide 48 ÷ 8 = 6.",
+    "en": "Divide 48 ÷ 8 = 6."
+   },
+   {
+    "es": "Respuesta: 6.",
+    "en": "Answer: 6."
+   }
+  ],
+  "wrong": {
+   "40": {
+    "step": 1,
+    "es": "Se restaron los dos números: 48 - 8 = 40.",
+    "en": "The two numbers were subtracted: 48 - 8 = 40."
+   },
+   "5": {
+    "step": 1,
+    "es": "48 ÷ 8 da 6, no 5.",
+    "en": "48 ÷ 8 is 6, not 5."
+   },
+   "7": {
+    "step": 1,
+    "es": "48 ÷ 8 da 6, no 7.",
+    "en": "48 ÷ 8 is 6, not 7."
+   }
+  }
+ },
+ {
+  "key": "39fb055599e0",
+  "oa": "MA03 OA09",
+  "prompt": "Hay 30 estudiantes que se suben a autos con 5 estudiantes en cada uno. ¿Cuántos autos se necesitan?",
+  "steps": [
+   {
+    "es": "Son 30 repartidos en 5 partes iguales.",
+    "en": "There are 30 shared into 5 equal parts."
+   },
+   {
+    "es": "Se divide 30 ÷ 5 = 6.",
+    "en": "Divide 30 ÷ 5 = 6."
+   },
+   {
+    "es": "Respuesta: 6.",
+    "en": "Answer: 6."
+   }
+  ],
+  "wrong": {
+   "25": {
+    "step": 1,
+    "es": "Se restaron los dos números: 30 - 5 = 25.",
+    "en": "The two numbers were subtracted: 30 - 5 = 25."
+   },
+   "35": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 30 + 5 = 35.",
+    "en": "The two numbers were added: 30 + 5 = 35."
+   },
+   "5": {
+    "step": 1,
+    "es": "Se contaron las partes, no lo que toca a cada una: 5.",
+    "en": "The parts were counted, not what each one gets: 5."
+   }
+  }
+ },
+ {
+  "key": "a7106847231e",
+  "oa": "MA03 OA08",
+  "prompt": "Cada paquete trae 8 galletas. Si compras 6 paquetes, ¿cuántas galletas tienes?",
+  "steps": [
+   {
+    "es": "El total se obtiene con la multiplicación 8 × 6 = 48.",
+    "en": "The total comes from the multiplication 8 × 6 = 48."
+   },
+   {
+    "es": "Se puede contar sumando 6, 8 veces: 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6 = 48.",
+    "en": "You can count it by adding 6, 8 times: 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6 = 48."
+   },
+   {
+    "es": "Respuesta: 48.",
+    "en": "Answer: 48."
+   }
+  ],
+  "wrong": {
+   "14": {
+    "step": 0,
+    "es": "Se sumaron las dos cantidades: 8 + 6 = 14.",
+    "en": "The two amounts were added: 8 + 6 = 14."
+   },
+   "42": {
+    "step": 0,
+    "es": "8 × 6 da 48, no 42.",
+    "en": "8 × 6 is 48, not 42."
+   },
+   "56": {
+    "step": 0,
+    "es": "Se contó una vez más: 9 × 6 = 56.",
+    "en": "One extra time was counted: 9 × 6 = 56."
+   }
+  }
+ },
+ {
+  "key": "40c5bf6881f7",
+  "oa": "MA03 OA08",
+  "prompt": "Un álbum tiene 9 páginas con 6 fotos cada una, todas llenas. Ya tienes 20 fotos pegadas. ¿Cuántas fotos faltan por pegar?",
+  "steps": [
+   {
+    "es": "El álbum tiene 9 páginas con 6 fotos cada una: 9 × 6 = 54.",
+    "en": "The album has 9 pages with 6 photos each: 9 × 6 = 54."
+   },
+   {
+    "es": "Ya están pegadas 20: 54 - 20 = 34.",
+    "en": "20 are already glued in: 54 - 20 = 34."
+   },
+   {
+    "es": "Respuesta: 34.",
+    "en": "Answer: 34."
+   }
+  ],
+  "wrong": {
+   "35": {
+    "step": 0,
+    "es": "Se sumaron los números sueltos: 9 + 6 + 20 = 35.",
+    "en": "The numbers were added one by one: 9 + 6 + 20 = 35."
+   },
+   "54": {
+    "step": 1,
+    "es": "Se olvidó restar las 20 que ya están: 9 × 6 = 54.",
+    "en": "The 20 already in place were not subtracted: 9 × 6 = 54."
+   },
+   "74": {
+    "step": 1,
+    "es": "9 páginas de 6 menos 20 dan 34, no 74.",
+    "en": "9 pages of 6 minus 20 make 34, not 74."
+   }
+  }
+ },
+ {
+  "key": "1bffbb79fba7",
+  "oa": "MA03 OA08",
+  "prompt": "En una granja hay 7 corrales y en cada uno viven 4 conejos. ¿Cuántos conejos hay en total?",
+  "steps": [
+   {
+    "es": "El total se obtiene con la multiplicación 7 × 4 = 28.",
+    "en": "The total comes from the multiplication 7 × 4 = 28."
+   },
+   {
+    "es": "Se puede contar sumando 4, 7 veces: 4 + 4 + 4 + 4 + 4 + 4 + 4 = 28.",
+    "en": "You can count it by adding 4, 7 times: 4 + 4 + 4 + 4 + 4 + 4 + 4 = 28."
+   },
+   {
+    "es": "Respuesta: 28.",
+    "en": "Answer: 28."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 0,
+    "es": "Se sumaron las dos cantidades: 7 + 4 = 11.",
+    "en": "The two amounts were added: 7 + 4 = 11."
+   },
+   "24": {
+    "step": 0,
+    "es": "7 × 4 da 28, no 24.",
+    "en": "7 × 4 is 28, not 24."
+   },
+   "35": {
+    "step": 0,
+    "es": "Se contó una vez más: 8 × 4 = 35.",
+    "en": "One extra time was counted: 8 × 4 = 35."
+   }
+  }
+ },
+ {
+  "key": "9e33ed484b88",
+  "oa": "MA03 OA05",
+  "prompt": "En el número 372, ¿qué dígito está en el lugar de las centenas?",
+  "steps": [
+   {
+    "es": "En 372 las cifras, de derecha a izquierda, son unidades, decenas y centenas.",
+    "en": "In 372 the digits, from right to left, are ones, tens and hundreds."
+   },
+   {
+    "es": "En el lugar de las centenas está el 3. Respuesta: 3.",
+    "en": "In the hundreds place is 3. Answer: 3."
+   }
+  ],
+  "wrong": {
+   "2": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.",
+    "en": "It does not match what the question asks; the correct answer is 3."
+   },
+   "300": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.",
+    "en": "It does not match what the question asks; the correct answer is 3."
+   },
+   "7": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.",
+    "en": "It does not match what the question asks; the correct answer is 3."
+   }
+  }
+ },
+ {
+  "key": "3cbda3117753",
+  "oa": "MA03 OA05",
+  "prompt": "¿Qué número se forma con 4 centenas, 5 decenas y 8 unidades?",
+  "steps": [
+   {
+    "es": "4 centenas valen 400, 5 decenas valen 50 y 8 unidades valen 8.",
+    "en": "4 hundreds are worth 400, 5 tens 50 and 8 ones 8."
+   },
+   {
+    "es": "Se suman: 400 + 50 + 8 = 458. Respuesta: 458.",
+    "en": "They add up: 400 + 50 + 8 = 458. Answer: 458."
+   }
+  ],
+  "wrong": {
+   "17": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 458.",
+    "en": "It does not match what the question asks; the correct answer is 458."
+   },
+   "485": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 458.",
+    "en": "It does not match what the question asks; the correct answer is 458."
+   },
+   "548": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 458.",
+    "en": "It does not match what the question asks; the correct answer is 458."
+   }
+  }
+ },
+ {
+  "key": "a11ef2f9dd45",
+  "oa": "MA03 OA05",
+  "prompt": "En el número 806, ¿qué dígito está en el lugar de las decenas?",
+  "steps": [
+   {
+    "es": "En 806 las cifras, de derecha a izquierda, son unidades, decenas y centenas.",
+    "en": "In 806 the digits, from right to left, are ones, tens and hundreds."
+   },
+   {
+    "es": "En el lugar de las decenas está el 0. Respuesta: 0.",
+    "en": "In the tens place is 0. Answer: 0."
+   }
+  ],
+  "wrong": {
+   "6": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 0.",
+    "en": "It does not match what the question asks; the correct answer is 0."
+   },
+   "8": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 0.",
+    "en": "It does not match what the question asks; the correct answer is 0."
+   },
+   "80": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 0.",
+    "en": "It does not match what the question asks; the correct answer is 0."
+   }
+  }
+ },
+ {
+  "key": "a39a50c9c421",
+  "oa": "MA03 OA05",
+  "prompt": "¿Cuál es el valor del dígito 6 en el número 762?",
+  "steps": [
+   {
+    "es": "El dígito 6 está en un lugar que vale 10, 100 o 1000.",
+    "en": "The digit 6 sits in a place worth 10, 100 or 1000."
+   },
+   {
+    "es": "Ahí vale 60. Respuesta: 60.",
+    "en": "There it is worth 60. Answer: 60."
+   }
+  ],
+  "wrong": {
+   "6": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 60.",
+    "en": "It does not match what the question asks; the correct answer is 60."
+   },
+   "600": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 60.",
+    "en": "It does not match what the question asks; the correct answer is 60."
+   },
+   "62": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 60.",
+    "en": "It does not match what the question asks; the correct answer is 60."
+   }
+  }
+ },
+ {
+  "key": "cmuli7in200kg6krhanp3tnoq",
+  "oa": "MA03 OA05",
+  "prompt": "¿Cuál es el número que tiene 5 centenas y 6 unidades?",
+  "steps": [
+   {
+    "es": "5 centenas valen 500.",
+    "en": "5 hundreds are worth 500."
+   },
+   {
+    "es": "Más 6 unidades: 500 + 6 = 506. Respuesta: 506.",
+    "en": "Plus 6 ones: 500 + 6 = 506. Answer: 506."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 506.",
+    "en": "It does not match what the question asks; the correct answer is 506."
+   },
+   "56": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 506.",
+    "en": "It does not match what the question asks; the correct answer is 506."
+   },
+   "560": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 506.",
+    "en": "It does not match what the question asks; the correct answer is 506."
+   }
+  }
+ },
+ {
+  "key": "ca08db83bab5",
+  "oa": "MA03 OA05",
+  "prompt": "¿Cuál es la descomposición correcta del número 638?",
+  "steps": [
+   {
+    "es": "638 se descompone en 600 + 30 + 8.",
+    "en": "638 expands to 600 + 30 + 8."
+   },
+   {
+    "es": "Cada cifra aporta su valor: 600 + 30 + 8. Respuesta: 600 + 30 + 8.",
+    "en": "Each digit gives its value: 600 + 30 + 8. Answer: 600 + 30 + 8."
+   }
+  ],
+  "wrong": {
+   "6 + 3 + 8": {
+    "step": 0,
+    "es": "Esa suma no da 638; la descomposición es 600 + 30 + 8.",
+    "en": "That sum does not give 638; the expansion is 600 + 30 + 8."
+   },
+   "60 + 30 + 8": {
+    "step": 0,
+    "es": "Esa suma no da 638; la descomposición es 600 + 30 + 8.",
+    "en": "That sum does not give 638; the expansion is 600 + 30 + 8."
+   },
+   "600 + 3 + 8": {
+    "step": 0,
+    "es": "Esa suma no da 638; la descomposición es 600 + 30 + 8.",
+    "en": "That sum does not give 638; the expansion is 600 + 30 + 8."
+   }
+  }
+ },
+ {
+  "key": "16248db69cd9",
+  "oa": "MA03 OA05",
+  "prompt": "Ana anotó un número con 7 unidades, 4 centenas y 9 decenas. ¿Qué número anotó?",
+  "steps": [
+   {
+    "es": "Las centenas son 4, las decenas 9 y las unidades 7.",
+    "en": "The hundreds are 4, the tens 9 and the ones 7."
+   },
+   {
+    "es": "Queda 4 9 7 = 497. Respuesta: 497.",
+    "en": "It becomes 4 9 7 = 497. Answer: 497."
+   }
+  ],
+  "wrong": {
+   "20": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 497.",
+    "en": "It does not match what the question asks; the correct answer is 497."
+   },
+   "479": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 497.",
+    "en": "It does not match what the question asks; the correct answer is 497."
+   },
+   "749": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 497.",
+    "en": "It does not match what the question asks; the correct answer is 497."
+   }
+  }
+ },
+ {
+  "key": "f90d610427f1",
+  "oa": "MA03 OA05",
+  "prompt": "En una dulcería hay bolsas de 100 caramelos, paquetes de 10 y caramelos sueltos. Para tener 234 caramelos, ¿qué se necesita?",
+  "steps": [
+   {
+    "es": "El número es 234: 2 centenas, 3 decenas y 4 unidades.",
+    "en": "The number is 234: 2 hundreds, 3 tens and 4 ones."
+   },
+   {
+    "es": "Entonces se necesitan 2 bolsas, 3 paquetes y 4 sueltos. Respuesta: 2 bolsas, 3 paquetes y 4 sueltos.",
+    "en": "So you need 2 bags of 100, 3 packs of 10 and 4 loose ones. Answer: 2 bags of 100, 3 packs of 10 and 4 loose ones."
+   }
+  ],
+  "wrong": {
+   "2 bolsas, 3 paquetes y 40 sueltos": {
+    "step": 1,
+    "es": "234 son 2 centenas, 3 decenas y 4 unidades, no \"2 bolsas, 3 paquetes y 40 sueltos\".",
+    "en": "234 is 2 hundreds, 3 tens and 4 ones, not this one."
+   },
+   "3 bolsas, 2 paquetes y 4 sueltos": {
+    "step": 1,
+    "es": "234 son 2 centenas, 3 decenas y 4 unidades, no \"3 bolsas, 2 paquetes y 4 sueltos\".",
+    "en": "234 is 2 hundreds, 3 tens and 4 ones, not this one."
+   },
+   "4 bolsas, 3 paquetes y 2 sueltos": {
+    "step": 1,
+    "es": "234 son 2 centenas, 3 decenas y 4 unidades, no \"4 bolsas, 3 paquetes y 2 sueltos\".",
+    "en": "234 is 2 hundreds, 3 tens and 4 ones, not this one."
+   }
+  }
+ },
+ {
+  "key": "5a3eb4a29a70",
+  "oa": "MA03 OA05",
+  "prompt": "Tomás programa el código de una nave y dice: «En mi número el 3 vale 300 y el 8 vale 80». Su número tiene tres cifras y termina en 1. ¿Cuál es?",
+  "steps": [
+   {
+    "es": "Se juntan los valores de las cifras: 381.",
+    "en": "The values of the digits are put together: 381."
+   },
+   {
+    "es": "El número es 381. Respuesta: 381.",
+    "en": "The number is 381. Answer: 381."
+   }
+  ],
+  "wrong": {
+   "318": {
+    "step": 0,
+    "es": "Ese número no tiene los valores que se dijeron; el que cumple es 381.",
+    "en": "That number does not have the values that were said; the one that fits is 381."
+   },
+   "81": {
+    "step": 0,
+    "es": "Ese número no tiene los valores que se dijeron; el que cumple es 381.",
+    "en": "That number does not have the values that were said; the one that fits is 381."
+   },
+   "831": {
+    "step": 0,
+    "es": "Ese número no tiene los valores que se dijeron; el que cumple es 381.",
+    "en": "That number does not have the values that were said; the one that fits is 381."
+   }
+  }
+ },
+ {
+  "key": "3eaf6f19e921",
+  "oa": "MA04 OA06",
+  "prompt": "Sabes que 7 × 6 = 42. ¿Cuánto es 42 ÷ 6?",
+  "steps": [
+   {
+    "es": "Se sabe que 7 × 6 = 42.",
+    "en": "We know that 7 × 6 = 42."
+   },
+   {
+    "es": "Entonces 42 ÷ 6 da el factor que falta: 7.",
+    "en": "So 42 ÷ 6 gives the missing factor: 7."
+   },
+   {
+    "es": "Respuesta: 7.",
+    "en": "Answer: 7."
+   }
+  ],
+  "wrong": {
+   "48": {
+    "step": 1,
+    "es": "Como 7 × 6 = 42, dividir 42 entre 6 da 7, no 48.",
+    "en": "Since 7 × 6 = 42, dividing 42 by 6 gives 7, not 48."
+   },
+   "6": {
+    "step": 1,
+    "es": "Se repitió el número que ya estaba en la división: 6.",
+    "en": "The number already in the division was repeated: 6."
+   },
+   "8": {
+    "step": 1,
+    "es": "Como 7 × 6 = 42, dividir 42 entre 6 da 7, no 8.",
+    "en": "Since 7 × 6 = 42, dividing 42 by 6 gives 7, not 8."
+   }
+  }
+ },
+ {
+  "key": "b962288c7b66",
+  "oa": "MA04 OA06",
+  "prompt": "Al dividir 47 ÷ 5, ¿cuál es el cociente y cuál es el resto?",
+  "steps": [
+   {
+    "es": "Se divide 47 ÷ 5.",
+    "en": "Divide 47 ÷ 5."
+   },
+   {
+    "es": "5 × 9 = 45, que es lo más cerca de 47 sin pasarse: el cociente es 9.",
+    "en": "5 × 9 = 45, the closest to 47 without going over: the quotient is 9."
+   },
+   {
+    "es": "Sobra 47 - 45 = 2. Respuesta: 9 y 2.",
+    "en": "Left over: 47 - 45 = 2. Answer: 9 and 2."
+   }
+  ],
+  "wrong": {
+   "2 y resto 9": {
+    "step": 2,
+    "es": "47 ÷ 5 da cociente 9 y resto 2, no 2 y resto 9.",
+    "en": "47 ÷ 5 gives quotient 9 and remainder 2, not this one."
+   },
+   "8 y resto 7": {
+    "step": 2,
+    "es": "47 ÷ 5 da cociente 9 y resto 2, no 8 y resto 7.",
+    "en": "47 ÷ 5 gives quotient 9 and remainder 2, not this one."
+   },
+   "9 y resto 3": {
+    "step": 2,
+    "es": "Falta el resto: sobran 2.",
+    "en": "The remainder is missing: 2 is left over."
+   }
+  }
+ },
+ {
+  "key": "cmuli7j2301016krhozy666a5",
+  "oa": "MA04 OA06",
+  "prompt": "¿Con cuál de estas operaciones puedes comprobar que 56 ÷ 8 = 7?",
+  "steps": [
+   {
+    "es": "Si 56 ÷ 8 = 7, al multiplicar de vuelta debe salir 56.",
+    "en": "If 56 ÷ 8 = 7, multiplying back must give 56."
+   },
+   {
+    "es": "Se comprueba con 7 × 8 = 56.",
+    "en": "It is checked with 7 × 8 = 56."
+   },
+   {
+    "es": "Respuesta: 7 × 8 = 56.",
+    "en": "Answer: 7 × 8 = 56."
+   }
+  ],
+  "wrong": {
+   "56 + 8 = 64": {
+    "step": 1,
+    "es": "Esa operación no devuelve 56; la comprobación es 7 × 8 = 56.",
+    "en": "That operation does not give back 56; the check is 7 × 8 = 56."
+   },
+   "56 − 7 = 49": {
+    "step": 1,
+    "es": "Esa operación no devuelve 56; la comprobación es 7 × 8 = 56.",
+    "en": "That operation does not give back 56; the check is 7 × 8 = 56."
+   },
+   "7 × 7 = 49": {
+    "step": 1,
+    "es": "Esa operación no devuelve 56; la comprobación es 7 × 8 = 56.",
+    "en": "That operation does not give back 56; the check is 7 × 8 = 56."
+   }
+  }
+ },
+ {
+  "key": "d5dfbe423511",
+  "oa": "MA04 OA06",
+  "prompt": "Repartes 50 galletas en partes iguales entre 6 amigos. ¿Cuántas galletas sobran?",
+  "steps": [
+   {
+    "es": "Se reparten 50 galletas entre 6.",
+    "en": "50 are shared among 6."
+   },
+   {
+    "es": "6 × 8 = 48, así que a cada uno le tocan 8.",
+    "en": "6 × 8 = 48, so each one gets 8."
+   },
+   {
+    "es": "Sobran 50 - 48 = 2. Respuesta: 2.",
+    "en": "Left over: 50 - 48 = 2. Answer: 2."
+   }
+  ],
+  "wrong": {
+   "4": {
+    "step": 2,
+    "es": "50 ÷ 6 deja 2, no 4.",
+    "en": "50 ÷ 6 leaves 2, not 4."
+   },
+   "44": {
+    "step": 2,
+    "es": "50 ÷ 6 deja 2, no 44.",
+    "en": "50 ÷ 6 leaves 2, not 44."
+   },
+   "8": {
+    "step": 1,
+    "es": "Eso es lo que toca a cada uno, no lo que sobra: 8.",
+    "en": "That is what each one gets, not what is left over: 8."
+   }
+  }
+ },
+ {
+  "key": "d6d6f287caba",
+  "oa": "MA04 OA06",
+  "prompt": "Van 45 personas a un paseo y cada auto lleva 4 personas. ¿Cuántos autos se necesitan para que nadie quede sin lugar?",
+  "steps": [
+   {
+    "es": "Son 45 personas y cada vehículo lleva 4.",
+    "en": "There are 45 people and each vehicle carries 4."
+   },
+   {
+    "es": "45 ÷ 4 = 11 y sobran 1 personas.",
+    "en": "45 ÷ 4 = 11 with 1 people left over."
+   },
+   {
+    "es": "Los 1 que sobran necesitan otro vehículo: 11 + 1 = 12. Respuesta: 12.",
+    "en": "The 1 left over need one more vehicle: 11 + 1 = 12. Answer: 12."
+   }
+  ],
+  "wrong": {
+   "11": {
+    "step": 2,
+    "es": "Son los vehículos llenos, pero quedan 1 personas sin subir: 11.",
+    "en": "Those are the full vehicles, but 1 people would be left behind: 11."
+   },
+   "13": {
+    "step": 2,
+    "es": "Para que nadie quede sin subir se necesitan 12, no 13.",
+    "en": "So that nobody is left behind you need 12, not 13."
+   },
+   "41": {
+    "step": 2,
+    "es": "Para que nadie quede sin subir se necesitan 12, no 41.",
+    "en": "So that nobody is left behind you need 12, not 41."
+   }
+  }
+ },
+ {
+  "key": "4637ba4eb956",
+  "oa": "MA04 OA06",
+  "prompt": "Un mapa de 78 unidades de largo se divide en 6 zonas iguales. ¿Cuántas unidades mide cada zona?",
+  "steps": [
+   {
+    "es": "Son 78 repartidos en 6 partes iguales.",
+    "en": "There are 78 shared into 6 equal parts."
+   },
+   {
+    "es": "Se divide 78 ÷ 6 = 13.",
+    "en": "Divide 78 ÷ 6 = 13."
+   },
+   {
+    "es": "Respuesta: 13.",
+    "en": "Answer: 13."
+   }
+  ],
+  "wrong": {
+   "12 cm": {
+    "step": 1,
+    "es": "78 ÷ 6 da 13, no 12 cm.",
+    "en": "78 ÷ 6 is 13, not this one."
+   },
+   "14 cm": {
+    "step": 1,
+    "es": "78 ÷ 6 da 13, no 14 cm.",
+    "en": "78 ÷ 6 is 13, not this one."
+   },
+   "84 cm": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 78 + 6 = 84.",
+    "en": "The two numbers were added: 78 + 6 = 84."
+   },
+   "12 unidades": {
+    "step": 1,
+    "es": "78 ÷ 6 da 13, no 12 unidades.",
+    "en": "78 ÷ 6 is 13, not this one."
+   },
+   "14 unidades": {
+    "step": 1,
+    "es": "78 ÷ 6 da 13, no 14 unidades.",
+    "en": "78 ÷ 6 is 13, not this one."
+   },
+   "84 unidades": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 78 + 6 = 84.",
+    "en": "The two numbers were added: 78 + 6 = 84."
+   }
+  }
+ },
+ {
+  "key": "36e2cbede601",
+  "oa": "MA04 OA06",
+  "prompt": "Se plantan 75 árboles en 5 filas iguales. ¿Cuántos árboles hay en cada fila?",
+  "steps": [
+   {
+    "es": "Son 75 repartidos en 5 partes iguales.",
+    "en": "There are 75 shared into 5 equal parts."
+   },
+   {
+    "es": "Se divide 75 ÷ 5 = 15.",
+    "en": "Divide 75 ÷ 5 = 15."
+   },
+   {
+    "es": "Respuesta: 15.",
+    "en": "Answer: 15."
+   }
+  ],
+  "wrong": {
+   "14": {
+    "step": 1,
+    "es": "75 ÷ 5 da 15, no 14.",
+    "en": "75 ÷ 5 is 15, not 14."
+   },
+   "16": {
+    "step": 1,
+    "es": "75 ÷ 5 da 15, no 16.",
+    "en": "75 ÷ 5 is 15, not 16."
+   },
+   "80": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 75 + 5 = 80.",
+    "en": "The two numbers were added: 75 + 5 = 80."
+   }
+  }
+ },
+ {
+  "key": "5c2cfcea0794",
+  "oa": "MA04 OA05",
+  "prompt": "Sabes que 8 × 7 = 56. ¿Cuánto es 80 × 7?",
+  "steps": [
+   {
+    "es": "Se sabe que 8 × 7 = 56.",
+    "en": "We know that 8 × 7 = 56."
+   },
+   {
+    "es": "Se multiplica 8 × 7 y se agrega un cero: 56 → 560",
+    "en": "One factor grows ten times, so the product grows ten times too."
+   },
+   {
+    "es": "Respuesta: 560.",
+    "en": "Answer: 560."
+   }
+  ],
+  "wrong": {
+   "5.600": {
+    "step": 1,
+    "es": "Se agregaron dos ceros en lugar de uno: 5.600.",
+    "en": "Two zeros were added instead of one: 5.600."
+   },
+   "56": {
+    "step": 1,
+    "es": "Es el producto de antes, sin agregar el cero: 56.",
+    "en": "That is the previous product, without the extra zero: 56."
+   },
+   "87": {
+    "step": 1,
+    "es": "Al agregar un cero a 56 queda 560, no 87.",
+    "en": "Adding one zero to 56 gives 560, not 87."
+   }
+  }
+ },
+ {
+  "key": "d075befb73ee",
+  "oa": "MA04 OA05",
+  "prompt": "Cada paquete de galletas cuesta $345. ¿Cuánto cuestan 4 paquetes?",
+  "steps": [
+   {
+    "es": "Cada uno aporta 345 y son 4.",
+    "en": "Each one gives 345 and there are 4."
+   },
+   {
+    "es": "Se multiplica 4 × 345 = 1380.",
+    "en": "Multiply 4 × 345 = 1380."
+   },
+   {
+    "es": "Respuesta: 1380.",
+    "en": "Answer: 1380."
+   }
+  ],
+  "wrong": {
+   "$1.280": {
+    "step": 1,
+    "es": "4 veces 345 da 1380, no $1.280.",
+    "en": "4 times 345 is 1380, not $1.280."
+   },
+   "$1.360": {
+    "step": 1,
+    "es": "4 veces 345 da 1380, no $1.360.",
+    "en": "4 times 345 is 1380, not $1.360."
+   },
+   "$349": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 345 + 4 = 349.",
+    "en": "The two numbers were added: 345 + 4 = 349."
+   }
+  }
+ },
+ {
+  "key": "fec7077d4dc8",
+  "oa": "MA04 OA05",
+  "prompt": "Cada nivel completado da 212 monedas, y completas 3 niveles. ¿Cuántas monedas ganas en total?",
+  "steps": [
+   {
+    "es": "El total se obtiene con la multiplicación 212 × 3 = 636.",
+    "en": "The total comes from the multiplication 212 × 3 = 636."
+   },
+   {
+    "es": "Se puede contar sumando 3, 212 veces: 3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 = 636.",
+    "en": "You can count it by adding 3, 212 times: 3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 = 636."
+   },
+   {
+    "es": "Respuesta: 636.",
+    "en": "Answer: 636."
+   }
+  ],
+  "wrong": {
+   "215": {
+    "step": 0,
+    "es": "Se sumaron las dos cantidades: 212 + 3 = 215.",
+    "en": "The two amounts were added: 212 + 3 = 215."
+   },
+   "606": {
+    "step": 0,
+    "es": "212 × 3 da 636, no 606.",
+    "en": "212 × 3 is 636, not 606."
+   },
+   "626": {
+    "step": 0,
+    "es": "212 × 3 da 636, no 626.",
+    "en": "212 × 3 is 636, not 626."
+   }
+  }
+ },
+ {
+  "key": "c2d2e586cf5d",
+  "oa": "MA04 OA05",
+  "prompt": "En un programa de reforestación se plantan 234 árboles cada mes durante 3 meses. ¿Cuántos árboles se plantan?",
+  "steps": [
+   {
+    "es": "Cada uno aporta 234 y son 3.",
+    "en": "Each one gives 234 and there are 3."
+   },
+   {
+    "es": "Se multiplica 3 × 234 = 702.",
+    "en": "Multiply 3 × 234 = 702."
+   },
+   {
+    "es": "Respuesta: 702.",
+    "en": "Answer: 702."
+   }
+  ],
+  "wrong": {
+   "237": {
+    "step": 1,
+    "es": "Se sumaron los dos números: 234 + 3 = 237.",
+    "en": "The two numbers were added: 234 + 3 = 237."
+   },
+   "692": {
+    "step": 1,
+    "es": "3 veces 234 da 702, no 692.",
+    "en": "3 times 234 is 702, not 692."
+   },
+   "712": {
+    "step": 1,
+    "es": "3 veces 234 da 702, no 712.",
+    "en": "3 times 234 is 702, not 712."
+   }
+  }
+ },
+ {
+  "key": "cmuli7iz600ws6krh0hp3r09q",
+  "oa": "MA04 OA01",
+  "prompt": "¿Qué número se forma con 3 unidades de mil, 4 centenas, 5 decenas y 2 unidades?",
+  "steps": [
+   {
+    "es": "3 unidades de mil valen 3000, 4 centenas 400, 5 decenas 50 y 2 unidades 2.",
+    "en": "3 thousands are worth 3000, 4 hundreds 400, 5 tens 50 and 2 ones 2."
+   },
+   {
+    "es": "Se suman: 3452. Respuesta: 3452.",
+    "en": "They add up: 3452. Answer: 3452."
+   }
+  ],
+  "wrong": {
+   "3.450": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.452.",
+    "en": "It does not match what the question asks; the correct answer is 3.452."
+   },
+   "3.542": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.452.",
+    "en": "It does not match what the question asks; the correct answer is 3.452."
+   },
+   "4.352": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 3.452.",
+    "en": "It does not match what the question asks; the correct answer is 3.452."
+   }
+  }
+ },
+ {
+  "key": "ecb19f9b043d",
+  "oa": "MA04 OA01",
+  "prompt": "En el número 5.273, ¿cuál es el valor del dígito 7?",
+  "steps": [
+   {
+    "es": "El dígito 7 está en un lugar que vale 10, 100 o 1000.",
+    "en": "The digit 7 sits in a place worth 10, 100 or 1000."
+   },
+   {
+    "es": "Ahí vale 70. Respuesta: 70.",
+    "en": "There it is worth 70. Answer: 70."
+   }
+  ],
+  "wrong": {
+   "7": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 70.",
+    "en": "It does not match what the question asks; the correct answer is 70."
+   },
+   "7.000": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 70.",
+    "en": "It does not match what the question asks; the correct answer is 70."
+   },
+   "700": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 70.",
+    "en": "It does not match what the question asks; the correct answer is 70."
+   }
+  }
+ },
+ {
+  "key": "2fd73f85fa92",
+  "oa": "MA04 OA01",
+  "prompt": "Cuentas de 100 en 100 (suma 100 cada vez): 2.300, 2.400, 2.500… ¿Qué número sigue?",
+  "steps": [
+   {
+    "es": "Los números avanzan de 100 en 100: 2.300, 2.400, 2.500.",
+    "en": "The numbers go up by 100: 2.300, 2.400, 2.500."
+   },
+   {
+    "es": "El siguiente es 2.500 + 100 = 2.600. Respuesta: 2.600.",
+    "en": "The next one is 2.500 + 100 = 2.600. Answer: 2.600."
+   }
+  ],
+  "wrong": {
+   "2.510": {
+    "step": 1,
+    "es": "Después de 2.500 viene 2.600, no 2.510.",
+    "en": "After 2.500 comes 2.600, not 2.510."
+   },
+   "2.700": {
+    "step": 1,
+    "es": "Se sumó dos veces 100: 2.500 + 200 = 2.700.",
+    "en": "100 was added twice: 2.500 + 200 = 2.700."
+   },
+   "3.500": {
+    "step": 1,
+    "es": "Después de 2.500 viene 2.600, no 3.500.",
+    "en": "After 2.500 comes 2.600, not 3.500."
+   }
+  }
+ },
+ {
+  "key": "cmuli7izj00x76krhh5d3h7iz",
+  "oa": "MA04 OA01",
+  "prompt": "¿Qué suma corresponde al número 7.086?",
+  "steps": [
+   {
+    "es": "En 7.086 cada cifra vale lo que dice su lugar.",
+    "en": "In 7.086 each digit is worth what its place says."
+   },
+   {
+    "es": "Por eso la suma que le corresponde es 7.000 + 80 + 6. Respuesta: 7.000 + 80 + 6.",
+    "en": "So the matching sum is 7.000 + 80 + 6. Answer: 7.000 + 80 + 6."
+   }
+  ],
+  "wrong": {
+   "7.000 + 8 + 6": {
+    "step": 1,
+    "es": "Esa suma no da 7.086; le corresponde 7.000 + 80 + 6.",
+    "en": "That sum does not give 7.086; the matching one is 7.000 + 80 + 6."
+   },
+   "7.000 + 800 + 6": {
+    "step": 1,
+    "es": "Esa suma no da 7.086; le corresponde 7.000 + 80 + 6.",
+    "en": "That sum does not give 7.086; the matching one is 7.000 + 80 + 6."
+   },
+   "700 + 80 + 6": {
+    "step": 1,
+    "es": "Esa suma no da 7.086; le corresponde 7.000 + 80 + 6.",
+    "en": "That sum does not give 7.086; the matching one is 7.000 + 80 + 6."
+   }
+  }
+ },
+ {
+  "key": "c1091f30dac3",
+  "oa": "MA04 OA01",
+  "prompt": "Diego tiene 2.450 puntos en un juego. Gana 100 puntos por cada nivel que supera y supera 3 niveles. ¿Cuántos puntos tiene ahora?",
+  "steps": [
+   {
+    "es": "Al principio hay 2.450 puntos.",
+    "en": "At the start there are 2.450 points."
+   },
+   {
+    "es": "Cada nivel suma 100 y son 3: 100 × 3 = 300.",
+    "en": "Each level adds 100 and there are 3: 100 × 3 = 300."
+   },
+   {
+    "es": "En total 2.450 + 300 = 2.750. Respuesta: 2.750.",
+    "en": "Altogether 2.450 + 300 = 2.750. Answer: 2.750."
+   }
+  ],
+  "wrong": {
+   "2.480": {
+    "step": 2,
+    "es": "2.450 + 100 × 3 da 2.750, no 2.480.",
+    "en": "2.450 + 100 × 3 is 2.750, not 2.480."
+   },
+   "2.550": {
+    "step": 1,
+    "es": "Se sumó un solo nivel: 2.450 + 100 = 2.550.",
+    "en": "Only one level was added: 2.450 + 100 = 2.550."
+   },
+   "5.450": {
+    "step": 2,
+    "es": "2.450 + 100 × 3 da 2.750, no 5.450.",
+    "en": "2.450 + 100 × 3 is 2.750, not 5.450."
+   }
+  }
+ },
+ {
+  "key": "b61998d85b6d",
+  "oa": "MA05 OA04",
+  "prompt": "¿Cuánto es 275 ÷ 4? Escribe el cociente y el resto.",
+  "steps": [
+   {
+    "es": "Se divide 275 ÷ 4.",
+    "en": "Divide 275 ÷ 4."
+   },
+   {
+    "es": "4 × 68 = 272, que es lo más cerca de 275 sin pasarse: el cociente es 68.",
+    "en": "4 × 68 = 272, the closest to 275 without going over: the quotient is 68."
+   },
+   {
+    "es": "Sobra 275 - 272 = 3. Respuesta: 68 y 3.",
+    "en": "Left over: 275 - 272 = 3. Answer: 68 and 3."
+   }
+  ],
+  "wrong": {
+   "3 resto 68": {
+    "step": 2,
+    "es": "275 ÷ 4 da cociente 68 y resto 3, no 3 resto 68.",
+    "en": "275 ÷ 4 gives quotient 68 and remainder 3, not this one."
+   },
+   "67 resto 7": {
+    "step": 2,
+    "es": "275 ÷ 4 da cociente 68 y resto 3, no 67 resto 7.",
+    "en": "275 ÷ 4 gives quotient 68 and remainder 3, not this one."
+   },
+   "69 resto 3": {
+    "step": 2,
+    "es": "275 ÷ 4 da cociente 68 y resto 3, no 69 resto 3.",
+    "en": "275 ÷ 4 gives quotient 68 and remainder 3, not this one."
+   }
+  }
+ },
+ {
+  "key": "bcdceb055621",
+  "oa": "MA05 OA04",
+  "prompt": "¿Cuánto es 359 ÷ 6? Escribe el cociente y el resto.",
+  "steps": [
+   {
+    "es": "Se divide 359 ÷ 6.",
+    "en": "Divide 359 ÷ 6."
+   },
+   {
+    "es": "6 × 59 = 354, que es lo más cerca de 359 sin pasarse: el cociente es 59.",
+    "en": "6 × 59 = 354, the closest to 359 without going over: the quotient is 59."
+   },
+   {
+    "es": "Sobra 359 - 354 = 5. Respuesta: 59 y 5.",
+    "en": "Left over: 359 - 354 = 5. Answer: 59 and 5."
+   }
+  ],
+  "wrong": {
+   "5 resto 59": {
+    "step": 2,
+    "es": "359 ÷ 6 da cociente 59 y resto 5, no 5 resto 59.",
+    "en": "359 ÷ 6 gives quotient 59 and remainder 5, not this one."
+   },
+   "58 resto 11": {
+    "step": 2,
+    "es": "359 ÷ 6 da cociente 59 y resto 5, no 58 resto 11.",
+    "en": "359 ÷ 6 gives quotient 59 and remainder 5, not this one."
+   },
+   "60 resto 5": {
+    "step": 2,
+    "es": "359 ÷ 6 da cociente 59 y resto 5, no 60 resto 5.",
+    "en": "359 ÷ 6 gives quotient 59 and remainder 5, not this one."
+   }
+  }
+ },
+ {
+  "key": "d3603cc0c249",
+  "oa": "MA05 OA04",
+  "prompt": "¿Cuánto es 500 ÷ 7? Escribe el cociente y el resto.",
+  "steps": [
+   {
+    "es": "Se divide 500 ÷ 7.",
+    "en": "Divide 500 ÷ 7."
+   },
+   {
+    "es": "7 × 71 = 497, que es lo más cerca de 500 sin pasarse: el cociente es 71.",
+    "en": "7 × 71 = 497, the closest to 500 without going over: the quotient is 71."
+   },
+   {
+    "es": "Sobra 500 - 497 = 3. Respuesta: 71 y 3.",
+    "en": "Left over: 500 - 497 = 3. Answer: 71 and 3."
+   }
+  ],
+  "wrong": {
+   "3 resto 71": {
+    "step": 2,
+    "es": "500 ÷ 7 da cociente 71 y resto 3, no 3 resto 71.",
+    "en": "500 ÷ 7 gives quotient 71 and remainder 3, not this one."
+   },
+   "70 resto 10": {
+    "step": 2,
+    "es": "500 ÷ 7 da cociente 71 y resto 3, no 70 resto 10.",
+    "en": "500 ÷ 7 gives quotient 71 and remainder 3, not this one."
+   },
+   "72 resto 3": {
+    "step": 2,
+    "es": "500 ÷ 7 da cociente 71 y resto 3, no 72 resto 3.",
+    "en": "500 ÷ 7 gives quotient 71 and remainder 3, not this one."
+   }
+  }
+ },
+ {
+  "key": "63c903cefa35",
+  "oa": "MA05 OA04",
+  "prompt": "¿Cuál es el resto de 408 ÷ 5?",
+  "steps": [
+   {
+    "es": "Se divide 408 ÷ 5.",
+    "en": "Divide 408 ÷ 5."
+   },
+   {
+    "es": "5 × 81 = 405, que es lo más cerca de 408 sin pasarse.",
+    "en": "5 × 81 = 405, the closest to 408 without going over."
+   },
+   {
+    "es": "Sobra 408 - 405 = 3. Respuesta: 3.",
+    "en": "Left over: 408 - 405 = 3. Answer: 3."
+   }
+  ],
+  "wrong": {
+   "13": {
+    "step": 2,
+    "es": "El resto de 408 ÷ 5 es 3, no 13.",
+    "en": "The remainder of 408 ÷ 5 is 3, not 13."
+   },
+   "5": {
+    "step": 1,
+    "es": "Ese es el divisor, no lo que sobra: 5.",
+    "en": "That is the divisor, not what is left: 5."
+   },
+   "81": {
+    "step": 1,
+    "es": "Ese es el cociente, no el resto: 81.",
+    "en": "That is the quotient, not the remainder: 81."
+   }
+  }
+ },
+ {
+  "key": "f27ee0a6ed78",
+  "oa": "MA05 OA04",
+  "prompt": "Se reparten 350 lápices en partes iguales entre 8 cursos. ¿Cuántos lápices sobran?",
+  "steps": [
+   {
+    "es": "Se reparten 350 lápices entre 8.",
+    "en": "350 are shared among 8."
+   },
+   {
+    "es": "8 × 43 = 344, así que a cada uno le tocan 43.",
+    "en": "8 × 43 = 344, so each one gets 43."
+   },
+   {
+    "es": "Sobran 350 - 344 = 6. Respuesta: 6.",
+    "en": "Left over: 350 - 344 = 6. Answer: 6."
+   }
+  ],
+  "wrong": {
+   "14": {
+    "step": 2,
+    "es": "350 ÷ 8 deja 6, no 14.",
+    "en": "350 ÷ 8 leaves 6, not 14."
+   },
+   "43": {
+    "step": 1,
+    "es": "Eso es lo que toca a cada uno, no lo que sobra: 43.",
+    "en": "That is what each one gets, not what is left over: 43."
+   },
+   "7": {
+    "step": 2,
+    "es": "350 ÷ 8 deja 6, no 7.",
+    "en": "350 ÷ 8 leaves 6, not 7."
+   }
+  }
+ },
+ {
+  "key": "acd1c290e72c",
+  "oa": "MA05 OA04",
+  "prompt": "Deben viajar 130 personas en vans de 8 asientos. ¿Cuántas vans se necesitan como mínimo para que nadie quede sin asiento?",
+  "steps": [
+   {
+    "es": "Son 130 personas y cada vehículo lleva 8.",
+    "en": "There are 130 people and each vehicle carries 8."
+   },
+   {
+    "es": "130 ÷ 8 = 16 y sobran 2 personas.",
+    "en": "130 ÷ 8 = 16 with 2 people left over."
+   },
+   {
+    "es": "Los 2 que sobran necesitan otro vehículo: 16 + 1 = 17. Respuesta: 17.",
+    "en": "The 2 left over need one more vehicle: 16 + 1 = 17. Answer: 17."
+   }
+  ],
+  "wrong": {
+   "16": {
+    "step": 2,
+    "es": "Son los vehículos llenos, pero quedan 2 personas sin subir: 16.",
+    "en": "Those are the full vehicles, but 2 people would be left behind: 16."
+   },
+   "18": {
+    "step": 2,
+    "es": "Para que nadie quede sin subir se necesitan 17, no 18.",
+    "en": "So that nobody is left behind you need 17, not 18."
+   },
+   "2": {
+    "step": 2,
+    "es": "Esa es la cantidad de personas que sobran, no los vehículos: 2.",
+    "en": "That is how many people are left over, not the vehicles: 2."
+   }
+  }
+ },
+ {
+  "key": "f3ac7905740b",
+  "oa": "MA05 OA01",
+  "prompt": "¿Qué dígito ocupa la posición de las centenas de mil en el número 3.482.915?",
+  "steps": [
+   {
+    "es": "En 3.482.915 las posiciones, de derecha a izquierda, son unidades, decenas, centenas, unidades de mil, decenas de mil y centenas de mil.",
+    "en": "In 3.482.915 the places, from right to left, are ones, tens, hundreds, thousands, ten thousands and hundred thousands."
+   },
+   {
+    "es": "En centenas de mil está el 4. Respuesta: 4.",
+    "en": "In the hundred thousands place is 4. Answer: 4."
+   }
+  ],
+  "wrong": {
+   "1": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 4.",
+    "en": "It does not match what the question asks; the correct answer is 4."
+   },
+   "3": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 4.",
+    "en": "It does not match what the question asks; the correct answer is 4."
+   },
+   "8": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 4.",
+    "en": "It does not match what the question asks; the correct answer is 4."
+   }
+  }
+ },
+ {
+  "key": "2e2ffd241eb5",
+  "oa": "MA05 OA01",
+  "prompt": "¿Cuál es el valor del dígito 7 en el número 5.708.246?",
+  "steps": [
+   {
+    "es": "El dígito 7 está en un lugar que vale 10, 100 o 1000.",
+    "en": "The digit 7 sits in a place worth 10, 100 or 1000."
+   },
+   {
+    "es": "Ahí vale 700000. Respuesta: 700000.",
+    "en": "There it is worth 700000. Answer: 700000."
+   }
+  ],
+  "wrong": {
+   "7": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 700.000.",
+    "en": "It does not match what the question asks; the correct answer is 700.000."
+   },
+   "7.000": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 700.000.",
+    "en": "It does not match what the question asks; the correct answer is 700.000."
+   },
+   "70.000": {
+    "step": 1,
+    "es": "No coincide con lo que pide el enunciado; la respuesta correcta es 700.000.",
+    "en": "It does not match what the question asks; the correct answer is 700.000."
+   }
+  }
+ },
+ {
+  "key": "cmuli7j8x017f6krh509f8a4h",
+  "oa": "MA05 OA01",
+  "prompt": "¿Qué número es 6.000.000 + 300.000 + 20.000 + 500 + 7?",
+  "steps": [
+   {
+    "es": "Se suman las partes: 6.000.000 + 300.000 + 20.000 + 500 + 7.",
+    "en": "The parts are added: 6.000.000 + 300.000 + 20.000 + 500 + 7."
+   },
+   {
+    "es": "Total: 6.320.507. Respuesta: 6.320.507.",
+    "en": "Total: 6.320.507. Answer: 6.320.507."
+   }
+  ],
+  "wrong": {
+   "6.032.507": {
+    "step": 0,
+    "es": "Las partes suman 6.320.507, no 6.032.507.",
+    "en": "The parts add up to 6.320.507, not 6.032.507."
+   },
+   "6.320.057": {
+    "step": 0,
+    "es": "Las partes suman 6.320.507, no 6.320.057.",
+    "en": "The parts add up to 6.320.507, not 6.320.057."
+   },
+   "6.325.007": {
+    "step": 0,
+    "es": "Las partes suman 6.320.507, no 6.325.007.",
+    "en": "The parts add up to 6.320.507, not 6.325.007."
+   }
+  }
+ },
+ {
+  "key": "1c19593b6d6c",
+  "oa": "MA05 OA01",
+  "prompt": "Un contador marca 2.849.999. ¿Qué número marcará cuando avance una unidad más?",
+  "steps": [
+   {
+    "es": "El contador marca 2.849.999.",
+    "en": "The counter shows 2.849.999."
+   },
+   {
+    "es": "Al avanzar 1 queda 2.849.999 + 1 = 2.850.000. Respuesta: 2.850.000.",
+    "en": "Moving on by 1 it becomes 2.849.999 + 1 = 2.850.000. Answer: 2.850.000."
+   }
+  ],
+  "wrong": {
+   "2.850.999": {
+    "step": 1,
+    "es": "Después de 2.849.999 viene 2.850.000, no 2.850.999.",
+    "en": "After 2.849.999 comes 2.850.000, not 2.850.999."
+   },
+   "2.940.000": {
+    "step": 1,
+    "es": "Después de 2.849.999 viene 2.850.000, no 2.940.000.",
+    "en": "After 2.849.999 comes 2.850.000, not 2.940.000."
+   },
+   "3.000.000": {
+    "step": 1,
+    "es": "Después de 2.849.999 viene 2.850.000, no 3.000.000.",
+    "en": "After 2.849.999 comes 2.850.000, not 3.000.000."
+   }
+  }
+ },
+ {
+  "key": "2d3ea8cfdbcf",
+  "oa": "MA05 OA01",
+  "prompt": "¿Cuántos grupos completos de 100.000 caben en 1.250.000?",
+  "steps": [
+   {
+    "es": "Se pregunta cuántos grupos de 100.000 caben en 1.250.000.",
+    "en": "The question is how many groups of 100.000 fit in 1.250.000."
+   },
+   {
+    "es": "1.250.000 ÷ 100.000 = 12.",
+    "en": "1.250.000 ÷ 100.000 = 12."
+   },
+   {
+    "es": "Respuesta: 12.",
+    "en": "Answer: 12."
+   }
+  ],
+  "wrong": {
+   "1": {
+    "step": 1,
+    "es": "1.250.000 ÷ 100.000 da 12, no 1.",
+    "en": "1.250.000 ÷ 100.000 is 12, not 1."
+   },
+   "1.250": {
+    "step": 1,
+    "es": "1.250.000 ÷ 100.000 da 12, no 1.250.",
+    "en": "1.250.000 ÷ 100.000 is 12, not 1.250."
+   },
+   "125": {
+    "step": 1,
+    "es": "1.250.000 ÷ 100.000 da 12, no 125.",
+    "en": "1.250.000 ÷ 100.000 is 12, not 125."
+   }
+  }
  }
 ]

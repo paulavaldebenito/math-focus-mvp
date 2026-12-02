@@ -21,6 +21,7 @@ import {
   useLang,
 } from "../lib/i18n.js";
 import { wrongFeedbackText } from "../lib/feedback.js";
+import { reviewedMvpFeedbackText, reviewedMvpHint } from '../lib/reviewedMvpPresentation.js';
 
 const GRADES = [1, 2, 3, 4, 5, 6];
 
@@ -415,7 +416,7 @@ function ReviewExerciseView({
       <div className="focus-frame">
         <span className="fc-bl" aria-hidden="true" />
         <span className="fc-br" aria-hidden="true" />
-        <ExerciseQuestion prompt={exercise.prompt} promptEn={exercise.promptEn}
+        <ExerciseQuestion exerciseId={exercise.id} prompt={exercise.prompt} promptEn={exercise.promptEn}
           image={exercise.image}
           visual={exercise.visual}
           options={options}
@@ -440,6 +441,8 @@ function ReviewExerciseView({
             return (
               <AnswerOption
                 key={opt.id}
+                exerciseId={exercise.id}
+                optionId={opt.id}
                 className={cls}
                 selected={opt.id === selected}
                 pending={answerPending && opt.id === selected}
@@ -464,7 +467,7 @@ function ReviewExerciseView({
         {!answered && showHint && exercise.procedureNote && (
           <p className="hint-text">
             {t(lang, "hintLabel")}:{" "}
-            {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
+            {reviewedMvpHint(exercise, lang, localize(lang, exercise.procedureNote, exercise.procedureNoteEn))}
           </p>
         )}
         {result && (
@@ -475,7 +478,7 @@ function ReviewExerciseView({
             <span className="icon" aria-hidden="true">
               {result.isCorrect ? "✓" : "↻"}
             </span>
-            <span>{feedbackText}</span>
+            <span>{reviewedMvpFeedbackText(exercise, lang, result.isCorrect, feedbackText)}</span>
           </div>
         )}
         {result &&
@@ -489,6 +492,8 @@ function ReviewExerciseView({
           )}
         {result && (
           <FeedbackSolution
+            exerciseId={exercise.id}
+            image={exercise.image}
             lang={lang}
             visual={exercise.visual}
             steps={result.solution}

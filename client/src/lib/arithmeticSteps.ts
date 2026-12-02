@@ -1,7 +1,22 @@
-import { isEmojiModel, type EmojiModelVisual, type ExercisePublic, type WorkedStep } from '../api/types.js';
+import { isEmojiModel, isJumpsVisual, type EmojiModelVisual, type ExercisePublic, type WorkedStep } from '../api/types.js';
+import { learningJumps, missingQuantity } from './visualLearning.js';
 
 /** Exact, deterministic solution only for structured, nonnegative integer operands. */
 export function arithmeticSteps(visual: ExercisePublic['visual']): WorkedStep[] {
+  if (isJumpsVisual(visual)) {
+    const solved = learningJumps(visual);
+    if (solved.end === null || solved.legs.some(leg => leg.step === null || leg.count === null)) return [];
+    let position = solved.start;
+    const steps: WorkedStep[] = [{ es: `Partimos en ${position}.`, en: `Start at ${position}.` }];
+    for (const leg of solved.legs) {
+      if (leg.step === null || leg.count === null) return [];
+      const next = position + (leg.back ? -1 : 1) * leg.count * leg.step;
+      steps.push({ es: `${leg.count} saltos de ${leg.step} hacia ${leg.back ? 'atrás' : 'adelante'}: ${position} ${leg.back ? '−' : '+'} ${leg.count * leg.step} = ${next}.`, en: `${leg.count} jumps of ${leg.step} ${leg.back ? 'backward' : 'forward'}: ${position} ${leg.back ? '−' : '+'} ${leg.count * leg.step} = ${next}.` });
+      position = next;
+    }
+    if (position !== solved.end) return [];
+    return steps;
+  }
   if (visual?.kind === 'combine') {
     const { a, b } = visual;
     if (!ok(a) || !ok(b) || !ok(a + b)) return [];
@@ -19,6 +34,15 @@ export function arithmeticSteps(visual: ExercisePublic['visual']): WorkedStep[] 
     ];
   }
   if (!isEmojiModel(visual)) return [];
+  if (visual.kind === 'faltante') {
+    const missing = missingQuantity(visual.known, visual.total);
+    if (missing === null) return [];
+    return [
+      { es: `Hay ${visual.known}. Queremos llegar a ${visual.total}.`, en: `There are ${visual.known}. We want to reach ${visual.total}.` },
+      { es: `Faltan ${missing}: ${visual.total} − ${visual.known} = ${missing}.`, en: `${missing} are missing: ${visual.total} − ${visual.known} = ${missing}.` },
+      { es: `Juntamos: ${visual.known} + ${missing} = ${visual.total}.`, en: `Put them together: ${visual.known} + ${missing} = ${visual.total}.` },
+    ];
+  }
   if (visual.kind === 'grupos') return gruposSteps(visual);
   if (visual.kind !== 'bloques') return [];
   if (visual.op === '×' || visual.op === '÷') {

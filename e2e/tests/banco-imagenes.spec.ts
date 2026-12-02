@@ -98,6 +98,44 @@ async function finishAssessment(page: Page) {
 
 /** Imagen, enunciado y alternativas en `lang`, y la imagen se puede ampliar. */
 async function checkExercise(page: Page, ex: Payload, lang: Lang, shot: string) {
+  const expectedPrompt = lang === "en" && ex.promptEn ? ex.promptEn : ex.prompt;
+  // Preserve the numerator/bar/denominator meaning when comparing vertical fractions.
+  await expect.poll(() => page.getByRole("heading", { level: 1 }).evaluate(el => {
+    const clone = el.cloneNode(true) as HTMLElement;
+    for (const fraction of clone.querySelectorAll(".fraction-number")) {
+      fraction.replaceWith(`${fraction.querySelector('.fraction-number-top')?.textContent}/${fraction.querySelector('.fraction-number-bottom')?.textContent}`);
+    }
+    return clone.textContent?.replace(/\s+/g, " ").trim();
+  })).toBe(expectedPrompt);
+  for (const o of ex.options) {
+    const label = lang === "en" && o.labelEn ? o.labelEn : o.label;
+    const accessibleLabel = label.replace(/(\d+)\/(\d+)/g, `$1 ${lang === 'es' ? 'sobre' : 'over'} $2`);
+    await expect(page.getByRole('button', { name: accessibleLabel, exact: true }).first()).toBeVisible();
+  }
+  // These reviewed bank questions now use countable place-value blocks, not the old PNG.
+  const placeValues: Record<string, number> = {
+    cmuli7icb009l6krh4g20qoz0: 47,
+    cmuli7imf00jr6krhho4qw7h0: 372,
+    cmuli7iz600ws6krh0hp3r09q: 3452,
+    cmuli7j8k01706krhdvcldwmf: 3482915,
+  };
+  const place = placeValues[ex.id];
+  if (place !== undefined) {
+    await expect(page.locator('.learning-place-number')).toBeVisible();
+    if (place > 9999) {
+      await expect(page.locator('.learning-place-columns')).toHaveAttribute('aria-label', '3 × 1000000 + 4 × 100000 + 8 × 10000 + 2 × 1000 + 9 × 100 + 1 × 10 + 5 × 1');
+      await expect(page.locator('.learning-place-column strong')).toHaveText(['3', '4', '8', '2', '9', '1', '5']);
+      await expect(page.locator('.exercise-image-open')).toHaveCount(0);
+      return;
+    }
+    await expect(page.locator('.base-ten-number')).toHaveAttribute('aria-label', new RegExp(`^${place}:`));
+    await expect(page.locator('.base-ten-piece-1000')).toHaveCount(Math.floor(place / 1000));
+    await expect(page.locator('.base-ten-piece-100')).toHaveCount(Math.floor(place / 100) % 10);
+    await expect(page.locator('.base-ten-piece-10')).toHaveCount(Math.floor(place / 10) % 10);
+    await expect(page.locator('.base-ten-piece-1')).toHaveCount(place % 10);
+    await expect(page.locator('.exercise-image-open')).toHaveCount(0);
+    return;
+  }
   const img = page.locator(".exercise-image-open img");
   await expect(img).toHaveAttribute("src", ex.image.src[lang]);
   await expect(img).toHaveAttribute("alt", ex.image.alt[lang]);
@@ -133,11 +171,11 @@ async function checkExercise(page: Page, ex: Payload, lang: Lang, shot: string) 
   }
 
   // El enunciado sigue como texto junto a la imagen.
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(lang === "en" && ex.promptEn ? ex.promptEn : ex.prompt);
   for (const o of ex.options) {
     const label = lang === "en" && o.labelEn ? o.labelEn : o.label;
     // Botones, globos o letreros del laberinto (specs/034): el diagnóstico alterna la forma de responder.
-    await expect(page.locator(".option-btn, .balloon, .maze-sign", { hasText: label }).first()).toBeVisible();
+    const accessibleLabel = label.replace(/(\d+)\/(\d+)/g, `$1 ${lang === 'es' ? 'sobre' : 'over'} $2`);
+    await expect(page.getByRole('button', { name: accessibleLabel, exact: true }).first()).toBeVisible();
   }
   if (process.env.SHOTS) {
     await page.waitForTimeout(400);
@@ -157,7 +195,7 @@ async function checkBothLanguages(page: Page, ex: Payload, shot: string) {
   await page.locator(".lang-toggle").click();
   await checkExercise(page, ex, "en", shot);
   await page.locator(".lang-toggle").click();
-  await expect(page.locator(".exercise-image-open img")).toHaveAttribute("src", ex.image.src.es);
+  await checkExercise(page, ex, "es", shot);
 }
 
 async function reachAssessment(page: Page, grade: number) {

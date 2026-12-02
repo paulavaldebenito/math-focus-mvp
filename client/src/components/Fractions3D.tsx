@@ -1,5 +1,6 @@
 import { Suspense, lazy, useState } from "react";
 import { fractionLabel, layersFor, sectorAngle, slabWidth, togglePlaced, WHOLE_SIZE, type FractionPiece, type WholeShape } from "../lib/fractions3d.js";
+import { fractionText } from "../lib/fractionText.js";
 import type { Lang } from "../lib/i18n.js";
 import { playClick } from "../lib/sound.js";
 
@@ -82,13 +83,13 @@ export function Fractions3D({ whole, pieces, lang }: { whole: WholeShape; pieces
   const [webgl] = useState(hasWebGL);
   const place = (piece: number, onWhole: boolean) => setPlacedOrder((o) => togglePlaced(o, piece, onWhole));
   const other: WholeShape = shape === "cilindro" ? "cubo" : "cilindro";
-  const onWholeText = placedOrder.length > 0 ? placedOrder.map((i) => fractionLabel(pieces[i]!)).join(" · ") : c.nothing;
+  const onWholeText = placedOrder.length > 0 ? fractionText(placedOrder.map((i) => fractionLabel(pieces[i]!)).join(" · "), lang) : c.nothing;
 
   return (
     <figure className="f3d">
       {webgl ? (
         <Suspense fallback={<p className="hint-text f3d-loading">{c.loading}</p>}>
-          <Fractions3DScene shape={shape} pieces={pieces} placedOrder={placedOrder} spin={spin} onPlace={place} />
+          <Fractions3DScene shape={shape} pieces={pieces} placedOrder={placedOrder} spin={spin} onPlace={place} lang={lang} />
         </Suspense>
       ) : (
         <FlatView shape={shape} pieces={pieces} placedOrder={placedOrder} />
@@ -112,7 +113,7 @@ export function Fractions3D({ whole, pieces, lang }: { whole: WholeShape; pieces
                 place(i, !on);
               }}
             >
-              {on ? c.take(fractionLabel(p)) : c.put(fractionLabel(p))}
+              {fractionText(on ? c.take(fractionLabel(p)) : c.put(fractionLabel(p)), lang)}
             </button>
           );
         })}

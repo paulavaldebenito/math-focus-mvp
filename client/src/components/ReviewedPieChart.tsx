@@ -1,4 +1,5 @@
 import type { ReviewedPieChartDescriptor } from '../lib/reviewedPieCharts.js';
+import { fractionText } from '../lib/fractionText.js';
 
 function arc(start: number, size: number): string {
   if (size >= 100) return 'M50 4 A46 46 0 1 1 49.99 4 Z';
@@ -14,7 +15,7 @@ export function ReviewedPieChart({ chart, lang }: { chart: ReviewedPieChartDescr
       {chart.sectors.map((s, i) => { const d = arc(start, s.percent); start += s.percent; return <path key={i} d={d} className={`reviewed-pie-sector reviewed-pie-sector--${s.tone}`} data-percent={s.percent} />; })}
     </svg>
     <ul className="reviewed-pie-legend" aria-hidden="true">
-      {chart.sectors.map((s, i) => <li key={i}><span className={`reviewed-pie-swatch reviewed-pie-sector--${s.tone}`} />{s.label[lang]}{s.value && <strong>{s.value}</strong>}</li>)}
+      {chart.sectors.map((s, i) => <li key={i}><span className={`reviewed-pie-swatch reviewed-pie-sector--${s.tone}`} />{s.label[lang]}{s.value && <strong>{fractionText(s.value, lang)}</strong>}</li>)}
     </ul>
   </figure>;
 }

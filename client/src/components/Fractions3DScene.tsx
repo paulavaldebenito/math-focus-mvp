@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+import { fractionText } from "../lib/fractionText.js";
+import type { Lang } from "../lib/i18n.js";
 import * as THREE from "three";
 import {
   LAYER_HEIGHT,
@@ -26,6 +28,7 @@ interface Props {
   /** Cada vez que cambia, la escena gira 45° (botón «Girar»). */
   spin: number;
   onPlace: (piece: number, onWhole: boolean) => void;
+  lang?: Lang;
 }
 
 const COLORS = ["#2BA6A4", "#F08068", "#134A63", "#F2B33D"];
@@ -58,7 +61,7 @@ function wholeGroup(shape: WholeShape, layers: number): THREE.Group {
   return group;
 }
 
-export default function Fractions3DScene({ shape, pieces, placedOrder, spin, onPlace }: Props) {
+export default function Fractions3DScene({ shape, pieces, placedOrder, spin, onPlace, lang = "es" }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
   // Lo que la escena necesita leer en cada cuadro sin recrearse.
@@ -223,7 +226,7 @@ export default function Fractions3DScene({ shape, pieces, placedOrder, spin, onP
     <div ref={hostRef} className="f3d-stage">
       {pieces.map((p, i) => (
         <span key={i} ref={(el) => void (labelRefs.current[i] = el)} className="f3d-label" style={{ background: COLORS[i % COLORS.length] }} aria-hidden="true">
-          {fractionLabel(p)}
+          {fractionText(fractionLabel(p), lang)}
         </span>
       ))}
     </div>

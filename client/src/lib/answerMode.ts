@@ -4,6 +4,7 @@
 // diagnóstico son los mismos de siempre.
 import { isFractions3D, type ExerciseOptionPublic, type ExercisePublic } from "../api/types.js";
 import type { Lang } from "./i18n.js";
+import { reviewedSumPair } from './reviewedSumPairs.js';
 
 /** Largo máximo de una alternativa dentro de un globo o un cartel del laberinto. */
 export const GAME_LABEL_MAX = 14;
@@ -22,6 +23,8 @@ export function gameLabelFor(option: ExerciseOptionPublic, lang: Lang): string {
  * otro tipo y nunca llegan acá.
  */
 export function isGameEligible(exercise: ExercisePublic, lang: Lang): boolean {
+  // Countable option drawings need the shared answer surface, not a game label.
+  if (exercise.options.some(o => reviewedSumPair(exercise.id, o.id))) return false;
   if (exercise.mode !== undefined && exercise.mode !== "solve") return false;
   if (isFractions3D(exercise.visual)) return false;
   if (exercise.options.length < 2) return false;

@@ -4,6 +4,7 @@
 import { useRef, useState } from "react";
 import type { ExerciseOptionPublic } from "../../api/types.js";
 import { gameLabelFor, gamePosition } from "../../lib/answerMode.js";
+import { fractionText } from "../../lib/fractionText.js";
 import type { GameScene } from "../../lib/gameScenes.js";
 import type { Lang } from "../../lib/i18n.js";
 
@@ -67,7 +68,7 @@ export function BalloonAnswer({ options, lang, phase, selectedOptionId, isCorrec
               <span className="balloon-icon" aria-hidden="true">
                 {exerciseEmoji ?? ""}
               </span>
-              <span className="balloon-text">{gameLabelFor(o, lang)}</span>
+              <span className="balloon-text">{fractionText(gameLabelFor(o, lang), lang)}</span>
             </span>
             <span className="balloon-string" aria-hidden="true" />
           </button>

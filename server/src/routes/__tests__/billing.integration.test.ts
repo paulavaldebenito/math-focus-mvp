@@ -10,8 +10,11 @@ describe("cobro del plan Familia (specs/033)", () => {
   let cookie: string;
   const email = `ficticio.cobro.${Date.now()}@example.test`;
   const password = "clave-de-prueba-segura";
-  const call = (path: string, method = "GET", body?: unknown) =>
-    fetch(`${baseUrl}${path}`, { method, headers: { "Content-Type": "application/json", Cookie: cookie }, body: body ? JSON.stringify(body) : undefined, redirect: "manual" });
+  const call = async (path: string, method = "GET", body?: unknown) => {
+    const response = await fetch(`${baseUrl}${path}`, { method, headers: { "Content-Type": "application/json", Cookie: cookie }, body: body ? JSON.stringify(body) : undefined, redirect: "manual" });
+    await response.clone().arrayBuffer();
+    return response;
+  };
 
   beforeAll(async () => {
     await new Promise<void>((resolve) => {
@@ -21,7 +24,10 @@ describe("cobro del plan Familia (specs/033)", () => {
     baseUrl = `http://localhost:${typeof address === "object" && address ? address.port : 0}`;
     await fetch(`${baseUrl}/api/auth/register`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
     const login = await fetch(`${baseUrl}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
-    cookie = login.headers.get("set-cookie")!.split(";")[0]!;
+    await login.arrayBuffer();
+    const sessionCookie = login.headers.get("set-cookie")?.split(";")[0];
+    if (!sessionCookie) throw new Error("Login did not return a session cookie");
+    cookie = sessionCookie;
   });
 
   afterAll(async () => {
