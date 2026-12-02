@@ -1,3 +1,4 @@
+import { EquationBlank } from "./EquationBlank.js";
 import { BaseTenSubtraction } from './BaseTenSubtraction.js';
 import { canCrossBaseTen } from '../lib/subtractionDrawing.js';
 import { BaseTenBlocks } from './BaseTenBlocks.js';
@@ -6,7 +7,7 @@ import { IllustratedObject } from './IllustratedObject.js';
 import { ExerciseVisual } from './ExerciseVisual.js';
 import { FractionSumDrawing } from './FractionSumDrawing.js';
 import { FractionNumber } from './FractionNumber.js';
-import { fractionOperation, learningDigits, learningSteps, roundedNumber, smallestNumber, type LearningDescriptor } from '../lib/reviewedLearning.js';
+import { fractionOperation, learningDigits, learningSteps, roundedNumber, type LearningDescriptor } from '../lib/reviewedLearning.js';
 import type { Lang } from '../lib/i18n.js';
 
 function PlaceNumber({ n, lang }: { n: number; lang: Lang }) {
@@ -30,14 +31,13 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
     const r = roundedNumber(d.number, d.unit);
     if (!r) return null;
     return <figure className="learning-round">
-      <figcaption className="counting-equation">{d.number.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US')} ≈ {r.result.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US')}</figcaption>
+      <figcaption className="counting-equation">{d.number.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US')} ≈ <EquationBlank /></figcaption>
       <div className="learning-round-line"><span>{r.low.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US')}</span><span>↔</span><span>{r.high.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US')}</span></div>
       <div className="learning-round-distances">{d.number - r.low} · {r.high - d.number}</div>
     </figure>;
   }
   if (d.kind === 'digits') {
-    const result = smallestNumber(d.digits);
-    return <figure className="learning-digits"><div className="learning-digit-pieces">{d.digits.map((digit, i) => <span key={i}>{digit}</span>)}</div><figcaption className="counting-equation">→ {result}</figcaption></figure>;
+    return <figure className="learning-digits"><div className="learning-digit-pieces">{d.digits.map((digit, i) => <span key={i}>{digit}</span>)}</div><figcaption className="counting-equation">→ <EquationBlank /></figcaption></figure>;
   }
   if (d.kind === 'partition') return <figure className="learning-partition">
     <div><span>{lang === 'es' ? 'Iguales' : 'Equal'}</span><div className="reviewed-fraction-bar">{Array.from({ length: 4 }, (_, i) => <span className="fraction-part shaded" key={i} />)}</div></div>
@@ -60,7 +60,7 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
     const r = fractionOperation(d.a, d.b, d.op);
     if (!r) return null;
     return <div className="learning-fraction-operation">
-      <div className="counting-equation fraction-equation"><FractionNumber num={d.a[0]} den={d.a[1]} lang={lang} /><span className="fraction-equation-op">{d.op === '-' ? '−' : '+'}</span><FractionNumber num={d.b[0]} den={d.b[1]} lang={lang} /><span className="fraction-equation-op">=</span><FractionNumber num={r.num} den={r.den} lang={lang} /></div>
+      <div className="counting-equation fraction-equation"><FractionNumber num={d.a[0]} den={d.a[1]} lang={lang} /><span className="fraction-equation-op">{d.op === '-' ? '−' : '+'}</span><FractionNumber num={d.b[0]} den={d.b[1]} lang={lang} /><span className="fraction-equation-op">=</span><EquationBlank /></div>
       <FractionSumDrawing showLabel={false} lang={lang} bars={[{ den: r.den, parts: d.op === '+' ? [r.left, r.right] : [r.left] }]} {...(d.op === '-' ? { removed: r.right } : {})} />
     </div>;
   }
@@ -89,7 +89,7 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
               <strong className="learning-group-count">{fmt(result)}</strong>
             </div>)}
           </div>
-          <figcaption className="counting-equation">{fmt(a)} ÷ {fmt(b)} = {fmt(result)}</figcaption>
+          <figcaption className="counting-equation">{fmt(a)} ÷ {fmt(b)} = <EquationBlank /></figcaption>
           {remainder > 0 && <div className="learning-remainder"><span>{lang === 'es' ? 'Sobran' : 'Left over'}: {remainder}</span>{d.object && a <= 100 && Array.from({ length: remainder }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>)}</div>}
         </figure>;
       }
@@ -98,7 +98,7 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
       }
       if (op === '−' && canCrossBaseTen(a, b)) return <BaseTenSubtraction key={i} total={a} removed={b} lang={lang} />;
       return <figure key={i} className="learning-arithmetic-step">
-        <figcaption className="counting-equation">{fmt(a)} {op} {fmt(b)} = {fmt(result)}{remainder ? ` (${lang === 'es' ? 'sobran' : 'left over'} ${fmt(remainder)})` : ''}</figcaption>
+        <figcaption className="counting-equation">{fmt(a)} {op} {fmt(b)} = <EquationBlank /></figcaption>
         {groups ? <div className="learning-distribution">{Array.from({ length: groupCount }, (_, group) => <span className="em-group" key={group}>
           {d.object ? Array.from({ length: perGroup }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>) : <BaseTenBlocks n={perGroup} lang={lang} />}
         </span>)}</div> : <div className="learning-operands"><BaseTenBlocks n={a} lang={lang} /><span className="base-ten-operator">{op}</span><BaseTenBlocks n={b} lang={lang} /></div>}
