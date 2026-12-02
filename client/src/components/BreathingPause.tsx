@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { BreathingExercise } from "../lib/pauses.js";
 import { randomBreathing } from "../lib/pauses.js";
+import { graduate, mindfulLevel, readMindfulDone, recordMindfulDone } from "../lib/mindfulLevel.js";
 import type { Lang } from "../lib/i18n.js";
 import { BrickCompanionAvatar } from "./BrickCompanionAvatar.js";
 import { BreathPacer, PauseFrame } from "./PauseFrame.js";
@@ -73,12 +74,17 @@ interface Props {
   exclude?: readonly string[];
   /** Pausas que a este niño le ayudaron (se ofrecen más seguido). */
   prefer?: readonly string[];
+  /** Para graduar la duración según cuántas pausas ha completado este niño. */
+  childId?: string;
 }
 
-export function BreathingPause({ lang, companion, onDone, exclude = [], prefer = [] }: Props) {
+export function BreathingPause({ lang, companion, onDone, exclude = [], prefer = [], childId }: Props) {
   // Solo al montar: la pausa en curso no cambia aunque el padre re-renderice.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const exercise: BreathingExercise = useMemo(() => randomBreathing(exclude, Math.random, prefer), []);
+  const exercise: BreathingExercise = useMemo(() => {
+    const level = mindfulLevel(readMindfulDone(childId));
+    return graduate(randomBreathing(exclude, Math.random, prefer, level.maxExercise), level.target);
+  }, []);
   const totalSec = useMemo(() => exercise.phases.reduce((s, p) => s + p, 0), [exercise]);
   const copy = exercise[lang] ?? exercise.es;
   // Guiado paso a paso (specs/039): la indicación cambia sola en cada fase.
@@ -94,9 +100,9 @@ export function BreathingPause({ lang, companion, onDone, exclude = [], prefer =
   }, [guided, step, exercise.phases]);
 
   useEffect(() => {
-    const timer = setTimeout(() => onDone(exercise.key), totalSec * 1000);
+    const timer = setTimeout(() => { recordMindfulDone(childId); onDone(exercise.key); }, totalSec * 1000);
     return () => clearTimeout(timer);
-  }, [onDone, totalSec, exercise.key]);
+  }, [onDone, totalSec, exercise.key, childId]);
 
   return (
     <div className="pause-body">

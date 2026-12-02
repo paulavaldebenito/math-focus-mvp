@@ -739,6 +739,7 @@ export function PracticeScreen({
     return (
       <main className="screen">
         <BreathingPause
+          childId={childId}
           lang={lang}
           companion={companion}
           exclude={usedPauseKeys}
@@ -824,6 +825,7 @@ export function PracticeScreen({
     return (
       <main className="screen">
         <BreathingPause
+          childId={childId}
           lang={lang}
           companion={companion}
           exclude={usedPauseKeys}

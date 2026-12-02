@@ -525,8 +525,10 @@ export function randomBreathing(
   exclude: readonly string[] = [],
   rng: () => number = Math.random,
   prefer: readonly string[] = [],
+  maxSeconds = Infinity,
 ): BreathingExercise {
-  return pickFresh(BREATHING_EXERCISES, exclude, rng, prefer);
+  const fit = BREATHING_EXERCISES.filter((e) => !exclude.includes(e.key) && e.phases.reduce((s, p) => s + p, 0) <= maxSeconds);
+  return pickFresh(fit.length > 0 ? fit : BREATHING_EXERCISES, exclude, rng, prefer);
 }
 
 /// Regulation is a simple physical break, not another math task, at every grade.
