@@ -1,3 +1,4 @@
+import { MiniGames } from "../components/games/MiniGames.js";
 import { needsBreathing, nextWrongStreak } from "../lib/wrongStreak.js";
 import { AnswerOption } from "../components/AnswerOption.js";
 import { Button } from "../components/ui/Button.js";
@@ -94,6 +95,7 @@ type Phase =
   | "question"
   | "feedback"
   | "pause-offer"
+  | "minigame"
   | "pause-breathing"
   | "pause-movement"
   | "done"
@@ -829,11 +831,29 @@ export function PracticeScreen({
           type="button"
           onClick={() => {
             playClick();
+            setPhase("minigame");
+          }}
+        >
+          {t(lang, "pauseGameOption")}
+        </Button>
+        <Button
+          className="btn-secondary"
+          type="button"
+          onClick={() => {
+            playClick();
             void handleDeclinePause();
           }}
         >
           {t(lang, "pauseDecline")}
         </Button>
+      </main>
+    );
+  }
+
+  if (phase === "minigame") {
+    return (
+      <main className="screen">
+        <MiniGames lang={lang} onClose={() => void proceedToNextOrDone(answeredCount)} />
       </main>
     );
   }

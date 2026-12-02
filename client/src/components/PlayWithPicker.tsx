@@ -22,9 +22,10 @@ interface Props {
   lang: Lang;
   onOpenMatch: () => void;
   onOpenTables: () => void;
+  onOpenMini?: () => void;
 }
 
-export function PlayWithPicker({ childId, lang, onOpenMatch, onOpenTables }: Props) {
+export function PlayWithPicker({ childId, lang, onOpenMatch, onOpenTables, onOpenMini }: Props) {
   const key = `eureka.answerMode.${childId}`;
   const [mode, setMode] = useState<AnswerMode>(() => {
     try {
@@ -90,6 +91,14 @@ export function PlayWithPicker({ childId, lang, onOpenMatch, onOpenTables }: Pro
           </span>
           {t(lang, "playGameMatch")}
         </Button>
+        {onOpenMini && (
+          <Button type="button" className="play-with-chip game" onClick={() => { playClick(); onOpenMini(); }}>
+            <span className="play-with-icon" aria-hidden="true">
+              <IllustratedObject emoji="📐" />
+            </span>
+            {t(lang, "pauseGameOption")}
+          </Button>
+        )}
       </div>
     </section>
   );

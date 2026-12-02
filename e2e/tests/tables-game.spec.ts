@@ -85,4 +85,23 @@ test("atrapa tablas: se elige la tabla, se practica el hecho con su cuadrícula 
   await fact.waitFor();
   const text2 = (await fact.textContent()) ?? "";
   expect(/(\d+)\s*×\s*(\d+)/.test(text2)).toBeTruthy();
+
+  // Juegos cortitos: balanza, pirámide y sudoku, con «Jugar otra vez».
+  await page.getByRole("button", { name: "Juego cortito" }).click();
+  const mini = page.locator(".mini-games");
+  await mini.getByRole("button", { name: "Balanza" }).click();
+  const label = (await mini.locator(".mini-balance").getAttribute("aria-label")) ?? "";
+  const [x, y, z] = (label.match(/\d+/g) ?? []).map(Number);
+  await mini.locator(".mini-options").getByRole("button", { name: String(x! + y! - z!), exact: true }).click();
+  await expect(mini.getByText("¡Lo lograste!")).toBeVisible();
+  await mini.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "screenshots/mini-balanza.png" });
+  await mini.getByRole("button", { name: "Jugar otra vez" }).click();
+  await expect(mini.getByText("¡Lo lograste!")).toHaveCount(0);
+  await mini.getByRole("button", { name: "Pirámide" }).click();
+  await expect(mini.locator(".mini-pyramid")).toBeVisible();
+  await page.screenshot({ path: "screenshots/mini-piramide.png" });
+  await mini.getByRole("button", { name: "Sudoku" }).click();
+  await expect(mini.locator(".mini-sudoku")).toBeVisible();
+  await page.screenshot({ path: "screenshots/mini-sudoku.png" });
 });

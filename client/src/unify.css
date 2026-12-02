@@ -363,3 +363,25 @@ html body .practice-screen .question-quest-title { font-size: 1.65rem; line-heig
 .tables-feedback, .tables-explain, .tables-score { font-size: 1.25rem; }
 .tables-feedback .ok, .tables-new-best { color: var(--success); }
 .tables-feedback .nope { color: var(--alert); }
+
+/* Juegos cortitos: misma tarjeta y paleta que «Atrapa tablas». */
+.mini-tabs { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-bottom: .6rem; }
+.mini-tabs .tables-chip { min-height: 2.8rem; font-size: 1.1rem; }
+.mini-tabs .tables-chip.on { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.mini-options { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-top: .9rem; }
+.mini-try { color: var(--alert); font-weight: 700; font-size: 1.15rem; }
+.mini-balance { margin: 1rem auto; max-width: 26rem; }
+.mini-beam { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .6rem; border-bottom: 6px solid var(--brand); border-radius: 4px; transform: rotate(-5deg); transition: transform .5s ease; }
+.mini-balance.even .mini-beam { transform: rotate(0); }
+.mini-pan { font-family: var(--font-display); font-size: clamp(1.8rem, 7vw, 2.6rem); color: var(--brand); background: var(--star-bg); border: 2px solid var(--border); border-radius: 16px; padding: .4rem .9rem; }
+.mini-stand { width: 0; height: 0; margin: 0 auto; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 34px solid var(--secondary); }
+.mini-pyramid { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin: 1rem auto; }
+.mini-row { display: flex; gap: .4rem; }
+.mini-brick { min-width: 4.6rem; padding: .6rem .4rem; font-family: var(--font-display); font-size: 2rem; color: var(--brand-dark); background: var(--coral-bg); border: 2px solid var(--coral); border-radius: 14px; }
+.mini-brick.blank { background: var(--surface); border-style: dashed; color: var(--ink-faint); }
+.mini-sudoku { display: grid; grid-template-columns: repeat(4, 4rem); gap: 4px; justify-content: center; margin: 1rem auto; }
+.mini-cell { width: 4rem; height: 4rem; font-family: var(--font-display); font-size: 2rem; color: var(--brand-dark); background: var(--star-bg); border: 2px solid var(--border); border-radius: 12px; }
+.mini-cell.filled-by-child { background: var(--surface); border-style: dashed; color: var(--success-dark); cursor: pointer; }
+.mini-cell.active { border-color: var(--brand); border-style: solid; box-shadow: 0 0 0 3px var(--brand-bg); }
+.mini-cell.gap-r { margin-right: 8px; }
+.mini-cell.gap-b { margin-bottom: 8px; }
