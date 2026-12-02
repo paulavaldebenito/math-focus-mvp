@@ -21,6 +21,7 @@ import {
   useLang,
 } from "../lib/i18n.js";
 import { wrongFeedbackText } from "../lib/feedback.js";
+import { reviewedMvpFeedbackText, reviewedMvpHint } from '../lib/reviewedMvpPresentation.js';
 
 const GRADES = [1, 2, 3, 4, 5, 6];
 
@@ -466,7 +467,7 @@ function ReviewExerciseView({
         {!answered && showHint && exercise.procedureNote && (
           <p className="hint-text">
             {t(lang, "hintLabel")}:{" "}
-            {localize(lang, exercise.procedureNote, exercise.procedureNoteEn)}
+            {reviewedMvpHint(exercise, lang, localize(lang, exercise.procedureNote, exercise.procedureNoteEn))}
           </p>
         )}
         {result && (
@@ -477,7 +478,7 @@ function ReviewExerciseView({
             <span className="icon" aria-hidden="true">
               {result.isCorrect ? "✓" : "↻"}
             </span>
-            <span>{feedbackText}</span>
+            <span>{reviewedMvpFeedbackText(exercise, lang, result.isCorrect, feedbackText)}</span>
           </div>
         )}
         {result &&

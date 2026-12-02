@@ -56,6 +56,7 @@ export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: num
   );
 
   if (op === "÷") {
+    if (!split) return null;
     if (story.mode === "length") {
       // Se corta en trozos de b: un trozo de muestra arriba, la cinta entera abajo.
       return frame(<>
@@ -94,10 +95,11 @@ export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: num
         <div className="md-group dashed">{Array.from({ length: b }, (_, i) => <Dot key={i} empty />)}</div>
       </>);
     }
-    // Repartir a en b partes iguales: el total y b lugares vacíos.
+    // The answer can be visible: show all equal shares, not empty question marks.
     return frame(<>
       {total}
-      <div className="md-rods">{Array.from({ length: b }, (_, i) => <span key={i} className="md-group dashed md-slot">?</span>)}</div>
+      <div className="learning-distribution">{Array.from({ length: b }, (_, i) => <div key={i} className="md-group mvp-share-group"><BaseTenBlocks n={split.each} lang={lang} /></div>)}</div>
+      {split.remainder > 0 && <p className="learning-note">{lang === 'es' ? 'Sobran' : 'Left over'}: {split.remainder}</p>}
     </>);
   }
 

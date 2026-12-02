@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import type { ExerciseIllustration } from '../components/ExerciseIllustration.js';
 import { localize, type Lang } from './i18n.js';
 import { reviewedFractionStoryFor } from './reviewedFractionStories.js';
+import { reviewedMvpPresentationFor } from './reviewedMvpPresentation.js';
 
 type Question = {
   id?: string;
@@ -9,6 +10,7 @@ type Question = {
   prompt: string;
   promptEn?: string | null;
   image?: ComponentProps<typeof ExerciseIllustration>['image'];
+  visual?: ComponentProps<typeof ExerciseIllustration>['visual'];
 };
 
 // Reviewed wording only: remove duplicated emoji rows without changing data.
@@ -26,6 +28,8 @@ const birdQuestions: Record<string, Record<Lang, string>> = {
 /** The heading and read-aloud use exactly the same reviewed question. */
 export function exerciseQuestionText(lang: Lang, question: Question): string {
   const image = question.image;
+  const revision = reviewedMvpPresentationFor(question.exerciseId ?? question.id, image, question.visual);
+  if (revision?.prompt && question.prompt === revision.originalPrompt.es) return revision.prompt[lang];
   const fractionStory = reviewedFractionStoryFor(question.exerciseId ?? question.id, image);
   if (fractionStory) return fractionStory.prompt[lang];
   if (image && 'src' in image) {

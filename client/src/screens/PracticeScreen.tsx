@@ -58,6 +58,8 @@ import {
   type Lang,
 } from "../lib/i18n.js";
 import { shortSkillName } from "../lib/skillShortNames.js";
+import { reviewedMvpStepText } from '../lib/reviewedMvpStepText.js';
+import { reviewedMvpFeedbackText, reviewedMvpHint } from '../lib/reviewedMvpPresentation.js';
 
 const QUESTIONS_PER_SESSION = 6;
 // A mitad de sesión se ofrece un recreo con movimiento/respiración aunque no
@@ -1142,7 +1144,7 @@ export function PracticeScreen({
                       <span className="find-step-n">
                         {t(lang, "findStepStep")} {i + 1}
                       </span>{" "}
-                      {localize(lang, line.es, line.en)}
+                      {reviewedMvpStepText(exercise, lang, localize(lang, line.es, line.en))}
                     </AnswerOption>
                   );
                 })
@@ -1329,11 +1331,11 @@ export function PracticeScreen({
               exercise.procedureNote && (
                 <p className="hint-text">
                   {t(lang, "hintLabel")}:{" "}
-                  {localize(
+                  {reviewedMvpHint(exercise, lang, localize(
                     lang,
                     exercise.procedureNote,
                     exercise.procedureNoteEn,
-                  )}
+                  ))}
                 </p>
               )}
 
@@ -1345,7 +1347,7 @@ export function PracticeScreen({
                 <span className="icon" aria-hidden="true">
                   {exercise.mode === "spot_error" ? "💭" : result.isCorrect ? "✓" : "💡"}
                 </span>
-                <span>{feedbackVariant}</span>
+                <span>{exercise.mode === 'find_step' || exercise.mode === 'spot_error' ? feedbackVariant : reviewedMvpFeedbackText(exercise, lang, result.isCorrect, feedbackVariant)}</span>
               </div>
             )}
             {/* Al fallar, siempre se muestra el "cómo se hace" — antes solo

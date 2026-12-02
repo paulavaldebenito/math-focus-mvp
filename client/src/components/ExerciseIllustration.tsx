@@ -22,6 +22,8 @@ import { ReviewedClock } from "./ReviewedClock.js";
 import { reviewedLearningFor } from '../lib/reviewedLearningBank.js';
 import { LearningDrawing } from './LearningDrawing.js';
 import { matchesLearningSource } from '../lib/reviewedLearningSources.js';
+import { reviewedMvpPresentationFor } from '../lib/reviewedMvpPresentation.js';
+import { MvpLearningAid } from './MvpLearningAid.js';
 
 interface Props {
   exerciseId?: string;
@@ -36,9 +38,13 @@ interface Props {
  * visual o, como respaldo, el dibujo de emojis del descriptor `visual`.
  * Ver specs/010-banco-visual-completo/estructura_visual_por_curso.md.
  */
-export function ExerciseIllustration({ exerciseId, image, visual, options }: Props) {
+export function ExerciseIllustration({ exerciseId, image, visual: originalVisual, options }: Props) {
   const { lang } = useLang();
-  const learning = matchesLearningSource(exerciseId, image) ? reviewedLearningFor(exerciseId) : undefined;
+  const revision = reviewedMvpPresentationFor(exerciseId, image, originalVisual);
+  const visual = revision?.visual ?? originalVisual;
+  if (revision?.counting) return <ExerciseVisual visual={revision.counting} />;
+  if (revision?.aid) return <MvpLearningAid aid={revision.aid} lang={lang} />;
+  const learning = revision?.learning ?? (matchesLearningSource(exerciseId, image) ? reviewedLearningFor(exerciseId) : undefined);
   if (learning) return <LearningDrawing descriptor={learning} lang={lang} />;
   // Authored jumps describe the actual route; do not hide them behind a static bank image.
   if (isJumpsVisual(visual)) return <JumpsTrack visual={visual} lang={lang} />;
