@@ -1,4 +1,5 @@
 import { reviewedDistinctGroups } from './reviewedDistinctGroups.js';
+import { reviewedShareRecipients } from './reviewedShareRecipients.js';
 import { distinctGroupSteps, type DistinctGroups } from './distinctGroups.js';
 import type { ExercisePublic, WorkedStep } from '../api/types.js';
 import type { CountingVisual } from './countingVisual.js';
@@ -3025,6 +3026,7 @@ export const reviewedMvpPresentations: Record<string, ReviewedMvpPresentation> =
 Object.assign(reviewedMvpPresentations, reviewedMvpExtras);
 Object.assign(reviewedMvpPresentations, reviewedMvpDiscreteFractions);
 Object.assign(reviewedMvpPresentations, reviewedDistinctGroups);
+Object.assign(reviewedMvpPresentations, reviewedShareRecipients);
 function stable(value: unknown): string {
   return JSON.stringify(value ?? null, (_key, v: unknown) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v);
 }

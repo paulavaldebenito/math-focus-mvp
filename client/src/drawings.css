@@ -386,6 +386,17 @@
 .learning-filled-group .md-obj { width: 24px; height: 28px; }
 .learning-group-count { grid-column: 1 / -1; text-align: center; font-weight: 700; }
 .learning-container { display: block; width: 32px; height: 36px; margin: 0 auto; }
+.learning-recipient-group { display: flex; flex-direction: column; align-items: center; width: 138px; max-width: 100%; min-width: 0; margin: 0; gap: var(--space-2); }
+.learning-recipient { display: block; width: 48px; height: 52px; }
+.learning-recipient .illustrated-object { width: 48px; max-width: 48px; height: 52px; }
+.learning-recipient-quantity { display: grid; grid-template-columns: repeat(5, 24px); gap: 2px; width: 100%; justify-content: center; }
+.learning-recipient-quantity .md-obj { width: 24px; height: 28px; }
+.learning-recipient-quantity .illustrated-object { width: 24px; height: 28px; }
+.learning-recipient-quantity:has(.base-ten-number) { display: block; }
+.learning-recipient-quantity .base-ten-number { width: 100%; margin: 0; }
+.learning-recipient-group .base-ten-column { padding: 2px; gap: var(--space-1); }
+.learning-recipient-group .base-ten-piece-10, .learning-recipient-group .base-ten-piece-10 svg { height: 32px; }
+.learning-recipient-group .base-ten-label, .learning-recipient-group .base-ten-value, .learning-recipient-group .base-ten-expanded { font-size: 14px; }
 .fraction-sum-drawing, .fraction-sum-bar { width: 100%; min-width: 0; margin: 0; }
 .fraction-sum-bar { margin-block: var(--space-3); }
 .fraction-sum-wholes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }

@@ -77,6 +77,22 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
       const groupCount = op === '×' ? b : d.divisionMode === 'share' ? b : result;
       const perGroup = op === '×' ? a : d.divisionMode === 'share' ? result : b;
       const groups = (op === '×' || (op === '÷' && d.divisionMode && d.divisionMode !== 'abstract')) && groupCount <= 20 && perGroup <= 20 && a * (op === '×' ? b : 1) <= 100;
+      const recipient = op === '÷' && d.divisionMode === 'share' ? d.recipient : undefined;
+      if (recipient && Number.isSafeInteger(b) && b > 0 && b <= 20) {
+        return <figure key={i} className="learning-arithmetic-step">
+          <div className="learning-distribution">
+            {Array.from({ length: b }, (_, group) => <div className="em-group learning-recipient-group" key={group}>
+              <span className="learning-recipient" role="img" aria-label={`${recipient.label[lang]} ${group + 1}`}><IllustratedObject emoji={recipient.object} /></span>
+              <span className="learning-recipient-quantity">
+                {d.object && a <= 100 ? Array.from({ length: result }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>) : <BaseTenBlocks n={result} lang={lang} />}
+              </span>
+              <strong className="learning-group-count">{fmt(result)}</strong>
+            </div>)}
+          </div>
+          <figcaption className="counting-equation">{fmt(a)} ÷ {fmt(b)} = {fmt(result)}</figcaption>
+          {remainder > 0 && <div className="learning-remainder"><span>{lang === 'es' ? 'Sobran' : 'Left over'}: {remainder}</span>{d.object && a <= 100 && Array.from({ length: remainder }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>)}</div>}
+        </figure>;
+      }
       if (d.object && a <= 20 && b <= 20 && (op === '+' || op === '−')) {
         return <ExerciseVisual key={i} visual={op === '+' ? { kind: 'combine', a, b, emoji: d.object } : { kind: 'takeaway', total: a, removed: b, emoji: d.object }} />;
       }
