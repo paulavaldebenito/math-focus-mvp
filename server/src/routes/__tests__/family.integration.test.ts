@@ -15,10 +15,14 @@ describe("Espacio familia con PIN y pregunta social semanal (specs/018)", () => 
   const email = `ficticio.familia.${Date.now()}@example.test`;
   const password = "clave-de-prueba-segura";
 
-  const call = (path: string, method = "GET", body?: unknown, c = cookie) => {
+  const call = async (path: string, method = "GET", body?: unknown, c = cookie) => {
     const init: RequestInit = { method, headers: { "Content-Type": "application/json", Cookie: c } };
     if (body !== undefined) init.body = JSON.stringify(body);
-    return fetch(`${baseUrl}${path}`, init);
+    const response = await fetch(`${baseUrl}${path}`, init);
+    // Fetch resolves at headers; session storage finishes before the response body ends.
+    // Drain a clone before the next request without consuming the body's assertions.
+    await response.clone().arrayBuffer();
+    return response;
   };
 
   beforeAll(async () => {
@@ -37,7 +41,10 @@ describe("Espacio familia con PIN y pregunta social semanal (specs/018)", () => 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
     });
-    cookie = login.headers.get("set-cookie")!.split(";")[0]!;
+    await login.arrayBuffer();
+    const sessionCookie = login.headers.get("set-cookie")?.split(";")[0];
+    if (!sessionCookie) throw new Error("Login did not return a session cookie");
+    cookie = sessionCookie;
     const consent = (await (await call("/api/consent", "POST", { scope: "MVP v1 — ficticio de prueba" })).json()) as { id: string };
     const child = (await (await call("/api/children", "POST", { consentId: consent.id, displayName: "Niña ficticia", grade: 3 })).json()) as {
       id: string;
@@ -129,7 +136,11 @@ describe("Espacio familia con PIN y pregunta social semanal (specs/018)", () => 
   });
 
   it("tras 5 PIN equivocados se bloquea un rato, aunque luego se pruebe el correcto", async () => {
-    for (let i = 0; i < 4; i++) await call("/api/family/unlock", "POST", { pin: "1111" });
+    for (let i = 0; i < 4; i++) {
+      const wrong = await call("/api/family/unlock", "POST", { pin: "1111" });
+      expect(wrong.status).toBe(401);
+      expect(await wrong.json()).toEqual({ error: "wrong_pin", attemptsLeft: 4 - i });
+    }
     expect((await call("/api/family/unlock", "POST", { pin: "1111" })).status).toBe(429);
     expect((await call("/api/family/unlock", "POST", { pin: "2468" })).status).toBe(429);
   });

@@ -4,7 +4,8 @@ import { finishPlacementAssessment, finishPracticeSession } from "./helpers/prac
 
 // Script de una sola vez — crea una cuenta por mascota y captura Home real.
 
-test.use({ channel: "chrome" });
+// Use the configured bundled Chromium; an optional local Chrome channel may be requested.
+if (process.env['PW_CHANNEL']) test.use({ channel: process.env['PW_CHANNEL'] });
 
 const COMPANIONS = ["Capi", "Búho", "Zorro", "Conejo"];
 
