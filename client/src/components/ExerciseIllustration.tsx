@@ -1,8 +1,8 @@
 import { DistinctGroupsDrawing } from './DistinctGroupsDrawing.js';
 import { reviewedIllustration } from "../lib/reviewedIllustrations.js";
 import "../drawings.css";
-import type { EmojiPictographPublic, ExerciseImagePublic, ExerciseOptionPublic, ExerciseVisualDescriptor, EmojiModelVisual, Fractions3DVisual, JumpsVisual } from "../api/types.js";
-import { isEmojiModel, isEmojiPictograph, isFractions3D, isJumpsVisual } from "../api/types.js";
+import type { EmojiPictographPublic, ExerciseImagePublic, ExerciseOptionPublic, ExerciseVisualDescriptor, EmojiModelVisual, Fractions3DVisual, IntegerVisual, JumpsVisual } from "../api/types.js";
+import { isEmojiModel, isEmojiPictograph, isFractions3D, isIntegerVisual, isJumpsVisual } from "../api/types.js";
 import { EmojiModel } from "./EmojiModel.js";
 import { JumpsTrack } from "./JumpsTrack.js";
 import { useLang } from "../lib/i18n.js";
@@ -33,11 +33,22 @@ import { NumberStacksDrawing } from './NumberStacksDrawing.js';
 import { reviewedNumberLine } from '../lib/reviewedNumberLines.js';
 import { reviewedValueBars } from '../lib/reviewedValueBars.js';
 import { NumberLinePoints, ValueBarDrawing } from './NumberLinePoints.js';
+import { olderLearningData } from '../lib/olderLearningData.js';
+import { matchesOlderSource } from '../lib/olderLearning.js';
+import { BalanceDrawing, FormulaDrawing, ObjectDrawing } from './OlderLearningDrawing.js';
+import { reviewedInequalityFor } from '../lib/reviewedInequalities.js';
+import { InequalityDrawing } from './InequalityDrawing.js';
+import { IntegerLineDrawing } from './IntegerLineDrawing.js';
+import { reviewedSolidFor } from '../lib/reviewedSolids.js';
+import { Solid3D } from './Solid3D.js';
+import { reviewedGeometryImage } from '../lib/reviewedGeometrySteps.js';
+import { reviewedPizzaFor } from '../lib/reviewedPizzas.js';
+import { PizzaFraction } from './PizzaFraction.js';
 
 interface Props {
   exerciseId?: string;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | IntegerVisual | null;
   options?: ExerciseOptionPublic[];
 }
 
@@ -47,10 +58,30 @@ interface Props {
  * visual o, como respaldo, el dibujo de emojis del descriptor `visual`.
  * Ver specs/010-banco-visual-completo/estructura_visual_por_curso.md.
  */
-export function ExerciseIllustration({ exerciseId, image, visual: originalVisual, options }: Props) {
+export function ExerciseIllustration(props: Props) {
   const { lang } = useLang();
+  const inequality = reviewedInequalityFor(props.exerciseId, props.image, props.visual);
+  if (inequality) return <InequalityDrawing aid={inequality} lang={lang} />;
+  // Object-faithful drawings (cake box, jar…) win over the generic touchable shape.
+  const solid = props.exerciseId && olderLearningData[props.exerciseId] ? undefined : reviewedSolidFor(props.exerciseId, props.image);
+  if (solid) return <Solid3D kind={solid} lang={lang} />;
+  const pizza = reviewedPizzaFor(props.exerciseId, props.image, props.visual);
+  if (pizza) return <PizzaFraction key={props.exerciseId} aid={pizza} lang={lang} />;
+  const aid = props.exerciseId ? olderLearningData[props.exerciseId] : undefined;
+  if (aid && matchesOlderSource(aid, props.image, props.visual)) {
+    if (aid.kind === 'balance') return <BalanceDrawing aid={aid} lang={lang} />;
+    if (aid.kind === 'object') return <ObjectDrawing aid={aid} lang={lang} />;
+    return <FormulaDrawing aid={aid} lang={lang}><ExistingIllustration {...props} /></FormulaDrawing>;
+  }
+  return <ExistingIllustration {...props} />;
+}
+
+function ExistingIllustration({ exerciseId, image, visual: originalVisual, options }: Props) {
+  const { lang } = useLang();
+  if (isIntegerVisual(originalVisual)) return <IntegerLineDrawing aid={originalVisual} lang={lang} />;
   const revision = reviewedMvpPresentationFor(exerciseId, image, originalVisual);
   const visual = revision?.visual ?? originalVisual;
+  if (isIntegerVisual(visual)) return <IntegerLineDrawing aid={visual} lang={lang} />;
   if (revision?.groups) return <DistinctGroupsDrawing groups={revision.groups} lang={lang} />;
   if (revision?.counting) return <ExerciseVisual visual={revision.counting} />;
   if (revision?.aid) return <MvpLearningAid aid={revision.aid} lang={lang} />;
@@ -99,6 +130,8 @@ export function ExerciseIllustration({ exerciseId, image, visual: originalVisual
     if (reviewed) return <ExerciseVisual visual={reviewed} />;
     return <ExerciseImage image={image} options={options} />;
   }
+  const borrowed = reviewedGeometryImage(exerciseId, image, visual);
+  if (borrowed) return <ExerciseImage image={borrowed} options={options} />;
   if (isFractions3D(visual)) return <Fractions3D whole={visual.whole} pieces={visual.pieces} lang={lang} />;
   if (visual) return <ExerciseVisual visual={visual} />;
   return null;

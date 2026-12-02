@@ -52,6 +52,9 @@ test("mapa de caminos por tema: todos los peldaños abiertos, elegir uno muestra
   await page.getByRole("heading", { name: "Mapa de aprendizaje" }).waitFor();
   // Caminos de reforzamiento por tema (MVP): sin cursos y sin nodos bloqueados.
   await expect(page.getByRole("heading", { name: /Multiplicación/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Geometría y medidas/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Ecuaciones e inecuaciones/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Números negativos/ })).toBeVisible();
   // Los peldaños «Pronto» (cursos siguientes) se ven pero no se abren; los demás nunca se bloquean.
   await expect(page.locator("main .skill-node-upcoming").first()).toBeDisabled();
   // Cobertura completa: también el refuerzo anterior debe quedar abierto, no solo los cinco temas.

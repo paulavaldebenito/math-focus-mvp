@@ -37,6 +37,9 @@ const TOPICS: Record<TopicKey, { icon: ReactNode; es: string; en: string }> = {
   multiplicacion: { icon: sign("×"), es: "Multiplicación", en: "Multiplication" },
   division: { icon: sign("÷"), es: "División", en: "Division" },
   fracciones: { icon: sign("½"), es: "Fracciones", en: "Fractions" },
+  geometria: { icon: sign("△"), es: "Geometría y medidas", en: "Geometry and measurement" },
+  algebra: { icon: sign("x ="), es: "Ecuaciones e inecuaciones", en: "Equations and inequalities" },
+  enteros: { icon: sign("−3"), es: "Números negativos", en: "Negative numbers" },
 };
 
 export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
@@ -106,6 +109,11 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
       ? topics.flatMap((tp) => tp.steps).find((st) => st.status === "available")?.id
       : (skills.find((s) => s.status === "available" && !s.afterReview)?.id ??
       skills.find((s) => s.status === "available")?.id);
+
+  // Un solo botón grande arriba lleva a «lo que sigue»: el niño no tiene que buscarlo en el mapa.
+  const nextStep = currentId
+    ? [...review, ...(topics ? topics.flatMap((tp) => tp.steps) : skills)].find((st) => st.id === currentId)
+    : undefined;
 
   const node = (
     skill: {
@@ -183,6 +191,19 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
         ← {t(lang, "mapBack")}
       </Button>
       <h1>{t(lang, "mapTitle")}</h1>
+
+      {nextStep && (
+        <Button
+          type="button"
+          className="map-continue"
+          onClick={() => {
+            playClick();
+            onSelect({ id: nextStep.id, name: nextStep.name, nameEn: nextStep.nameEn });
+          }}
+        >
+          ▶ {t(lang, "mapContinue")}
+        </Button>
+      )}
 
       {reviewPending && (
         <section className="skill-review" aria-labelledby="skill-review-title">

@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import type { ExerciseIllustration } from '../components/ExerciseIllustration.js';
 import { localize, type Lang } from './i18n.js';
+import { withKidGlossary } from './kidGlossary.js';
 import { reviewedFractionStoryFor } from './reviewedFractionStories.js';
 import { reviewedMvpPresentationFor } from './reviewedMvpPresentation.js';
 
@@ -27,6 +28,10 @@ const birdQuestions: Record<string, Record<Lang, string>> = {
 
 /** The heading and read-aloud use exactly the same reviewed question. */
 export function exerciseQuestionText(lang: Lang, question: Question): string {
+  return withKidGlossary(lang, baseQuestionText(lang, question));
+}
+
+function baseQuestionText(lang: Lang, question: Question): string {
   const image = question.image;
   const revision = reviewedMvpPresentationFor(question.exerciseId ?? question.id, image, question.visual);
   if (revision?.prompt && question.prompt === revision.originalPrompt.es) return revision.prompt[lang];

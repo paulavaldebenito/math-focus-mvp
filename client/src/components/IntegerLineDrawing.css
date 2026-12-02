@@ -1,0 +1,6 @@
+.integer-jump { fill: none; stroke: var(--brand); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.integer-start { fill: var(--surface); stroke: var(--brand); stroke-width: 3; }
+.integer-end { fill: var(--brand); stroke: var(--ink); stroke-width: 2; }
+.integer-zero { stroke: var(--ink); stroke-width: 2.4; }
+.integer-label { fill: var(--ink); font-family: var(--font-app); font-size: 14px; font-weight: 700; }
+.integer-jump-label { fill: var(--brand); font-family: var(--font-display); font-size: 22px; font-weight: 700; }

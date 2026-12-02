@@ -1,24 +1,35 @@
 /**
- * Caminos de reforzamiento por tema (MVP comercial): en vez de mostrar las habilidades de un curso,
- * se ordenan en cinco caminos con peldaños de 1° a 6° básico según las Bases Curriculares. El niño
- * nunca ve el curso de un peldaño; solo ve el tema y el nombre de la habilidad.
- *
- * El camino se muestra completo para que el mapa se vea robusto: los peldaños del curso del niño o
- * anteriores quedan abiertos (nunca bloqueados), y los de cursos siguientes se marcan como «pronto»
- * — se ven, no se abren. Un niño de 6° con vacíos puede volver a las tablas sin pasar por una barrera.
- * Función pura, sin acceso a BD.
+ * Caminos de reforzamiento por tema (MVP comercial): el niño nunca ve el curso.
+ * Los peldaños de su curso o anteriores quedan abiertos; los siguientes se ven
+ * como «pronto». Función pura, sin acceso a BD.
  */
 import { SKILL_COMPLETE_THRESHOLD, type SkillPathInput } from "../skillPath/skillPath.js";
 
-export type TopicKey = "suma_resta" | "valor_posicional" | "multiplicacion" | "division" | "fracciones";
+export type TopicKey = "suma_resta" | "valor_posicional" | "multiplicacion" | "division" | "fracciones" | "geometria" | "algebra" | "enteros";
+export type NamedTopicStep = { grade: number; name: string };
+export type TopicPathDefinition = { key: TopicKey; oaCodes: readonly string[]; namedSteps?: readonly NamedTopicStep[] };
 
-/// Peldaños literales por código OA, de más fácil a más difícil.
-export const TOPIC_PATHS: ReadonlyArray<{ key: TopicKey; oaCodes: readonly string[] }> = [
+/// Peldaños literales por OA oficial; contenidos nuevos sin OA se nombran por curso + nombre exacto.
+export const TOPIC_PATHS: readonly TopicPathDefinition[] = [
   { key: "suma_resta", oaCodes: ["MA01 OA09", "MA02 OA09", "MA03 OA06"] },
   { key: "valor_posicional", oaCodes: ["MA01 OA06", "MA02 OA07", "MA03 OA05", "MA04 OA01", "MA05 OA01"] },
   { key: "multiplicacion", oaCodes: ["MA02 OA11", "MA03 OA08", "MA04 OA05"] },
   { key: "division", oaCodes: ["MA03 OA09", "MA04 OA06", "MA05 OA04"] },
   { key: "fracciones", oaCodes: ["MA03 OA11", "MA04 OA08", "MA05 OA07", "MA06 OA05", "MA06 OA06"] },
+  {
+    key: "geometria",
+    oaCodes: ["MA01 OA14", "MA02 OA15", "MA03 OA15", "MA03 OA21", "MA04 OA23", "MA05 OA21", "MA06 OA17", "MA06 OA19"],
+  },
+  {
+    key: "algebra",
+    oaCodes: ["MA04 OA14", "MA05 OA15", "MA06 OA11"],
+    namedSteps: [{ grade: 6, name: "Inecuaciones con números negativos" }],
+  },
+  {
+    key: "enteros",
+    oaCodes: [],
+    namedSteps: [{ grade: 6, name: "Números negativos en la recta" }],
+  },
 ];
 
 export interface TopicStep {
@@ -35,18 +46,25 @@ export interface TopicPath {
   steps: TopicStep[];
 }
 
+type TopicSkill = Pick<SkillPathInput, "id" | "grade" | "name" | "nameEn" | "oaCode">;
+const nameKey = (grade: number, name: string) => `${grade}|${name}`;
+
 /** Camino completo por tema: abiertos los peldaños del curso del niño o anteriores, «pronto» los siguientes. */
 export function buildTopicPaths(
-  skills: readonly Pick<SkillPathInput, "id" | "grade" | "name" | "nameEn" | "oaCode">[],
+  skills: readonly TopicSkill[],
   correctCountsBySkillId: Readonly<Record<string, number>>,
   childGrade: number,
 ): TopicPath[] {
   const byOa = new Map(skills.filter((s) => s.oaCode).map((s) => [s.oaCode!, s]));
+  const byName = new Map(skills.map((s) => [nameKey(s.grade, s.name), s]));
   const paths: TopicPath[] = [];
   for (const topic of TOPIC_PATHS) {
+    const referenced = [
+      ...topic.oaCodes.map((oa) => byOa.get(oa)),
+      ...(topic.namedSteps ?? []).map((step) => byName.get(nameKey(step.grade, step.name))),
+    ];
     const steps: TopicStep[] = [];
-    for (const oa of topic.oaCodes) {
-      const skill = byOa.get(oa);
+    for (const skill of referenced) {
       if (!skill) continue;
       const correctCount = correctCountsBySkillId[skill.id] ?? 0;
       const upcoming = skill.grade > childGrade;
@@ -54,11 +72,7 @@ export function buildTopicPaths(
         id: skill.id,
         name: skill.name,
         nameEn: skill.nameEn,
-        status: upcoming
-          ? "upcoming"
-          : correctCount >= SKILL_COMPLETE_THRESHOLD
-            ? "completed"
-            : "available",
+        status: upcoming ? "upcoming" : correctCount >= SKILL_COMPLETE_THRESHOLD ? "completed" : "available",
         correctCount,
       });
     }
@@ -68,7 +82,9 @@ export function buildTopicPaths(
 }
 
 /** ¿Puede practicar esta habilidad desde los caminos? Solo peldaños de su curso o anteriores. */
-export function isTopicStepFor(skill: { grade: number; oaCode: string | null }, childGrade: number): boolean {
-  if (!skill.oaCode || skill.grade > childGrade) return false;
-  return TOPIC_PATHS.some((t) => t.oaCodes.includes(skill.oaCode!));
+export function isTopicStepFor(skill: { grade: number; oaCode: string | null; name?: string }, childGrade: number): boolean {
+  if (skill.grade > childGrade) return false;
+  const byOa = skill.oaCode && TOPIC_PATHS.some((topic) => topic.oaCodes.includes(skill.oaCode!));
+  const byName = skill.name && TOPIC_PATHS.some((topic) => topic.namedSteps?.some((step) => step.grade === skill.grade && step.name === skill.name));
+  return Boolean(byOa || byName);
 }

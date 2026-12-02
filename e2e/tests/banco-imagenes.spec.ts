@@ -1,6 +1,7 @@
 import { setupFamilyAccess } from "./helpers/family.js";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { withKidGlossary } from "../../client/src/lib/kidGlossary.js";
 
 /**
  * Ilustraciones SVG del banco de imágenes por curso, en la interfaz real:
@@ -98,7 +99,7 @@ async function finishAssessment(page: Page) {
 
 /** Imagen, enunciado y alternativas en `lang`, y la imagen se puede ampliar. */
 async function checkExercise(page: Page, ex: Payload, lang: Lang, shot: string) {
-  const expectedPrompt = lang === "en" && ex.promptEn ? ex.promptEn : ex.prompt;
+  const expectedPrompt = withKidGlossary(lang, lang === "en" && ex.promptEn ? ex.promptEn : ex.prompt);
   // Preserve the numerator/bar/denominator meaning when comparing vertical fractions.
   await expect.poll(() => page.getByRole("heading", { level: 1 }).evaluate(el => {
     const clone = el.cloneNode(true) as HTMLElement;

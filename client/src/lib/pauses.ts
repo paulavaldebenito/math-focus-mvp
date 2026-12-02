@@ -399,19 +399,19 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "jump",
     grades: [1],
     icon: "🔢",
-    es: "Da 11 saltitos contando en voz alta del 1 al 11, y después cuenta hacia atrás del 11 al 1 agachándote poco a poco",
-    en: "Do 11 little jumps counting out loud from 1 to 11, then count back from 11 to 1 while crouching down little by little",
-    seatedEs: "Aplaude contando del 1 al 11 y después cuenta hacia atrás del 11 al 1 bajando las manos",
-    seatedEn: "Clap counting from 1 to 11, then count back from 11 to 1 while lowering your hands",
+    es: "Da 10 saltitos contando del 1 al 10. Luego cuenta al revés, del 10 al 1, agachándote despacito",
+    en: "Do 10 little jumps counting from 1 to 10. Then count back from 10 to 1, crouching slowly",
+    seatedEs: "Aplaude contando del 1 al 10. Luego cuenta al revés, del 10 al 1, bajando las manos",
+    seatedEn: "Clap counting from 1 to 10. Then count back from 10 to 1, lowering your hands",
   },
   {
     key: "dedos-que-suman",
     motion: "clap",
     grades: [1],
     icon: "🖐️",
-    es: "Muestra 5 con tus dedos de todas las formas que puedas (3 y 2, 4 y 1, 5 y 0) y da un salto por cada forma",
+    es: "Muestra 5 con tus dedos: 3 y 2, después 4 y 1. Da un salto cada vez",
     en: "Show 5 with your fingers in as many ways as you can (3 and 2, 4 and 1, 5 and 0) and jump once for each way",
-    seatedEs: "Muestra 5 con tus dedos de todas las formas que puedas (3 y 2, 4 y 1…) y aplaude por cada una",
+    seatedEs: "Muestra 5 con tus dedos: 3 y 2, después 4 y 1. Aplaude cada vez",
     seatedEn: "Show 5 with your fingers in as many ways as you can (3 and 2, 4 and 1…) and clap for each one",
   },
   {
@@ -419,9 +419,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "clap",
     grades: [1, 2],
     icon: "👏",
-    es: "Repite este patrón 3 veces: aplauso, aplauso, salto. Después inventa tu propio patrón y hazlo 2 veces",
+    es: "Repite 3 veces: aplauso, aplauso, salto",
     en: "Repeat this pattern 3 times: clap, clap, jump. Then make up your own pattern and do it twice",
-    seatedEs: "Repite 3 veces: aplauso, aplauso, golpe en la mesa. Después inventa tu propio patrón",
+    seatedEs: "Repite 3 veces: aplauso, aplauso, golpecito en la mesa",
     seatedEn: "Repeat 3 times: clap, clap, tap the table. Then make up your own pattern",
   },
   {
@@ -429,9 +429,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "circle",
     grades: [1, 2],
     icon: "🔺",
-    es: "De pie, dibuja en el aire con todo el brazo un círculo, un cuadrado y un triángulo bien grandes. ¿Cuántos lados tuvo cada uno?",
+    es: "Dibuja en el aire, bien grande, un círculo, un cuadrado y un triángulo",
     en: "Standing up, draw a big circle, a square and a triangle in the air with your whole arm. How many sides did each one have?",
-    seatedEs: "Dibuja en el aire con el dedo un círculo, un cuadrado y un triángulo. ¿Cuántos lados tuvo cada uno?",
+    seatedEs: "Dibuja en el aire con el dedo un círculo, un cuadrado y un triángulo",
     seatedEn: "Draw a circle, a square and a triangle in the air with your finger. How many sides did each one have?",
   },
   {
@@ -439,9 +439,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "jump",
     grades: [2],
     icon: "🦘",
-    es: "Salta de 2 en 2 hasta 20: un salto por cada número (2, 4, 6…)",
+    es: "Salta y cuenta de 2 en 2: 2, 4, 6, 8, 10",
     en: "Skip count by 2s up to 20: one jump for each number (2, 4, 6…)",
-    seatedEs: "Aplaude contando de 2 en 2 hasta 20 (2, 4, 6…)",
+    seatedEs: "Aplaude y cuenta de 2 en 2: 2, 4, 6, 8, 10",
     seatedEn: "Clap while counting by 2s up to 20 (2, 4, 6…)",
   },
   {
@@ -449,9 +449,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "jump",
     grades: [2, 3],
     icon: "🔟",
-    es: "Muestra el 34 con el cuerpo: 3 saltos grandes (las decenas) y 4 aplausos (las unidades). Ahora haz el 52 y el 45",
+    es: "Haz el 34: 3 saltos grandes y 4 aplausos",
     en: "Show 34 with your body: 3 big jumps (the tens) and 4 claps (the ones). Now do 52 and 45",
-    seatedEs: "Muestra el 34: 3 golpes en la mesa (decenas) y 4 aplausos (unidades). Ahora el 52 y el 45",
+    seatedEs: "Haz el 34: 3 golpecitos en la mesa y 4 aplausos",
     seatedEn: "Show 34: 3 taps on the table (tens) and 4 claps (ones). Now 52 and 45",
   },
   {
@@ -459,9 +459,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "march",
     grades: [2, 3],
     icon: "🥁",
-    es: "Marcha en el lugar contando de 5 en 5 hasta 50: di un número en cada paso",
+    es: "Marcha en tu lugar y cuenta de 5 en 5: 5, 10, 15, 20, 25, 30",
     en: "March in place counting by 5s up to 50: say one number with each step",
-    seatedEs: "Golpea suave la mesa contando de 5 en 5 hasta 50",
+    seatedEs: "Golpea suave la mesa y cuenta de 5 en 5: 5, 10, 15, 20, 25, 30",
     seatedEn: "Tap the table gently counting by 5s up to 50",
   },
   {
@@ -469,9 +469,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "jump",
     grades: [3, 4],
     icon: "✖️",
-    es: "Elige la tabla del 3 o del 4 y di sus resultados en voz alta dando un salto con cada uno, desde × 1 hasta × 10 (3, 6, 9…)",
+    es: "Di la tabla del 2 dando un salto con cada número: 2, 4, 6, 8, 10",
     en: "Pick the 3 or 4 times table and say its answers out loud, jumping with each one, from × 1 to × 10 (3, 6, 9…)",
-    seatedEs: "Elige la tabla del 3 o del 4 y di sus resultados aplaudiendo con cada uno",
+    seatedEs: "Di la tabla del 2 aplaudiendo con cada número: 2, 4, 6, 8, 10",
     seatedEn: "Pick the 3 or 4 times table and say its answers, clapping with each one",
   },
   {
@@ -479,9 +479,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "squat",
     grades: [3],
     icon: "🙆",
-    es: "Cuenta de 10 en 10 hasta 100 tocándote por turnos la cabeza, los hombros, las rodillas y los pies",
+    es: "Cuenta de 10 en 10 hasta 50 tocando tu cabeza, hombros, rodillas y pies",
     en: "Count by 10s up to 100, touching your head, shoulders, knees and toes in turn",
-    seatedEs: "Cuenta de 10 en 10 hasta 100 tocándote por turnos la cabeza, los hombros y las rodillas",
+    seatedEs: "Cuenta de 10 en 10 hasta 50 tocando tu cabeza, hombros y rodillas",
     seatedEn: "Count by 10s up to 100, touching your head, shoulders and knees in turn",
   },
   {
@@ -489,9 +489,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "walk",
     grades: [3, 4, 5],
     icon: "👣",
-    es: "Camina alrededor de una mesa o una alfombra contando tus pasos: ¡ese es su perímetro medido en pasos!",
+    es: "Camina alrededor de una mesa contando tus pasos",
     en: "Walk around a table or a rug counting your steps: that's its perimeter measured in steps!",
-    seatedEs: "Recorre con el dedo el borde de un cuaderno contando cuántos dedos mide cada lado, y súmalos",
+    seatedEs: "Pasa el dedo por el borde de tu cuaderno, despacito, hasta dar la vuelta",
     seatedEn: "Trace the edge of a notebook with your finger counting how many fingers each side measures, and add them up",
   },
   {
@@ -499,9 +499,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "stretch",
     grades: [4],
     icon: "🦋",
-    es: "Haz 3 poses simétricas (iguales a ambos lados de tu cuerpo) y 3 que no lo sean. ¿Dónde está tu línea de simetría?",
+    es: "Abre los dos brazos igual, como una mariposa. Luego sube solo uno. Repite 3 veces",
     en: "Make 3 symmetrical poses (the same on both sides of your body) and 3 that aren't. Where is your line of symmetry?",
-    seatedEs: "Con los brazos, haz 3 poses simétricas y 3 que no lo sean",
+    seatedEs: "Abre los dos brazos igual, como una mariposa. Luego sube solo uno. Repite 3 veces",
     seatedEn: "With your arms, make 3 symmetrical poses and 3 that aren't",
   },
   {
@@ -509,9 +509,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "stretch",
     grades: [4, 5, 6],
     icon: "📐",
-    es: "Con los brazos forma un ángulo recto (una L), uno agudo (más cerrado) y uno obtuso (más abierto). Repite la serie 3 veces",
+    es: "Haz una L con tus brazos. Ciérrala un poco y luego ábrela mucho. Repite 3 veces",
     en: "Use your arms to make a right angle (an L), an acute angle (narrower) and an obtuse angle (wider). Repeat the set 3 times",
-    seatedEs: "Con los antebrazos forma un ángulo recto, uno agudo y uno obtuso, 3 veces",
+    seatedEs: "Haz una L con tus antebrazos. Ciérrala un poco y luego ábrela mucho. Repite 3 veces",
     seatedEn: "Use your forearms to make a right, an acute and an obtuse angle, 3 times",
   },
   {
@@ -519,9 +519,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "turn",
     grades: [4, 5],
     icon: "🔄",
-    es: "Gira 1/4 de vuelta, luego 1/2 vuelta y luego 1/4 más. ¿Diste una vuelta completa? ¿Hacia dónde quedaste mirando?",
+    es: "Da un cuarto de vuelta, luego media vuelta y luego otro cuarto. ¡Volviste al inicio!",
     en: "Turn 1/4 of a turn, then 1/2 a turn, then 1/4 more. Did you make a full turn? Which way are you facing?",
-    seatedEs: "Con el brazo estirado, señala 1/4 de vuelta, luego 1/2 y luego 1/4 más. ¿Completaste la vuelta?",
+    seatedEs: "Con el brazo estirado, gira un cuarto, luego media vuelta y luego otro cuarto",
     seatedEn: "With your arm stretched out, point 1/4 of a turn, then 1/2, then 1/4 more. Did you complete the turn?",
   },
   {
@@ -529,9 +529,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "walk",
     grades: [5],
     icon: "🗺️",
-    es: "Imagina una cuadrícula en el suelo: desde tu lugar, da 3 pasos a la derecha y 2 hacia adelante, ¡llegaste al punto (3, 2)! Vuelve y ve al (1, 4)",
+    es: "Da 3 pasos a la derecha y 2 pasos hacia adelante. Luego vuelve a tu lugar",
     en: "Imagine a grid on the floor: from where you are, take 3 steps right and 2 forward. You reached the point (3, 2)! Go back and go to (1, 4)",
-    seatedEs: "Con el dedo sobre la mesa, avanza 3 a la derecha y 2 hacia arriba: el punto (3, 2). Ahora ve al (1, 4)",
+    seatedEs: "Con el dedo en la mesa, avanza 3 a la derecha y 2 hacia arriba. Luego vuelve",
     seatedEn: "With your finger on the table, move 3 right and 2 up: the point (3, 2). Now go to (1, 4)",
   },
   {
@@ -539,9 +539,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "jump",
     grades: [5, 6],
     icon: "🎯",
-    es: "Cuenta del 1 al 30 en voz alta: salta en los múltiplos de 3 y aplaude en los de 5. ¿Qué haces en el 15?",
+    es: "Cuenta de 3 en 3 hasta 15 dando un salto con cada número: 3, 6, 9, 12, 15",
     en: "Count from 1 to 30 out loud: jump on multiples of 3 and clap on multiples of 5. What do you do on 15?",
-    seatedEs: "Cuenta del 1 al 30: golpea la mesa en los múltiplos de 3 y aplaude en los de 5. ¿Y en el 15?",
+    seatedEs: "Cuenta de 3 en 3 hasta 15 aplaudiendo con cada número: 3, 6, 9, 12, 15",
     seatedEn: "Count from 1 to 30: tap the table on multiples of 3 and clap on multiples of 5. And on 15?",
   },
   {
@@ -549,9 +549,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "turn",
     grades: [6],
     icon: "🧭",
-    es: "Gira 90°, luego 180° y luego 90° más. ¿Cuántos grados giraste en total? ¿Quedaste mirando hacia el mismo lado?",
+    es: "Gira hacia un lado, como una esquina. Hazlo 4 veces y vuelves a mirar al frente",
     en: "Turn 90°, then 180°, then 90° more. How many degrees did you turn in total? Are you facing the same way?",
-    seatedEs: "Con el brazo, señala giros de 90°, 180° y 90° más. ¿Cuántos grados sumaste?",
+    seatedEs: "Con el brazo, marca 4 esquinas hasta volver al frente",
     seatedEn: "With your arm, point out turns of 90°, 180° and 90° more. How many degrees did that add up to?",
   },
   {
@@ -559,9 +559,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "squat",
     grades: [6],
     icon: "💯",
-    es: "Haz 10 sentadillas: en la 5.ª di «¡50 %!», en la 8.ª «¡80 %!» y en la 10.ª «¡100 %!»",
+    es: "Haz 10 sentadillas contando. En la 5 di «¡la mitad!» y en la 10 «¡todas!»",
     en: "Do 10 squats: on the 5th say “50%!”, on the 8th “80%!” and on the 10th “100%!”",
-    seatedEs: "Levanta los brazos 10 veces: en la 5.ª di «¡50 %!», en la 8.ª «¡80 %!» y en la 10.ª «¡100 %!»",
+    seatedEs: "Sube los brazos 10 veces contando. En la 5 di «¡la mitad!» y en la 10 «¡todas!»",
     seatedEn: "Raise your arms 10 times: on the 5th say “50%!”, on the 8th “80%!” and on the 10th “100%!”",
   },
   {
@@ -569,9 +569,9 @@ export const MATH_MOVEMENT_EXERCISES: MovementExercise[] = [
     motion: "walk",
     grades: [6],
     icon: "⚖️",
-    es: "Por cada 2 pasos que das, aplaude 1 vez. Camina 12 pasos: ¿cuántos aplausos diste? Esa es la razón 2 : 1",
+    es: "Da 2 pasos y aplaude 1 vez. Repite 4 veces",
     en: "For every 2 steps you take, clap once. Walk 12 steps: how many claps did you make? That's the ratio 2 : 1",
-    seatedEs: "Por cada 2 golpes en la mesa, aplaude 1 vez. Haz 12 golpes: ¿cuántos aplausos diste?",
+    seatedEs: "Da 2 golpecitos en la mesa y aplaude 1 vez. Repite 4 veces",
     seatedEn: "For every 2 taps on the table, clap once. Do 12 taps: how many claps did you make?",
   },
 ];
@@ -586,14 +586,16 @@ export function randomBreathing(
   return pickFresh(fit.length > 0 ? fit : BREATHING_EXERCISES, exclude, rng, prefer);
 }
 
-/// Regulation is a simple physical break, not another math task, at every grade.
+/// Movement pauses mix simple breaks with gentle, grade-matched number movements.
 export function randomMovement(
   exclude: readonly string[] = [],
   rng: () => number = Math.random,
-  _grade?: number,
+  grade?: number,
   prefer: readonly string[] = [],
 ): MovementExercise {
-  return pickFresh(MOVEMENT_EXERCISES, exclude, rng, prefer);
+  // Con curso conocido, suma los movimientos con números de su curso (textos cortos y amables).
+  const forGrade = grade ? MATH_MOVEMENT_EXERCISES.filter((e) => e.grades?.includes(grade)) : [];
+  return pickFresh([...MOVEMENT_EXERCISES, ...forGrade], exclude, rng, prefer);
 }
 
 /** Pausas que le ayudaron a este niño: medidas al menos 2 veces y con más aciertos después que antes. */
