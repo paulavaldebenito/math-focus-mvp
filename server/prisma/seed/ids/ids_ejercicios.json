@@ -32894,5 +32894,221 @@
    "60": "cmulu30hf07qo4crhvbi236ct",
    "110": "cmulu30hf07qn4crhj29hh8v5"
   }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es 3 + (−5)?",
+  "id": "cmx6iqr6y001k6um2q21d80d1",
+  "options": {
+   "2": "cmx6iqr6z001m6um2bawz371y",
+   "8": "cmx6iqr6z001n6um24lqhioju",
+   "−2": "cmx6iqr6z001l6um2rujmfkb2",
+   "−8": "cmx6iqr6z001o6um2241soik7"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es −4 + 7?",
+  "id": "cmx6iqr70001p6um2bwrmedy0",
+  "options": {
+   "3": "cmx6iqr70001q6um2kv0m6go8",
+   "11": "cmx6iqr70001s6um2a6s4x8hv",
+   "−3": "cmx6iqr70001r6um25t6awucg",
+   "−11": "cmx6iqr70001t6um26231m583"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es −2 − 3?",
+  "id": "cmx6iqr72001u6um2dncclgih",
+  "options": {
+   "1": "cmx6iqr72001w6um2o3fb1n44",
+   "5": "cmx6iqr72001y6um2981laz00",
+   "−5": "cmx6iqr72001v6um2a292pvno",
+   "−1": "cmx6iqr72001x6um2ci6du0x8"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es 5 − (−2)?",
+  "id": "cmx6iqr74001z6um20ajfnqrg",
+  "options": {
+   "3": "cmx6iqr7400216um2hm9wpgu7",
+   "7": "cmx6iqr7400206um2vdg5lanw",
+   "−7": "cmx6iqr7400226um2bpmcabdj",
+   "−3": "cmx6iqr7400236um2vvbtfn4w"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es −6 + 2?",
+  "id": "cmx6iqr7600246um2rspmvatf",
+  "options": {
+   "4": "cmx6iqr7600266um2l9itbbcb",
+   "8": "cmx6iqr7600286um2co2bhqrz",
+   "−4": "cmx6iqr7600256um26bw1qt6n",
+   "−8": "cmx6iqr7600276um289rpn6cd"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es −1 − (−4)?",
+  "id": "cmx6iqr7700296um2jb8l7ujr",
+  "options": {
+   "3": "cmx6iqr77002a6um2e9vbyusz",
+   "5": "cmx6iqr77002c6um2pnvk9wvc",
+   "−5": "cmx6iqr77002b6um2eeymrudc",
+   "−3": "cmx6iqr77002d6um2oilatrqm"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es −8 + 3?",
+  "id": "cmx6iqr79002e6um2v971eja3",
+  "options": {
+   "5": "cmx6iqr79002g6um22t0v0moj",
+   "11": "cmx6iqr79002i6um20cbl3ovd",
+   "−5": "cmx6iqr79002f6um2ilj3a558",
+   "−11": "cmx6iqr79002h6um2ow030clk"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es 4 − 9?",
+  "id": "cmx6iqr7b002j6um2meuhxhmu",
+  "options": {
+   "5": "cmx6iqr7b002l6um2c4ve0lql",
+   "13": "cmx6iqr7b002m6um2kab9rwbo",
+   "−5": "cmx6iqr7b002k6um2z78oewy4",
+   "−13": "cmx6iqr7b002n6um21scl1i4j"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Números negativos en la recta",
+  "prompt": "¿Cuánto es −7 − (−5)?",
+  "id": "cmx6iqr7d002o6um2uvpiis7g",
+  "options": {
+   "2": "cmx6iqr7d002r6um2na6jn4zx",
+   "12": "cmx6iqr7d002s6um2kbvzzjhj",
+   "−2": "cmx6iqr7d002p6um2d7pt9jrv",
+   "−12": "cmx6iqr7d002q6um2r5bhka2m"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple x + 3 < 2?",
+  "id": "cmx6iqr7g002u6um2lknpwghz",
+  "options": {
+   "0": "cmx6iqr7h002x6um2k7ui1b0u",
+   "1": "cmx6iqr7h002y6um23h3rg6z9",
+   "−2": "cmx6iqr7h002v6um28pyjdn86",
+   "−1": "cmx6iqr7h002w6um2upipiqmb"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple x − 2 > −5?",
+  "id": "cmx6iqr7i002z6um2lwvjaqgs",
+  "options": {
+   "−2": "cmx6iqr7j00306um2xcn2z1an",
+   "−4": "cmx6iqr7j00316um2pvnpt1js",
+   "−3": "cmx6iqr7j00326um2iky67wqx",
+   "−5": "cmx6iqr7j00336um20cw5b3cn"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple x + 4 ≤ 1?",
+  "id": "cmx6iqr7k00346um276fqze4l",
+  "options": {
+   "0": "cmx6iqr7k00376um27cz1buk9",
+   "1": "cmx6iqr7k00386um25syxpjv1",
+   "−3": "cmx6iqr7k00356um29h2qvufv",
+   "−2": "cmx6iqr7k00366um234t05v8l"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple −2x < 6?",
+  "id": "cmx6iqr7m00396um23ya7uqky",
+  "options": {
+   "−2": "cmx6iqr7m003a6um2o02t6py5",
+   "−4": "cmx6iqr7m003b6um2gforq4ev",
+   "−3": "cmx6iqr7m003c6um2yi9p422a",
+   "−5": "cmx6iqr7m003d6um2f9lmn8v1"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple −3x ≥ 9?",
+  "id": "cmx6iqr7o003e6um2hzwqphyc",
+  "options": {
+   "0": "cmx6iqr7o003h6um2nj050uuo",
+   "1": "cmx6iqr7o003i6um2lp33v08q",
+   "−4": "cmx6iqr7o003f6um2y6cku2yz",
+   "−2": "cmx6iqr7o003g6um2zp8p453e"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple −x > 2?",
+  "id": "cmx6iqr7p003j6um25a5ggtc4",
+  "options": {
+   "0": "cmx6iqr7p003m6um2qfd6gd9y",
+   "−3": "cmx6iqr7p003k6um2w4cdxfyn",
+   "−1": "cmx6iqr7p003l6um2xxkiyzbu",
+   "−2": "cmx6iqr7p003n6um2fhd07v5p"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple x ÷ (−2) ≤ 3?",
+  "id": "cmx6iqr7r003o6um27ib9ezwa",
+  "options": {
+   "−6": "cmx6iqr7r003p6um2vjv0hjrs",
+   "−7": "cmx6iqr7r003q6um28amyxpfl",
+   "−8": "cmx6iqr7r003r6um268bjdsqr",
+   "−9": "cmx6iqr7r003s6um2i6o9na1i"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple x ÷ (−3) > 2?",
+  "id": "cmx6iqr7t003t6um2nnmsdgxn",
+  "options": {
+   "0": "cmx6iqr7t003x6um24ucre9kv",
+   "−7": "cmx6iqr7t003u6um2lhu4we17",
+   "−6": "cmx6iqr7t003v6um2rq7xzdyh",
+   "−5": "cmx6iqr7t003w6um2d4gl2dfs"
+  }
+ },
+ {
+  "grade": 6,
+  "skill": "Inecuaciones con números negativos",
+  "prompt": "¿Cuál de estos valores cumple −2x + 4 ≤ 10?",
+  "id": "cmx6iqr7u003y6um2576ezl7u",
+  "options": {
+   "−3": "cmx6iqr7v003z6um2vpj9rtf8",
+   "−4": "cmx6iqr7v00406um2xtu2oql2",
+   "−5": "cmx6iqr7v00416um2x10orkhi",
+   "−6": "cmx6iqr7v00426um2lgqi9s1r"
+  }
  }
 ]

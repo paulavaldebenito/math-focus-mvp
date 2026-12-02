@@ -28,21 +28,21 @@ describe("movimientos matemáticos por curso", () => {
     }
   });
 
-  it("en todos los cursos ofrece movimientos simples sin repetir hasta agotar el catálogo", () => {
-    const used: string[] = [];
-    for (let i = 0; i < MOVEMENT_EXERCISES.length; i++) {
-      const m = randomMovement(used, Math.random, 4);
-      expect(MOVEMENT_EXERCISES.map(e => e.key)).toContain(m.key);
-      expect(used).not.toContain(m.key);
-      used.push(m.key);
-    }
-    // Agotados los simples: vuelve al mismo catálogo, nunca a tareas matemáticas.
-    const next = randomMovement(used, Math.random, 4);
-    expect(next.grades).toBeUndefined();
-    expect(used).toContain(next.key);
+  it("con curso, ofrece también los movimientos con números de ese curso", () => {
     for (let grade = 1; grade <= 6; grade++) {
-      expect(MOVEMENT_EXERCISES.map(e => e.key)).toContain(randomMovement([], () => .5, grade).key);
+      const allowed = [...MOVEMENT_EXERCISES, ...MATH_MOVEMENT_EXERCISES.filter((e) => e.grades?.includes(grade))].map((e) => e.key);
+      const seen = new Set<string>();
+      for (let i = 0; i < 300; i++) {
+        const m = randomMovement([], Math.random, grade);
+        expect(allowed).toContain(m.key);
+        seen.add(m.key);
+      }
+      expect([...seen].some((k) => MATH_MOVEMENT_EXERCISES.some((e) => e.key === k))).toBe(true);
     }
+  });
+
+  it("los movimientos con números usan frases cortas", () => {
+    for (const e of MATH_MOVEMENT_EXERCISES) expect(e.es.length, e.key).toBeLessThanOrEqual(95);
   });
 
   it("sin curso, sigue usando solo los movimientos genéricos (como antes)", () => {

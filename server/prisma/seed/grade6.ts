@@ -1,4 +1,5 @@
 import { block, type ErrorIds, type SeedExercise, type SkillBlock } from "./lib.js";
+import { negativeInequalityBlock, negativeIntegerBlock } from "./negativeIntegers.js";
 
 // Banco de 6° básico. OAs verificados el 2026-09-28 en
 // https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-NN
@@ -749,6 +750,10 @@ export function grade6(errorTypeByCode: ErrorIds): SkillBlock[] {
         String(60 * 0.3), [[String(60 / 4), "E3_DATO"], ["30", "E3_DATO"], [miles(60 * 30), "E2_RES"]]),
     ],
   ));
+
+  // Ampliación del MVP: contenido nuevo, sin cambiar ejercicios ni alternativas históricas.
+  blocks.push(negativeIntegerBlock(errorTypeByCode));
+  blocks.push(negativeInequalityBlock(errorTypeByCode));
 
   return blocks;
 }

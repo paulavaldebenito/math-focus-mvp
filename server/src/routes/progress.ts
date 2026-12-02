@@ -67,6 +67,13 @@ progressRouter.get("/", requireAuth, requireOwnedChild, requireFamilyUnlock, asy
   }
 
   const currentLevel = await getCurrentLevelForChild(child.id);
+  const observationRows = await prisma.sessionObservation.findMany({
+    where: { session: { childProfileId: child.id, kind: "practica" } },
+    orderBy: { createdAt: "desc" },
+    select: { code: true, createdAt: true, sessionId: true },
+  });
+  const observationCounts: Record<string, number> = {};
+  for (const row of observationRows) observationCounts[row.code] = (observationCounts[row.code] ?? 0) + 1;
 
   // Cruce ánimo × rendimiento por día (descriptivo, nunca un diagnóstico) y
   // contenidos con menos aciertos, cada uno con una sugerencia para la casa.
@@ -178,6 +185,7 @@ progressRouter.get("/", requireAuth, requireOwnedChild, requireFamilyUnlock, asy
     correctAttempts,
     accuracy,
     errorBreakdown,
+    observations: { counts: observationCounts, recent: observationRows.slice(0, 10) },
     wellbeing,
     skillsToReview: toReview,
     feelings,

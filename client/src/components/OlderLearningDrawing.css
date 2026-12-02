@@ -1,0 +1,20 @@
+.older-learning { width: 100%; min-width: 0; margin: 0; color: var(--ink); }
+.older-learning figure { margin: 0 auto; }
+.older-diagram { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; overflow: visible; }
+.older-outline { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.older-front { fill: var(--illustration-surface, var(--surface)); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.older-top { fill: color-mix(in srgb, var(--brand) 14%, var(--surface)); stroke: var(--ink); stroke-width: 2; }
+.older-side { fill: color-mix(in srgb, var(--brand) 28%, var(--surface)); stroke: var(--ink); stroke-width: 2; }
+.older-grid { stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 1; }
+.older-text { fill: var(--ink); font-family: var(--font-app); font-weight: 700; font-size: 18px; }
+.older-equation { margin: var(--space-2) 0; text-align: center; font-family: var(--font-display); font-size: 1.4rem; overflow-wrap: anywhere; }
+.older-help { margin: var(--space-2) auto; max-width: 40rem; text-align: center; line-height: 1.5; overflow-wrap: anywhere; }
+.older-formula { padding-block: var(--space-3); border-top: 1px solid var(--border); }
+.older-objects { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-3); }
+.older-object { flex: 0 1 180px; min-width: 0; text-align: center; }
+.older-object svg { display: block; width: 100%; height: auto; }
+.older-cake-part { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+.older-cake-part-selected { fill: color-mix(in srgb, var(--brand) 38%, var(--surface)); }
+.older-cookie { fill: color-mix(in srgb, var(--star) 25%, var(--surface)); stroke: var(--ink); stroke-width: 2.4; }
+.older-cross { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+@media (max-width: 480px) { .older-equation { font-size: 1.2rem; } .older-object { flex-basis: 140px; } }

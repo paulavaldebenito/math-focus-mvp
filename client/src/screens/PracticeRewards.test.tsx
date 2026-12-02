@@ -37,6 +37,8 @@ async function finishSixAnswers() {
     await user.click(screen.getByRole("button", { name: "Continuar" }));
     const pause = screen.queryByRole("button", { name: "Prefiero seguir" });
     if (pause) await user.click(pause);
+    const game = screen.queryByRole('button', { name: 'Seguir practicando' });
+    if (game) await user.click(game);
   }
   return user;
 }

@@ -75,6 +75,15 @@ describe("SkillPathScreen", () => {
     expect(onSelect).toHaveBeenCalledWith({ id: "s2", name: "Restas", nameEn: "Subtraction" });
   });
 
+  it("el botón grande «Seguir jugando» abre el peldaño que sigue", async () => {
+    mocks.getSkillPath.mockResolvedValue({ grade: 4, skills });
+    const onSelect = vi.fn();
+    render(<SkillPathScreen childId="child-1" onSelect={onSelect} onBack={vi.fn()} />);
+    await screen.findByText("Sumas");
+    await userEvent.setup().click(screen.getByRole("button", { name: /Seguir jugando/ }));
+    expect(onSelect).toHaveBeenCalledWith({ id: "s2", name: "Restas", nameEn: "Subtraction" });
+  });
+
   it("un nodo completado se puede volver a jugar", async () => {
     mocks.getSkillPath.mockResolvedValue({ grade: 4, skills });
     const onSelect = vi.fn();
@@ -178,6 +187,24 @@ describe("SkillPathScreen — repaso de bases (specs/020)", () => {
     await userEvent.click(buttons[0]!);
     expect(onSelect).toHaveBeenCalledWith({ id: "m1", name: "Tablas del 2, 5 y 10", nameEn: null });
   });
+  it("muestra geometría, álgebra y negativos dentro del mapa del MVP", async () => {
+    mocks.getSkillPath.mockResolvedValue({
+      grade: 6,
+      skills,
+      review: [],
+      topics: [
+        { key: "geometria", steps: [{ id: "g1", name: "Área y volumen", nameEn: null, status: "available", correctCount: 0 }] },
+        { key: "algebra", steps: [{ id: "a1", name: "Inecuaciones con negativos", nameEn: null, status: "available", correctCount: 0 }] },
+        { key: "enteros", steps: [{ id: "n1", name: "Números negativos en la recta", nameEn: null, status: "available", correctCount: 0 }] },
+      ],
+    });
+    render(<SkillPathScreen childId="child-1" onSelect={vi.fn()} onBack={vi.fn()} />);
+    expect(await screen.findByRole("heading", { name: /Geometría y medidas/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Ecuaciones e inecuaciones/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Números negativos/ })).toBeInTheDocument();
+    expect(screen.queryByText(/básico/)).not.toBeInTheDocument();
+  });
+
   it("un peldaño de curso siguiente se ve como «Pronto» y no se abre", async () => {
     const onSelect = vi.fn();
     mocks.getSkillPath.mockResolvedValue({

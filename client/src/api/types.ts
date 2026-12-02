@@ -81,7 +81,7 @@ export interface SkillPathResult {
   topics?: TopicPath[];
 }
 
-export type TopicKey = "suma_resta" | "valor_posicional" | "multiplicacion" | "division" | "fracciones";
+export type TopicKey = "suma_resta" | "valor_posicional" | "multiplicacion" | "division" | "fracciones" | "geometria" | "algebra" | "enteros";
 
 export interface TopicPath {
   key: TopicKey;
@@ -210,6 +210,25 @@ export function isJumpsVisual(visual: unknown): visual is JumpsVisual {
   return typeof visual === "object" && visual !== null && (visual as { kind?: unknown }).kind === "saltos";
 }
 
+/** Operación con enteros: operandos y límites explícitos, nunca inferidos del enunciado. */
+export interface IntegerVisual {
+  kind: "enteros";
+  left: number;
+  right: number;
+  op: "add" | "subtract";
+  min: number;
+  max: number;
+  tick: number;
+}
+
+export function isIntegerVisual(visual: unknown): visual is IntegerVisual {
+  if (typeof visual !== "object" || visual === null) return false;
+  const candidate = visual as Partial<IntegerVisual>;
+  return candidate.kind === "enteros" &&
+    (candidate.op === "add" || candidate.op === "subtract") &&
+    [candidate.left, candidate.right, candidate.min, candidate.max, candidate.tick].every(Number.isSafeInteger);
+}
+
 export type ExerciseVisualDescriptor =
   | { kind: "combine"; a: number; b: number; emoji?: string }
   | { kind: "takeaway"; total: number; removed: number; emoji?: string }
@@ -236,7 +255,7 @@ export interface ExercisePublic {
   difficultyLevel?: number;
   options: ExerciseOptionPublic[];
   /** Ausente si el ejercicio todavía no tiene una representación concreta cargada. */
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | IntegerVisual | null;
   /** Ausente/null si el ejercicio no tiene ilustración — se usa `visual`. */
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /**
@@ -265,7 +284,7 @@ export interface SpotErrorExercisePublic {
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | IntegerVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   /** La respuesta (incorrecta) que dio el personaje — segura de mostrar. */
   characterAnswerLabel: string;
@@ -314,7 +333,7 @@ export interface FindStepExercisePublic {
   prompt: string;
   promptEn?: string | null;
   difficultyLevel?: number;
-  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | null;
+  visual?: ExerciseVisualDescriptor | Fractions3DVisual | JumpsVisual | EmojiModelVisual | IntegerVisual | null;
   image?: ExerciseImagePublic | EmojiPictographPublic | null;
   lines: WorkedStep[];
   characterAnswerLabel: string;
@@ -511,6 +530,10 @@ export interface ProgressResponse {
   accuracy: number | null;
   errorBreakdown: Record<string, number>;
   /** Cruce del ánimo autorreportado (1 por día) con la precisión de ese día. */
+  observations?: {
+    counts: Record<string, number>;
+    recent: Array<{ code: string; createdAt: string; sessionId: string }>;
+  };
   wellbeing?: WellbeingCross;
   /** Contenidos con menos aciertos, cada uno con una sugerencia para la casa. */
   skillsToReview?: SkillToReview[];

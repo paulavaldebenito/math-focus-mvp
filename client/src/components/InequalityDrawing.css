@@ -1,0 +1,4 @@
+.inequality-ray { fill: none; stroke: var(--brand); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.inequality-endpoint { fill: var(--surface); stroke: var(--brand); stroke-width: 3; }
+.inequality-endpoint-included { fill: var(--brand); }
+.inequality-label { fill: var(--ink); font-family: var(--font-app); font-weight: 700; font-size: 15px; }

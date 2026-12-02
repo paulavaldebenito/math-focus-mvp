@@ -106,6 +106,10 @@ describe("Mapa de habilidades (GET skill-path, sesión y ejercicios por habilida
     const res = await fetch(`${baseUrl}/api/children/${childId}/skill-path`, { headers: { Cookie: cookie } });
     const body = (await res.json()) as { topics: Array<{ key: string; steps: Array<{ id: string; status: string }> }> };
     const mul = body.topics.find((t) => t.key === "multiplicacion")!;
+    expect(body.topics.some((topic) => topic.key === "geometria")).toBe(true);
+    expect(body.topics.some((topic) => topic.key === "algebra")).toBe(true);
+    const integers = body.topics.find((topic) => topic.key === "enteros")!;
+    expect(integers.steps.every((step) => step.status === "upcoming")).toBe(true);
     const tables2 = await prisma.mathSkill.findFirstOrThrow({ where: { oaCode: "MA02 OA11" } });
     expect(mul.steps[0]!.id).toBe(tables2.id);
     expect(mul.steps.every((s) => s.status !== "locked")).toBe(true);

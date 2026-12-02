@@ -64,11 +64,9 @@ import {
 import { shortSkillName } from "../lib/skillShortNames.js";
 import { reviewedMvpStepText } from '../lib/reviewedMvpStepText.js';
 import { reviewedMvpFeedbackText, reviewedMvpHint } from '../lib/reviewedMvpPresentation.js';
+import { chooseGameCheckpoint, isGameDue } from '../lib/practiceGameSchedule.js';
 
 const QUESTIONS_PER_SESSION = 6;
-// A mitad de sesión se ofrece un recreo con movimiento/respiración aunque no
-// haya señal de cansancio — antes la única pausa "segura" era la del inicio.
-const MIDPOINT_CHECKPOINT = Math.ceil(QUESTIONS_PER_SESSION / 2);
 
 interface Props {
   childId: string;
@@ -177,6 +175,8 @@ export function PracticeScreen({
   const [hintsUsed, setHintsUsed] = useState(0);
   const [showHint, setShowHint] = useState(false);
   const [answeredCount, setAnsweredCount] = useState(0);
+  const [gameCheckpoint] = useState(() => chooseGameCheckpoint(QUESTIONS_PER_SESSION));
+  const scheduledGameShownRef = useRef(false);
   const [level, setLevel] = useState(startingLevel);
   const [starsThisSession, setStarsThisSession] = useState(0);
   const [scoreReady, setScoreReady] = useState(false);
@@ -225,6 +225,7 @@ export function PracticeScreen({
   const questionShownAt = useRef<number>(Date.now());
   // Cómo prefiere responder. Se recuerda en este navegador por niño; la práctica funciona igual sin guardarlo.
   const answerModeKey = `eureka.answerMode.${childId}`;
+  const [showModes, setShowModes] = useState(false);
   const [answerMode, setAnswerMode] = useState<AnswerMode>(() => {
     try {
       const saved = localStorage.getItem(answerModeKey);
@@ -571,9 +572,10 @@ export function PracticeScreen({
       return;
     }
 
-    if (nextCount === MIDPOINT_CHECKPOINT) {
-      setPauseFlavor("checkpoint");
-      setPhase("pause-offer");
+    if (isGameDue(nextCount, gameCheckpoint, scheduledGameShownRef.current, QUESTIONS_PER_SESSION)) {
+      scheduledGameShownRef.current = true;
+      setMascotMoment(null);
+      setPhase("minigame");
       return;
     }
 
@@ -1061,10 +1063,16 @@ export function PracticeScreen({
 
       {/* Se elige antes de responder o al ver la respuesta (vale para la siguiente). Nunca durante el
           giro ni después del toque: así una pregunta no cambia de forma a medias (specs/027). */}
-      {((phase === "question" && !answered) || phase === "feedback") && (
+      {/* Plegado por defecto: la pregunta queda primero y el niño no tiene que decidir nada para empezar. */}
+      {((phase === "question" && !answered) || phase === "feedback") && !showModes && (
+        <button type="button" className="answer-mode-open" onClick={() => { playClick(); setShowModes(true); }}>
+          {t(lang, "answerModeOpen")}
+        </button>
+      )}
+      {((phase === "question" && !answered) || phase === "feedback") && showModes && (
         <p className="answer-mode-hint">{t(lang, "answerModeHint")}</p>
       )}
-      {((phase === "question" && !answered) || phase === "feedback") && (
+      {((phase === "question" && !answered) || phase === "feedback") && showModes && (
         <div
           className="answer-mode-toggle"
           role="group"
@@ -1078,6 +1086,7 @@ export function PracticeScreen({
               onClick={() => {
                 playClick();
                 chooseAnswerMode(m);
+                setShowModes(false);
               }}
             >
               {t(lang, MODE_LABEL[m])}

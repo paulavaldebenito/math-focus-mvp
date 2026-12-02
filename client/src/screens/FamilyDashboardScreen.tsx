@@ -173,6 +173,30 @@ export function FamilyDashboardScreen({ childId, onBack, onLocked, onStartPlacem
       {/* Transparencia del motor en todos los planes: la familia siempre puede saber por qué cambió su práctica. */}
       {progress.decisions && <EngineDecisionsPanel decisions={progress.decisions} lang={lang} />}
 
+      {progress.observations && Object.keys(progress.observations.counts).length > 0 && (
+        <section className="dash-errors" aria-label={lang === "es" ? "Señales durante la práctica" : "Practice observations"}>
+          <h2 className="dash-errors-title">{lang === "es" ? "Señales durante la práctica" : "Practice observations"}</h2>
+          <p>{lang === "es" ? "Son hechos observados, no diagnósticos ni errores de matemática." : "These are observations, not diagnoses or math errors."}</p>
+          <ul className="dash-error-list">
+            {Object.entries(progress.observations.counts).map(([code, count]) => (
+              <li key={code} className="dash-error-row">
+                <span>{lang === "es"
+                  ? ({ respuesta_rapida: "3 respuestas incorrectas seguidas en menos de 3 segundos cada una", abandono: "Prácticas sin terminar antes de empezar otra", solicitud_ayuda_repetida: "Pistas en 2 preguntas seguidas" } as Record<string, string>)[code] ?? code
+                  : ({ respuesta_rapida: "3 consecutive incorrect answers under 3 seconds each", abandono: "Unfinished practices before starting another", solicitud_ayuda_repetida: "Hints in 2 consecutive questions" } as Record<string, string>)[code] ?? code}</span>
+                <span className="dash-error-count">{count}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className="dash-tip-list">
+            {progress.observations.recent.slice(0, 3).map((row, index) => (
+              <li key={`${row.sessionId}-${row.code}-${index}`}>
+                {ERROR_LABELS[lang][row.code] ?? row.code} · {new Date(row.createdAt).toLocaleString(lang === "es" ? "es-CL" : "en-US")}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <PauseEffectPanel childId={childId} lang={lang} />
 
       {paid && progress.feelings && <FeelingsPanel feelings={progress.feelings} lang={lang} />}

@@ -84,6 +84,15 @@ html body :is(h1, h2, h3) { font-family: var(--font-display); }
 .pause-timebar span{display:block;height:100%;width:0;background:var(--brand,#1F6F78);border-radius:inherit;animation:pause-fill linear forwards}
 @keyframes pause-fill{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.tap-counter-num{animation:none}.pause-timebar span{animation:none;width:100%}}
+/* Pausas guiadas por pasos (abeja, 5 sentidos, fruta, semáforo, gato, árbol, mariposa, arcoíris):
+   el ícono de la fase va grande y sobre un círculo de papel, para que el niño lo vea de lejos. */
+.cue-breath{display:flex;align-items:center;justify-content:center;width:7rem;height:7rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#F6EFDF 60%,#EDE3CC);border:3px dashed #CBB98F}
+.cue-icon{font-size:3.4rem;line-height:1;display:inline-block;animation:tap-pop .35s ease-out}
+.cue-label{font-size:1rem;font-weight:700;color:var(--ink,#1F3B4D);max-width:19rem}
+.cue-progress{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:center}
+.cue-progress span{width:.7rem;height:.7rem;border-radius:50%;background:#E6E0D2;transition:background .2s}
+.cue-progress span.done{background:#F2B84B}
+@media (prefers-reduced-motion:reduce){.cue-icon{animation:none}}
 /* Burbuja de respiración para niños pequeños: crece al tomar aire, se achica al soltarlo */
 .breath-pacer{display:flex;flex-direction:column;align-items:center;gap:.6rem}
 .breath-bubble{width:9.5rem;height:9.5rem;border-radius:50%;border:4px solid #7FB8E6;background:radial-gradient(circle at 35% 30%,#FFFFFF,#D6EBFA 60%,#B5D8F2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;cursor:pointer;touch-action:manipulation;transition-property:transform,background-color;transition-timing-function:ease-in-out;color:#1F3B4D}
@@ -398,3 +407,6 @@ html body .practice-screen .question-quest-title { font-size: 1.65rem; line-heig
 .mini-wheel-hub { fill: var(--brand); }
 .tables-card.mini-word { font-size: 1.15rem; min-width: 7.5rem; }
 @media (prefers-reduced-motion: reduce) { .mini-wheel-arrow { transition: none; } }
+.answer-mode-open { display: block; margin: 0 0 8px auto; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid #e5dccd; background: #fffaf0; font: inherit; font-weight: 700; color: #0b4a5e; cursor: pointer; }
+.map-continue { display: flex; flex-direction: column; align-items: center; gap: 2px; width: min(100%, 26rem); margin: 8px auto 18px; min-height: 72px; padding: 12px 20px; border-radius: 22px; font-size: 1.35rem; font-weight: 800; background: #0b4a5e; color: #fff; border: 0; box-shadow: 0 5px 0 #06303d; }
+.map-continue-name { font-size: 1rem; font-weight: 600; opacity: .9; }

@@ -2,10 +2,11 @@ import type {
   EmojiModelVisual,
   ExerciseVisualDescriptor,
   Fractions3DVisual,
+  IntegerVisual,
   JumpsVisual,
 } from "../api/types.js";
 
-type Visual = ExerciseVisualDescriptor | EmojiModelVisual | Fractions3DVisual | JumpsVisual;
+type Visual = ExerciseVisualDescriptor | EmojiModelVisual | Fractions3DVisual | IntegerVisual | JumpsVisual;
 
 /** Objeto definido por el contenido; los premios y adornos del juego nunca lo reemplazan. */
 export function exerciseEmoji(visual: Visual | null | undefined): string | null {

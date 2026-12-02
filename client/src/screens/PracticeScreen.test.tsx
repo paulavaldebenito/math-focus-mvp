@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 beforeEach(() => {
   let clock = 1_700_000_000_000;
   vi.spyOn(Date, "now").mockImplementation(() => (clock += 5000));
+  mocks.gameCheckpoint.mockReturnValue(3);
 });
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -19,6 +20,7 @@ function findCorrectFeedback() {
 }
 
 const mocks = vi.hoisted(() => ({
+  gameCheckpoint: vi.fn(() => 3),
   startSession: vi.fn(),
   getNextExercise: vi.fn(),
   submitAttempt: vi.fn(),
@@ -33,6 +35,10 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("../api/endpoints.js", () => mocks);
+vi.mock('../lib/practiceGameSchedule.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/practiceGameSchedule.js')>();
+  return { ...actual, chooseGameCheckpoint: mocks.gameCheckpoint };
+});
 
 mocks.getHomeSummary.mockResolvedValue({ companion: "capi", totalStars: 0, starsToday: 0, streak: 0 });
 mocks.completeSession.mockResolvedValue({ id: "s1", starAwarded: true });
@@ -211,7 +217,7 @@ describe("PracticeScreen", () => {
     );
   });
 
-  it("ofrece un recreo a mitad de sesión aunque no haya señal de cansancio, y nunca bloquea si se rechaza", async () => {
+  it("abre un solo juego entre preguntas y permite seguir sin jugar", async () => {
     mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
     mocks.getNextExercise
       .mockResolvedValueOnce(makeExercise(1))
@@ -236,17 +242,36 @@ describe("PracticeScreen", () => {
     await screen.findByText("Pregunta 3");
     await answerAndContinue(user, "correcta");
 
-    // La sesión (6 preguntas) ofrece el recreo al llegar a la mitad (tras
-    // responder la pregunta 3 de 6), no solo cuando el motor adaptativo
-    // detecta cansancio.
-    await screen.findByRole("heading", { name: "¡Llegaste a la mitad! 🎉" });
-    // En este recreo la mascota aparece destacada (grande, festejante) como
-    // parte de la oferta — no una pantalla ni un bloqueo nuevo.
-    expect(screen.getByText("¡Llegaste a la mitad con mucho esfuerzo!")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Prefiero seguir" }));
-
-    expect(mocks.submitPauseEvent).toHaveBeenCalledWith("s1", { kind: "respiracion", accepted: false });
+    await screen.findByRole("heading", { name: /¡Juego cortito!/ });
+    expect(screen.queryByText('Pregunta 3')).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Seguir practicando" }));
     await screen.findByText("Pregunta 4");
+  });
+
+  it.each([2, 4])('abre solo un juego después de la pregunta aleatoria %s', async (checkpoint) => {
+    mocks.gameCheckpoint.mockReturnValue(checkpoint);
+    mocks.startSession.mockResolvedValue({ sessionId: 's1', currentLevel: 2 });
+    let next = 0;
+    mocks.getNextExercise.mockReset().mockImplementation(() => Promise.resolve(makeExercise(++next)));
+    mocks.submitAttempt.mockReset().mockResolvedValue({ isCorrect: true, level: 2, action: { type: 'NO_CHANGE' } });
+    render(<PracticeScreen childId="child-1" startingLevel={2} onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    let games = 0;
+    for (let answered = 1; answered < 6; answered++) {
+      await screen.findByText(`Pregunta ${answered}`);
+      await answerAndContinue(user, 'correcta');
+      if (answered === checkpoint) {
+        await screen.findByRole('heading', { name: /¡Juego cortito!/ });
+        expect(screen.queryByText(`Pregunta ${answered}`)).not.toBeInTheDocument();
+        games++;
+        await user.click(screen.getByRole('button', { name: 'Seguir practicando' }));
+      }
+      await screen.findByText(`Pregunta ${answered + 1}`);
+      expect(screen.queryByRole('heading', { name: /¡Juego cortito!/ })).not.toBeInTheDocument();
+    }
+    expect(games).toBe(1);
+    expect(mocks.getNextExercise).toHaveBeenCalledTimes(6);
   });
 
   it("si el motor pide una pausa por cansancio justo en la pregunta de mitad de sesión, gana la de cansancio (nunca dos pausas seguidas)", async () => {
@@ -437,6 +462,8 @@ describe("PracticeScreen", () => {
       await user.click(continueFeedback);
       const pauseDecline = screen.queryByRole("button", { name: "Prefiero seguir" });
       if (pauseDecline) await user.click(pauseDecline);
+      const gameContinue = screen.queryByRole('button', { name: 'Seguir practicando' });
+      if (gameContinue) await user.click(gameContinue);
     }
 
     await screen.findByRole("heading", { name: "¡Práctica terminada!" });
@@ -552,14 +579,10 @@ describe("PracticeScreen", () => {
     // "de vez en cuando", no en cada acierto (ver arriba, preguntas 1 y 2).
     expect(await screen.findByText("¡Tres seguidas! Se nota que lees con atención.")).toBeInTheDocument();
 
-    // El momento es puramente decorativo: nunca bloquea seguir la sesión, ni
-    // siquiera mientras sigue visible en pantalla. La pregunta 3 también es
-    // la mitad de la sesión, así que "Continuar" lleva al recreo de mitad de
-    // sesión (con la mascota destacada ahí también) antes de la pregunta 4.
+    // The game replaces the question and celebration, never overlays them.
     await user.click(screen.getByRole("button", { name: "Continuar" }));
-    await screen.findByRole("heading", { name: "¡Llegaste a la mitad! 🎉" });
-    expect(screen.getByText("¡Llegaste a la mitad con mucho esfuerzo!")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Prefiero seguir" }));
+    await screen.findByRole("heading", { name: /¡Juego cortito!/ });
+    await user.click(screen.getByRole("button", { name: "Seguir practicando" }));
     await screen.findByText("Pregunta 4");
   });
 
@@ -859,6 +882,7 @@ describe("PracticeScreen — escalera y ruleta del inicio", () => {
     await screen.findByText("¿Cuánto es 6 + 7?");
 
     expect(screen.queryByRole("button", { name: /Ruleta/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Cambiar juego/ }));
     await user.click(screen.getByRole("button", { name: /Escalera/ }));
     await screen.findByText(/0\/6/);
     const form = document.querySelector(".practice-answer .form");

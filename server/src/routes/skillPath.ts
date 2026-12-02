@@ -38,8 +38,14 @@ skillPathRouter.get("/", requireAuth, async (req, res) => {
   // curso que lo necesitan, que se marcan con `afterReview` (siguen abiertas: es una recomendación).
   // Caminos de reforzamiento por tema (MVP): el camino completo, sin mostrar el curso. Los peldaños
   // de cursos siguientes llegan como «pronto» (se ven, no se abren): así el mapa no queda corto.
+  const namedTopicSteps = TOPIC_PATHS.flatMap((topic) => topic.namedSteps ?? []);
   const topicSkills = await prisma.mathSkill.findMany({
-    where: { oaCode: { in: TOPIC_PATHS.flatMap((t) => [...t.oaCodes]) } },
+    where: {
+      OR: [
+        { oaCode: { in: TOPIC_PATHS.flatMap((topic) => [...topic.oaCodes]) } },
+        ...namedTopicSteps.map((step) => ({ grade: step.grade, name: step.name })),
+      ],
+    },
     select: { id: true, grade: true, name: true, nameEn: true, oaCode: true },
   });
   const review = await loadChildReview(child.id, child.grade);

@@ -182,6 +182,12 @@ export const HOME_GAMES: Record<string, HomeGame> = {
   "6|Gráficos de barra doble y circulares": g("🥧", ["El gráfico de la casa", "The home graph"], 10, ["Una boleta (luz, agua) o un gráfico de noticias", "A bill (power, water) or a news graph"],
     ["Busquen un gráfico de barras dobles o circular real.", "Pregunten qué compara y qué grupo es mayor.", "En el circular, conecten mitades y cuartos con 50 % y 25 %."],
     ["Find a real double bar graph or pie chart.", "Ask what it compares and which group is bigger.", "On the pie chart, link halves and quarters to 50% and 25%."]),
+  "6|Números negativos en la recta": g("🧭", ["Caminata bajo cero", "The below-zero walk"], 10, ["Papel, lápiz y una cinta para marcar el suelo", "Paper, a pencil and tape to mark the floor"],
+    ["Dibujen una recta del −10 al 10 y marquen el cero en el centro.", "Partan en 3 y caminen 5 pasos a la izquierda para representar 3 + (−5).", "Inventen otra suma o resta y comprueben el resultado caminando juntos."],
+    ["Draw a number line from −10 to 10 and mark zero in the middle.", "Start at 3 and walk 5 steps left to show 3 + (−5).", "Make up another addition or subtraction and check the result by walking together."]),
+  "6|Inecuaciones con números negativos": g("⚖️", ["La recta que cambia", "The reversing number line"], 10, ["Tarjetas con números del −10 al 10 y papel", "Cards numbered −10 to 10 and paper"],
+    ["Ordenen las tarjetas en una recta y prueben cuáles cumplen −2x < 6.", "Dividan ambos lados entre −2 y observen cómo cambia la dirección de la solución.", "Prueben cada respuesta en la desigualdad original antes de aceptarla."],
+    ["Arrange the cards as a number line and test which ones satisfy −2x < 6.", "Divide both sides by −2 and notice how the solution changes direction.", "Test every answer in the original inequality before accepting it."]),
 };
 
 export function homeGameFor(grade: number, skillName: string): HomeGame | null {
