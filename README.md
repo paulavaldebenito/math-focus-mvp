@@ -20,6 +20,15 @@ MVP de "Math Focus" construido bajo un proceso por fases (diagnóstico → defin
 - Cliente: `client/` — React + TypeScript (Vite).
 - Servidor: `server/` — Node + TypeScript + Express. Base de datos PostgreSQL vía Prisma (pendiente: T0.2).
 
+## Guía de estilos
+
+Catálogo de tokens y componentes de interfaz, con su estado (✅ usar / ⚠️ legado). Es la fuente de verdad para crear pantallas nuevas sin inventar piezas.
+
+- **Ver la guía:** con el cliente en desarrollo (`cd client && npm run dev`), abre http://localhost:5173/guia-estilos. No pide login. Tiene controles de modo claro/oscuro, idioma ES/EN y acento de interés. En producción la guía no existe: no entra al bundle, y CI lo comprueba.
+- **Fuente:** [`client/src/styleguide/catalog.tsx`](client/src/styleguide/catalog.tsx). Las personas y los agentes lo leen ahí mismo.
+- **Agregar una pieza:** suma una entrada al catálogo. Para un componente, `defineComponent(Componente)({ id, category, status, usage, props, examples })`; para una clase CSS, `kind: "class"`; para un token, `token(grupo, "--nombre", uso)`. Las piezas ⚠️ llevan `replacement` con el id de la pieza ✅ que las reemplaza. `npm run typecheck` rechaza ejemplos con props inexistentes, y `npm test` comprueba que tokens y clases existan en el CSS.
+- **Diseño y alcance:** [`openspec/changes/guia-estilos/`](openspec/changes/guia-estilos/).
+
 ## Estado
 
 Ver historial de commits y el plan de tareas (T0.x–T6.x) acordado en la fase de planificación. Ningún dato de Objetivo de Aprendizaje curricular está codificado sin marcar su origen; cualquier código de OA queda como "pendiente de validación curricular" hasta contar con la fuente oficial de MINEDUC.

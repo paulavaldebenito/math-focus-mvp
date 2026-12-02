@@ -76,3 +76,17 @@ Constraints for each level:
 - MUST flag best practices and explain trade-offs
 - MUST still execute the user's choice if they disagree with a suggestion
 <!-- END AWS Agent Toolkit rules -->
+
+# Interface: catalog and style guide
+
+Before creating or changing any user interface in `client/`, read the interface catalog
+`client/src/styleguide/catalog.tsx`. It is the source of truth for tokens and components.
+
+- Use only pieces marked `status: "ok"` (✅).
+- Never use pieces marked `status: "legacy"` (⚠️) in new code; their `replacement` says what to use.
+- Colours, spacing, radii and shadows come from the catalog's tokens (`var(--…)`), never fixed values.
+- If a piece is missing, add it to the catalog (usage, props, example) in the same change that creates
+  it, instead of inventing a separate style or component. `npm test` in `client/` checks the catalog
+  against the code and the CSS.
+
+Developers can see it live at http://localhost:5173/guia-estilos (only with `npm run dev`).

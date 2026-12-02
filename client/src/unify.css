@@ -1,6 +1,8 @@
 /* Eureka unified layer: one radius, type and colour scale for every screen and question drawing.
    Selectors start with `html body` so this layer wins regardless of stylesheet load order. */
-:root {
+/* `[data-theme]`: recompute these derived tokens where a page forces a mode (see index.css). */
+:root,
+[data-theme] {
   --radius-sm: 8px;
   --radius-md: var(--control-radius);
   --radius-lg: 16px;

@@ -23,6 +23,14 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run build
+      # The style guide (/guia-estilos) exists only in development: its marker must not reach the bundle.
+      - name: Style guide stays out of the production bundle
+        run: |
+          if grep -rl "eureka-styleguide-catalog-v1" dist; then
+            echo "::error::The style guide leaked into the production build (see src/main.tsx)."
+            exit 1
+          fi
 
   server:
     name: Server — lint, typecheck, test

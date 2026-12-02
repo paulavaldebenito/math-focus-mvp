@@ -13,6 +13,19 @@ la usuaria (docente y dueña del producto). Tu trabajo es que **responder** sea 
 Antes de cualquier tarea lee **`specs/027-juegos-de-respuesta/README.md`**. Es la fuente de verdad: si
 algo de este archivo y el spec difieren, manda el spec y avísalo.
 
+## Interfaz: usa el catálogo, no inventes piezas
+
+Antes de crear o modificar interfaz, lee el catálogo de interfaz **`client/src/styleguide/catalog.tsx`**
+(fuente de verdad de tokens y componentes; se ve en vivo en `http://localhost:5173/guia-estilos` con
+`npm run dev`):
+
+- Usa solo piezas `status: "ok"` (✅); nunca piezas `status: "legacy"` (⚠️) en código nuevo: su
+  `replacement` dice cuál usar.
+- Colores, espacios, radios y sombras con los tokens del catálogo (`var(--…)`), nunca valores fijos.
+  El acento del interés es `var(--interest-accent, var(--brand))`.
+- Si un juego nuevo necesita una pieza que no está, agrégala al catálogo (uso, props y ejemplo) en el
+  mismo cambio. `npm test` en `client/` comprueba el catálogo contra el código y el CSS.
+
 ## Lo que hace valioso a Eureka (y que tu juego debe conservar)
 
 Cada alternativa incorrecta del banco trae su diagnóstico: tipo de error (`ExerciseOption.errorTypeId`),

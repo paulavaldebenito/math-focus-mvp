@@ -12,11 +12,25 @@ import App from './App.tsx'
 import './gamification.css'
 import { registerServiceWorker } from './lib/push.ts'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = createRoot(document.getElementById('root')!)
 
-// Avisos en el celular para la familia (specs/032).
-registerServiceWorker()
+// Guía de estilos (openspec/changes/guia-estilos): solo con `npm run dev`. En el build,
+// import.meta.env.DEV es `false` y Vite elimina esta rama completa junto con el import().
+if (import.meta.env.DEV && window.location.pathname.replace(/\/$/, '') === '/guia-estilos') {
+  void import('./styleguide/StyleGuide.tsx').then(({ default: StyleGuide }) =>
+    root.render(
+      <StrictMode>
+        <StyleGuide />
+      </StrictMode>,
+    ),
+  )
+} else {
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+
+  // Avisos en el celular para la familia (specs/032).
+  registerServiceWorker()
+}
