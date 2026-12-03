@@ -16,19 +16,19 @@ describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
     expect(container.textContent).not.toContain('🔵');
   });
 
-  it("bloques: conserva los operandos de suma y permite ver el resultado", () => {
+  it("bloques: conserva los operandos de suma y no escribe el resultado tras el =" , () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "bloques", terms: [385, 279], op: "+" }} />);
     expect(container.textContent).toContain("300 + 80 + 5 = 385");
     expect(container.textContent).toContain("200 + 70 + 9 = 279");
-    expect(container.textContent).toContain("664");
+    expect(container.textContent).not.toContain("664");
     expect(screen.getByRole("img")).toHaveAccessibleName("385 + 279 = ?");
   });
 
-  it("conserva 452 − 187 y muestra 265 como apoyo", () => {
+  it("conserva 452 − 187 sin escribir 265 tras el =", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "bloques", terms: [452, 187], op: "−" }} />);
     expect(container.textContent).toContain("400 + 50 + 2 = 452");
     expect(container.textContent).toContain("100 + 80 + 7 = 187");
-    expect(container.textContent).toContain("265");
+    expect(container.textContent).not.toContain("265");
     expect(screen.getByRole("img")).toHaveAccessibleName("452 − 187 = ?");
   });
 

@@ -13,3 +13,15 @@ export function SumPairDrawing({ pair }: { pair: SumPair }) {
     </span>)}
   </span>;
 }
+/** The target total only (e.g. 13 objects): the question never shows which pair is correct. */
+export function SumTargetDrawing({ pair }: { pair: SumPair }) {
+  const total = pair.a + pair.b;
+  return <span className="sum-pair-drawing sum-pair-target" role="img" aria-label={String(total)}>
+    <span className="sum-pair-operand">
+      <span className="sum-pair-count">{total}</span>
+      <span className="sum-pair-objects">
+        {Array.from({ length: total }, (_, i) => <IllustratedObject key={i} emoji={pair.object} />)}
+      </span>
+    </span>
+  </span>;
+}

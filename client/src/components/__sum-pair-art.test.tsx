@@ -11,13 +11,13 @@ const CASOS = [
   { id: 'cmuli7i2c002s6krh3r79k4u5', a: 8, b: 5 },
 ] as const;
 
-describe('parejas de suma dibujadas durante la pregunta', () => {
-  it.each(CASOS)('dibuja $a + $b objetos para $id', ({ id, a, b }) => {
+describe('«¿Qué pareja suma…?»: la pregunta dibuja solo el total, nunca la pareja correcta', () => {
+  it.each(CASOS)('dibuja $a + $b objetos juntos para $id', ({ id, a, b }) => {
     const { container } = render(
       <ExerciseIllustration exerciseId={id} image={null} visual={null} />,
     );
     expect(container.querySelectorAll('.sum-pair-objects img')).toHaveLength(a + b);
-    expect(container.textContent).toContain(String(a));
-    expect(container.textContent).toContain(String(b));
+    expect(container.querySelectorAll('.sum-pair-operand')).toHaveLength(1);
+    expect(container.textContent).toBe(String(a + b));
   });
 });

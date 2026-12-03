@@ -54,7 +54,6 @@ import {
   playStar,
 } from "../lib/sound.js";
 import {
-  DIAGNOSIS_CHIPS,
   FEEDBACK_CORRECT_VARIANTS,
   localize,
   t,
@@ -62,6 +61,7 @@ import {
   type Lang,
 } from "../lib/i18n.js";
 import { shortSkillName } from "../lib/skillShortNames.js";
+import { diagnosisChip, diagnosisTopic, type DiagnosisTopic } from "../lib/diagnosisChips.js";
 import { reviewedMvpStepText } from '../lib/reviewedMvpStepText.js';
 import { reviewedMvpFeedbackText, reviewedMvpHint } from '../lib/reviewedMvpPresentation.js';
 import { chooseGameCheckpoint, isGameDue } from '../lib/practiceGameSchedule.js';
@@ -106,9 +106,9 @@ type Phase =
  * diagnóstico sobre una respuesta ajena — siempre en base a `correctCode`,
  * revelado recién en la respuesta del servidor (nunca antes de diagnosticar).
  */
-function spotErrorFeedbackText(lang: Lang, chosenCode: string): string {
+function spotErrorFeedbackText(lang: Lang, chosenCode: string, topic: DiagnosisTopic): string {
   // Nunca dice si acertó: solo le devuelve lo que pensó y le agradece.
-  const chip = DIAGNOSIS_CHIPS[lang][chosenCode] ?? chosenCode;
+  const chip = diagnosisChip(lang, chosenCode, topic);
   return `${t(lang, "spotErrorThanks")} «${chip}».`;
 }
 
@@ -492,7 +492,7 @@ export function PracticeScreen({
       setLevelMove(null);
       setLevel(res.level);
       setPhase("feedback");
-      setFeedbackVariant(spotErrorFeedbackText(lang, chosenCode));
+      setFeedbackVariant(spotErrorFeedbackText(lang, chosenCode, diagnosisTopic({ skillName, prompt: exercise?.prompt })));
       // Ronda de reflexión: no se califica, no corta la racha y siempre suma
       // su estrella por pensar (el servidor la otorga igual).
       setStarsThisSession((n) => n + 1);
@@ -1224,7 +1224,7 @@ export function PracticeScreen({
                         void handleSpotErrorAnswer(code);
                       }}
                     >
-                      {DIAGNOSIS_CHIPS[lang][code] ?? code}
+                      {diagnosisChip(lang, code, diagnosisTopic({ skillName, prompt: exercise.prompt }))}
                     </AnswerOption>
                   );
                 })
@@ -1261,25 +1261,24 @@ export function PracticeScreen({
                   }}
                 />
               ) : (
-                exercise.options.map((opt) => {
+                // Las alternativas quitadas por «Quitar 2 alternativas» no se dibujan.
+                exercise.options.filter((o) => !hiddenOptionIds.includes(o.id)).map((opt) => {
                   let cls = "option-btn";
                   if (gameView === "escalera") cls += " climb-option";
                   if (phase === "feedback" && opt.id === selectedOptionId) {
                     cls += result?.isCorrect ? " correct" : " incorrect";
                   }
                   if (thinkingId === opt.id) cls += " thinking";
-                  const hidden = hiddenOptionIds.includes(opt.id);
                   return (
                     <AnswerOption
                       key={opt.id}
                       exerciseId={exercise.id}
                       optionId={opt.id}
-                      className={cls + (hidden ? " gone" : "")}
+                      className={cls}
                       selected={opt.id === selectedOptionId}
                       pending={phase === "question" && opt.id === selectedOptionId}
                       type="button"
-                      disabled={phase === "feedback" || answered || hidden}
-                      aria-hidden={hidden || undefined}
+                      disabled={phase === "feedback" || answered}
                       onClick={() => {
                         if (tapLockRef.current) return;
                         tapLockRef.current = true;

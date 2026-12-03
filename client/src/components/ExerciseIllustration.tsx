@@ -26,7 +26,7 @@ import { matchesLearningSource } from '../lib/reviewedLearningSources.js';
 import { reviewedMvpPresentationFor } from '../lib/reviewedMvpPresentation.js';
 import { MvpLearningAid } from './MvpLearningAid.js';
 import { reviewedSumPairAnswer } from '../lib/reviewedSumPairs.js';
-import { SumPairDrawing } from './SumPairDrawing.js';
+import { SumTargetDrawing } from './SumPairDrawing.js';
 import { reviewedCountingTrack } from '../lib/reviewedCountingTracks.js';
 import { reviewedNumberStacks } from '../lib/reviewedNumberStacks.js';
 import { NumberStacksDrawing } from './NumberStacksDrawing.js';
@@ -87,9 +87,10 @@ function ExistingIllustration({ exerciseId, image, visual: originalVisual, optio
   if (revision?.aid) return <MvpLearningAid aid={revision.aid} lang={lang} />;
   const learning = revision?.learning ?? (matchesLearningSource(exerciseId, image) ? reviewedLearningFor(exerciseId) : undefined);
   if (learning) return <LearningDrawing descriptor={learning} lang={lang} />;
-  // «¿Qué pareja suma 13?»: los dos grupos dibujados, con la pareja revisada que resuelve el ejercicio.
+  // «¿Qué pareja suma 13?»: se dibuja solo el total buscado; cada alternativa trae sus dos grupos,
+  // así la pregunta no muestra cuál pareja es la correcta.
   const sumPair = reviewedSumPairAnswer(exerciseId);
-  if (sumPair) return <SumPairDrawing pair={sumPair} />;
+  if (sumPair) return <SumTargetDrawing pair={sumPair} />;
   // Conteos («de 2 en 2…»): recta con los saltos del paso; comparar números: una fila de objetos por opción.
   const track = reviewedCountingTrack(exerciseId);
   if (track) return <JumpsTrack visual={track} lang={lang} />;

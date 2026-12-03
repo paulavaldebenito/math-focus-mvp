@@ -4,15 +4,17 @@ import { placeValue } from '../lib/placeValue.js';
 import { BaseTenPiece } from './BaseTenPiece.js';
 import { learningDigits } from '../lib/reviewedLearning.js';
 
-/** `upTo`: the largest number in the operation, so every operand shows the same columns. */
-export function BaseTenBlocks({ n, lang, upTo = n, removed = 0 }: { n: number; lang: Lang; upTo?: number; removed?: number }) {
+/** `upTo`: the largest number in the operation, so every operand shows the same columns.
+ * `showTotal`: write «= n» after the expanded form — only for operands already given in the
+ * question, never when the drawn number is what the child must find. */
+export function BaseTenBlocks({ n, lang, upTo = n, removed = 0, showTotal = false }: { n: number; lang: Lang; upTo?: number; removed?: number; showTotal?: boolean }) {
   const crossed = canCrossBaseTen(n, removed) ? removed : 0;
   if (n > 9999) {
     const digits = learningDigits(n);
     const format = (value: number) => value.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US');
     return <span className="base-ten-number" aria-label={digits.map(c => `${c.digit} × ${c.value}`).join(' + ')}>
       <span className="learning-place-columns">{digits.map(c => <span className="learning-place-column" key={c.value}><small>{format(c.value)}</small><strong>{c.digit}</strong></span>)}</span>
-      <span className="base-ten-expanded">{digits.filter(c => c.digit).map(c => format(c.digit * c.value)).join(' + ')} = {format(n)}</span>
+      <span className="base-ten-expanded">{digits.filter(c => c.digit).map(c => format(c.digit * c.value)).join(' + ')}{showTotal && <> = {format(n)}</>}</span>
     </span>;
   }
   const { thousands, hundreds, tens, ones } = placeValue(n);
@@ -35,6 +37,6 @@ export function BaseTenBlocks({ n, lang, upTo = n, removed = 0 }: { n: number; l
         <span className="base-ten-value">{count * value}</span>
       </span>)}
     </span>
-    {crossed === 0 && parts.length > 1 && <span className="base-ten-expanded">{parts.join(' + ')} = {n}</span>}
+    {crossed === 0 && parts.length > 1 && <span className="base-ten-expanded">{parts.join(' + ')}{showTotal && <> = {n}</>}</span>}
   </span>;
 }
