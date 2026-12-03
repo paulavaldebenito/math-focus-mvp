@@ -130,10 +130,10 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
       if (visual.op === '−' && canCrossBaseTen(a, b)) return <BaseTenSubtraction total={a} removed={b} lang={lang} />;
       if (visual.op === '+' || visual.op === '−') {
         return <div className="em-model base-ten-operation" role="img" aria-label={`${fmt(a)} ${visual.op} ${fmt(b)} = ?`}>
-          <BaseTenBlocks n={a} upTo={Math.max(a, b)} lang={lang} />
+          <BaseTenBlocks n={a} upTo={Math.max(a, b)} lang={lang} showTotal />
           <span className="base-ten-operator" aria-hidden="true">{visual.op}</span>
-          <BaseTenBlocks n={b} upTo={Math.max(a, b)} lang={lang} />
-          <span className="base-ten-unknown" aria-hidden="true">= {visual.op === '+' ? a + b : a - b}</span>
+          <BaseTenBlocks n={b} upTo={Math.max(a, b)} lang={lang} showTotal />
+          <span className="base-ten-unknown" aria-hidden="true">= <Ask /></span>
         </div>;
       }
       if ((visual.op === "×" || visual.op === "÷") && visual.story && mulDivFits(visual.op, a, b)) {

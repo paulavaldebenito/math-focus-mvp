@@ -21,6 +21,7 @@ import { PlanRequiredScreen } from "./screens/PlanRequiredScreen.js";
 import { HomeScreen } from "./screens/HomeScreen.js";
 import { ReviewScreen } from "./screens/ReviewScreen.js";
 import { SchoolScreen } from "./screens/SchoolScreen.js";
+import { readScreen, saveScreen, toRememberedStage } from "./lib/screenMemory.js";
 import * as endpoints from "./api/endpoints.js";
 import type { ChildProfile } from "./api/types.js";
 import { LangProvider } from "./context/LangContext.js";
@@ -149,12 +150,15 @@ function initialStage(child: ChildProfile, isNewChild: boolean): Stage {
 
 function ChildFlow({
   child,
-  isNewChild,
+  isNewChild: isNewChildProp,
 }: {
   child: ChildProfile;
   isNewChild: boolean;
 }) {
-  const [stage, setStage] = useState<Stage>(initialStage(child, isNewChild));
+  // Al recargar la página se vuelve a la pantalla en que iba (ver lib/screenMemory).
+  const [remembered] = useState(() => readScreen(child.id));
+  const [isNewChild] = useState(remembered?.isNewChild || isNewChildProp);
+  const [stage, setStage] = useState<Stage>(remembered?.stage ?? initialStage(child, isNewChild));
   const [familyUnlocked, setFamilyUnlocked] = useState(false);
   // Lo elegido en esta sesión; el `child` que llega por props no se refresca.
   const [interests, setInterests] = useState<string[]>(child.interests ?? []);
@@ -163,7 +167,12 @@ function ChildFlow({
     id: string;
     name: string;
     nameEn: string | null;
-  } | null>(null);
+  } | null>(remembered?.skill ?? null);
+  useEffect(() => {
+    // Un perfil nuevo deja de serlo al terminar el diagnóstico.
+    const pastOnboarding = stage !== "choose-companion" && stage !== "choose-interest" && stage !== "assessment";
+    saveScreen(child.id, { stage: toRememberedStage(stage), isNewChild: isNewChild && !pastOnboarding, skill: selectedSkill });
+  }, [child.id, stage, selectedSkill, isNewChild]);
   // Valores actuales para precargar la pantalla de editar la mascota — se
   // completan con los datos frescos que ya tiene Inicio al abrir la edición
   // (el `child` de arriba se lee una sola vez y puede estar desactualizado).

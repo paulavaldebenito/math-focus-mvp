@@ -1,3 +1,4 @@
+import { EquationBlank } from './EquationBlank.js';
 import { IllustratedObject } from './IllustratedObject.js';
 import { distinctGroupSteps, type DistinctGroups } from '../lib/distinctGroups.js';
 import type { Lang } from '../lib/i18n.js';
@@ -11,6 +12,7 @@ export function DistinctGroupsDrawing({ groups: d, lang }: { groups: DistinctGro
       </> : Array.from({ length: g.n }, (_, unit) => <span className="distinct-group-object" key={unit}><IllustratedObject emoji={g.object} /></span>)}</div>
       <div className="distinct-group-label">{g.label[lang]}: <strong>{g.n}</strong></div>
     </div>)}</div>
-    <figcaption className="counting-equation">{d.kind === 'sum' ? `${d.a.n} + ${d.b.n} = ${d.a.n + d.b.n}` : d.kind === 'partWhole' ? `${d.total} − ${d.a.n} = ${d.b.n}` : `${d.a.n} ${d.a.n > d.b.n ? '>' : d.a.n < d.b.n ? '<' : '='} ${d.b.n}`}</figcaption>
+    {/* La operación va sin resultado: el niño lo descubre con el dibujo. */}
+    <figcaption className="counting-equation">{d.kind === 'sum' ? <>{d.a.n} + {d.b.n} = <EquationBlank /></> : d.kind === 'partWhole' ? <>{d.total} − {d.a.n} = <EquationBlank /></> : <>{d.a.n} <EquationBlank /> {d.b.n}</>}</figcaption>
   </figure>;
 }

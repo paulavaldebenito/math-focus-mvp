@@ -1183,8 +1183,8 @@ export const reviewedMulDivLearning: Record<string, LearningDescriptor> = {
       "÷"
     ],
     "note": {
-      "es": "La multiplicación inversa es 7 × 8 = 56.",
-      "en": "The inverse multiplication is 7 × 8 = 56."
+      "es": "Piensa en la multiplicación inversa: 7 × ? = 56.",
+      "en": "Think of the inverse multiplication: 7 × ? = 56."
     },
     "divisionMode": "abstract"
   },
@@ -1198,8 +1198,8 @@ export const reviewedMulDivLearning: Record<string, LearningDescriptor> = {
       "÷"
     ],
     "note": {
-      "es": "Divisor desconocido: 72 ÷ 9 = 8; comprobamos 72 ÷ 8 = 9.",
-      "en": "Unknown divisor: 72 ÷ 9 = 8; check 72 ÷ 8 = 9."
+      "es": "Divisor desconocido: ¿en cuántos grupos iguales se reparten 72 para que cada uno tenga 9?",
+      "en": "Unknown divisor: into how many equal groups do 72 split so each has 9?"
     },
     "divisionMode": "abstract"
   },
@@ -1814,8 +1814,8 @@ export const reviewedMulDivLearning: Record<string, LearningDescriptor> = {
       "÷"
     ],
     "note": {
-      "es": "Comprobamos con la multiplicación inversa: 8 × 7 = 56.",
-      "en": "Check with inverse multiplication: 8 × 7 = 56."
+      "es": "Piensa en la multiplicación inversa: 8 × ? = 56.",
+      "en": "Think of the inverse multiplication: 8 × ? = 56."
     },
     "divisionMode": "abstract"
   },

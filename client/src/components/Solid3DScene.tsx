@@ -22,7 +22,8 @@ export default function Solid3DScene({ kind, touched, open, onTouch }: Props) {
     renderer.domElement.className = 'solid3d-canvas';
     host.prepend(renderer.domElement);
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
+    // Cámara sin perspectiva: las dos bases del cilindro se ven del mismo tamaño (no parece un vaso).
+    const camera = new THREE.OrthographicCamera(-2, 2, 2, -2, 0.1, 50);
     camera.position.set(0, 0.6, 6);
     camera.lookAt(0, 0, 0);
     scene.add(new THREE.HemisphereLight('#ffffff', '#d8cfbf', 2.4));
@@ -40,12 +41,24 @@ export default function Solid3DScene({ kind, touched, open, onTouch }: Props) {
     solid.add(mesh);
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: LINE }));
     solid.add(edges);
+    if (kind === 'cilindro') {
+      // Borde de atrás de la base, punteado como en un cuaderno: la base se ve como un círculo completo.
+      const rim = new THREE.BufferGeometry().setFromPoints(
+        Array.from({ length: 97 }, (_, i) => { const a = (i / 96) * Math.PI * 2; return new THREE.Vector3(Math.cos(a) * 1.1, -1.1, Math.sin(a) * 1.1); }),
+      );
+      const hidden = new THREE.Line(rim, new THREE.LineDashedMaterial({ color: LINE, dashSize: 0.12, gapSize: 0.1, depthTest: false, transparent: true, opacity: 0.55 }));
+      hidden.computeLineDistances();
+      hidden.renderOrder = 2;
+      solid.add(hidden);
+    }
 
     const resize = () => {
       const w = host.clientWidth;
       const h = Math.min(320, Math.round(w * 0.8));
       renderer.setSize(w, h);
-      camera.aspect = w / h;
+      const half = 2.1;
+      const aspect = w / Math.max(1, h);
+      camera.left = -half * aspect; camera.right = half * aspect; camera.top = half; camera.bottom = -half;
       camera.updateProjectionMatrix();
     };
     resize();
