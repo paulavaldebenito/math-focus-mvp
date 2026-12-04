@@ -11,8 +11,8 @@ export function InequalityDrawing({ aid, lang }: { aid: InequalityAid; lang: 'es
   const end = direction === 'left' ? 25 : 395;
   const ticks = Array.from({ length: Math.floor((aid.max - aid.min) / aid.tick) + 1 }, (_, i) => aid.min + i * aid.tick);
   const note = lang === 'es'
-    ? `${included ? 'El círculo lleno incluye' : 'El círculo vacío no incluye'} el ${formatInteger(boundary)}. La flecha señala los números que sirven.`
-    : `The ${included ? 'filled' : 'open'} circle ${included ? 'includes' : 'excludes'} ${formatInteger(boundary)}. The arrow points to the numbers that work.`;
+    ? `${included ? 'El círculo lleno incluye ese número' : 'El círculo vacío no incluye ese número'}. La flecha señala los números que sirven.`
+    : `The ${included ? 'filled circle includes' : 'open circle excludes'} that number. The arrow points to the numbers that work.`;
   return <figure className="older-learning" aria-label={`${aid.expression}. ${solution.sign} ${formatInteger(boundary)}. ${note}`}>
     <figcaption className="older-equation">{aid.expression}</figcaption>
     <PencilDiagram className="older-diagram" viewBox="0 0 420 150">

@@ -46,6 +46,7 @@ import { reviewedPizzaFor } from '../lib/reviewedPizzas.js';
 import { PizzaFraction } from './PizzaFraction.js';
 import { reviewedBankReview, bankReviewLearning } from '../lib/reviewedBankReview.js';
 import { BankCardsDrawing } from './BankCardsDrawing.js';
+import { HIDE_ANSWER_NUMBERS, HideAnswerNumbersProvider } from '../lib/hideAnswerNumbers.js';
 
 interface Props {
   exerciseId?: string;
@@ -61,6 +62,12 @@ interface Props {
  * Ver specs/010-banco-visual-completo/estructura_visual_por_curso.md.
  */
 export function ExerciseIllustration(props: Props) {
+  return <HideAnswerNumbersProvider value={!!props.exerciseId && HIDE_ANSWER_NUMBERS.has(props.exerciseId)}>
+    <IllustrationFor {...props} />
+  </HideAnswerNumbersProvider>;
+}
+
+function IllustrationFor(props: Props) {
   const { lang } = useLang();
   const inequality = reviewedInequalityFor(props.exerciseId, props.image, props.visual);
   if (inequality) return <InequalityDrawing aid={inequality} lang={lang} />;
@@ -101,7 +108,7 @@ function ExistingIllustration({ exerciseId, image, visual: originalVisual, optio
   if (sumPair) return <SumTargetDrawing pair={sumPair} />;
   // Conteos («de 2 en 2…»): recta con los saltos del paso; comparar números: una fila de objetos por opción.
   const track = reviewedCountingTrack(exerciseId);
-  if (track) return <JumpsTrack visual={track} lang={lang} />;
+  if (track) return <JumpsTrack visual={track} lang={lang} hideMidNumbers />;
   const stacks = reviewedNumberStacks(exerciseId);
   if (stacks && options?.length) return <NumberStacksDrawing stacks={stacks} options={options} />;
   // «Ordena de menor a mayor»: los números marcados en la recta. «¿Cuál valor es mayor?»:: barras sobre 100.

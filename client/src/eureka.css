@@ -1043,3 +1043,17 @@ p {
   display: flex;
   flex-direction: column;
 }
+
+/* Diagnóstico (revisión 2026-12-04): el camino de la expedición en una fila horizontal, como los pasos
+   de la práctica diaria; cada paso dado deja una huella de conejo. */
+.expedition { width: 100%; max-width: 34rem; margin: 0 auto var(--space-2); }
+.expedition-trail { position: relative; display: flex; align-items: center; gap: 4px; padding-top: 38px; }
+.expedition-step { flex: 1 1 0; min-width: 0; max-width: 34px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); }
+.expedition-step.done { border-color: var(--interest-color, var(--success)); background: color-mix(in srgb, var(--interest-color, var(--success)) 18%, var(--surface)); }
+.expedition-step.current { border-color: var(--interest-color, var(--brand)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--interest-color, var(--brand)) 30%, transparent); }
+.rabbit-track { width: 96%; height: 96%; fill: #8a5a1e; transform: rotate(-18deg); }
+.expedition-goal { flex: 0 0 auto; display: flex; margin-left: 4px; }
+.expedition-goal .illustrated-object { width: 34px; height: 34px; }
+.expedition-walker { position: absolute; top: 0; transform: translateX(-50%); transition: left .3s ease; }
+.expedition-walker .illustrated-object { width: 32px; height: 32px; }
+.expedition-cheer { text-align: center; min-height: 1.4em; margin: var(--space-1) 0 0; }

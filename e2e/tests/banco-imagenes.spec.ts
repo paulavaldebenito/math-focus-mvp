@@ -125,7 +125,8 @@ async function checkExercise(page: Page, ex: Payload, lang: Lang, shot: string) 
     await expect(page.locator('.learning-place-number')).toBeVisible();
     if (place > 9999) {
       await expect(page.locator('.learning-place-columns')).toHaveAttribute('aria-label', '3 × 1000000 + 4 × 100000 + 8 × 10000 + 2 × 1000 + 9 × 100 + 1 × 10 + 5 × 1');
-      await expect(page.locator('.learning-place-column strong')).toHaveText(['3', '4', '8', '2', '9', '1', '5']);
+      // «¿Qué dígito ocupa…?»: las columnas quedan sin el dígito, que es la respuesta (revisión 2026-12-04).
+      await expect(page.locator('.learning-place-column strong')).toHaveText(['', '', '', '', '', '', '']);
       await expect(page.locator('.exercise-image-open')).toHaveCount(0);
       return;
     }

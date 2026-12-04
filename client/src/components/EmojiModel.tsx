@@ -78,7 +78,8 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
             {Array.from({ length: groupCount }, (_, i) => <span className="em-group em-labeled" key={i}>
               {visual.container && <span className="learning-container"><IllustratedObject emoji={visual.container} /></span>}
               <Quantity n={perGroup} emoji={e} loose />
-              <span className="em-caption">{perGroup}</span>
+              {/* Repartir: lo que recibe cada grupo es la respuesta; no se escribe, se cuenta. */}
+              {visual.unknown !== 'each' && <span className="em-caption">{perGroup}</span>}
             </span>)}
           </div>
           {split.remainder > 0 && <span className="em-labeled"><Quantity n={split.remainder} emoji={e} loose /></span>}

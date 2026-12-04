@@ -882,7 +882,9 @@ describe("PracticeScreen — escalera y ruleta del inicio", () => {
     await screen.findByText("¿Cuánto es 6 + 7?");
 
     expect(screen.queryByRole("button", { name: /Ruleta/ })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Cambiar juego/ }));
+    // Los juegos ya vienen desplegados, justo antes de las alternativas (sin «Cambiar juego»).
+    expect(screen.queryByRole("button", { name: /Cambiar juego/ })).not.toBeInTheDocument();
+    expect(document.querySelector(".practice-answer > .answer-mode-toggle")?.nextElementSibling).toBe(document.querySelector(".practice-answer .form"));
     await user.click(screen.getByRole("button", { name: /Escalera/ }));
     await screen.findByText(/0\/6/);
     const form = document.querySelector(".practice-answer .form");

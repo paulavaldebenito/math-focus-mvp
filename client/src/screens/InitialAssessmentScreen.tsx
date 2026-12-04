@@ -17,7 +17,8 @@ import { BalloonAnswer } from "../components/games/BalloonAnswer.js";
 import { MazeAnswer } from "../components/games/MazeAnswer.js";
 import { fitsGame } from "../lib/answerMode.js";
 import { Confetti } from "../components/Confetti.js";
-import { sceneFor, sceneText } from "../lib/gameScenes.js";
+import { sceneFor } from "../lib/gameScenes.js";
+import { clearPlacement, readPlacement, savePlacement } from "../lib/progressMemory.js";
 import { localize, t, useLang } from "../lib/i18n.js";
 
 interface Props {
@@ -73,14 +74,25 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
     if (started.current) return;
     started.current = true;
 
-    endpoints
-      .startPlacement(childId)
-      .then((step) => {
-        setSessionId(step.sessionId);
-        applyStep(step);
-        setLoaded(true);
-      })
-      .catch(() => setError(t(lang, "assessmentLoadErr")));
+    // Al recargar (o si el celular cerró la pestaña al cambiar de app) se retoma la misma evaluación en
+    // la pregunta que faltaba responder, sin perder lo ya respondido (revisión 2026-12-04).
+    const saved = readPlacement(childId);
+    if (saved) {
+      setSessionId(saved.sessionId);
+      setCurrent(saved.exercise);
+      setProgress({ answered: saved.answered, max: saved.max });
+      setStage("question");
+      setLoaded(true);
+    } else {
+      endpoints
+        .startPlacement(childId)
+        .then((step) => {
+          setSessionId(step.sessionId);
+          applyStep(step);
+          setLoaded(true);
+        })
+        .catch(() => setError(t(lang, "assessmentLoadErr")));
+    }
 
     endpoints
       .getHomeSummary(childId)
@@ -94,6 +106,12 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [childId]);
+
+  useEffect(() => {
+    // Solo una vez empezadas las preguntas: si recarga en la pausa o la intro, las vuelve a ver.
+    if (sessionId && current && (stage === "question" || stage === "camp"))
+      savePlacement(childId, { sessionId, exercise: current, answered: progress.answered, max: progress.max });
+  }, [childId, sessionId, current, progress, stage]);
 
   useEffect(() => {
     // El tiempo de respuesta empieza cuando la pregunta está en pantalla (también al volver del campamento).
@@ -123,7 +141,6 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
 
   // Meta de la expedición según el interés del niño (🌋 el volcán, 🏟️ el estadio…).
   const scene = sceneFor(null, childInterests);
-  const goalText = `${scene.expedition.goal} ${sceneText(scene.expedition.name, lang)}`;
 
   if (error) {
     return (
@@ -189,7 +206,6 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
         <BrickCompanionAvatar companion={companion} />
         <h1>{t(lang, "assessmentIntroTitle")}</h1>
         <ExpeditionTrail answered={0} max={Math.min(progress.max, 15)} walkerEmoji={companion.emoji} goal={scene.expedition.goal} />
-        <p>{t(lang, "assessmentIntroBody").replace("{goal}", goalText)}</p>
         <Button
           className="btn-primary"
           type="button"
@@ -262,6 +278,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
           type="button"
           onClick={() => {
             playConfirm();
+            clearPlacement(childId);
             if (pendingResult) onDone(pendingResult);
           }}
         >
@@ -280,6 +297,7 @@ export function InitialAssessmentScreen({ childId, onDone }: Props) {
     try {
       const step = await endpoints.answerPlacement(childId, sessionId, { exerciseId: current.id, ...answer });
       if (step.done) {
+        clearPlacement(childId);
         playReady();
         setPendingResult(step);
         setStage("outro");

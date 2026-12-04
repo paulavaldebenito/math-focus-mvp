@@ -13,7 +13,7 @@ const MAX_ARCS = 100;
  * Cada tramo es una fila de la recta que se lee siempre de menor (izquierda) a mayor (derecha): un tramo
  * hacia atrás se dibuja desde donde llega hasta donde parte, aunque la fila se parta en varias líneas.
  */
-export function JumpsTrack({ visual: authoredVisual, lang }: { visual: JumpsVisual; lang: Lang }) {
+export function JumpsTrack({ visual: authoredVisual, lang, hideMidNumbers = false }: { visual: JumpsVisual; lang: Lang; hideMidNumbers?: boolean }) {
   const visual = learningJumps(authoredVisual);
   const n = (x: number) => x.toLocaleString(lang === "en" ? "en-US" : "es-CL");
   const walker = (
@@ -21,35 +21,42 @@ export function JumpsTrack({ visual: authoredVisual, lang }: { visual: JumpsVisu
       <IllustratedObject emoji={visual.emoji} />
     </span>
   );
-  const stop = (key: string, value: number | null, kind: string, withWalker = false) => (
-    <span className={`jumps-stop ${kind}${value === null ? " unknown" : ""}`} key={key}>
+  // `undefined`: un paso intermedio sin número (se cuenta); `null`: lo que se pregunta («?»).
+  const stop = (key: string, value: number | null | undefined, kind: string, withWalker = false) => (
+    <span className={`jumps-stop ${kind}${value === null ? " unknown" : ""}${value === undefined ? " blank" : ""}`} key={key}>
       {withWalker && walker}
-      <span className="jumps-num">{value === null ? "?" : n(value)}</span>
+      <span className="jumps-num">{value === null ? "?" : value === undefined ? "" : n(value)}</span>
     </span>
   );
 
+  // Tramos seguidos en la misma dirección van en una sola fila; la fila se parte solo cuando cambia.
   const rows: ReactNode[] = [];
   let position: number | null = visual.start;
+  let run: { back: boolean; items: ReactNode[] } | null = null;
+  const flush = () => {
+    if (!run) return;
+    const items = run.back ? [...run.items].reverse() : run.items;
+    rows.push(<div className="jumps-track" key={rows.length}>{items}</div>);
+    run = null;
+  };
   visual.legs.forEach((leg, i) => {
     const authored = authoredVisual.legs[i];
     const shownStep = authored?.step ?? null;
     const step = shownStep === null ? "?" : `${leg.back ? "−" : "+"}${n(shownStep)}`;
-    const from = position;
-    position = position !== null && leg.step !== null && leg.count !== null
-      ? position + (leg.back ? -1 : 1) * leg.step * leg.count : null;
-    const last = i === visual.legs.length - 1;
-    const to = last && authoredVisual.end === null ? null : position;
-    const arcs: ReactNode[] = [];
+    if (!run || run.back !== leg.back) {
+      flush();
+      run = { back: leg.back, items: [stop(`from-${i}`, position, i === 0 ? "start" : "mid", i === 0)] };
+    }
     if (leg.count !== null && leg.count <= MAX_ARCS) {
       for (let j = 0; j < leg.count; j++) {
-        arcs.push(
-          <span className={`jumps-arc${leg.back ? " to-back" : ""}`} key={`${i}-${j}`}>
+        run.items.push(
+          <span className={`jumps-arc${leg.back ? " to-back" : ""}${step.length > 3 ? " long" : ""}`} key={`${i}-${j}`}>
             <span className="jumps-step">{step}</span>
           </span>,
         );
       }
     } else {
-      arcs.push(
+      run.items.push(
         <span className={`jumps-arc wide${leg.back ? " to-back" : ""}`} key={`${i}-w`}>
           <span className="jumps-step">
             {authored?.count == null ? "?" : n(leg.count ?? 0)} {lang === "en" ? "jumps" : "saltos"}
@@ -59,14 +66,15 @@ export function JumpsTrack({ visual: authoredVisual, lang }: { visual: JumpsVisu
         </span>,
       );
     }
-    const fromStop = stop(`from-${i}`, from, i === 0 ? "start" : "mid", i === 0);
-    const toStop = stop(`to-${i}`, to, last ? "end" : "mid");
-    rows.push(
-      <div className="jumps-track" key={i}>
-        {leg.back ? [toStop, ...arcs, fromStop] : [fromStop, ...arcs, toStop]}
-      </div>,
-    );
+    position = position !== null && leg.step !== null && leg.count !== null
+      ? position + (leg.back ? -1 : 1) * leg.step * leg.count : null;
+    const last = i === visual.legs.length - 1;
+    // Lo que se pregunta nunca se escribe: el final sin dato es «?», y en los conteos los pasos intermedios
+    // quedan vacíos para que el niño los cuente.
+    const to = last ? (authoredVisual.end === null ? null : position) : hideMidNumbers ? undefined : position;
+    run.items.push(stop(`to-${i}`, to, last ? "end" : "mid"));
   });
+  flush();
 
   const total = authoredVisual.legs.map((l) => `${l.count === null ? "?" : l.count} × ${l.step === null ? "?" : `${l.back ? "−" : "+"}${l.step}`}`).join(lang === "en" ? ", then " : ", después ");
   const label =

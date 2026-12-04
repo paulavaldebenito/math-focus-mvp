@@ -68,7 +68,7 @@ export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: num
     if (story.mode === "priceShare") {
       return frame(<>
         <div className="md-price-total">${a}</div>
-        <div className="md-rods">{Array.from({ length: b }, (_, i) => <span key={i} className="md-card"><Thing object={story.object} /><span>${a / b}</span></span>)}</div>
+        <div className="md-rods">{Array.from({ length: b }, (_, i) => <span key={i} className="md-card"><Thing object={story.object} /><span>$?</span></span>)}</div>
       </>);
     }
     const groups = story.mode === 'groupsOf' ? split?.each : b;

@@ -9,18 +9,38 @@ import { FractionSumDrawing } from './FractionSumDrawing.js';
 import { FractionNumber } from './FractionNumber.js';
 import { fractionOperation, learningDigits, learningSteps, roundedNumber, type LearningDescriptor } from '../lib/reviewedLearning.js';
 import type { Lang } from '../lib/i18n.js';
+import { useHideAnswerNumbers } from '../lib/hideAnswerNumbers.js';
 
 function PlaceNumber({ n, lang }: { n: number; lang: Lang }) {
+  const hide = useHideAnswerNumbers();
   const columns = learningDigits(n);
   const format = (value: number) => value.toLocaleString(lang === 'es' ? 'es-CL' : 'en-US');
   return <figure className="learning-place-number">
-    <figcaption className="counting-equation">{format(n)}</figcaption>
+    {!hide && <figcaption className="counting-equation">{format(n)}</figcaption>}
     {n <= 9999 ? <BaseTenBlocks n={n} lang={lang} /> : <div className="learning-place-columns" aria-label={columns.map(c => `${c.digit} × ${c.value}`).join(' + ')}>
       {columns.map(c => <span className="learning-place-column" key={c.value}>
-        <small>{format(c.value)}</small><strong>{c.digit}</strong>
+        <small>{format(c.value)}</small><strong>{hide ? '' : c.digit}</strong>
       </span>)}
     </div>}
   </figure>;
+}
+
+/** Fracciones dibujadas como barras; en los ejercicios marcados la barra queda y la fracción escrita (la respuesta) no. */
+function FractionFigures({ d, lang }: { d: Extract<LearningDescriptor, { kind: 'fractionFigures' }>; lang: Lang }) {
+  const hide = useHideAnswerNumbers();
+  return <div className="learning-fraction-figures">
+    {d.note && <p className="learning-note">{d.note[lang]}</p>}
+    {d.figures.map((f, i) => {
+      if (f.den <= 0 || f.den > 100 || f.num < 0 || f.num > 100) return null;
+      const count = Math.max(1, Math.ceil(f.num / f.den));
+      const figures = Array.from({ length: count }, (_, whole) => ({ parts: f.den, shaded: Math.min(f.den, Math.max(0, f.num - whole * f.den)) }));
+      const label = typeof f.label === 'string' ? f.label : f.label?.[lang];
+      return <div key={i} className={`learning-fraction-quantity${f.den === 100 ? ' learning-hundred-parts' : ''}`}>
+        {!hide && <div className="counting-equation fraction-equation">{label && <span>{label}: </span>}<FractionNumber num={f.num} den={f.den} lang={lang} /></div>}
+        <ReviewedFractionParts lang={lang} fraction={{ kind: 'fraction-parts', shape: 'bar', figures }} />
+      </div>;
+    })}
+  </div>;
 }
 
 /** Bank-specific teaching aids share existing artwork, not guessed prompts or new images. */
@@ -43,19 +63,7 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
     <div><span>{lang === 'es' ? 'Iguales' : 'Equal'}</span><div className="reviewed-fraction-bar">{Array.from({ length: 4 }, (_, i) => <span className="fraction-part shaded" key={i} />)}</div></div>
     <div><span>{lang === 'es' ? 'Distintas' : 'Unequal'}</span><div className="reviewed-fraction-bar learning-unequal">{Array.from({ length: 4 }, (_, i) => <span className="fraction-part shaded" key={i} />)}</div></div>
   </figure>;
-  if (d.kind === 'fractionFigures') return <div className="learning-fraction-figures">
-    {d.note && <p className="learning-note">{d.note[lang]}</p>}
-    {d.figures.map((f, i) => {
-      if (f.den <= 0 || f.den > 100 || f.num < 0 || f.num > 100) return null;
-      const count = Math.max(1, Math.ceil(f.num / f.den));
-      const figures = Array.from({ length: count }, (_, whole) => ({ parts: f.den, shaded: Math.min(f.den, Math.max(0, f.num - whole * f.den)) }));
-      const label = typeof f.label === 'string' ? f.label : f.label?.[lang];
-      return <div key={i} className={`learning-fraction-quantity${f.den === 100 ? ' learning-hundred-parts' : ''}`}>
-        <div className="counting-equation fraction-equation">{label && <span>{label}: </span>}<FractionNumber num={f.num} den={f.den} lang={lang} /></div>
-        <ReviewedFractionParts lang={lang} fraction={{ kind: 'fraction-parts', shape: 'bar', figures }} />
-      </div>;
-    })}
-  </div>;
+  if (d.kind === 'fractionFigures') return <FractionFigures d={d} lang={lang} />;
   if (d.kind === 'fractionOperation') {
     const r = fractionOperation(d.a, d.b, d.op);
     if (!r) return null;

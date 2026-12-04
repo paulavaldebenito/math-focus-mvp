@@ -7,8 +7,8 @@ import { hasWebGL } from './Fractions3D.js';
 const Solid3DScene = lazy(() => import('./Solid3DScene.js'));
 
 const COPY = {
-  es: { help: 'Gíralo con el dedo. Toca una cara para pintarla.', faces: 'Caras pintadas', open: 'Abrir la figura', close: 'Armar la figura', reset: 'Borrar', loading: 'Preparando la figura…', name: { cubo: 'Cubo', cilindro: 'Cilindro' }, net: { cubo: 'El cubo se forma con 6 cuadrados.', cilindro: 'El cilindro se forma con 2 círculos y 1 rectángulo.' } },
-  en: { help: 'Turn it with your finger. Tap a face to paint it.', faces: 'Painted faces', open: 'Open the shape', close: 'Build the shape', reset: 'Clear', loading: 'Getting the shape ready…', name: { cubo: 'Cube', cilindro: 'Cylinder' }, net: { cubo: 'A cube is made of 6 squares.', cilindro: 'A cylinder is made of 2 circles and 1 rectangle.' } },
+  es: { help: 'Gíralo con el dedo. Toca una cara para pintarla.', faces: 'Caras pintadas', open: 'Abrir la figura', close: 'Armar la figura', reset: 'Borrar', loading: 'Preparando la figura…', name: { cubo: 'Cubo', cilindro: 'Cilindro' }, net: { cubo: 'El cubo se forma con cuadrados.', cilindro: 'El cilindro se forma con círculos y un rectángulo.' } },
+  en: { help: 'Turn it with your finger. Tap a face to paint it.', faces: 'Painted faces', open: 'Open the shape', close: 'Build the shape', reset: 'Clear', loading: 'Getting the shape ready…', name: { cubo: 'Cube', cilindro: 'Cylinder' }, net: { cubo: 'A cube is made of squares.', cilindro: 'A cylinder is made of circles and a rectangle.' } },
 };
 
 /** Red plana dibujada a mano: 6 cuadrados en cruz para el cubo; 2 círculos y 1 rectángulo para el cilindro. */

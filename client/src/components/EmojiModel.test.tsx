@@ -7,7 +7,9 @@ describe("EmojiModel: dibujos con emojis para operar (specs/040)", () => {
     const { container } = render(<EmojiModel lang="es" visual={{ kind: "grupos", unknown: "each", total: 20, groups: 4, emoji: "✏️", container: "📦" }} />);
     expect(container.querySelectorAll(".em-qty .illustrated-object")).toHaveLength(20);
     expect(container.querySelectorAll('.em-group .em-qty .illustrated-object')).toHaveLength(20);
-    expect(container.textContent).toContain('20 ÷ 4 = 5');
+    // Lo que recibe cada grupo es la respuesta: se dibuja para contarlo, no se escribe.
+    expect(container.textContent).toContain('20 ÷ 4 =');
+    expect(container.querySelector('.em-caption')).toBeNull();
   });
 
   it("un modelo neutro usa seis fichas manuales azules, sin emoji", () => {

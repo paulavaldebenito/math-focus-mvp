@@ -25,6 +25,14 @@ test("recargar vuelve a la misma pantalla, también en medio del inicio y de la 
   await page.reload();
   await page.getByRole("button", { name: "Empezar ahora" }).click();
   await page.getByRole("button", { name: "Empezar", exact: true }).click();
+  // A mitad del diagnóstico, recargar vuelve a la misma pregunta sin responder (no a la primera).
+  const answer = page.locator(".option-btn:not([disabled]), .balloon:not([disabled]), .maze-sign:not([disabled])").first();
+  await answer.click({ force: true });
+  await expect(page.locator(".expedition-step.done")).toHaveCount(1);
+  const pending = await page.locator(".question-quest-title").innerText();
+  await page.reload();
+  await expect(page.locator(".question-quest-title")).toHaveText(pending);
+  await expect(page.locator(".expedition-step.done")).toHaveCount(1);
   await finishPlacementAssessment(page);
   await page.getByRole("button", { name: "Vamos a practicar" }).click();
   await expect(page.getByRole("heading", { name: "Mapa de aprendizaje" })).toBeVisible();

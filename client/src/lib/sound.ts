@@ -145,14 +145,6 @@ export function primeAudio() {
   getCtx();
 }
 
-function rand(min: number, max: number) {
-  return min + Math.random() * (max - min);
-}
-
-function pick<T>(items: readonly T[]): T {
-  return items[Math.floor(Math.random() * items.length)]!;
-}
-
 function envelope(g: GainNode, t0: number, peak: number, attack: number, dur: number) {
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.linearRampToValueAtTime(peak, t0 + attack);
@@ -164,19 +156,20 @@ function note(freq: number, opts: NoteOpts = {}) {
   const audio = getCtx();
   if (!audio || !master) return;
   const { at = 0, dur = 0.18, timbre = "marimba", attack = timbre === "soft" ? 0.02 : 0.006 } = opts;
-  const peak = Math.min(opts.gain ?? 0.08, MAX_VOICE_GAIN) * rand(0.9, 1);
+  // Cada interacción suena siempre igual (revisión 2026-12-04): sin variación aleatoria de volumen ni afinación.
+  const peak = Math.min(opts.gain ?? 0.08, MAX_VOICE_GAIN);
   const t0 = audio.currentTime + at + 0.005;
 
   // Capa principal: seno puro, detune mínimo para que no sea "de laboratorio".
   const layers: Array<{ ratio: number; type: OscillatorType; level: number; decay: number; detune: number }> = [
-    { ratio: 1, type: "sine", level: 1, decay: dur, detune: rand(-4, 4) },
+    { ratio: 1, type: "sine", level: 1, decay: dur, detune: 0 },
   ];
   if (timbre === "marimba") {
     // Sobretono de madera (4x), muy breve — da el "toc" amable.
     layers.push({ ratio: 4, type: "sine", level: 0.12, decay: dur * 0.25, detune: 0 });
   } else if (timbre === "bell") {
     // Octava suave que se desvanece antes — campanita.
-    layers.push({ ratio: 2, type: "sine", level: 0.22, decay: dur * 0.6, detune: rand(-3, 3) });
+    layers.push({ ratio: 2, type: "sine", level: 0.22, decay: dur * 0.6, detune: 0 });
     layers.push({ ratio: 3, type: "sine", level: 0.06, decay: dur * 0.35, detune: 0 });
   } else {
     // Soplo suave: triángulo un pelín desafinado, rellena sin brillar.
@@ -218,11 +211,10 @@ export function setMuted(value: boolean) {
 // Botones y navegación
 // ---------------------------------------------------------------------------
 
-/** "Toc" breve de madera al presionar un botón cualquiera. La nota varía
- * sutilmente entre tres vecinas para que no suene idéntico cada vez. */
+/** "Toc" breve de madera al presionar un botón cualquiera — siempre la misma nota. */
 export function playClick() {
   if (muted) return;
-  note(pick([N.G5, N.A5, N.C6]), { dur: 0.09, gain: 0.07, timbre: "marimba" });
+  note(N.G5, { dur: 0.09, gain: 0.07, timbre: "marimba" });
 }
 
 /** Elegir algo (mascota, interés, curso, idioma, alternativa del
@@ -230,19 +222,14 @@ export function playClick() {
  * acierto ni error, solo que la elección quedó registrada. */
 export function playSelect() {
   if (muted) return;
-  const [a, b] = pick([
-    [N.E5, N.A5],
-    [N.D5, N.G5],
-    [N.G5, N.C6],
-  ] as const);
-  note(a, { dur: 0.12, gain: 0.07 });
-  note(b, { at: 0.06, dur: 0.16, gain: 0.075 });
+  note(N.E5, { dur: 0.12, gain: 0.07 });
+  note(N.A5, { at: 0.06, dur: 0.16, gain: 0.075 });
 }
 
 /** Deseleccionar (quitar un interés, desmarcar): una sola nota más grave. */
 export function playDeselect() {
   if (muted) return;
-  note(pick([N.D5, N.E5]), { dur: 0.1, gain: 0.055, timbre: "soft" });
+  note(N.D5, { dur: 0.1, gain: 0.055, timbre: "soft" });
 }
 
 /** Confirmar / continuar: arpegio corto ascendente con una campanita. */

@@ -11,7 +11,7 @@ export function MvpLearningAid({ aid, lang }: { aid: MvpAid; lang: Lang }) {
     return <figure className="mvp-fraction-set" role="img" aria-label={lang === 'es' ? `${c.total} objetos en ${c.groups} grupos de ${c.each}. Tomamos ${c.selectedGroups} grupos.` : `${c.total} objects in ${c.groups} groups of ${c.each}. Take ${c.selectedGroups} groups.`}>
       <figcaption className="counting-equation fraction-equation"><FractionNumber num={aid.num} den={aid.den} lang={lang} /><span>{lang === 'es' ? 'de' : 'of'} {c.total} = <EquationBlank /></span></figcaption>
       <div className="learning-distribution">{Array.from({ length: c.groups }, (_, group) => <div key={group} className={`em-group mvp-set-group${group < c.selectedGroups ? ' mvp-set-selected' : ''}`}>
-        <div className="mvp-set-objects">{Array.from({ length: c.each }, (_, unit) => <IllustratedObject emoji={aid.object} key={unit} />)}</div><span>{c.each}</span>
+        <div className="mvp-set-objects">{Array.from({ length: c.each }, (_, unit) => <IllustratedObject emoji={aid.object} key={unit} />)}</div>
       </div>)}</div>
     </figure>;
   }

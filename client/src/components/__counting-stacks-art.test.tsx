@@ -14,7 +14,9 @@ describe('ayuda visual del conteo y de comparar números', () => {
     );
     const text = container.textContent ?? '';
     expect(text).toContain('64');
-    expect(text).toContain('66');
+    // Los pasos intermedios quedan vacíos para contarlos: no se escribe el número que falta.
+    expect(text).not.toContain('68');
+    expect(container.querySelectorAll('.jumps-stop.blank')).toHaveLength(2);
     expect(text).toContain('70');
     expect(text).toContain('+2');
     expect(container.querySelectorAll('.jumps-arc')).toHaveLength(3);

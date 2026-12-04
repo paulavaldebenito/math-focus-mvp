@@ -6,6 +6,12 @@ import { cleanup } from "@testing-library/react";
 // pruebas de Testing Library no se registra sola — se hace explícita acá.
 afterEach(() => {
   cleanup();
+  // Cada prueba parte de una pestaña nueva: sin pantalla ni pregunta recordada de la prueba anterior.
+  try {
+    window.sessionStorage.clear();
+  } catch {
+    // entorno sin almacenamiento
+  }
 });
 
 // jsdom no implementa matchMedia — lo usan Confetti (prefers-reduced-motion)

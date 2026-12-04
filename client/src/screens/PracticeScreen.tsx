@@ -1,3 +1,4 @@
+import { clearPractice, readPractice, savePractice } from "../lib/progressMemory.js";
 import { MiniGames } from "../components/games/MiniGames.js";
 import { needsBreathing, nextWrongStreak } from "../lib/wrongStreak.js";
 import { needsMovement, nextRushStreak } from "../lib/rushStreak.js";
@@ -225,7 +226,6 @@ export function PracticeScreen({
   const questionShownAt = useRef<number>(Date.now());
   // Cómo prefiere responder. Se recuerda en este navegador por niño; la práctica funciona igual sin guardarlo.
   const answerModeKey = `eureka.answerMode.${childId}`;
-  const [showModes, setShowModes] = useState(false);
   const [answerMode, setAnswerMode] = useState<AnswerMode>(() => {
     try {
       const saved = localStorage.getItem(answerModeKey);
@@ -272,6 +272,24 @@ export function PracticeScreen({
         // El compañero y el interés son decorativos en esta pantalla — si
         // falla, se usa el default (mascota genérica, camino sin temar).
       });
+
+    // Al recargar (o si el celular descartó la pestaña al cambiar de app) se retoma la misma práctica:
+    // la pregunta sin responder, o la siguiente si ya había respondido (revisión 2026-12-04).
+    const saved = readPractice(childId, mathSkillId ?? null);
+    if (saved) {
+      setSessionId(saved.sessionId);
+      setLevel(saved.level);
+      setAnsweredCount(saved.answeredCount);
+      setStarsThisSession(saved.starsThisSession);
+      setCorrectThisSession(saved.correctThisSession);
+      setStreak(saved.streak);
+      setClimbResults(saved.climbResults);
+      setUsedPauseKeys(saved.usedPauseKeys);
+      if (!saved.answered) showExercise(saved.exercise, false);
+      else if (saved.answeredCount >= QUESTIONS_PER_SESSION) setPhase("done");
+      else void loadNextExercise(saved.sessionId);
+      return;
+    }
 
     endpoints
       .startSession(childId, mathSkillId)
@@ -324,6 +342,31 @@ export function PracticeScreen({
     return () => cancelSpeech();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, exercise]);
+
+  useEffect(() => {
+    if (!sessionId || !exercise) return;
+    if (phase === "done") {
+      clearPractice(childId);
+      return;
+    }
+    if (phase !== "question" && phase !== "feedback") return;
+    const answered = phase === "feedback";
+    savePractice(childId, {
+      skillId: mathSkillId ?? null,
+      sessionId,
+      exercise,
+      answered,
+      // Con la respuesta ya enviada, al retomar se sigue con la siguiente pregunta.
+      answeredCount: answered ? answeredCount + 1 : answeredCount,
+      level,
+      starsThisSession,
+      correctThisSession,
+      streak,
+      climbResults,
+      usedPauseKeys,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, exercise, sessionId, answeredCount, starsThisSession]);
 
   useEffect(() => {
     if (phase !== "done" || sessionCompleted.current || !sessionId) return;
@@ -1061,40 +1104,6 @@ export function PracticeScreen({
         </div>
       </header>
 
-      {/* Se elige antes de responder o al ver la respuesta (vale para la siguiente). Nunca durante el
-          giro ni después del toque: así una pregunta no cambia de forma a medias (specs/027). */}
-      {/* Plegado por defecto: la pregunta queda primero y el niño no tiene que decidir nada para empezar. */}
-      {((phase === "question" && !answered) || phase === "feedback") && !showModes && (
-        <button type="button" className="answer-mode-open" onClick={() => { playClick(); setShowModes(true); }}>
-          {t(lang, "answerModeOpen")}
-        </button>
-      )}
-      {((phase === "question" && !answered) || phase === "feedback") && showModes && (
-        <p className="answer-mode-hint">{t(lang, "answerModeHint")}</p>
-      )}
-      {((phase === "question" && !answered) || phase === "feedback") && showModes && (
-        <div
-          className="answer-mode-toggle"
-          role="group"
-          aria-label={t(lang, "answerModeLabel")}
-        >
-          {ANSWER_MODES.map((m) => (
-            <Button
-              key={m}
-              type="button"
-              aria-pressed={answerMode === m}
-              onClick={() => {
-                playClick();
-                chooseAnswerMode(m);
-                setShowModes(false);
-              }}
-            >
-              {t(lang, MODE_LABEL[m])}
-            </Button>
-          ))}
-        </div>
-      )}
-
       {(phase === "question" || phase === "feedback") && (
         <div
           className={`focus-frame practice-frame${spunRef.current || gameView !== "botones" ? " game-scene" : ""}`}
@@ -1166,6 +1175,30 @@ export function PracticeScreen({
           </div>
 
           <div className="practice-answer">
+            {/* Juegos (formas de responder) ya desplegados, justo antes de las alternativas (revisión 2026-12-04).
+                Se eligen antes de responder o al ver la respuesta (vale para la siguiente); nunca durante el
+                giro ni después del toque, así una pregunta no cambia de forma a medias (specs/027). */}
+            {((phase === "question" && !answered) || phase === "feedback") && (
+              <div
+                className="answer-mode-toggle"
+                role="group"
+                aria-label={t(lang, "answerModeLabel")}
+              >
+                {ANSWER_MODES.map((m) => (
+                  <Button
+                    key={m}
+                    type="button"
+                    aria-pressed={answerMode === m}
+                    onClick={() => {
+                      playClick();
+                      chooseAnswerMode(m);
+                    }}
+                  >
+                    {t(lang, MODE_LABEL[m])}
+                  </Button>
+                ))}
+              </div>
+            )}
             <div
               className={`form${
                 // Alternativas cortas (números, fracciones, palabras sueltas): 2 columnas también en
