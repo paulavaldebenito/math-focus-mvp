@@ -1,5 +1,6 @@
 import type { CountingVisual } from './countingVisual.js';
 import type { LearningDescriptor } from './reviewedLearning.js';
+import type { BankCards } from '../components/BankCardsDrawing.js';
 
 /**
  * Revisión del banco MVP (2026-12-03): en vez de bloques de base 10, el dibujo muestra el objeto del enunciado.
@@ -7,7 +8,8 @@ import type { LearningDescriptor } from './reviewedLearning.js';
  * objeto que forma cada grupo (`group`) y lo que se cuenta (`object`; «counter» cuando no hay dibujo aprobado).
  * Solo se usan dibujos ya aprobados en IllustratedObject.
  */
-type Patch = { counting?: CountingVisual; learning?: { object?: string; group?: string }; descriptor?: LearningDescriptor };
+type Patch = { counting?: CountingVisual; learning?: { object?: string; group?: string }; descriptor?: LearningDescriptor; cards?: BankCards };
+const price72 = (object: string): Patch => ({ cards: { total: '$72', count: 8, object, each: '$?', equation: '72 ÷ 8' } });
 const groups = (perGroup: number, count: number, object: string, group?: string): Patch => ({ descriptor: { kind: 'arithmetic', terms: [perGroup, count], ops: ['×'], object, ...(group ? { group } : {}) } });
 const tens = (n: number, ones: number, emoji: string): Patch => ({ counting: { kind: 'combine', a: n * 10, b: ones, emoji, tenFrames: true } });
 const g = (group: string | undefined, object = 'counter'): Patch => ({ learning: group ? { group, object } : { object } });
@@ -75,6 +77,15 @@ export const reviewedBankReview: Record<string, Patch> = {
   cmulu2wct03oc4crhb29jx072: g('📦', 'ball'),
   cmulu2wcx03oh4crhsxewvk37: g(undefined, 'sticker'),
   cmulu2wd903ow4crhtlr6qrq0: g(undefined, '📷'),
+  // Precios y kilos: tarjetas con el objeto del enunciado, sin bloques ni textos técnicos.
+  cmulu2wee03pg4crhzjb9tcuj: price72('🎀'),
+  cmulu2wfd03qk4crhdldovl47: price72('🎼'),
+  cmulu2wgb03ro4crh5wx80cca: price72('🚀'),
+  cmulu2wjn03vf4crhntvpmibo: price72('🚗'),
+  cmulu2v5y02it4crhntbgnl7c: { cards: { total: '$?', count: 6, object: '🎟️', each: '$10', equation: '10 × 6' } },
+  cmulu2whw03th4crhs9khz0nx: { cards: { total: '48 kg', count: 8, object: '📦', each: '? kg', equation: '48 ÷ 8' } },
+  // «8 × □ = 56»: sin escribir «8 × 7 = 56»; 56 fichas en grupos de 8, como las otras divisiones.
+  cmuli7ipp00na6krhkug3g3v7: { descriptor: { kind: 'arithmetic', terms: [56, 8], ops: ['÷'], divisionMode: 'groupsOf', object: 'counter' } },
   // División 3°: restas repetidas y repartos con fichas agrupadas.
   // «A 18 le restas 3 una y otra vez»: cada resta de 3 es un grupo de 3 — la misma agrupación que en las otras divisiones.
   cmuli7ird00oz6krhj5a6eh2y: { descriptor: { kind: 'arithmetic', terms: [18, 3], ops: ['÷'], divisionMode: 'groupsOf', object: 'counter', note: { es: 'Cada vez que restas 3, sacas un grupo de 3.', en: 'Each time you subtract 3, you take out a group of 3.' } } },

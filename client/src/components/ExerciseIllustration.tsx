@@ -45,6 +45,7 @@ import { reviewedGeometryImage } from '../lib/reviewedGeometrySteps.js';
 import { reviewedPizzaFor } from '../lib/reviewedPizzas.js';
 import { PizzaFraction } from './PizzaFraction.js';
 import { reviewedBankReview, bankReviewLearning } from '../lib/reviewedBankReview.js';
+import { BankCardsDrawing } from './BankCardsDrawing.js';
 
 interface Props {
   exerciseId?: string;
@@ -82,6 +83,8 @@ function ExistingIllustration({ exerciseId, image, visual: originalVisual, optio
   if (isIntegerVisual(originalVisual)) return <IntegerLineDrawing aid={originalVisual} lang={lang} />;
   const bankFix = exerciseId ? reviewedBankReview[exerciseId]?.counting : undefined;
   if (bankFix) return <ExerciseVisual visual={bankFix} />;
+  const bankCards = exerciseId ? reviewedBankReview[exerciseId]?.cards : undefined;
+  if (bankCards) return <BankCardsDrawing cards={bankCards} />;
   const bankDescriptor = exerciseId ? reviewedBankReview[exerciseId]?.descriptor : undefined;
   if (bankDescriptor) return <LearningDrawing descriptor={bankDescriptor} lang={lang} />;
   const revision = reviewedMvpPresentationFor(exerciseId, image, originalVisual);
