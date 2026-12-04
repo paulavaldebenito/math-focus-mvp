@@ -77,6 +77,8 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
       const groupCount = op === '×' ? b : d.divisionMode === 'share' ? b : result;
       const perGroup = op === '×' ? a : d.divisionMode === 'share' ? result : b;
       const groups = (op === '×' || (op === '÷' && d.divisionMode && d.divisionMode !== 'abstract')) && groupCount <= 20 && perGroup <= 20 && a * (op === '×' ? b : 1) <= 100;
+      // «… ya tienes 20 pegadas»: lo que se quita en el paso siguiente se tacha sobre los mismos grupos.
+      const crossed = op === '×' && d.ops[i + 1] === '−' && d.object ? Math.min(d.terms[i + 2] ?? 0, a * b) : 0;
       const recipient = op === '÷' && d.divisionMode === 'share' ? d.recipient : undefined;
       if (recipient && Number.isSafeInteger(b) && b > 0 && b <= 20) {
         return <figure key={i} className="learning-arithmetic-step">
@@ -86,25 +88,25 @@ export function LearningDrawing({ descriptor: d, lang }: { descriptor: LearningD
               <span className="learning-recipient-quantity">
                 {d.object && a <= 100 ? Array.from({ length: result }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>) : <BaseTenBlocks n={result} lang={lang} />}
               </span>
-              <strong className="learning-group-count">{fmt(result)}</strong>
             </div>)}
           </div>
           <figcaption className="counting-equation">{fmt(a)} ÷ {fmt(b)} = <EquationBlank /></figcaption>
-          {remainder > 0 && <div className="learning-remainder"><span>{lang === 'es' ? 'Sobran' : 'Left over'}: {remainder}</span>{d.object && a <= 100 && Array.from({ length: remainder }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>)}</div>}
+          {remainder > 0 && <div className="learning-remainder">{d.object && a <= 100 && Array.from({ length: remainder }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>)}</div>}
         </figure>;
       }
       if (d.object && a <= 20 && b <= 20 && (op === '+' || op === '−')) {
         return <ExerciseVisual key={i} visual={op === '+' ? { kind: 'combine', a, b, emoji: d.object } : { kind: 'takeaway', total: a, removed: b, emoji: d.object }} />;
       }
+      // Segundo paso de «9 páginas de 6… ya tienes 20»: lo que se quita ya va tachado sobre los grupos.
+      if (op === '−' && i > 0 && d.ops[i - 1] === '×' && d.object) return null;
       if (op === '−' && canCrossBaseTen(a, b)) return <BaseTenSubtraction key={i} total={a} removed={b} lang={lang} />;
       return <figure key={i} className="learning-arithmetic-step">
         <figcaption className="counting-equation">{fmt(a)} {op} {fmt(b)} = <EquationBlank /></figcaption>
         {groups ? <div className="learning-distribution">{Array.from({ length: groupCount }, (_, group) => <span className="em-group" key={group}>
-          {d.object ? Array.from({ length: perGroup }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>) : <BaseTenBlocks n={perGroup} lang={lang} />}
+          {d.group && <span className="learning-recipient"><IllustratedObject emoji={d.group} /></span>}
+          {Array.from({ length: perGroup }, (_, unit) => <span className={`md-obj${group * perGroup + unit >= groupCount * perGroup - crossed ? ' removed' : ''}`} key={unit}><IllustratedObject emoji={d.object ?? 'counter'} /></span>)}
         </span>)}</div> : <div className="learning-operands"><BaseTenBlocks n={a} lang={lang} /><span className="base-ten-operator">{op}</span><BaseTenBlocks n={b} lang={lang} /></div>}
-        {groups && remainder > 0 && <div className="learning-remainder"><span>{lang === 'es' ? 'Sobran' : 'Left over'}: {remainder}</span>{d.object && Array.from({ length: remainder }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>)}</div>}
-        {op === '÷' && d.divisionAnswer === 'capacity' && <p className="learning-note">{lang === 'es' ? 'Grupos necesarios' : 'Groups needed'}: {result + (remainder > 0 ? 1 : 0)}</p>}
-        {op === '÷' && d.divisionAnswer === 'remainder' && <p className="learning-note">{lang === 'es' ? 'Sobran' : 'Left over'}: {remainder}</p>}
+        {groups && remainder > 0 && <div className="learning-remainder">{d.object && Array.from({ length: remainder }, (_, unit) => <span className="md-obj" key={unit}><IllustratedObject emoji={d.object ?? ''} /></span>)}</div>}
       </figure>;
     })}
   </div>;

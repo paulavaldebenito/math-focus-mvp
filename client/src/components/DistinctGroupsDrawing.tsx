@@ -10,7 +10,7 @@ export function DistinctGroupsDrawing({ groups: d, lang }: { groups: DistinctGro
         {Array.from({ length: Math.floor(g.n / 10) }, (_, ten) => <span className="counting-ten-frame" key={`ten-${ten}`}>{Array.from({ length: 10 }, (_, unit) => <span className="pictorial-icon" key={unit}><IllustratedObject emoji={g.object} /></span>)}</span>)}
         {Array.from({ length: g.n % 10 }, (_, unit) => <span className="distinct-group-object" key={`unit-${unit}`}><IllustratedObject emoji={g.object} /></span>)}
       </> : Array.from({ length: g.n }, (_, unit) => <span className="distinct-group-object" key={unit}><IllustratedObject emoji={g.object} /></span>)}</div>
-      <div className="distinct-group-label">{g.label[lang]}: <strong>{g.n}</strong></div>
+      {/* Sin rótulos «Grupo: n»: el dibujo muestra la cantidad y el niño la cuenta (revisión banco 2026-12-03). */}
     </div>)}</div>
     {/* La operación va sin resultado: el niño lo descubre con el dibujo. */}
     <figcaption className="counting-equation">{d.kind === 'sum' ? <>{d.a.n} + {d.b.n} = <EquationBlank /></> : d.kind === 'partWhole' ? <>{d.total} − {d.a.n} = <EquationBlank /></> : <>{d.a.n} <EquationBlank /> {d.b.n}</>}</figcaption>

@@ -30,7 +30,8 @@ interface Props {
  * para que lo tachado nunca cruce una columna (coherente con "sin reserva").
  */
 function renderQuantity(n: number, removed: number, emoji: string, keyPrefix: string, tenFrames = false): ReactNode {
-  if (tenFrames) {
+  // Hasta 100, las decenas se dibujan con el objeto del enunciado (marcos de 10), no como fichas «10».
+  if (tenFrames || (n > BLOCK_THRESHOLD && n <= 100)) {
     const tens = Math.floor(n / 10);
     const ones = n % 10;
     const removedTens = Math.floor(removed / 10);

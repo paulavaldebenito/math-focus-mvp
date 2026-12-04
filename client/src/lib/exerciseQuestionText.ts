@@ -1,3 +1,4 @@
+import { reviewedPromptWording } from './reviewedPromptWording.js';
 import type { ComponentProps } from 'react';
 import type { ExerciseIllustration } from '../components/ExerciseIllustration.js';
 import { localize, type Lang } from './i18n.js';
@@ -32,6 +33,8 @@ export function exerciseQuestionText(lang: Lang, question: Question): string {
 }
 
 function baseQuestionText(lang: Lang, question: Question): string {
+  const wording = reviewedPromptWording[question.exerciseId ?? question.id ?? ''];
+  if (wording && lang === 'es' && question.prompt === wording.from) return wording.es;
   const image = question.image;
   const revision = reviewedMvpPresentationFor(question.exerciseId ?? question.id, image, question.visual);
   if (revision?.prompt && question.prompt === revision.originalPrompt.es) return revision.prompt[lang];

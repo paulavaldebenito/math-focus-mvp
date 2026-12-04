@@ -78,10 +78,9 @@ export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: num
         <div className="learning-distribution">
           {Array.from({ length: groups }, (_, group) => <div className="md-group learning-filled-group" key={group}>
             {Array.from({ length: each }, (_, i) => <Thing key={i} object={story.object} />)}
-            <span className="learning-group-count">{each}</span>
           </div>)}
         </div>
-        {split.remainder > 0 && <div className="md-group"><span>{lang === 'es' ? 'Sobran' : 'Left over'}: {split.remainder}</span>{Array.from({ length: split.remainder }, (_, i) => <Thing key={i} object={story.object} />)}</div>}
+        {split.remainder > 0 && <div className="md-group">{Array.from({ length: split.remainder }, (_, i) => <Thing key={i} object={story.object} />)}</div>}
       </>);
     }
     // Más de 100 no se cuenta suelto: el total va en bloques de centenas, decenas y unidades.
@@ -99,7 +98,6 @@ export function MulDivModel({ op, a, b, story, lang }: { op: "×" | "÷"; a: num
     return frame(<>
       {total}
       <div className="learning-distribution">{Array.from({ length: b }, (_, i) => <div key={i} className="md-group mvp-share-group"><BaseTenBlocks n={split.each} lang={lang} /></div>)}</div>
-      {split.remainder > 0 && <p className="learning-note">{lang === 'es' ? 'Sobran' : 'Left over'}: {split.remainder}</p>}
     </>);
   }
 

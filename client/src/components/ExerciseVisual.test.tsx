@@ -58,9 +58,15 @@ describe("ExerciseVisual", () => {
     expect(container.querySelectorAll(".pictorial-icon.removed")).toHaveLength(2);
   });
 
-  it("sobre el umbral de bloques (>20), se muestra en decenas + unidades sueltas", () => {
+  it("sobre 20 y hasta 100, las decenas se dibujan con el objeto en marcos de 10 (no fichas «10»)", () => {
     const { container } = render(<ExerciseVisual visual={{ kind: "combine", a: 23, b: 0, emoji: "⭐" }} />);
-    expect(container.querySelectorAll(".pictorial-ten")).toHaveLength(2);
-    expect(container.querySelectorAll(".pictorial-icon")).toHaveLength(3);
+    expect(container.querySelectorAll(".pictorial-ten")).toHaveLength(0);
+    expect(container.querySelectorAll(".counting-ten-frame")).toHaveLength(2);
+    expect(container.querySelectorAll(".pictorial-icon")).toHaveLength(23);
+  });
+
+  it("sobre 100 se mantienen las fichas «10»", () => {
+    const { container } = render(<ExerciseVisual visual={{ kind: "combine", a: 123, b: 0, emoji: "⭐" }} />);
+    expect(container.querySelectorAll(".pictorial-ten")).toHaveLength(12);
   });
 });

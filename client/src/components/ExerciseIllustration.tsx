@@ -44,6 +44,7 @@ import { Solid3D } from './Solid3D.js';
 import { reviewedGeometryImage } from '../lib/reviewedGeometrySteps.js';
 import { reviewedPizzaFor } from '../lib/reviewedPizzas.js';
 import { PizzaFraction } from './PizzaFraction.js';
+import { reviewedBankReview, bankReviewLearning } from '../lib/reviewedBankReview.js';
 
 interface Props {
   exerciseId?: string;
@@ -79,6 +80,10 @@ export function ExerciseIllustration(props: Props) {
 function ExistingIllustration({ exerciseId, image, visual: originalVisual, options }: Props) {
   const { lang } = useLang();
   if (isIntegerVisual(originalVisual)) return <IntegerLineDrawing aid={originalVisual} lang={lang} />;
+  const bankFix = exerciseId ? reviewedBankReview[exerciseId]?.counting : undefined;
+  if (bankFix) return <ExerciseVisual visual={bankFix} />;
+  const bankDescriptor = exerciseId ? reviewedBankReview[exerciseId]?.descriptor : undefined;
+  if (bankDescriptor) return <LearningDrawing descriptor={bankDescriptor} lang={lang} />;
   const revision = reviewedMvpPresentationFor(exerciseId, image, originalVisual);
   const visual = revision?.visual ?? originalVisual;
   if (isIntegerVisual(visual)) return <IntegerLineDrawing aid={visual} lang={lang} />;
@@ -86,7 +91,7 @@ function ExistingIllustration({ exerciseId, image, visual: originalVisual, optio
   if (revision?.counting) return <ExerciseVisual visual={revision.counting} />;
   if (revision?.aid) return <MvpLearningAid aid={revision.aid} lang={lang} />;
   const learning = revision?.learning ?? (matchesLearningSource(exerciseId, image) ? reviewedLearningFor(exerciseId) : undefined);
-  if (learning) return <LearningDrawing descriptor={learning} lang={lang} />;
+  if (learning) return <LearningDrawing descriptor={bankReviewLearning(exerciseId, learning)} lang={lang} />;
   // «¿Qué pareja suma 13?»: se dibuja solo el total buscado; cada alternativa trae sus dos grupos,
   // así la pregunta no muestra cuál pareja es la correcta.
   const sumPair = reviewedSumPairAnswer(exerciseId);

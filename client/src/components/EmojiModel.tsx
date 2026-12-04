@@ -81,7 +81,7 @@ export function EmojiModel({ visual, lang }: { visual: EmojiModelVisual; lang: L
               <span className="em-caption">{perGroup}</span>
             </span>)}
           </div>
-          {split.remainder > 0 && <span className="em-labeled"><span>{lang === 'es' ? 'Sobran' : 'Left over'}: {split.remainder}</span><Quantity n={split.remainder} emoji={e} loose /></span>}
+          {split.remainder > 0 && <span className="em-labeled"><Quantity n={split.remainder} emoji={e} loose /></span>}
         </div>;
       }
       if (visual.unknown === "each") {

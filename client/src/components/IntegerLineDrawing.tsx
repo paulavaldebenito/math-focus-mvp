@@ -34,6 +34,6 @@ export function IntegerLineDrawing({ aid, lang }: { aid: IntegerAid; lang: 'es' 
       <circle className="integer-start" cx={startX} cy="60" r="7" />
       <circle className="integer-end" cx={endX} cy="60" r="8" />
     </PencilDiagram>
-    <p className="older-help">{note} {lang === 'es' ? `Llega a ${formatInteger(result)}.` : `Land on ${formatInteger(result)}.`}</p>
+    <p className="older-help">{note}</p>
   </figure>;
 }

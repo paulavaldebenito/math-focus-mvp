@@ -628,3 +628,11 @@ html body .jumps-track .jumps-stop { min-width: 0; }
 .pizza-row svg[width="220"] { width: min(78vw, 300px); }
 .pizza-row svg[width="130"] { width: min(28vw, 160px); }
 @media (max-width: 380px) { .pizza-row { gap: .4rem; } .pizza-fraction { padding: .7rem; } }
+/* Revisión banco 2026-12-03: «grandes» y «chicos» con proporción visible (los grandes en menos columnas). */
+.distinct-group-objects:has(.art-large) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.distinct-group-object:has(.art-large) { height: 64px; }
+.distinct-group-object .illustrated-object.art-large { width: 100%; max-width: 64px; height: 64px; }
+.distinct-group-object .illustrated-object.art-small { width: 60%; max-width: 30px; height: 30px; }
+/* Fotos/objetos que se quitan en el segundo paso: el mismo tachado de las restas con objetos. */
+.learning-distribution .md-obj.removed { position: relative; }
+.learning-distribution .md-obj.removed::after { content: ""; position: absolute; inset: 2px 50%; width: 3px; background: var(--ink); transform: rotate(35deg); border-radius: 2px; }

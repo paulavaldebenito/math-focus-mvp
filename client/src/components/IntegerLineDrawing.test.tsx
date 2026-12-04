@@ -17,6 +17,7 @@ describe('IntegerLineDrawing', () => {
     render(<IntegerLineDrawing aid={{ ...aid, left: 5, right: -2, op: 'subtract' }} lang="en" />);
     expect(screen.getByText('5 − (−2) =')).toBeInTheDocument();
     expect(screen.getByText(/Subtracting a negative reverses the direction/)).toBeInTheDocument();
-    expect(screen.getByText(/Land on 7/)).toBeInTheDocument();
+    // El dibujo no escribe el resultado: el niño lo lee en la recta.
+    expect(screen.queryByText(/Land on 7/)).toBeNull();
   });
 });
