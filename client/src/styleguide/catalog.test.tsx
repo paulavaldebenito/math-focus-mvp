@@ -7,11 +7,12 @@ import appSource from "../App.tsx?raw";
 import styleGuideSource from "./StyleGuide.tsx?raw";
 import StyleGuide from "./StyleGuide.js";
 import { CATALOG } from "./catalog.js";
+import { PENDING } from "./pending.js";
 import type { Lang } from "../lib/i18n.js";
 
 /**
  * El catálogo (catalog.tsx) es la fuente de verdad para crear interfaces. Estos tests impiden que
- * se desfase del código y del CSS reales (openspec/changes/guia-estilos, spec catalogo-interfaz).
+ * se desfase del código y del CSS reales (openspec/specs/catalogo-interfaz).
  */
 
 /** Todas las hojas de estilos del cliente, como texto. Se leen del disco: Vitest no procesa CSS (ni con ?raw). */
@@ -22,6 +23,33 @@ const CSS_FILES = (readdirSync(SRC, { recursive: true }) as string[])
   .map((f) => readFileSync(join(SRC, f), "utf8"));
 const ALL_CSS = CSS_FILES.join("\n");
 const INDEX_CSS = readFileSync(join(SRC, "index.css"), "utf8");
+
+/** Archivos de componente de client/src/components (sin tests), relativos a client/src. */
+const COMPONENT_FILES = (readdirSync(join(SRC, "components"), { recursive: true }) as string[])
+  .filter((f) => f.endsWith(".tsx") && !f.endsWith(".test.tsx"))
+  .map((f) => `components/${f.split("\\").join("/")}`)
+  .sort();
+
+/** Código de la app (sin la guía ni los tests), para encontrar los tokens que se definen en línea. */
+const APP_TSX = (readdirSync(SRC, { recursive: true }) as string[])
+  .filter((f) => f.endsWith(".tsx") && !f.endsWith(".test.tsx") && !f.startsWith("styleguide"))
+  .map((f) => readFileSync(join(SRC, f), "utf8"))
+  .join("\n");
+
+/**
+ * Tokens globales: variables declaradas en reglas cuyo selector incluye `:root` o `[data-theme`.
+ * Se toman las reglas más internas, así también entran las de dentro de @media, y las variables
+ * locales de un componente (como --amp de una animación) quedan fuera.
+ */
+function globalTokens(css: string): Set<string> {
+  const out = new Set<string>();
+  const noComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selector, body] of noComments.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!/:root|\[data-theme/.test(selector)) continue;
+    for (const [, name] of body.matchAll(/(--[\w-]+)\s*:/g)) out.add(name);
+  }
+  return out;
+}
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -64,11 +92,19 @@ describe("catálogo de interfaz", () => {
     expect(problems).toEqual([]);
   });
 
-  it("cada token del catálogo está definido en el CSS del cliente", () => {
-    const missing = CATALOG.flatMap((e) =>
-      e.kind === "token" && !new RegExp(`${escape(e.token)}\\s*:`).test(ALL_CSS) ? [e.token] : [],
-    );
+  it("cada token del catálogo está definido en el CSS del cliente (o en el código, si es en línea)", () => {
+    const missing = CATALOG.flatMap((e) => {
+      if (e.kind !== "token") return [];
+      if (e.definedIn === "inline") return APP_TSX.includes(`"${e.token}"`) ? [] : [`${e.token} (en línea)`];
+      return new RegExp(`${escape(e.token)}\\s*:`).test(ALL_CSS) ? [] : [e.token];
+    });
     expect(missing).toEqual([]);
+  });
+
+  it("cada token global del CSS (:root o [data-theme]) está en el catálogo", () => {
+    const cataloged = new Set<string>(CATALOG.flatMap((e) => (e.kind === "token" ? [e.token] : [])));
+    const missing = [...globalTokens(ALL_CSS)].filter((t) => !cataloged.has(t)).sort();
+    expect(missing, "Agrega estos tokens a catalog.tsx").toEqual([]);
   });
 
   it("cada clase del catálogo existe como selector en el CSS del cliente", () => {
@@ -88,6 +124,33 @@ describe("catálogo de interfaz", () => {
       const { container } = render(<>{ex.render({ lang })}</>);
       expect(container.firstChild).not.toBeNull();
     });
+  });
+});
+
+describe("cobertura de componentes", () => {
+  const documented = CATALOG.flatMap((e) => (e.kind === "component" ? [e.source] : []));
+  const pending = PENDING.map((p) => p.source);
+
+  it("cada componente de client/src/components está en catalog.tsx o en pending.ts", () => {
+    const registered = new Set([...documented, ...pending]);
+    const missing = COMPONENT_FILES.filter((f) => !registered.has(f));
+    expect(missing, "Registra estos archivos en catalog.tsx o, al menos, en pending.ts").toEqual([]);
+  });
+
+  it("cada entrada de catalog.tsx y pending.ts apunta a un archivo que existe", () => {
+    const files = new Set(COMPONENT_FILES);
+    const orphans = [...documented, ...pending].filter((f) => !files.has(f));
+    expect(orphans, "Estas rutas no existen: corrígelas o borra la entrada").toEqual([]);
+  });
+
+  it("ningún componente está a la vez documentado y pendiente", () => {
+    const both = documented.filter((f) => pending.includes(f));
+    expect(both, "Ya están documentados: bórralos de pending.ts").toEqual([]);
+  });
+
+  it("pending.ts no repite archivos y cada uno explica qué hace", () => {
+    expect(pending.filter((f, i) => pending.indexOf(f) !== i)).toEqual([]);
+    expect(PENDING.filter((p) => p.summary.trim().length < 15).map((p) => p.source)).toEqual([]);
   });
 });
 

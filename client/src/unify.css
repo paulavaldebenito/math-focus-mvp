@@ -12,10 +12,6 @@
   --chart-category-first: var(--brand);
   --chart-category-second: var(--coral);
   --chart-category-third: var(--star);
-  --chart-category-green: var(--success);
-  --chart-category-blue: var(--info);
-  --chart-category-orange: var(--coral);
-  --chart-category-red: var(--alert);
 }
 
 /* Every question drawing sits on the same card: same corners, tint, padding and width. */

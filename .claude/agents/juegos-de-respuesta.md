@@ -23,8 +23,12 @@ Antes de crear o modificar interfaz, lee el catálogo de interfaz **`client/src/
   `replacement` dice cuál usar.
 - Colores, espacios, radios y sombras con los tokens del catálogo (`var(--…)`), nunca valores fijos.
   El acento del interés es `var(--interest-accent, var(--brand))`.
-- Si un juego nuevo necesita una pieza que no está, agrégala al catálogo (uso, props y ejemplo) en el
-  mismo cambio. `npm test` en `client/` comprueba el catálogo contra el código y el CSS.
+- Si el catálogo no tiene lo que necesitas, búscalo antes de crear nada: primero en
+  `client/src/styleguide/pending.ts` (componentes que existen pero aún no están documentados) y luego
+  en `client/src/components/`. Si existe, úsalo y pásalo de `pending.ts` a una entrada completa del
+  catálogo en el mismo cambio. Solo si no existe en ningún lado, créalo y regístralo en el catálogo.
+- `npm test` en `client/` falla si un componente o un token global no está registrado, y comprueba el
+  catálogo contra el código y el CSS.
 
 ## Lo que hace valioso a Eureka (y que tu juego debe conservar)
 

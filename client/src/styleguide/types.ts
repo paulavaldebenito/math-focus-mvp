@@ -2,7 +2,7 @@ import { createElement, type ComponentType, type ReactNode } from "react";
 import type { Lang } from "../lib/i18n.js";
 
 /**
- * Tipos del catálogo de interfaz (openspec/changes/guia-estilos). El catálogo es la fuente de
+ * Tipos del catálogo de interfaz (openspec/specs/catalogo-interfaz). El catálogo es la fuente de
  * verdad para crear interfaces: la guía /guia-estilos y los tests se arman desde él.
  */
 
@@ -32,10 +32,12 @@ interface EntryBase {
   category: Category;
 }
 
-export type TokenGroup = "color" | "tipografia" | "espacio" | "radio" | "sombra";
+export type TokenGroup = "color" | "interes" | "grafico" | "tipografia" | "espacio" | "radio" | "sombra";
 
 export const TOKEN_GROUP_LABEL: Record<TokenGroup, string> = {
   color: "Color",
+  interes: "Acento de interés",
+  grafico: "Gráficos",
   tipografia: "Tipografía",
   espacio: "Espacios",
   radio: "Radios",
@@ -48,6 +50,11 @@ export type TokenEntry = EntryBase &
     group: TokenGroup;
     /** Variable CSS, con sus dos guiones: `--brand`. */
     token: `--${string}`;
+    /**
+     * Dónde se declara: en una hoja de estilos (por defecto) o en línea desde el código, como
+     * `--interest-accent`, que PracticeScreen fija según el interés del niño.
+     */
+    definedIn?: "css" | "inline";
   };
 
 export interface Example {
@@ -75,6 +82,8 @@ export interface PropDoc<P> {
 export type ComponentEntry = EntryBase &
   Status & {
     kind: "component";
+    /** Archivo del componente, relativo a client/src: `components/AnswerOption.tsx`. */
+    source: string;
     // El tipo exacto de las props se comprueba en defineComponent; aquí basta con poder renderizarlo.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     component: ComponentType<any>;
@@ -84,9 +93,23 @@ export type ComponentEntry = EntryBase &
 
 export type CatalogEntry = TokenEntry | ClassEntry | ComponentEntry;
 
+/**
+ * Componente que existe en client/src/components pero aún no tiene una entrada completa (ver
+ * pending.ts). Saber que existe evita crear otro igual.
+ */
+export interface PendingComponent {
+  name: string;
+  /** Archivo, relativo a client/src: `components/ReviewedBarChart.tsx`. */
+  source: string;
+  /** Una línea: qué hace y dónde se usa. */
+  summary: string;
+}
+
 interface ComponentDefinition<P> extends Omit<EntryBase, "name"> {
   /** Nombre visible; por defecto, el nombre del componente. */
   name?: string;
+  /** Archivo del componente, relativo a client/src. Los tests comprueban que exista. */
+  source: string;
   props: PropDoc<P>[];
   /**
    * Cada ejemplo son props válidas del componente: si cambian, `npm run typecheck` falla aquí.

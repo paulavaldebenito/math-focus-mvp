@@ -10,6 +10,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "
 import { LangReactContext, type Lang } from "../lib/i18n.js";
 import { INTERESTS } from "../lib/interests.js";
 import { CATALOG, STYLEGUIDE_MARKER } from "./catalog.js";
+import { PENDING } from "./pending.js";
 import {
   CATEGORY_LABEL,
   TOKEN_GROUP_LABEL,
@@ -51,7 +52,7 @@ function accentOptions(root: HTMLElement | null): AccentOption[] {
 }
 
 const CATEGORIES: Category[] = ["tokens", "primitivas", "respuesta"];
-const TOKEN_GROUPS: TokenGroup[] = ["color", "tipografia", "espacio", "radio", "sombra"];
+const TOKEN_GROUPS: TokenGroup[] = ["color", "interes", "grafico", "tipografia", "espacio", "radio", "sombra"];
 
 export default function StyleGuide() {
   const [theme, setTheme] = useState<Theme>("light");
@@ -127,6 +128,11 @@ export default function StyleGuide() {
                 </ul>
               </div>
             ))}
+            <div>
+              <a className="sg-nav-category" href="#sg-inventario">
+                Inventario
+              </a>
+            </div>
           </nav>
 
           <main className="sg-main">
@@ -135,7 +141,7 @@ export default function StyleGuide() {
                 {CATEGORY_LABEL.tokens}
               </h2>
               {TOKEN_GROUPS.map((g) => (
-                <TokenGroupSection key={g} group={g} theme={theme} />
+                <TokenGroupSection key={g} group={g} refresh={`${theme}|${accent.key}`} />
               ))}
             </section>
             {CATEGORIES.filter((c) => c !== "tokens").map((c) => (
@@ -148,6 +154,7 @@ export default function StyleGuide() {
                 ))}
               </section>
             ))}
+            <PendingSection />
           </main>
         </div>
       </div>
@@ -165,43 +172,50 @@ function StatusBadge({ entry }: { entry: CatalogEntry }) {
   );
 }
 
-function TokenGroupSection({ group, theme }: { group: TokenGroup; theme: Theme }) {
+/** `refresh` cambia con el modo y el acento: los valores mostrados se releen del navegador. */
+function TokenGroupSection({ group, refresh }: { group: TokenGroup; refresh: string }) {
   const tokens = CATALOG.filter((e): e is TokenEntry => e.kind === "token" && e.group === group);
   return (
     <div id={`sg-tokens-${group}`} className="sg-token-group">
       <h3 className="sg-group-title">{TOKEN_GROUP_LABEL[group]}</h3>
       <div className={`sg-token-grid sg-token-grid-${group}`}>
         {tokens.map((t) => (
-          <TokenCard key={t.id} entry={t} theme={theme} />
+          <TokenCard key={t.id} entry={t} refresh={refresh} />
         ))}
       </div>
     </div>
   );
 }
 
-function TokenCard({ entry, theme }: { entry: TokenEntry; theme: Theme }) {
+function TokenCard({ entry, refresh }: { entry: TokenEntry; refresh: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState("");
-  // El valor real depende del tema: se lee del navegador al cambiarlo.
+  // El valor real depende del modo y del acento: se lee del navegador al cambiar cualquiera.
   useLayoutEffect(() => {
     if (ref.current) setValue(getComputedStyle(ref.current).getPropertyValue(entry.token).trim());
-  }, [entry.token, theme]);
+  }, [entry.token, refresh]);
 
-  const v = `var(${entry.token})`;
-  const sample: Record<TokenGroup, CSSProperties> = {
+  // --interest-accent se usa siempre con el respaldo de marca; así se muestra.
+  const v = entry.token === "--interest-accent" ? "var(--interest-accent, var(--brand))" : `var(${entry.token})`;
+  // En «grafico» conviven colores y medidas: las medidas se ven como una barra de largo.
+  const isSize = entry.group === "grafico" && /-(height|width)$/.test(entry.token);
+  const look = isSize ? "espacio" : entry.group === "interes" || entry.group === "grafico" ? "color" : entry.group;
+  const sample: Record<typeof look, CSSProperties> = {
     color: { background: v },
     tipografia: { fontFamily: v },
     espacio: { width: v },
     radio: { borderRadius: v },
     sombra: { boxShadow: v },
   };
+  const shown = value || (entry.definedIn === "inline" ? "en línea · sin interés activo usa --brand" : "");
   return (
-    <div ref={ref} id={entry.id} className="sg-token">
-      <div className={`sg-token-sample sg-token-sample-${entry.group}`} style={sample[entry.group]}>
-        {entry.group === "tipografia" ? "Aa 123" : null}
+    <div ref={ref} id={entry.id} className={`sg-token${entry.status === "legacy" ? " sg-entry-legacy" : ""}`}>
+      <div className={`sg-token-sample sg-token-sample-${look}`} style={sample[look]}>
+        {look === "tipografia" ? "Aa 123" : null}
       </div>
       <code className="sg-token-name">{entry.token}</code>
-      <span className="sg-token-value">{value}</span>
+      <span className="sg-token-value">{shown}</span>
+      {entry.status === "legacy" && <StatusBadge entry={entry} />}
       <p className="sg-usage">{entry.usage}</p>
     </div>
   );
@@ -253,5 +267,44 @@ function EntryCard({ entry, lang }: { entry: CatalogEntry; lang: Lang }) {
         </table>
       )}
     </article>
+  );
+}
+
+/** Inventario (pending.ts): componentes que existen sin entrada completa. Verlos evita crear otros iguales. */
+function PendingSection() {
+  const documented = CATALOG.filter((e) => e.kind === "component").length;
+  return (
+    <section id="sg-inventario" aria-labelledby="sg-inventario-title">
+      <h2 id="sg-inventario-title" className="sg-category-title">
+        Inventario
+      </h2>
+      <p className="sg-usage">
+        {documented} componentes documentados arriba · {PENDING.length} en el inventario. Existen y se usan, casi todos en
+        una sola pantalla; no hace falta documentarlos mientras nadie los reutilice. Si necesitas uno, úsalo y pásalo
+        a <code>catalog.tsx</code> en vez de crear otro.
+      </p>
+      <table className="sg-props sg-pending">
+        <thead>
+          <tr>
+            <th scope="col">Componente</th>
+            <th scope="col">Archivo</th>
+            <th scope="col">Qué hace</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PENDING.map((p) => (
+            <tr key={p.source} id={`pendiente-${p.name}`}>
+              <td>
+                <code>{p.name}</code>
+              </td>
+              <td>
+                <code>{p.source}</code>
+              </td>
+              <td>{p.summary}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }

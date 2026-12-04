@@ -4,12 +4,15 @@
  * Antes de crear o modificar una interfaz:
  *   1. Busca aquí la pieza que necesitas y usa solo las marcadas `status: "ok"` (✅).
  *   2. No uses en código nuevo las `status: "legacy"` (⚠️): su `replacement` dice qué usar.
- *   3. Si falta una pieza, agrégala aquí (con uso, props y ejemplo) en el mismo cambio que la crea,
- *      en vez de inventar un estilo o componente aparte.
+ *   3. Si aquí no está lo que necesitas, búscalo antes de crear nada: primero en pending.ts
+ *      (componentes que existen pero aún no están documentados) y luego en client/src/components.
+ *      Si existe, úsalo y pásalo de pending.ts a una entrada completa de este archivo, en el mismo
+ *      cambio. Solo si no existe en ningún lado, créalo y regístralo aquí (uso, props y ejemplo).
  *   4. Colores, espacios, radios y sombras: siempre con estos tokens, nunca con valores fijos.
  *
  * Se ve en vivo en http://localhost:5173/guia-estilos (solo con `npm run dev`).
- * Los tests de catalog.test.tsx comprueban que todo lo de aquí exista en el código y en el CSS.
+ * Los tests de catalog.test.tsx comprueban que todo lo de aquí exista en el código y en el CSS, y
+ * que todo componente de client/src/components y todo token global estén registrados.
  */
 import { AnswerOption } from "../components/AnswerOption.js";
 import { BalloonAnswer } from "../components/games/BalloonAnswer.js";
@@ -26,8 +29,8 @@ const es = (lang: Lang, esText: string, enText: string) => (lang === "en" ? enTe
 
 /* ───────────────────────────── Tokens ───────────────────────────── */
 
-function token(group: TokenGroup, name: `--${string}`, usage: string): TokenEntry {
-  return { kind: "token", id: `token${name}`, name, token: name, group, usage, category: "tokens", status: "ok" };
+function token(group: TokenGroup, name: `--${string}`, usage: string, extra: Partial<TokenEntry> = {}): TokenEntry {
+  return { kind: "token", id: `token${name}`, name, token: name, group, usage, category: "tokens", status: "ok", ...extra } as TokenEntry;
 }
 
 const COLOR_TOKENS: TokenEntry[] = [
@@ -60,6 +63,35 @@ const COLOR_TOKENS: TokenEntry[] = [
   token("color", "--illustration-surface", "Fondo de dibujos e ilustraciones de ejercicios."),
   token("color", "--visual-surface", "Fondo teñido con el acento del interés (8 %) para tarjetas de dibujos."),
   token("color", "--scrim", "Capa oscura detrás de modales y pausas."),
+  token("color", "--visual-ink", "Tinta de los dibujos de ejercicios (hoy igual a --ink)."),
+];
+
+const INTEREST_TOKENS: TokenEntry[] = [
+  token(
+    "interes",
+    "--interest-accent",
+    "Acento del interés activo. Úsalo siempre con respaldo: var(--interest-accent, var(--brand)). No se declara en el CSS: la pantalla de práctica lo fija en línea con el color del interés del niño.",
+    { definedIn: "inline" },
+  ),
+  token("interes", "--interest-sport", "Color de fútbol y otros deportes (= --secondary). Se usa a través de --interest-accent."),
+  token("interes", "--interest-play", "Color de videojuegos (= --secondary). Se usa a través de --interest-accent."),
+  token("interes", "--interest-nature", "Color de animales y dinosaurios (= --success). Se usa a través de --interest-accent."),
+  token("interes", "--interest-music", "Color de música (= --star). Se usa a través de --interest-accent."),
+  token("interes", "--interest-space", "Color de espacio y planetas (= --info). Se usa a través de --interest-accent."),
+  token("interes", "--interest-water", "Color de naturaleza y mar (= --info). Se usa a través de --interest-accent."),
+  token("interes", "--interest-creative", "Color de cocina y vehículos (= --coral). Se usa a través de --interest-accent."),
+];
+
+const CHART_TOKENS: TokenEntry[] = [
+  token("grafico", "--chart-category-first", "Primera serie de un gráfico (= --brand); también el cuerpo del reloj."),
+  token("grafico", "--chart-category-second", "Segunda serie de un gráfico (= --coral)."),
+  token("grafico", "--chart-category-third", "Tercera serie de un gráfico (= --star)."),
+  token("grafico", "--chart-category-green", "Barra verde de un gráfico. Valor fijo: los gráficos van sobre --illustration-surface, blanco en ambos modos."),
+  token("grafico", "--chart-category-blue", "Barra azul de un gráfico. Valor fijo, como --chart-category-green."),
+  token("grafico", "--chart-category-orange", "Barra naranja de un gráfico. Valor fijo y distinto de --coral, para no repetir --chart-category-second."),
+  token("grafico", "--chart-category-red", "Barra roja de un gráfico. Valor fijo, como --chart-category-green."),
+  token("grafico", "--chart-unit-height", "Alto de una unidad del eje vertical en los gráficos de barras."),
+  token("grafico", "--chart-axis-width", "Ancho de la columna del eje en los gráficos de barras."),
 ];
 
 const TYPE_TOKENS: TokenEntry[] = [
@@ -79,10 +111,13 @@ const SPACE_TOKENS: TokenEntry[] = [
 
 const RADIUS_TOKENS: TokenEntry[] = [
   token("radio", "--radius-sm", "8px — piezas pequeñas e ilustraciones."),
-  token("radio", "--radius-md", "Igual a --control-radius: tarjetas medianas."),
+  token("radio", "--radius-md", "12px — botones, campos y tarjetas medianas. Parte de la escala única sm/md/lg/pill."),
   token("radio", "--radius-lg", "16px — tarjetas y paneles grandes."),
   token("radio", "--radius-pill", "Forma de píldora: etiquetas y chips."),
-  token("radio", "--control-radius", "12px — botones y campos."),
+  token("radio", "--control-radius", "12px, igual que --radius-md, del que es la base. Fuera de la escala sm/md/lg/pill: no lo uses en código nuevo (sus usos actuales en eureka.css se mantienen).", {
+    status: "legacy",
+    replacement: "token--radius-md",
+  }),
 ];
 
 const SHADOW_TOKENS: TokenEntry[] = [
@@ -96,6 +131,7 @@ const SHADOW_TOKENS: TokenEntry[] = [
 
 const PRIMITIVES: CatalogEntry[] = [
   defineComponent(Button)({
+    source: "components/ui/Button.tsx",
     id: "button",
     category: "primitivas",
     status: "ok",
@@ -171,7 +207,7 @@ const PRIMITIVES: CatalogEntry[] = [
     replacement: "btn-link",
     classes: ["btn-family"],
     usage:
-      "Acceso discreto al espacio familia en el inicio del niño. Se ve igual que .btn-link y tiene dos definiciones que se contradicen (index.css y eureka.css).",
+      "Acceso discreto al espacio familia en el inicio del niño. Se ve casi igual que .btn-link y tiene dos definiciones que se contradicen (index.css y eureka.css). Al migrar su único uso (HomeScreen) a .btn-link, el punto de aviso .family-alert-dot necesita que el botón tenga position: relative.",
     examples: [
       { name: "Normal", render: ({ lang }) => <Button className="btn-family">{es(lang, "Ver mi avance", "See my progress")}</Button> },
     ],
@@ -216,6 +252,7 @@ const PRIMITIVES: CatalogEntry[] = [
 
 const ANSWER_COMPONENTS: CatalogEntry[] = [
   defineComponent(AnswerOption)({
+    source: "components/AnswerOption.tsx",
     id: "answer-option",
     category: "respuesta",
     status: "ok",
@@ -242,6 +279,7 @@ const ANSWER_COMPONENTS: CatalogEntry[] = [
     ],
   }),
   defineComponent(BalloonAnswer)({
+    source: "components/games/BalloonAnswer.tsx",
     id: "balloon-answer",
     category: "respuesta",
     status: "ok",
@@ -269,6 +307,7 @@ const ANSWER_COMPONENTS: CatalogEntry[] = [
     ],
   }),
   defineComponent(MazeAnswer)({
+    source: "components/games/MazeAnswer.tsx",
     id: "maze-answer",
     category: "respuesta",
     status: "ok",
@@ -300,6 +339,8 @@ const ANSWER_COMPONENTS: CatalogEntry[] = [
 /** Todas las entradas, en el orden en que las muestra la guía. */
 export const CATALOG: CatalogEntry[] = [
   ...COLOR_TOKENS,
+  ...INTEREST_TOKENS,
+  ...CHART_TOKENS,
   ...TYPE_TOKENS,
   ...SPACE_TOKENS,
   ...RADIUS_TOKENS,

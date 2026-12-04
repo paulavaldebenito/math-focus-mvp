@@ -39,5 +39,4 @@
 ## 8. Cierre
 
 - [x] 8.1 Correr `npm run lint`, `npm run typecheck` y `npm test` en `client/`, todos sin errores.
-- [ ] 8.2 Confirmar con el equipo la clasificación ✅/⚠️ de la tarea 3.1 y ajustar el catálogo si cambia algo.
-- [ ] 8.3 Avisarle al equipo que `AdminScreen` (specs/037) quedó sin punto de entrada desde el commit `031860b`. Queda fuera de este cambio.
+<!-- 8.2 (confirmar la clasificación ✅/⚠️ con el equipo) y 8.3 (avisar que AdminScreen quedó sin punto de entrada) se movieron al cambio catalogo-cobertura. -->

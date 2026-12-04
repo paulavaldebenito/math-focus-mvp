@@ -26,8 +26,10 @@ Catálogo de tokens y componentes de interfaz, con su estado (✅ usar / ⚠️ 
 
 - **Ver la guía:** con el cliente en desarrollo (`cd client && npm run dev`), abre http://localhost:5173/guia-estilos. No pide login. Tiene controles de modo claro/oscuro, idioma ES/EN y acento de interés. En producción la guía no existe: no entra al bundle, y CI lo comprueba.
 - **Fuente:** [`client/src/styleguide/catalog.tsx`](client/src/styleguide/catalog.tsx). Las personas y los agentes lo leen ahí mismo.
-- **Agregar una pieza:** suma una entrada al catálogo. Para un componente, `defineComponent(Componente)({ id, category, status, usage, props, examples })`; para una clase CSS, `kind: "class"`; para un token, `token(grupo, "--nombre", uso)`. Las piezas ⚠️ llevan `replacement` con el id de la pieza ✅ que las reemplaza. `npm run typecheck` rechaza ejemplos con props inexistentes, y `npm test` comprueba que tokens y clases existan en el CSS.
-- **Diseño y alcance:** [`openspec/changes/guia-estilos/`](openspec/changes/guia-estilos/).
+- **Inventario:** [`client/src/styleguide/pending.ts`](client/src/styleguide/pending.ts) lista los componentes que existen sin entrada completa en el catálogo, con su ruta y qué hacen. Es un estado normal: se documentan a fondo cuando alguien los reutiliza. Antes de crear un componente, búscalo ahí y en `client/src/components/`: si existe, úsalo y pásalo al catálogo.
+- **Al crear un componente nuevo** en `client/src/components/`, regístralo en el catálogo o, como mínimo, con una línea en `pending.ts`. Lo mismo con un token nuevo en `:root`: va al catálogo. Si no, `npm test` falla y dice qué falta.
+- **Agregar una pieza:** suma una entrada al catálogo. Para un componente, `defineComponent(Componente)({ source, id, category, status, usage, props, examples })`; para una clase CSS, `kind: "class"`; para un token, `token(grupo, "--nombre", uso)`. Las piezas ⚠️ llevan `replacement` con el id de la pieza ✅ que las reemplaza. `npm run typecheck` rechaza ejemplos con props inexistentes, y `npm test` comprueba que tokens y clases existan en el CSS.
+- **Specs:** [`openspec/specs/catalogo-interfaz/`](openspec/specs/catalogo-interfaz/) y [`openspec/specs/guia-estilos/`](openspec/specs/guia-estilos/).
 
 ## Estado
 

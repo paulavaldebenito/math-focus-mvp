@@ -85,8 +85,13 @@ Before creating or changing any user interface in `client/`, read the interface 
 - Use only pieces marked `status: "ok"` (✅).
 - Never use pieces marked `status: "legacy"` (⚠️) in new code; their `replacement` says what to use.
 - Colours, spacing, radii and shadows come from the catalog's tokens (`var(--…)`), never fixed values.
-- If a piece is missing, add it to the catalog (usage, props, example) in the same change that creates
-  it, instead of inventing a separate style or component. `npm test` in `client/` checks the catalog
-  against the code and the CSS.
+- If the catalog has no entry for what you need, look for it before creating anything, in this order:
+  1. `client/src/styleguide/pending.ts`: components that exist but are not documented yet.
+  2. `client/src/components/`: the components themselves.
+  If it exists, use it and move it from `pending.ts` to a full catalog entry (✅ or ⚠️) in the same
+  change. Create a new piece only if it exists nowhere, and register it in the catalog in that change.
+- Every component file in `client/src/components/` and every global token (`:root` / `[data-theme]`)
+  must be registered. `npm test` in `client/` fails otherwise, and checks the catalog against the
+  code and the CSS.
 
 Developers can see it live at http://localhost:5173/guia-estilos (only with `npm run dev`).
