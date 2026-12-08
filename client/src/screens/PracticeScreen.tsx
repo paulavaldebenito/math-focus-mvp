@@ -1,3 +1,4 @@
+import { ApiError } from "../api/client.js";
 import { clearPractice, readPractice, savePractice } from "../lib/progressMemory.js";
 import { MiniGames } from "../components/games/MiniGames.js";
 import { needsBreathing, nextWrongStreak } from "../lib/wrongStreak.js";
@@ -285,7 +286,12 @@ export function PracticeScreen({
       setStreak(saved.streak);
       setClimbResults(saved.climbResults);
       setUsedPauseKeys(saved.usedPauseKeys);
-      if (!saved.answered) showExercise(saved.exercise, false);
+      setFiftyUsed(saved.fiftyUsed === true);
+      if (!saved.answered) {
+        showExercise(saved.exercise, false);
+        // Si había quitado dos alternativas en esta misma pregunta, siguen quitadas.
+        setHiddenOptionIds(saved.hiddenOptionIds ?? []);
+      }
       else if (saved.answeredCount >= QUESTIONS_PER_SESSION) setPhase("done");
       else void loadNextExercise(saved.sessionId);
       return;
@@ -344,6 +350,13 @@ export function PracticeScreen({
   }, [phase, exercise]);
 
   useEffect(() => {
+    // Las pantallas que no son la respuesta (puntaje final, pausas, juego) se ven desde arriba;
+    // la respuesta se queda donde el niño estaba leyendo.
+    if (phase !== "feedback" && phase !== "question") scrollToQuestionStart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
+  useEffect(() => {
     if (!sessionId || !exercise) return;
     if (phase === "done") {
       clearPractice(childId);
@@ -364,9 +377,11 @@ export function PracticeScreen({
       streak,
       climbResults,
       usedPauseKeys,
+      fiftyUsed,
+      hiddenOptionIds,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, exercise, sessionId, answeredCount, starsThisSession]);
+  }, [phase, exercise, sessionId, answeredCount, starsThisSession, fiftyUsed, hiddenOptionIds]);
 
   useEffect(() => {
     if (phase !== "done" || sessionCompleted.current || !sessionId) return;
@@ -405,6 +420,19 @@ export function PracticeScreen({
     setPhase("question");
     // El tiempo de respuesta empieza recién aquí, nunca durante el giro.
     questionShownAt.current = Date.now();
+    // La pregunta nueva se ve desde su inicio, no desde donde quedó la anterior (revisión 2026-12-08).
+    scrollToQuestionStart();
+  }
+
+  function scrollToQuestionStart() {
+    if (typeof window === "undefined") return;
+    window.requestAnimationFrame(() => {
+      try {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      } catch {
+        // jsdom y navegadores antiguos: sin desplazamiento
+      }
+    });
   }
 
   async function loadNextExercise(currentSessionId: string) {
@@ -534,6 +562,10 @@ export function PracticeScreen({
       setResult(res);
       setLevelMove(null);
       setLevel(res.level);
+      // La escalera sube un escalón con la pregunta del amigo, y su estrella y el contador de aciertos
+      // usan el mismo resultado: así la escalera y «correctas» siempre coinciden (revisión 2026-12-08).
+      setClimbResults((r) => [...r, res.isCorrect]);
+      if (res.isCorrect) setCorrectThisSession((c) => c + 1);
       setPhase("feedback");
       setFeedbackVariant(spotErrorFeedbackText(lang, chosenCode, diagnosisTopic({ skillName, prompt: exercise?.prompt })));
       // Ronda de reflexión: no se califica, no corta la racha y siempre suma
@@ -562,6 +594,8 @@ export function PracticeScreen({
       setResult(res);
       setLevelMove(null);
       setLevel(res.level);
+      // La escalera sube un escalón con cada pregunta del amigo; la estrella, si encontró el paso.
+      setClimbResults((r) => [...r, res.isCorrect]);
       setPhase("feedback");
       // Sin el feedback de la alternativa: está escrito para quien la eligió
       // ("revisa qué operación hiciste") y aquí el error es del amigo.
@@ -1127,14 +1161,9 @@ export function PracticeScreen({
 
           {/* En pantallas anchas, la pregunta va a la izquierda y las respuestas a la derecha. */}
           <div className="practice-question">
-            {exercise.mode === "spot_error" && (
-              <p className="spot-error-lead">{t(lang, "spotErrorLead")}</p>
-            )}
-            {exercise.mode === "find_step" && (
-              <p className="spot-error-lead">{t(lang, "findStepLead")}</p>
-            )}
 
             <ExerciseQuestion exerciseId={exercise.id} prompt={exercise.prompt} promptEn={exercise.promptEn}
+              {...(exercise.mode === "spot_error" ? { lead: t(lang, "spotErrorLead") } : exercise.mode === "find_step" ? { lead: t(lang, "findStepLead") } : {})}
               challenge={{ current: Math.min(answeredCount + 1, QUESTIONS_PER_SESSION), total: QUESTIONS_PER_SESSION }}
               image={exercise.image}
               visual={exercise.visual}
@@ -1143,19 +1172,22 @@ export function PracticeScreen({
 
             {exercise.mode === "spot_error" && (
               <>
-                <p className="spot-error-answer">
-                  💬{" "}
-                  {localize(
-                    lang,
-                    exercise.characterAnswerLabel,
-                    exercise.characterAnswerLabelEn,
-                  )}
-                </p>
-                <p className="hint-text">{t(lang, "spotErrorAsk")}</p>
+                {/* Lo que respondió el amigo, como un globo de diálogo con su rótulo (revisión 2026-12-08). */}
+                <div className="spot-error-answer">
+                  <span className="spot-error-answer-label">{t(lang, "spotErrorFriendSaid")}</span>
+                  <strong className="spot-error-answer-value">
+                    {localize(
+                      lang,
+                      exercise.characterAnswerLabel,
+                      exercise.characterAnswerLabelEn,
+                    )}
+                  </strong>
+                </div>
+                <p className="spot-error-ask">{t(lang, "spotErrorAsk")}</p>
               </>
             )}
             {exercise.mode === "find_step" && (
-              <p className="hint-text">{t(lang, "findStepAsk")}</p>
+              <p className="spot-error-ask">{t(lang, "findStepAsk")}</p>
             )}
 
             {phase === "question" && speechSupported && (
@@ -1178,7 +1210,8 @@ export function PracticeScreen({
             {/* Juegos (formas de responder) ya desplegados, justo antes de las alternativas (revisión 2026-12-04).
                 Se eligen antes de responder o al ver la respuesta (vale para la siguiente); nunca durante el
                 giro ni después del toque, así una pregunta no cambia de forma a medias (specs/027). */}
-            {((phase === "question" && !answered) || phase === "feedback") && (
+            {/* Solo en las preguntas de resolver: en «detecta el error» o «encuentra el paso» los juegos no aplican. */}
+            {((phase === "question" && !answered) || phase === "feedback") && solving && (
               <div
                 className="answer-mode-toggle"
                 role="group"
@@ -1344,7 +1377,8 @@ export function PracticeScreen({
               )}
             </div>
 
-            {gameView === "escalera" && (
+            {/* En las preguntas del amigo se responde con botones, pero la escalera elegida sigue a la vista y sube igual. */}
+            {(gameView === "escalera" || (!solving && answerMode === "escalera")) && (
               <ClimbProgress
                 steps={QUESTIONS_PER_SESSION}
                 results={climbResults}
@@ -1354,8 +1388,10 @@ export function PracticeScreen({
               />
             )}
 
+            {/* Comodín «quitar dos alternativas» (una vez por práctica) en todas las formas de responder:
+                botones, globos, laberinto y escalera (revisión 2026-12-08). */}
             {phase === "question" &&
-              gameView === "escalera" &&
+              solving &&
               !fiftyUsed &&
               "options" in exercise &&
               exercise.options.length > 2 && (
@@ -1374,8 +1410,10 @@ export function PracticeScreen({
                         setHintsUsed((h) => h + 1);
                         setHiddenOptionIds(r.hideOptionIds);
                       })
-                      .catch(() => {
-                        // Si falla, la pregunta sigue con sus alternativas completas y el comodín sin usar.
+                      .catch((err: unknown) => {
+                        // Ya usado en otra pregunta de esta práctica (p. ej. antes de recargar): el botón se va.
+                        if (err instanceof ApiError && err.status === 409) setFiftyUsed(true);
+                        // Si falla por otra razón, la pregunta sigue con sus alternativas completas y el comodín sin usar.
                       });
                   }}
                 >

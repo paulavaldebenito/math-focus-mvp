@@ -159,6 +159,14 @@ function ChildFlow({
   const [remembered] = useState(() => readScreen(child.id));
   const [isNewChild] = useState(remembered?.isNewChild || isNewChildProp);
   const [stage, setStage] = useState<Stage>(remembered?.stage ?? initialStage(child, isNewChild));
+  // Cada pantalla nueva (inicio, mapa, práctica…) se ve desde arriba, no desde donde quedó la anterior.
+  useEffect(() => {
+    try {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    } catch {
+      // jsdom: sin desplazamiento
+    }
+  }, [stage]);
   const [familyUnlocked, setFamilyUnlocked] = useState(false);
   // Lo elegido en esta sesión; el `child` que llega por props no se refresca.
   const [interests, setInterests] = useState<string[]>(child.interests ?? []);

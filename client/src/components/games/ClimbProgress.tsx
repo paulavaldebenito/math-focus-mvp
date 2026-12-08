@@ -24,6 +24,8 @@ export function ClimbProgress({ steps, results, scene, walkerEmoji, lang }: Prop
     <div className="climb" style={{ "--scene-accent": scene.accent } as React.CSSProperties}>
       <p className="climb-goal">
         {sceneText(scene.climb, lang)} · {at}/{steps}
+        {/* Las estrellas son los aciertos: el mismo número que «correctas» al terminar. */}
+        <span className="climb-stars"> · ★ {stars}</span>
       </p>
       <div className="climb-steps" role="img" aria-label={`${at}/${steps} · ★ ${stars}`}>
         <span className="climb-base">{at === 0 && <span className="climb-walker start"><IllustratedObject emoji={walkerEmoji} /></span>}</span>

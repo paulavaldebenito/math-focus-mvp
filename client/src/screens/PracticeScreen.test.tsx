@@ -32,6 +32,7 @@ const mocks = vi.hoisted(() => ({
   completeSession: vi.fn(),
   getSessionScore: vi.fn(),
   signSessionScore: vi.fn(),
+  fiftyFifty: vi.fn(),
 }));
 
 vi.mock("../api/endpoints.js", () => mocks);
@@ -606,11 +607,58 @@ describe("PracticeScreen", () => {
 
     await screen.findByText(spotErrorExercise.prompt);
     expect(screen.getByText("Tu amigo resolvió este problema:")).toBeInTheDocument();
-    expect(screen.getByText("💬 6")).toBeInTheDocument();
+    // La respuesta del amigo va con su rótulo, y aquí no se ofrecen los juegos (no aplican).
+    expect(screen.getByText("Tu amigo respondió:")).toBeInTheDocument();
+    expect(document.querySelector(".spot-error-answer-value")?.textContent).toBe("6");
+    expect(screen.queryByRole("group", { name: "Cómo quieres responder" })).not.toBeInTheDocument();
     expect(screen.getByText("¿Qué crees que le pasó?")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Se confundió de operación" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tuvo un error de cálculo" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Usó mal un dato del problema" })).toBeInTheDocument();
+  });
+
+  it("el comodín «Quitar 2 alternativas» está también con botones, no solo en la escalera", async () => {
+    mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
+    mocks.getNextExercise.mockResolvedValueOnce({
+      ...ex1,
+      options: [{ id: "a1", label: "13" }, { id: "a2", label: "12" }, { id: "a3", label: "14" }, { id: "a4", label: "11" }],
+    });
+    mocks.fiftyFifty.mockResolvedValue({ hideOptionIds: ["a3", "a4"] });
+
+    render(<PracticeScreen childId="child-1" startingLevel={2} onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    await screen.findByText("¿Cuánto es 6 + 7?");
+    await user.click(screen.getByRole("button", { name: /Quitar 2 alternativas/ }));
+
+    expect(mocks.fiftyFifty).toHaveBeenCalledWith("s1", "ex1");
+    expect(await screen.findByText("Quedan dos alternativas.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /14/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Quitar 2 alternativas/ })).not.toBeInTheDocument();
+  });
+
+  it("en la escalera, la pregunta del amigo también sube un escalón (no tiene respuesta correcta que esperar)", async () => {
+    localStorage.setItem("eureka.answerMode.child-1", "escalera");
+    mocks.startSession.mockResolvedValue({ sessionId: "s1", currentLevel: 2 });
+    mocks.getNextExercise.mockResolvedValueOnce(spotErrorExercise);
+    mocks.submitSpotErrorAttempt.mockResolvedValue({
+      isCorrect: false,
+      action: { type: "NO_CHANGE", ruleCode: "NO_RULE_TRIGGERED", reason: "x" },
+      level: 2,
+      errorCode: null,
+      bonusStarAwarded: false,
+      correctCode: "E1_OP",
+    });
+
+    render(<PracticeScreen childId="child-1" startingLevel={2} onSessionComplete={vi.fn()} />);
+    const user = userEvent.setup();
+    await skipPrePause(user);
+    await screen.findByText(spotErrorExercise.prompt);
+    await user.click(screen.getByRole("button", { name: "Tuvo un error de cálculo" }));
+
+    expect(await screen.findAllByText(/1\/6/)).not.toHaveLength(0);
+    expect(document.querySelectorAll(".climb-step.done")).toHaveLength(1);
+    localStorage.removeItem("eureka.answerMode.child-1");
   });
 
   it("detecta el error: guarda lo que piensa sin decir si acertó, y muestra la estrategia", async () => {

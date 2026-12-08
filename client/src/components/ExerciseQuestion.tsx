@@ -9,10 +9,12 @@ type Props = ComponentProps<typeof ExerciseIllustration> & {
   promptEn?: string | null;
   /** Optional game-style badge: current challenge number and session total. */
   challenge?: { current: number; total: number };
+  /** Aviso que va dentro del cuadro, arriba del enunciado (p. ej. «Tu amigo resolvió este problema:»). */
+  lead?: string;
 };
 
 /** All question screens read in the same order: question, drawing, answers. */
-export function ExerciseQuestion({ prompt, promptEn, challenge, ...illustration }: Props) {
+export function ExerciseQuestion({ prompt, promptEn, challenge, lead, ...illustration }: Props) {
   const { lang } = useLang();
   return <div className="question-quest">
     {challenge && (
@@ -21,7 +23,7 @@ export function ExerciseQuestion({ prompt, promptEn, challenge, ...illustration 
         <span className="question-quest-total"> / {challenge.total}</span>
       </p>
     )}
-    <h1 className="question-quest-title">{fractionText(exerciseQuestionText(lang, { prompt, ...(promptEn == null ? {} : { promptEn }), ...illustration }), lang)}</h1>
+    <h1 className="question-quest-title">{lead && <span className="question-quest-lead">{lead}</span>}{fractionText(exerciseQuestionText(lang, { prompt, ...(promptEn == null ? {} : { promptEn }), ...illustration }), lang)}</h1>
     <div className="question-quest-art"><ExerciseIllustration {...illustration} /></div>
   </div>;
 }

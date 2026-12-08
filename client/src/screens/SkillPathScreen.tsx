@@ -226,12 +226,13 @@ export function SkillPathScreen({ childId, onSelect, onBack }: Props) {
           const done = topic.steps.filter((s) => s.status === "completed").length;
           const pct = topic.steps.length > 0 ? Math.round((done / topic.steps.length) * 100) : 0;
           return (
-            <section key={topic.key} className="skill-topic" aria-labelledby={`topic-${topic.key}`}>
+            <section key={topic.key} className={`skill-topic${topic.steps.length > 0 && done === topic.steps.length ? " skill-topic-complete" : ""}`} aria-labelledby={`topic-${topic.key}`}>
               <div className="skill-topic-head">
                 <h2 id={`topic-${topic.key}`} className="skill-axis-header">
                   <span aria-hidden="true">{TOPICS[topic.key].icon}</span> {TOPICS[topic.key][lang]}
                 </h2>
                 <p className="skill-topic-progress">
+                  {topic.steps.length > 0 && done === topic.steps.length && <span className="skill-topic-check" aria-hidden="true">✓ </span>}
                   {done} {t(lang, "mapTopicProgressOf")} {topic.steps.length}
                 </p>
               </div>

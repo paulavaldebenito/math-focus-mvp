@@ -1057,3 +1057,34 @@ p {
 .expedition-walker { position: absolute; top: 0; transform: translateX(-50%); transition: left .3s ease; }
 .expedition-walker .illustrated-object { width: 32px; height: 32px; }
 .expedition-cheer { text-align: center; min-height: 1.4em; margin: var(--space-1) 0 0; }
+
+/* Firma en la tabla de campeones (revisión 2026-12-08): el nombre en un campo del mismo estilo que los
+   demás de la app, más grande que el texto que lo presenta; espacio antes del botón, y el botón con su
+   ancho natural para que no compita con el título de la tabla. */
+.champion-sign { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; max-width: 22rem; margin: var(--space-3) auto var(--space-5); }
+.champion-sign label { color: var(--ink); font-size: 1.05rem; font-weight: 700; text-align: center; }
+.champion-sign-row { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); width: 100%; }
+.champion-sign-row input { width: 100%; min-height: 56px; padding: var(--space-3) var(--space-4); border-radius: var(--control-radius); border: 2px solid var(--border); background: var(--surface); color: var(--ink); font-size: 1.25rem; font-weight: 700; text-align: center; letter-spacing: .04em; }
+.champion-sign-row input::placeholder { font-weight: 400; letter-spacing: 0; color: var(--ink-soft); }
+.champion-sign-row input:focus { outline: 3px solid color-mix(in oklab, var(--secondary) 55%, transparent); outline-offset: 2px; border-color: var(--secondary); }
+.champion-sign-row .btn-primary { width: auto; min-width: 12rem; padding-inline: var(--space-6, 2rem); }
+
+/* «Detecta el error» y «encuentra el paso» (revisión 2026-12-08): el aviso de que es la solución de un
+   amigo se lee de entrada, y su respuesta va en un globo con su rótulo «Tu amigo respondió:». */
+.question-quest-lead { display: block; margin: 0 0 var(--space-2); color: var(--brand); font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+html body .spot-error-answer { position: relative; align-self: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); min-width: 11rem; margin: var(--space-2) auto var(--space-1); padding: var(--space-3) var(--space-5); background: var(--surface); border: 2px solid var(--secondary); border-radius: 18px; box-shadow: var(--control-shadow); }
+html body .spot-error-answer::before { content: ""; position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; background: var(--surface); border-left: 2px solid var(--secondary); border-top: 2px solid var(--secondary); transform: translateX(-50%) rotate(45deg); }
+.spot-error-answer-label { color: var(--ink-soft); font-size: 1rem; font-weight: 700; }
+.spot-error-answer-value { color: var(--ink); font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+.spot-error-ask { margin: var(--space-3) 0 0; color: var(--ink); font-size: 1.15rem; font-weight: 800; text-align: center; }
+
+/* Espacios en la zona de respuesta (revisión 2026-12-08): los juegos no tocan la primera alternativa,
+   y el comodín «Quitar 2 alternativas» no toca «Necesito una pista». */
+html body .practice-screen .practice-answer > .answer-mode-toggle { margin: 0 0 var(--space-3); }
+.practice-answer .climb-lifeline { margin: var(--space-3) 0 var(--space-2); }
+
+/* Tema completado (revisión 2026-12-08): la tarjeta cambia su borde punteado gris por el verde de «logrado». */
+.skill-topic.skill-topic-complete { border: 2px solid var(--success); box-shadow: 0 0 0 3px var(--success-bg); }
+.skill-topic-complete .skill-topic-head { background: var(--success-bg); }
+.skill-topic-complete .skill-topic-progress { color: var(--success-dark); font-weight: 800; }
+.skill-topic-check { color: var(--success); }

@@ -27,6 +27,9 @@ export interface SavedPractice {
   streak: number;
   climbResults: boolean[];
   usedPauseKeys: string[];
+  /** Ya usó «Quitar 2 alternativas» en esta práctica, y cuáles ocultó en la pregunta actual. */
+  fiftyUsed?: boolean;
+  hiddenOptionIds?: string[];
 }
 
 const PLACEMENT = (childId: string) => `eureka.placement.${childId}`;
