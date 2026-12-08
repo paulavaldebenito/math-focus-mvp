@@ -104,7 +104,21 @@ describe("HomeScreen", () => {
     render(<HomeScreen childId="child-4" displayName="Leo" onOpenMap={vi.fn()} onViewProgress={vi.fn()} onChangeInterests={vi.fn()} onChangeMascotName={vi.fn()} />);
 
     expect(await screen.findByText(/Rango 3/)).toBeInTheDocument();
-    expect(screen.getByText(/6/)).toBeInTheDocument();
+    // «6» de las estrellas que faltan (el ejemplo de «¿Cómo quieres responder?» también tiene un 6, pero es solo de muestra).
+    expect(screen.getAllByText(/6/).some((el) => !el.closest(".play-mode-preview"))).toBe(true);
+  });
+
+  it("«¿Cómo quieres responder?» y «Juegos» son secciones separadas, con ejemplo y un solo juego abierto", async () => {
+    mocks.getHomeSummary.mockResolvedValue({ companion: "buho", totalStars: 0, starsToday: 0, streak: 0 });
+    render(<HomeScreen childId="child-5" displayName="Leo" onOpenMap={vi.fn()} onViewProgress={vi.fn()} onChangeInterests={vi.fn()} onChangeMascotName={vi.fn()} />);
+    const user = userEvent.setup();
+    expect(await screen.findByRole("heading", { name: "¿Cómo quieres responder?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Juegos" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Globos/ }));
+    expect(document.querySelector(".play-mode-preview .balloon-field")).not.toBeNull();
+    await user.click(screen.getByRole("button", { name: /Une con flechas/ }));
+    await user.click(screen.getByRole("button", { name: /Juego cortito/ }));
+    expect(document.querySelector(".play-game-slot")?.children).toHaveLength(1);
   });
 
   it("la ruleta del inicio aparece solo en algunas visitas", () => {

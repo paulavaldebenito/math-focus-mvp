@@ -7,9 +7,6 @@ import { t, useLang } from "../lib/i18n.js";
 import { useAuth } from "../context/useAuth.js";
 import { SceneHabitat } from "../components/SceneHabitat.js";
 import { StoryWheel } from "../components/games/StoryWheel.js";
-import { MatchArrows } from "../components/games/MatchArrows.js";
-import { TablesArcade } from "../components/games/TablesArcade.js";
-import { MiniGames } from "../components/games/MiniGames.js";
 import { AdventurePanel } from "../components/AdventurePanel.js";
 import { PlayWithPicker } from "../components/PlayWithPicker.js";
 import { playBack, playClick, playConfirm } from "../lib/sound.js";
@@ -43,9 +40,6 @@ export function HomeScreen({
   const { logout } = useAuth();
   const [summary, setSummary] = useState<HomeSummary | null>(null);
   const [offerStoryWheel] = useState(() => shouldOfferStoryWheel());
-  const [matchOpen, setMatchOpen] = useState(false);
-  const [tablesOpen, setTablesOpen] = useState(false);
-  const [miniOpen, setMiniOpen] = useState(false);
   const started = useRef(false);
 
   useEffect(() => {
@@ -89,13 +83,10 @@ export function HomeScreen({
       <PlayWithPicker
         childId={childId}
         lang={lang}
-        onOpenMatch={() => setMatchOpen(true)}
-        onOpenTables={() => setTablesOpen(true)}
-        onOpenMini={() => setMiniOpen(true)}
+        interests={summary?.interests ?? []}
+        walkerEmoji={companion.emoji}
       />
 
-      {tablesOpen && <TablesArcade lang={lang} onClose={() => setTablesOpen(false)} />}
-      {miniOpen && <MiniGames lang={lang} onClose={() => setMiniOpen(false)} />}
 
       {offerStoryWheel && onStartStory && (summary?.interests?.length ?? 0) > 0 && summary && (
         <div className="home-story-wheel">
@@ -108,9 +99,6 @@ export function HomeScreen({
         </div>
       )}
 
-      {matchOpen ? (
-        <MatchArrows lang={lang} onClose={() => setMatchOpen(false)} />
-      ) : null}
 
       <div className="home-customise">
         <Button

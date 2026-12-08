@@ -43,10 +43,10 @@ test("atrapa tablas: se elige la tabla, se practica el hecho con su cuadrícula 
   await finishPlacementAssessment(page);
   await page.getByRole("button", { name: "Vamos a practicar" }).click();
 
-  // Vuelta a Inicio, donde vive el selector «¿Con qué jugamos hoy?».
+  // Vuelta a Inicio, donde viven «¿Cómo quieres responder?» y la sección «Juegos».
   await page.getByRole("heading", { name: "Mapa de aprendizaje" }).waitFor();
   await page.getByRole("button", { name: "Inicio" }).click();
-  await page.getByRole("heading", { name: "¿Con qué jugamos hoy?" }).waitFor();
+  await page.getByRole("heading", { name: "Juegos", exact: true }).waitFor();
 
   // Se abre el juego de tablas.
   await page.getByRole("button", { name: "Atrapa tablas" }).click();

@@ -1088,3 +1088,25 @@ html body .practice-screen .practice-answer > .answer-mode-toggle { margin: 0 0 
 .skill-topic-complete .skill-topic-head { background: var(--success-bg); }
 .skill-topic-complete .skill-topic-progress { color: var(--success-dark); font-weight: 800; }
 .skill-topic-check { color: var(--success); }
+
+/* Inicio (revisión 2026-12-08): «¿Cómo quieres responder?» y «Juegos» son dos tarjetas separadas; la
+   primera muestra un ejemplo de la forma elegida, la segunda abre un solo juego debajo. */
+.play-with { width: 100%; max-width: 34rem; margin: var(--space-4) auto; padding: var(--space-4); background: var(--surface); border: 2px solid var(--border); border-radius: 18px; }
+.play-with-chip.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.play-mode-preview { margin: var(--space-4) 0 0; padding: var(--space-3); border-radius: 14px; background: var(--ground, var(--bg)); pointer-events: none; }
+.play-mode-preview-label { margin: 0 0 var(--space-1); color: var(--ink-soft); font-size: .9rem; font-weight: 700; text-align: left; }
+.play-mode-preview-question { margin: 0 0 var(--space-3); color: var(--ink); font-size: 1.4rem; font-weight: 800; }
+.play-mode-preview .form.short-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.play-game-slot:not(:empty) { margin-top: var(--space-4); }
+
+/* Tabla de campeones (revisión 2026-12-08): lugar, nombre y puntaje en columnas — «SHURI   1.250». */
+.champion-table { list-style: none; width: 100%; max-width: 22rem; margin: var(--space-3) auto; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.champion-table li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: 12px; }
+.champion-table li.mine { background: var(--star-bg); box-shadow: inset 0 0 0 2px var(--star); }
+.champion-medal { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
+.champion-medal .illustrated-object { width: 34px; height: 34px; }
+.champion-place { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); color: var(--ink-soft); font-weight: 800; font-size: .95rem; }
+.champion-name { text-align: left; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.champion-row-points { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* «Seguir jugando» (revisión 2026-12-08): el texto centrado en vertical y en horizontal dentro del botón. */
+html body .map-continue { justify-content: center; align-items: center; text-align: center; line-height: 1.2; }

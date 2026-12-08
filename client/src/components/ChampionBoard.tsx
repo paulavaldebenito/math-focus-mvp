@@ -106,8 +106,9 @@ export function ChampionBoard({ sessionId, lang, defaultName }: { sessionId: str
       <ol className="champion-table">
         {score.table.map((row) => (
           <li key={row.place} className={row.mine ? "mine" : undefined}>
+            {/* Medalla del 1° al 3°; desde el 4° su número, en su propia columna (nunca pegado al nombre). */}
             <span className="champion-medal" aria-hidden="true">
-              {illustratedSrc(MEDALS[row.place - 1] ?? "") ? <IllustratedObject emoji={MEDALS[row.place - 1] ?? ""} /> : (MEDALS[row.place - 1] ?? "")}
+              {illustratedSrc(MEDALS[row.place - 1] ?? "") ? <IllustratedObject emoji={MEDALS[row.place - 1] ?? ""} /> : <span className="champion-place">{row.place}</span>}
             </span>
             <span className="champion-name">{row.name ?? (row.mine ? t(lang, "scoreMine") : "· · ·")}</span>
             <span className="champion-row-points">{row.points.toLocaleString("es-CL")}</span>
